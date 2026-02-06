@@ -1,0 +1,375 @@
+<div class="min-h-screen theme-bg p-4" *ngIf="!created">
+  <div class="max-w-7xl mx-auto h-[calc(100vh-2rem)]">
+    <div class="flex flex-col md:flex-row gap-6 h-full">
+
+      <!-- Panel Izquierdo: Vista Previa del Personaje -->
+      <div class="md:w-2/5 lg:w-1/3 flex flex-col">
+        <div class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col">
+          <!-- Encabezado -->
+          <div class="text-center mb-8 flex-shrink-0">
+            <div class="inline-flex items-center justify-center w-20 h-20 theme-gradient rounded-3xl mb-4">
+              <span class="text-4xl theme-text">{{
+                getAvatarByAgeAndSituation(
+                  characterPreview.age,
+                  characterPreview.currentSituation
+                )
+              }}</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 theme-text">
+              {{ characterPreview.fullName || "Nuevo Personaje" }}
+            </h2>
+            <p class="theme-muted">
+              {{ getSituationLabel(characterPreview.currentSituation) }}
+            </p>
+            <div class="inline-block mt-2 px-3 py-1 theme-accent-bg theme-accent-text rounded-full text-sm">
+              {{ characterPreview.age || 0 }} años
+            </div>
+          </div>
+
+          <!-- Contenido desplazable -->
+          <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
+            <div class="space-y-6 pb-4">
+              <!-- NIVEL EDUCATIVO INICIAL -->
+              <div class="theme-panel theme-border rounded-xl p-4">
+                <h3 class="font-bold text-lg mb-3 theme-text flex items-center gap-2">
+                  <span>📚</span> Nivel Educativo Inicial
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="theme-muted text-sm">Nivel alcanzado:</span>
+                      <span
+                        class="font-medium px-2 py-1 rounded text-xs"
+                        [ngClass]="{
+                          'theme-status-bad': characterPreview.educationLevel === 'none',
+                          'theme-status-warning': characterPreview.educationLevel === 'basic',
+                          'theme-status-good': characterPreview.educationLevel === 'highschool',
+                          'theme-status-info': characterPreview.educationLevel === 'technical',
+                          'theme-status-excellent': characterPreview.educationLevel === 'university'
+                        }"
+                      >
+                        {{ getEducationLevelLabel(characterPreview.educationLevel) }}
+                      </span>
+                    </div>
+
+                    <div *ngIf="characterPreview.educationField" class="mb-3">
+                      <div class="theme-muted text-sm mb-1">Área de estudio:</div>
+                      <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 theme-tag-info rounded-full text-xs">
+                          {{ getEducationFieldLabel(characterPreview.educationField) }}
+                        </span>
+                        <span *ngIf="characterPreview.educationSpecialization"
+                          class="px-2 py-1 theme-tag-info-light rounded-full text-xs">
+                          {{ characterPreview.educationSpecialization }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="theme-muted text-sm">Rendimiento académico:</span>
+                        <span class="text-sm font-medium theme-status-text"
+                          [ngClass]="{
+                            'theme-status-bad-text': characterPreview.academicPerformance === 'low',
+                            'theme-status-warning-text': characterPreview.academicPerformance === 'average',
+                            'theme-status-good-text': characterPreview.academicPerformance === 'high',
+                            'theme-status-excellent-text': characterPreview.academicPerformance === 'excellent'
+                          }">
+                          {{ getAcademicPerformanceLabel(characterPreview.academicPerformance) }}
+                        </span>
+                      </div>
+                      <div class="w-full theme-progress-bg rounded-full h-1.5">
+                        <div
+                          class="h-1.5 rounded-full"
+                          [ngClass]="{
+                            'theme-progress-bad': characterPreview.academicPerformance === 'low',
+                            'theme-progress-warning': characterPreview.academicPerformance === 'average',
+                            'theme-progress-good': characterPreview.academicPerformance === 'high',
+                            'theme-progress-excellent': characterPreview.academicPerformance === 'excellent'
+                          }">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div *ngIf="characterPreview.educationGaps && characterPreview.educationGaps.length > 0">
+                      <div class="theme-muted text-sm mb-1">Brechas a superar:</div>
+                      <div class="flex flex-wrap gap-1">
+                        <span
+                          *ngFor="let gap of characterPreview.educationGaps.slice(0, 3)"
+                          class="px-2 py-1 theme-tag-warning rounded text-xs">
+                          {{ getEducationGapLabel(gap) }}
+                        </span>
+                        <span
+                          *ngIf="characterPreview.educationGaps.length > 3"
+                          class="px-2 py-1 theme-tag-muted rounded text-xs">
+                          +{{ characterPreview.educationGaps.length - 3 }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 theme-border border-t">
+                      <div class="flex items-center justify-between">
+                        <span class="theme-muted text-sm">Potencial educativo:</span>
+                        <div class="flex items-center gap-1">
+                          <span *ngFor="let i of [1, 2, 3]"
+                            class="w-2 h-4 rounded-sm"
+                            [ngClass]="{
+                              'theme-potential-active': i <= calculateEducationalPotential(),
+                              'theme-potential-inactive': i > calculateEducationalPotential()
+                            }">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SITUACIÓN ECONÓMICA DETALLADA -->
+              <div class="theme-panel theme-border rounded-xl p-4">
+                <h3 class="font-bold text-lg mb-3 theme-text flex items-center gap-2">
+                  <span>💰</span> Situación Económica Inicial
+                </h3>
+                <div class="space-y-4">
+                  <div class="space-y-3">
+                    <div>
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="theme-muted text-sm">Aportación mensual:</span>
+                        <span class="font-medium text-sm theme-status-text"
+                          [ngClass]="{
+                            'theme-status-bad-text': calculateIncomeLevel() === 'low',
+                            'theme-status-warning-text': calculateIncomeLevel() === 'medium',
+                            'theme-status-good-text': calculateIncomeLevel() === 'high'
+                          }">
+                          {{ formatCurrencyEconomy(characterPreview.familySituation) }}
+                        </span>
+                      </div>
+                      <div class="text-xs theme-muted">
+                        {{ getIncomeLevelLabel(calculateIncomeLevel()) }}
+                      </div>
+                    </div>
+
+                    <div *ngIf="characterPreview.incomeSources && characterPreview.incomeSources.length > 0">
+                      <div class="theme-muted text-sm mb-1">Fuentes de ingreso:</div>
+                      <div class="flex flex-wrap gap-1">
+                        <span
+                          *ngFor="let source of characterPreview.incomeSources"
+                          class="px-2 py-1 theme-tag-success rounded text-xs">
+                          {{ getIncomeSourceLabel(source) }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="theme-muted text-sm mb-1">Gastos mensuales:</div>
+                    <div class="space-y-1">
+                      <div *ngFor="let expense of getMonthlyExpensesSummary()"
+                        class="flex items-center justify-between text-xs">
+                        <span class="theme-text-subtle">{{ expense.category }}:</span>
+                        <span class="theme-text">{{ formatCurrency(expense.amount) }}</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 theme-border border-t">
+                      <div class="flex items-center justify-between">
+                        <span class="theme-muted text-sm">Balance mensual:</span>
+                        <span class="font-medium theme-status-text"
+                          [ngClass]="{
+                            'theme-status-bad-text': calculateMonthlyBalance() < 0,
+                            'theme-status-warning-text': calculateMonthlyBalance() >= 0 && calculateMonthlyBalance() < 100,
+                            'theme-status-good-text': calculateMonthlyBalance() >= 100
+                          }">
+                          {{ formatCurrency(calculateMonthlyBalance()) }}
+                        </span>
+                      </div>
+                      <div class="text-xs mt-1 theme-status-text"
+                        [ngClass]="{
+                          'theme-status-bad-text': calculateMonthlyBalance() < 0,
+                          'theme-status-good-text': calculateMonthlyBalance() >= 0
+                        }">
+                        {{ getBalanceStatusLabel(calculateMonthlyBalance()) }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 pt-3 theme-border border-t">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="theme-muted text-sm">Capacidad inversión educativa:</span>
+                      <span class="font-medium text-sm theme-status-text"
+                        [ngClass]="{
+                          'theme-status-bad-text': calculateEducationInvestmentCapacity() === 'none',
+                          'theme-status-warning-text': calculateEducationInvestmentCapacity() === 'low',
+                          'theme-status-good-text': calculateEducationInvestmentCapacity() === 'medium',
+                          'theme-status-excellent-text': calculateEducationInvestmentCapacity() === 'high'
+                        }">
+                        {{ getInvestmentCapacityLabel(calculateEducationInvestmentCapacity()) }}
+                      </span>
+                    </div>
+                    <div class="w-full theme-progress-bg rounded-full h-1.5">
+                      <div
+                        class="h-1.5 rounded-full"
+                        [ngClass]="{
+                          'theme-progress-bad': calculateEducationInvestmentCapacity() === 'none',
+                          'theme-progress-warning': calculateEducationInvestmentCapacity() === 'low',
+                          'theme-progress-good': calculateEducationInvestmentCapacity() === 'medium',
+                          'theme-progress-excellent': calculateEducationInvestmentCapacity() === 'high'
+                        }">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Situación Actual -->
+              <div class="theme-panel theme-border rounded-xl p-4">
+                <h3 class="font-bold text-lg mb-3 theme-text flex items-center gap-2">
+                  <span>📅</span> Situación Actual
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="theme-muted text-sm">Estado:</span>
+                    <span class="theme-text font-medium">
+                      {{ getCurrentSituationLabel(characterPreview.currentSituation) }}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-muted text-sm">Ciudad:</span>
+                    <span class="theme-text font-medium">
+                      {{ characterPreview.city?.label || characterPreview.city || null }}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-muted text-sm">Interés:</span>
+                    <span class="theme-text font-medium">
+                      {{ getCareerInterestLabel(characterPreview.careerInterest) }}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-muted text-sm">Aspiración:</span>
+                    <span class="theme-text font-medium">
+                      {{ getAspirationLabel(characterPreview.aspiration) }}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-muted text-sm">Compatibilidad:</span>
+                    <span class="font-medium text-sm theme-status-text"
+                      [ngClass]="{
+                        'theme-status-bad-text': calculateEducationCareerCompatibility() < 3,
+                        'theme-status-warning-text': calculateEducationCareerCompatibility() >= 3 && calculateEducationCareerCompatibility() < 7,
+                        'theme-status-good-text': calculateEducationCareerCompatibility() >= 7
+                      }">
+                      {{ calculateEducationCareerCompatibility() }}/10
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Resumen de Potencial Mejorado -->
+              <div class="pt-4 theme-border border-t">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="theme-text-subtle text-sm">Potencial educativo:</span>
+                    <div class="flex items-center gap-1">
+                      <span *ngFor="let i of [1, 2, 3]"
+                        class="w-2 h-4 rounded-sm"
+                        [ngClass]="{
+                          'theme-potential-active': i <= calculateEducationalPotential(),
+                          'theme-potential-inactive': i > calculateEducationalPotential()
+                        }">
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-text-subtle text-sm">Capacidad financiera:</span>
+                    <div class="flex items-center gap-1">
+                      <span *ngFor="let i of [1, 2, 3]"
+                        class="w-2 h-4 rounded-sm"
+                        [ngClass]="{
+                          'theme-potential-active': i <= calculateFinancialCapacity(),
+                          'theme-potential-inactive': i > calculateFinancialCapacity()
+                        }">
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-text-subtle text-sm">Potencial general:</span>
+                    <div class="flex items-center gap-1">
+                      <span *ngFor="let i of [1, 2, 3, 4, 5]"
+                        class="w-2 h-4 rounded-sm"
+                        [ngClass]="{
+                          'theme-potential-general-active': i <= getPotentialScore(),
+                          'theme-potential-general-inactive': i > getPotentialScore()
+                        }">
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs theme-muted">
+                  Basado en educación, recursos económicos, habilidades y apoyo disponible
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Formulario de Creación -->
+      <div class="md:w-3/5 lg:w-2/3 flex flex-col">
+        <div class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col">
+          <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
+            <!-- Encabezado -->
+            <div class="text-center mb-8">
+              <h1 class="text-3xl font-bold mb-2 theme-text">
+                Creación de Personaje
+              </h1>
+              <p class="theme-muted">
+                Diseña tu alter ego profesional. Cada elección afectará tu
+                experiencia de juego.
+              </p>
+            </div>
+
+            <!-- Formulario dinámico -->
+            <app-form-dynamic
+              [config]="characterConfig"
+              [isLoading]="isLoading"
+              (formSubmit)="onFormSubmit($event)"
+              (formChange)="onFormChange($event)"
+            >
+            </app-form-dynamic>
+
+            <!-- Notas importantes -->
+            <div class="mt-8 p-4 theme-gradient-light theme-border-accent rounded-xl border">
+              <div class="flex items-start gap-3">
+                <span class="text-xl mt-1 theme-icon">💡</span>
+                <div>
+                  <h4 class="font-bold theme-text mb-2">
+                    Consejos para crear tu personaje
+                  </h4>
+                  <ul class="text-sm theme-text-secondary space-y-1">
+                    <li>
+                      • Tu formación académica determina tus habilidades iniciales
+                    </li>
+                    <li>
+                      • La ciudad elegida afecta las oportunidades disponibles
+                    </li>
+                    <li>• Puedes seleccionar hasta 3 rasgos de personalidad</li>
+                    <li>
+                      • ¡No te preocupes! Siempre podrás mejorar tus habilidades más
+                      tarde
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="min-h-screen theme-bg p-4" *ngIf="created">
+  <app-profile [character]="character"></app-profile>
+</div>

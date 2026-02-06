@@ -1,0 +1,347 @@
+<div class="min-h-screen theme-bg p-4 md:p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+        <div>
+          <h1 class="text-3xl font-bold theme-text mb-2">Tu Personaje</h1>
+          <p class="theme-muted">Detalles completos de tu personaje creado</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="header-btn" (click)="goBack()">
+            <span class="material-icons text-sm mr-1">arrow_back</span>
+            Volver
+          </button>
+          <button class="header-btn header-btn-primary" (click)="editCharacter()">
+            <span class="material-icons text-sm mr-1">edit</span>
+            Editar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Columna izquierda: Información básica -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- Tarjeta de perfil -->
+        <div class="theme-card rounded-2xl p-6">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center w-24 h-24 theme-gradient rounded-3xl mb-4">
+              <span class="text-5xl theme-text">{{ getCharacterEmoji(character) }}</span>
+            </div>
+            <h2 class="text-2xl font-bold theme-text mb-2">{{ character.name }}</h2>
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
+                {{ character.age }} años
+              </span>
+              <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
+                {{ getGenderLabel(character.gender) }}
+              </span>
+            </div>
+            <div class="theme-border border-t pt-4">
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="text-center">
+                  <div class="theme-muted text-xs mb-1">Nivel</div>
+                  <div class="text-xl font-bold theme-accent-text">1</div>
+                </div>
+                <div class="text-center">
+                  <div class="theme-muted text-xs mb-1">Experiencia</div>
+                  <div class="text-xl font-bold theme-accent-text">0 XP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intereses -->
+        <div class="theme-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">interests</span>
+            Intereses y Metas
+          </h3>
+          <div class="space-y-3">
+            <div *ngFor="let interest of getInterestGroups()" class="space-y-2">
+              <h4 class="font-medium theme-text-subtle text-sm">{{ interest.category }}</h4>
+              <div class="flex flex-wrap gap-2">
+                <span *ngFor="let item of interest.items"
+                      class="theme-tag-info rounded-full px-3 py-1 text-xs">
+                  {{ getInterestLabel(item) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educación actual -->
+        <div class="theme-card rounded-2xl p-6" *ngIf="character.education && character.education.length > 0">
+          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">school</span>
+            Educación Actual
+          </h3>
+          <div class="space-y-4">
+            <div *ngFor="let edu of character.education" class="theme-panel rounded-xl p-4">
+              <div class="flex items-start gap-3">
+                <div class="flex-shrink-0">
+                  <div class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center">
+                    <span class="material-icons">school</span>
+                  </div>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold theme-text mb-1">{{ edu.courseName }}</h4>
+                  <p class="theme-muted text-sm mb-2">{{ edu.institution }}</p>
+                  <div class="flex items-center justify-between">
+                    <span class="theme-tag-info rounded-full px-2 py-1 text-xs">
+                      {{ getEducationTypeLabel(edu.type) }}
+                    </span>
+                    <span class="theme-text-subtle text-sm">
+                      {{ edu.completed ? 'Completado' : 'En curso' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna central: Estadísticas y Habilidades -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Estadísticas principales -->
+        <div class="theme-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
+            <span class="material-icons">assessment</span>
+            Estadísticas del Personaje
+          </h3>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+            <div *ngFor="let stat of getMainStats()" class="theme-panel rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="theme-text-subtle text-sm">{{ stat.label }}</span>
+                <span class="font-bold theme-text">{{ stat.value }}/100</span>
+              </div>
+              <div class="w-full theme-progress-bg rounded-full h-2">
+                <div class="h-2 rounded-full theme-progress-good" [style.width.%]="stat.value"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estadísticas secundarias -->
+          <div class="theme-border border-t pt-6">
+            <h4 class="font-bold theme-text mb-4 text-sm">Estado Actual</h4>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div *ngFor="let stat of getSecondaryStats()" class="theme-panel rounded-xl p-3">
+                <div class="flex items-center justify-between">
+                  <span class="theme-text-subtle text-xs">{{ stat.label }}</span>
+                  <span class="font-bold text-sm" [ngClass]="getStatColorClass(stat.value)">
+                    {{ stat.value }}/100
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Habilidades -->
+        <div class="theme-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
+            <span class="material-icons">psychology</span>
+            Habilidades Adquiridas
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div *ngFor="let skill of getSkillsArray()" class="theme-panel rounded-xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center">
+                    <span class="material-icons text-sm">{{ getSkillIcon(skill.keyValue) }}</span>
+                  </div>
+                  <div>
+                    <h4 class="font-bold theme-text">{{ getSkillLabel(skill.keyValue) }}</h4>
+                    <p class="theme-muted text-xs">Nivel {{ skill.level }}</p>
+                  </div>
+                </div>
+                <span class="theme-tag-info rounded-full px-2 py-1 text-xs">
+                  {{ skill.locked ? 'Bloqueada' : 'Disponible' }}
+                </span>
+              </div>
+
+              <!-- Barra de progreso de habilidad -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="theme-muted">Experiencia</span>
+                  <span class="theme-text">{{ skill.xp }}/100 XP</span>
+                </div>
+                <div class="w-full theme-progress-bg rounded-full h-1.5">
+                  <div class="h-1.5 rounded-full theme-progress-good" [style.width.%]="skill.xp"></div>
+                </div>
+
+                <!-- Próximo nivel -->
+                <div class="flex items-center justify-between text-xs mt-2">
+                  <span class="theme-muted">Próximo nivel en</span>
+                  <span class="theme-accent-text">{{ 100 - skill.xp }} XP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen de habilidades -->
+          <div class="theme-border border-t pt-6 mt-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="text-center">
+                <div class="text-2xl font-bold theme-accent-text mb-1">{{ getTotalSkills() }}</div>
+                <div class="theme-muted text-xs">Habilidades</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold theme-accent-text mb-1">{{ getAverageSkillLevel() }}</div>
+                <div class="theme-muted text-xs">Nivel promedio</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold theme-accent-text mb-1">{{ getUnlockedSkills() }}</div>
+                <div class="theme-muted text-xs">Desbloqueadas</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold theme-accent-text mb-1">{{ getTotalXP() }}</div>
+                <div class="theme-muted text-xs">XP total</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección inferior: Estado general y acciones -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Estado general -->
+          <div class="theme-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+              <span class="material-icons">dashboard</span>
+              Estado General
+            </h3>
+
+            <div class="space-y-4">
+              <!-- Potencial educativo -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="theme-text-subtle text-sm">Potencial educativo</span>
+                  <div class="flex items-center gap-1">
+                    <span *ngFor="let i of [1, 2, 3]"
+                          class="w-2 h-4 rounded-sm"
+                          [ngClass]="{
+                            'theme-potential-active': i <= calculateEducationalPotential(),
+                            'theme-potential-inactive': i > calculateEducationalPotential()
+                          }">
+                    </span>
+                  </div>
+                </div>
+                <p class="theme-muted text-xs">
+                  Basado en tu educación actual y habilidades
+                </p>
+              </div>
+
+              <!-- Capacidad financiera -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="theme-text-subtle text-sm">Capacidad financiera</span>
+                  <div class="flex items-center gap-1">
+                    <span *ngFor="let i of [1, 2, 3]"
+                          class="w-2 h-4 rounded-sm"
+                          [ngClass]="{
+                            'theme-potential-active': i <= calculateFinancialCapacity(),
+                            'theme-potential-inactive': i > calculateFinancialCapacity()
+                          }">
+                    </span>
+                  </div>
+                </div>
+                <p class="theme-muted text-xs">
+                  Basado en tus estadísticas financieras y empleo
+                </p>
+              </div>
+
+              <!-- Compatibilidad carrera-educación -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="theme-text-subtle text-sm">Compatibilidad carrera</span>
+                  <span class="font-bold theme-status-good-text">
+                    {{ calculateCareerCompatibility() }}/10
+                  </span>
+                </div>
+                <div class="w-full theme-progress-bg rounded-full h-1.5">
+                  <div class="h-1.5 rounded-full theme-progress-good"
+                       [style.width.%]="calculateCareerCompatibility() * 10"></div>
+                </div>
+                <p class="theme-muted text-xs mt-1">
+                  Alineación entre educación, habilidades e intereses
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones rápidas -->
+          <div class="theme-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+              <span class="material-icons">rocket_launch</span>
+              Comenzar Aventura
+            </h3>
+
+            <div class="space-y-3">
+              <p class="theme-muted text-sm mb-4">
+                ¡Tu personaje está listo para comenzar su viaje! Elige tu siguiente paso:
+              </p>
+
+              <button class="w-full theme-btn justify-center" (click)="startGame()">
+                <span class="material-icons mr-2">play_arrow</span>
+                Comenzar Juego
+              </button>
+
+              <button class="w-full header-btn justify-center" (click)="viewChallenges()">
+                <span class="material-icons mr-2">flag</span>
+                Ver Desafíos
+              </button>
+
+              <button class="w-full header-btn justify-center" (click)="shareCharacter()">
+                <span class="material-icons mr-2">share</span>
+                Compartir Personaje
+              </button>
+
+              <button class="w-full header-btn justify-center" (click)="saveCharacter()">
+                <span class="material-icons mr-2">save</span>
+                Guardar Personaje
+              </button>
+            </div>
+
+            <!-- Consejos -->
+            <div class="theme-gradient-light rounded-xl p-4 mt-6">
+              <div class="flex items-start gap-3">
+                <span class="material-icons theme-icon">lightbulb</span>
+                <div>
+                  <h4 class="font-bold theme-text text-sm mb-1">Consejo Inicial</h4>
+                  <p class="theme-text-secondary text-xs">
+                    Enfócate en mejorar una o dos habilidades principales primero.
+                    Esto te dará mejores oportunidades al inicio del juego.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de página con información adicional -->
+    <div class="theme-border border-t mt-8 pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">Personaje creado</div>
+          <div class="theme-text font-medium">{{ formatDate(character.createdAt) }}</div>
+        </div>
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">Última actualización</div>
+          <div class="theme-text font-medium">{{ formatDate(character.updatedAt) }}</div>
+        </div>
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">ID del personaje</div>
+          <div class="theme-text font-medium text-xs">{{ character.id }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

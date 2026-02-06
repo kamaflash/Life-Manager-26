@@ -1,0 +1,26 @@
+<div class="flex flex-col h-screen theme-bg">
+  <!-- Header (fila completa arriba) -->
+  <app-header class="flex-shrink-0"></app-header>
+
+  <!-- Contenido principal: 3 columnas -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Sidebar Izquierdo (ancho fijo) -->
+    <aside class="w-auto flex-shrink-0 border-r theme-border overflow-y-auto" >
+      <div class="h-full w-full">
+        <app-sidebar></app-sidebar>
+      </div>
+    </aside>
+
+    <!-- Contenido Central (ocupa el espacio restante) -->
+    <main class="flex-1 min-w-0 overflow-y-auto theme-scrollbar p-4 md:p-6">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Sidebar Derecho (ancho fijo) -->
+    <aside class="w-80 xl:w-80 flex-shrink-0 border-l theme-border overflow-y-auto">
+      <div class="h-full w-full">
+        <app-right-sidebar></app-right-sidebar>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+import { Component, EventEmitter, Output } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { FormConfig } from "../../../core/interfaces";
+import { FormDynamicComponent } from "../../../shared/form-dynamic/form-dynamic.component";
+import { UserService } from "../../../models/services/users/users.service";
+import { BaseService } from "../../../models/services/base/base-service.service";
+import { Router } from "@angular/router";
+import { environment } from "../../../../enviroments/environment";
+import { User } from "../../../core/auth.service";
+const endpoint = environment.baseUrlSpring + 'users';
+
+@Component({
+  selector: "app-login",
+  standalone: true,
+  imports: [CommonModule, FormsModule, FormDynamicComponent],
+  template: `
+    <div class="fixed inset-0 flex items-center justify-center">
+      <div class="auth-card">
+        <!-- Header -->
+        <h2 class="auth-title">Bienvenido de nuevo</h2>
+        <p class="auth-subtitle">Inicia tu Life Manager</p>
+
+        <!-- Form -->
+        <app-form-dynamic
+          [config]="registrationConfig"
+          [isLoading]="isLoading"
+          [isLogin]="true"
+          [isRegister]="false"
+          (formSubmit)="onFormSubmit($event)"
+          (socialLogin)="onSocialLogin($event)"
+        >
+        </app-form-dynamic>
+
+
+      </div>
+    </div>
+  `
+})
+export class LoginComponent {
+  username = "";
+  password = "";
+
+  @Output() login = new EventEmitter<{ username: string; password: string }>();
+  @Output() createAccount = new EventEmitter<void>();
+
+  isLoading: boolean = false;
+
+  registrationConfig: FormConfig = {
+    sections: [
+      {
+        fields: [
+          {
+            name: 'email',
+            label: 'Correo electrónico',
+            type: 'email',
+            icon: 'email',
+            placeholder: 'ejemplo@email.com',
+            required: true,
+            fullWidth: true
+          },
+          {
+            name: 'password',
+            label: 'Contraseña',
+            type: 'password',
+            icon: 'lock',
+            placeholder: '••••••••',
+            required: true,
+            fullWidth: true
+          },
+          {
+            name: 'submit',
+            label: 'Iniciar Sesión',
+            type: 'submit-button',
+            fullWidth: true,
+          }
+        ]
+      },
+    ],
+    columns: 2,
+    showProgress: false,
+    currentStep: 1,
+    totalSteps: 1,
+    showSocialLogin: true
+  };
+
+  submit() {
+    this.login.emit({
+      username: this.username,
+      password: this.password
+    });
+  }
+
+
+  constructor(
+    private userService: UserService,
+    private baseService: BaseService,
+    private router: Router
+  ) {
+    const saved = localStorage.getItem("lm_theme") || "light";
+    this.applyTheme(saved);
+    if (localStorage.getItem("lm_compact") === "1") document.body.classList.add("compact");
+  }
+
+  /**
+   * Maneja el envío del formulario de login
+   */
+  onFormSubmit(data: any): void {
+    this.isLoading = true;
+
+    const url = `${endpoint}/validate`;
+    const loginUser = {
+      usernamemail: data.email,
+      password: data.password
+    };
+
+    this.baseService.postItemSinToken(url, loginUser).subscribe({
+      next: (resp:any) => {
+        if (resp) {
+          this.userService.user = resp as User;
+          if(resp.persons) {
+          this.completeLogin(data, '/index');
+          } else {
+          this.completeLogin(data, '/create-person');
+
+          }
+
+        } else {
+          this.handleLoginError('Credenciales inválidas');
+        }
+      },
+      error: (error) => {
+        this.handleLoginError(error.message || 'Error en el servidor');
+      }
+    });
+  }
+
+  /**
+   * Completa el proceso de login después de validar credenciales
+   */
+  private completeLogin(data: any, url:string): void {
+    this.userService.login(data).subscribe({
+      next: () => {
+        this.router.navigate([url]);
+      },
+      error: (error) => {
+        this.handleLoginError(error.message || 'Error al iniciar sesión');
+      },
+      complete: () => {
+        this.isLoading = false;
+      }
+    });
+  }
+
+  /**
+   * Maneja errores del login
+   */
+  private handleLoginError(errorMessage: string): void {
+    // console.error('Error en el login:', errorMessage);
+    //  this.snack.error('Error en el login.');
+    // this.isLoading = false;
+
+    // Aquí puedes agregar lógica para mostrar mensajes de error al usuario
+    // Ejemplo: this.toastService.showError(errorMessage);
+  }
+
+  /**
+   * Maneja el login con redes sociales
+   */
+  onSocialLogin(provider: string): void {
+    console.log(`Inicio de sesión con ${provider}`);
+
+    // Aquí implementarías la lógica real de login social
+    // Ejemplo: this.userService.socialLogin(provider).subscribe(...)
+
+    // Datos de ejemplo para demostración
+    const mockSocialData = this.getMockSocialData(provider);
+    console.log('Datos de red social:', mockSocialData);
+  }
+
+  /**
+   * Devuelve datos mock para demostración de login social
+   */
+  private getMockSocialData(provider: string): any {
+    const providers = {
+      google: {
+        email: 'usuario.google@gmail.com',
+        name: 'Usuario Google',
+        provider: 'google'
+      },
+      linkedin: {
+        email: 'usuario@linkedin.com',
+        name: 'Usuario LinkedIn',
+        provider: 'linkedin'
+      },
+      facebook: {
+        email: 'usuario@facebook.com',
+        name: 'Usuario Facebook',
+        provider: 'facebook'
+      }
+    };
+
+    return providers[provider as keyof typeof providers] || {};
+  }
+
+  applyTheme(theme: string) {
+    // remove theme classes
+    document.documentElement.classList.remove(
+      "dark",
+      "theme-indigo",
+      "theme-emerald",
+      "theme-rose",
+      "theme-sapphire",
+      "theme-teal",
+      "theme-amber",
+    );
+    if (theme === "dark") document.documentElement.classList.add("dark");
+    else if (theme !== "light") document.documentElement.classList.add(`theme-${theme}`);
+    localStorage.setItem("lm_theme", theme);
+  }
+
+}

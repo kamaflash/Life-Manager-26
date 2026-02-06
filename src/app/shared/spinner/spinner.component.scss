@@ -1,0 +1,300 @@
+// Componente spinner
+:host {
+  display: block;
+}
+
+/* Spinner de pantalla completa - ESTO ES LO QUE NECESITAS */
+.spinner-full-screen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+
+  .spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    background: var(--dropdown-bg, rgba(255, 255, 255, 0.9));
+    border: 1px solid var(--btn-primary-border, rgba(0, 0, 0, 0.1));
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+    .spinner-text {
+      color: var(--btn-primary-bg, #0f172a);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+/* Spinner inline (sin pantalla completa) */
+.spinner-inline {
+  display: inline-block;
+
+  .spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+
+    .spinner-text {
+      color: var(--text, #0f172a);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Contenedor común */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinner base */
+.spinner {
+  position: relative;
+  display: inline-block;
+
+  // Tamaños
+  &--xs {
+    width: 20px;
+    height: 20px;
+    --spinner-stroke: 2px;
+    --spinner-speed: 0.8s;
+  }
+
+  &--sm {
+    width: 32px;
+    height: 32px;
+    --spinner-stroke: 3px;
+    --spinner-speed: 1s;
+  }
+
+  &--md {
+    width: 48px;
+    height: 48px;
+    --spinner-stroke: 4px;
+    --spinner-speed: 1.2s;
+  }
+
+  &--lg {
+    width: 64px;
+    height: 64px;
+    --spinner-stroke: 5px;
+    --spinner-speed: 1.4s;
+  }
+
+  &--xl {
+    width: 80px;
+    height: 80px;
+    --spinner-stroke: 6px;
+    --spinner-speed: 1.6s;
+  }
+
+  // Colores basados en el tema
+  &--theme {
+    --spinner-color: var(--text, #0f172a);
+    --spinner-color-light: rgba(var(--text-rgb, 15, 23, 42), 0.1);
+  }
+
+  &--accent {
+    --spinner-color: currentColor;
+    --spinner-color-light: rgba(var(--text-rgb, 15, 23, 42), 0.1);
+  }
+
+  &--white {
+    --spinner-color: white;
+    --spinner-color-light: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Spinner tipo círculo */
+.spinner-circle {
+  width: 100%;
+  height: 100%;
+
+  .spinner-circle-inner {
+    width: 100%;
+    height: 100%;
+    border: var(--spinner-stroke) solid var(--spinner-color-light);
+    border-top-color: var(--spinner-color);
+    border-radius: 50%;
+    animation: spinner-rotate var(--spinner-speed) linear infinite;
+  }
+}
+
+/* Spinner tipo anillo */
+.spinner-ring {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  div {
+    box-sizing: border-box;
+    display: block;
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    margin: 10%;
+    border: var(--spinner-stroke) solid var(--spinner-color-light);
+    border-radius: 50%;
+    animation: spinner-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    border-color: var(--spinner-color) transparent transparent transparent;
+
+    &:nth-child(1) {
+      animation-delay: -0.45s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: -0.3s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -0.15s;
+    }
+  }
+}
+
+/* Spinner tipo puntos */
+.spinner-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 6px;
+
+  .dot {
+    width: 25%;
+    height: 25%;
+    border-radius: 50%;
+    background-color: var(--spinner-color);
+    animation: spinner-dots 1.4s ease-in-out infinite both;
+
+    &:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+  }
+}
+
+/* Spinner tipo pulso */
+.spinner-pulse {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--spinner-color);
+  animation: spinner-pulse 1.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+/* Spinner tipo barras */
+.spinner-bars {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  div {
+    display: inline-block;
+    position: absolute;
+    left: 10%;
+    width: 12%;
+    background: var(--spinner-color);
+    animation: spinner-bars 1.2s cubic-bezier(0, 0.5, 0.5, 1) infinite;
+
+    &:nth-child(1) {
+      left: 10%;
+      animation-delay: -0.24s;
+    }
+
+    &:nth-child(2) {
+      left: 30%;
+      animation-delay: -0.12s;
+    }
+
+    &:nth-child(3) {
+      left: 50%;
+      animation-delay: 0;
+    }
+
+    &:nth-child(4) {
+      left: 70%;
+      animation-delay: 0.12s;
+    }
+
+    &:nth-child(5) {
+      left: 90%;
+      animation-delay: 0.24s;
+    }
+  }
+}
+
+/* Texto del spinner */
+.spinner-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
+  text-align: center;
+}
+
+/* Animaciones */
+@keyframes spinner-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinner-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinner-dots {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spinner-pulse {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes spinner-bars {
+  0% {
+    top: 10%;
+    height: 80%;
+  }
+  50%, 100% {
+    top: 30%;
+    height: 40%;
+  }
+}

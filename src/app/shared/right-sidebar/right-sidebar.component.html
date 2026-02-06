@@ -1,0 +1,154 @@
+<div class="h-full flex flex-col theme-bg border-l theme-border">
+  <!-- Header del sidebar -->
+  <div class="p-4 border-b theme-border">
+    <h2 class="text-xl font-bold theme-text flex items-center gap-2">
+      <span class="material-icons">dashboard</span>
+      Panel de Control
+    </h2>
+    <p class="text-sm theme-muted mt-1">Resumen de tu progreso</p>
+  </div>
+
+  <!-- Contenido desplazable -->
+  <div class="flex-1 overflow-y-auto theme-scrollbar p-4 space-y-6">
+    <!-- Estadísticas rápidas -->
+    <div>
+      <h3 class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider">Estadísticas</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div *ngFor="let stat of playerStats"
+             class="p-3 rounded-xl theme-card theme-border transition-all hover:transform hover:-translate-y-0.5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center" [ngClass]="getColorClass(stat.color)">
+                <span class="material-icons text-sm">{{ stat.icon }}</span>
+              </div>
+              <div class="text-xs theme-muted">{{ stat.title }}</div>
+            </div>
+          </div>
+          <div class="text-xl font-bold theme-text">{{ stat.value }}</div>
+          <div *ngIf="stat.change" class="text-xs mt-1"
+               [ngClass]="stat.change.includes('+') ? 'text-green-500' : 'text-red-500'">
+            {{ stat.change }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recursos disponibles -->
+    <div>
+      <h3 class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider">Recursos</h3>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between p-3 rounded-lg theme-card theme-border">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+              <span class="material-icons text-sm">flash_on</span>
+            </div>
+            <span class="theme-text text-sm">Puntos de Acción</span>
+          </div>
+          <span class="font-bold theme-text">{{ resources.actionPoints }} AP</span>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-lg theme-card theme-border">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
+              <span class="material-icons text-sm">psychology</span>
+            </div>
+            <span class="theme-text text-sm">Puntos de Habilidad</span>
+          </div>
+          <span class="font-bold theme-text">{{ resources.skillPoints }} SP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misiones activas -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold theme-text uppercase tracking-wider">Misiones Activas</h3>
+        <span class="text-xs theme-muted">{{ activeQuests.length }} activas</span>
+      </div>
+
+      <div class="space-y-3">
+        <div *ngFor="let quest of activeQuests"
+             class="p-3 rounded-xl theme-card theme-border cursor-pointer transition-all hover:theme-hover"
+             (click)="viewQuestDetails(quest)">
+          <div class="flex items-start justify-between mb-2">
+            <div class="flex-1">
+              <div class="font-medium theme-text text-sm mb-1">{{ quest.title }}</div>
+              <div class="text-xs theme-muted">{{ quest.description }}</div>
+            </div>
+            <span *ngIf="quest.status === 'completed'" class="material-icons text-green-500 text-sm">check_circle</span>
+            <span *ngIf="quest.status === 'active'" class="material-icons text-blue-500 text-sm">schedule</span>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="mb-2">
+            <div class="flex justify-between text-xs theme-muted mb-1">
+              <span>Progreso</span>
+              <span>{{ formatPercentage(quest.progress) }}</span>
+            </div>
+            <div class="w-full theme-progress-bg rounded-full h-1.5">
+              <div class="h-1.5 rounded-full theme-progress-good" [style.width.%]="quest.progress"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs theme-muted">Recompensa: {{ quest.reward }}</span>
+            <button *ngIf="quest.status === 'active' && quest.progress >= 100"
+                    class="text-xs px-2 py-1 rounded theme-accent-bg theme-accent-text"
+                    (click)="completeQuest(quest.id); $event.stopPropagation()">
+              Reclamar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximos eventos -->
+    <div>
+      <h3 class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider">Próximos Eventos</h3>
+      <div class="space-y-2">
+        <div *ngFor="let event of upcomingEvents"
+             class="flex items-center gap-3 p-3 rounded-lg theme-card theme-border">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center" [ngClass]="getEventTypeClass(event.type)">
+            <span class="material-icons text-sm">{{ getEventIcon(event.type) }}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium theme-text text-sm truncate">{{ event.title }}</div>
+            <div class="text-xs theme-muted">{{ event.time }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consejo del día -->
+    <div class="p-4 rounded-xl theme-gradient-light theme-border-accent">
+      <div class="flex items-start gap-2">
+        <span class="material-icons theme-text">tips_and_updates</span>
+        <div>
+          <div class="font-medium theme-text text-sm mb-1">Consejo del Día</div>
+          <div class="text-xs theme-text-secondary">
+            Invierte en tu educación primero. Las habilidades que aprendas hoy te darán mejores oportunidades mañana.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón de acción principal (footer fijo) -->
+  <div class="p-4 border-t theme-border mt-auto">
+    <button class="w-full theme-btn justify-center py-3 text-lg" (click)="startGame()">
+      <span class="material-icons mr-2">play_arrow</span>
+      Avanzar al Siguiente Nivel
+    </button>
+
+    <div class="mt-3 flex items-center justify-center gap-4 text-xs theme-muted">
+      <div class="flex items-center gap-1">
+        <span class="material-icons text-xs">info</span>
+        <span>{{ resources.dailyActions }} acciones hoy</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class="material-icons text-xs">flag</span>
+        <span>{{ resources.weeklyGoals }}/7 objetivos</span>
+      </div>
+    </div>
+  </div>
+</div>

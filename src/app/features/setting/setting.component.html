@@ -1,0 +1,312 @@
+<div class="settings-container h-full theme-bg p-4 md:p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold theme-text mb-2">Configuración</h1>
+      <p class="theme-muted">Personaliza tu experiencia de juego</p>
+    </div>
+
+    <!-- Panel principal -->
+    <div class="theme-card theme-border rounded-2xl overflow-hidden">
+      <div class="flex flex-col md:flex-row">
+        <!-- Tabs laterales -->
+        <div class="md:w-1/4 theme-bg border-r theme-border">
+          <nav class="p-4 space-y-1">
+            <button
+              (click)="setActiveTab('theme')"
+              class="settings-tab w-full text-left"
+              [class.settings-tab-active]="activeTab === 'theme'"
+            >
+              <span class="material-icons mr-3">palette</span>
+              <span>Tema</span>
+            </button>
+
+            <button
+              (click)="setActiveTab('general')"
+              class="settings-tab w-full text-left"
+              [class.settings-tab-active]="activeTab === 'general'"
+            >
+              <span class="material-icons mr-3">settings</span>
+              <span>General</span>
+            </button>
+
+            <button
+              (click)="setActiveTab('appearance')"
+              class="settings-tab w-full text-left"
+              [class.settings-tab-active]="activeTab === 'appearance'"
+            >
+              <span class="material-icons mr-3">visibility</span>
+              <span>Apariencia</span>
+            </button>
+
+            <button
+              (click)="setActiveTab('account')"
+              class="settings-tab w-full text-left"
+              [class.settings-tab-active]="activeTab === 'account'"
+            >
+              <span class="material-icons mr-3">person</span>
+              <span>Cuenta</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Contenido -->
+        <div class="md:w-3/4 p-6">
+          <!-- Notificación de guardado -->
+          <div *ngIf="showSaveNotification"
+               class="mb-6 p-4 theme-tag-success rounded-lg flex items-center gap-3 animate-fade-in">
+            <span class="material-icons">check_circle</span>
+            <span>Configuración guardada correctamente</span>
+          </div>
+
+          <!-- Pestaña: Tema -->
+          <div *ngIf="activeTab === 'theme'" class="space-y-8">
+            <div>
+              <h2 class="text-xl font-bold theme-text mb-4">Tema de Color</h2>
+              <p class="theme-muted mb-6">Elige el esquema de colores que prefieras para la interfaz.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div *ngFor="let theme of themes"
+                     class="theme-option cursor-pointer"
+                     [class.theme-option-active]="settings.theme === theme.id"
+                     (click)="changeTheme(theme.id)">
+                  <div class="theme-option-preview rounded-xl p-4 mb-3"
+                       [style.background]="theme.gradient">
+                    <span class="material-icons text-white">{{ theme.icon }}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2 mb-1">
+                    <div class="swatch" [ngClass]="theme.swatchClass"></div>
+                    <h3 class="font-semibold theme-text">{{ theme.name }}</h3>
+                  </div>
+
+                  <p class="text-sm theme-muted">{{ theme.description }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t theme-border">
+              <h3 class="text-lg font-bold theme-text mb-4">Vista Previa</h3>
+              <div class="theme-panel theme-border rounded-xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-lg theme-gradient flex items-center justify-center">
+                      <span class="material-icons text-white">rocket_launch</span>
+                    </div>
+                    <div>
+                      <div class="font-bold theme-text">Vista Previa</div>
+                      <div class="text-sm theme-muted">Así se verán los elementos</div>
+                    </div>
+                  </div>
+                  <button class="header-btn">Botón</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div class="p-4 rounded-lg theme-card theme-border">
+                    <div class="text-sm theme-muted mb-1">Tarjeta</div>
+                    <div class="font-medium theme-text">Contenido de ejemplo</div>
+                  </div>
+                  <div class="p-4 rounded-lg theme-card theme-border">
+                    <div class="text-sm theme-muted mb-1">Notificación</div>
+                    <div class="font-medium theme-text">Mensaje importante</div>
+                  </div>
+                </div>
+
+                <div class="flex gap-2">
+                  <span class="px-3 py-1 theme-tag-info rounded-full text-sm">Etiqueta</span>
+                  <span class="px-3 py-1 theme-tag-success rounded-full text-sm">Éxito</span>
+                  <span class="px-3 py-1 theme-tag-warning rounded-full text-sm">Advertencia</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestaña: General -->
+          <div *ngIf="activeTab === 'general'" class="space-y-6">
+            <h2 class="text-xl font-bold theme-text mb-6">Configuración General</h2>
+
+            <div class="space-y-4">
+              <!-- Notificaciones -->
+              <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+                <div class="flex-1">
+                  <div class="font-medium theme-text mb-1">Notificaciones</div>
+                  <div class="text-sm theme-muted">Recibir notificaciones de eventos y mensajes</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" [(ngModel)]="settings.notifications" class="sr-only peer">
+                  <div class="theme-toggle"></div>
+                </label>
+              </div>
+
+              <!-- Sonido -->
+              <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+                <div class="flex-1">
+                  <div class="font-medium theme-text mb-1">Efectos de sonido</div>
+                  <div class="text-sm theme-muted">Activar sonidos en la interfaz</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" [(ngModel)]="settings.soundEnabled" class="sr-only peer">
+                  <div class="theme-toggle"></div>
+                </label>
+              </div>
+
+              <!-- Auto-guardado -->
+              <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+                <div class="flex-1">
+                  <div class="font-medium theme-text mb-1">Auto-guardado</div>
+                  <div class="text-sm theme-muted">Guardar progreso automáticamente</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" [(ngModel)]="settings.autoSave" class="sr-only peer">
+                  <div class="theme-toggle"></div>
+                </label>
+              </div>
+
+              <!-- Idioma -->
+              <div class="p-4 theme-panel theme-border rounded-xl">
+                <div class="font-medium theme-text mb-3">Idioma</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button *ngFor="let lang of languages"
+                          class="language-option"
+                          [class.language-option-active]="settings.language === lang.code"
+                          (click)="settings.language = lang.code">
+                    <span class="text-xl mr-2">{{ lang.flag }}</span>
+                    <span>{{ lang.name }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestaña: Apariencia -->
+          <div *ngIf="activeTab === 'appearance'" class="space-y-6">
+            <h2 class="text-xl font-bold theme-text mb-6">Apariencia</h2>
+
+            <!-- Modo compacto -->
+            <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl mb-6">
+              <div class="flex-1">
+                <div class="font-medium theme-text mb-1">Modo Compacto</div>
+                <div class="text-sm theme-muted">Reduce el espaciado para mostrar más contenido</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" [(ngModel)]="settings.compactMode"
+                       (change)="toggleCompactMode()" class="sr-only peer">
+                <div class="theme-toggle"></div>
+              </label>
+            </div>
+
+            <!-- Tamaño de fuente -->
+            <div class="p-4 theme-panel theme-border rounded-xl">
+              <div class="font-medium theme-text mb-4">Tamaño de fuente</div>
+              <div class="grid grid-cols-3 gap-3">
+                <button *ngFor="let size of fontSizes"
+                        class="font-size-option"
+                        [class.font-size-option-active]="settings.fontSize === size.id"
+                        >
+                  <div class="text-center mb-2">
+                    <div class="inline-block">
+                      <span class="material-icons text-3xl"
+                            [ngClass]="{
+                              'text-2xl': size.id === 'small',
+                              'text-3xl': size.id === 'medium',
+                              'text-4xl': size.id === 'large'
+                            }">
+                        title
+                      </span>
+                    </div>
+                  </div>
+                  <div class="font-medium theme-text">{{ size.name }}</div>
+                  <div class="text-xs theme-muted">{{ size.description }}</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestaña: Cuenta -->
+          <div *ngIf="activeTab === 'account'" class="space-y-6">
+            <h2 class="text-xl font-bold theme-text mb-6">Cuenta y Datos</h2>
+
+            <div class="space-y-4">
+              <!-- Exportar configuración -->
+              <div class="p-4 theme-panel theme-border rounded-xl">
+                <div class="font-medium theme-text mb-2">Exportar Configuración</div>
+                <p class="text-sm theme-muted mb-4">Guarda tu configuración actual en un archivo para restaurarla más tarde o usarla en otro dispositivo.</p>
+                <button class="header-btn" (click)="exportSettings()">
+                  <span class="material-icons mr-2">download</span>
+                  Exportar Configuración
+                </button>
+              </div>
+
+              <!-- Importar configuración -->
+              <div class="p-4 theme-panel theme-border rounded-xl">
+                <div class="font-medium theme-text mb-2">Importar Configuración</div>
+                <p class="text-sm theme-muted mb-4">Restaura una configuración guardada anteriormente.</p>
+                <div class="flex items-center gap-3">
+                  <input type="file" #fileInput accept=".json"
+                         (change)="importSettings($event)" class="hidden">
+                  <button class="header-btn" (click)="fileInput.click()">
+                    <span class="material-icons mr-2">upload</span>
+                    Seleccionar Archivo
+                  </button>
+                  <span class="text-sm theme-muted">Formato .json</span>
+                </div>
+              </div>
+
+              <!-- Resetear configuración -->
+              <div class="p-4 theme-panel theme-border rounded-xl">
+                <div class="font-medium theme-text mb-2">Restablecer Configuración</div>
+                <p class="text-sm theme-muted mb-4">Vuelve a los valores por defecto de la aplicación.</p>
+                <button class="header-btn bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                        (click)="resetSettings()">
+                  <span class="material-icons mr-2">restart_alt</span>
+                  Restablecer a Valores por Defecto
+                </button>
+              </div>
+            </div>
+
+            <!-- Información de cuenta -->
+            <div class="mt-8 pt-6 border-t theme-border">
+              <h3 class="text-lg font-bold theme-text mb-4">Información de Cuenta</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 theme-panel theme-border rounded-xl">
+                  <div class="text-sm theme-muted mb-1">Última actualización</div>
+                  <div class="font-medium theme-text">Hace 2 días</div>
+                </div>
+                <div class="p-4 theme-panel theme-border rounded-xl">
+                  <div class="text-sm theme-muted mb-1">Versión de configuración</div>
+                  <div class="font-medium theme-text">v1.0.0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer de configuración -->
+      <div class="p-6 theme-border border-t flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="text-sm theme-muted">
+          Los cambios se guardan automáticamente. También puedes presionar <kbd class="px-2 py-1 theme-card rounded text-xs">Ctrl+S</kbd>
+        </div>
+        <div class="flex gap-3">
+          <button class="header-btn" (click)="resetSettings()">
+            <span class="material-icons mr-2">restart_alt</span>
+            Restablecer
+          </button>
+          <button class="header-btn header-btn-primary" (click)="saveSettings()">
+            <span class="material-icons mr-2">save</span>
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Spinner overlay usando el componente -->
+<app-spinner
+  *ngIf="isLoading"
+  [fullScreen]="true"
+  [text]="'Cargando configuración...'"
+  [type]="'circle'"
+  [size]="'xl'"
+  [color]="'theme'">
+</app-spinner>

@@ -1,0 +1,42 @@
+<div [class]="containerClass">
+  <div class="spinner-container">
+    <div [class]="spinnerClasses" [style.width.px]="sizeInPixels" [style.height.px]="sizeInPixels">
+      <!-- Spinner tipo círculo -->
+      <div *ngIf="type === 'circle'" class="spinner-circle">
+        <div class="spinner-circle-inner"></div>
+      </div>
+
+      <!-- Spinner tipo anillo -->
+      <div *ngIf="type === 'ring'" class="spinner-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <!-- Spinner tipo puntos -->
+      <div *ngIf="type === 'dots'" class="spinner-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <!-- Spinner tipo pulso -->
+      <div *ngIf="type === 'pulse'" class="spinner-pulse"></div>
+
+      <!-- Spinner tipo barras -->
+      <div *ngIf="type === 'bars'" class="spinner-bars">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- Texto del spinner -->
+    <div *ngIf="text" class="spinner-text">
+      {{ text }}
+    </div>
+  </div>
+</div>
