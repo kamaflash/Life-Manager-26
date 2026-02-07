@@ -22,7 +22,7 @@ export interface Skill {
 }
 
 export interface SkillState {
-  key: string;
+  keyValue: string;
   xp: number;
   level: number;
   lastPracticed?: string; // ISO date

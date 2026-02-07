@@ -42,11 +42,11 @@ export function applySkillDecay(character: Character, now = new Date()) {
       : new Date(character.updatedAt || character.createdAt);
     const days = Math.floor((now.getTime() - last.getTime()) / MS_PER_DAY);
     if (days <= 0) return;
-    const rate = getDecayRateForSkill(s.key);
+    const rate = getDecayRateForSkill(s.keyValue);
     const xpLoss = Math.ceil(rate * days);
     if (xpLoss > 0) {
-      decreaseSkillXp(character, s.key, xpLoss);
-      changes.push({ key: s.key, xpLost: xpLoss });
+      decreaseSkillXp(character, s.keyValue, xpLoss);
+      changes.push({ key: s.keyValue, xpLost: xpLoss });
     }
   });
 

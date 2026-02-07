@@ -1,0 +1,11 @@
+<app-table
+      [columns]="columns"
+      [data]="users"
+      [actions]="actions"
+      [config]="tableConfig"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+      (loadMore)="loadMoreData()"
+      (selectionChange)="onSelectionChange($event)"
+      (onBulkAction)="onBulkAction($event)"
+    ></app-table>

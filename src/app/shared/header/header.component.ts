@@ -44,8 +44,8 @@ import { UserService } from '../../models/services/users/users.service';
                 >
                   @for (subItem of item.dropdown; track subItem.link) {
                     <button
-                      class="dropdown-item  px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
-                      (click)="toggleDark()"
+                      class="dropdown-item  px-4 py-2  rounded"
+                      [routerLink]="subItem.link"
                     >
                       <span class="material-icons mr-2">{{
                         subItem.icon
@@ -97,7 +97,7 @@ import { UserService } from '../../models/services/users/users.service';
                     <div class="mt-2 space-y-1">
                       @for (suggestion of searchSuggestions; track suggestion) {
                         <button
-                          class="dropdown-item text-left text-sm p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                          class="dropdown-item text-left text-sm p-2  rounded"
                           (click)="selectSuggestion(suggestion)"
                         >
                           <span class="material-icons text-xs mr-2">search</span>
@@ -140,7 +140,7 @@ import { UserService } from '../../models/services/users/users.service';
                 <!-- Eventos próximos -->
                 <div class="space-y-2 max-h-60 overflow-y-auto">
                   @for (event of upcomingEvents; track event.id) {
-                    <div class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded cursor-pointer border-l-4"
+                    <div class="p-2  rounded cursor-pointer border-l-4"
                          [style.border-left-color]="event.color"
                          (click)="viewEvent(event)">
                       <div class="flex justify-between items-center">
@@ -199,7 +199,7 @@ import { UserService } from '../../models/services/users/users.service';
                 <!-- Lista de notificaciones -->
                 <div class="max-h-80 overflow-y-auto">
                   @for (notification of notifications; track notification.id) {
-                    <div class="p-3 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer border-l-4"
+                    <div class="p-3  cursor-pointer border-l-4"
                          [class.border-blue-500]="!notification.read"
                          [class.border-transparent]="notification.read"
                          (click)="openNotification(notification)">
@@ -279,7 +279,7 @@ import { UserService } from '../../models/services/users/users.service';
                 <div class="py-2">
                   @for (navItem of userNav; track navItem.link) {
                     <button
-                      class="dropdown-item text-sm px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded flex items-center gap-3"
+                      class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
                       [routerLink]="navItem.link"
                       (click)="optionsOpen = false"
                     >
@@ -296,12 +296,12 @@ import { UserService } from '../../models/services/users/users.service';
 
                 <!-- Divisor -->
                 <div class="border-t border-gray-200 dark:border-gray-700 py-2">
-                  <button class="dropdown-item text-sm px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded flex items-center gap-3"
+                  <button class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
                           routerLink="/settings">
                     <span class="material-icons text-base">settings</span>
                     Configuración
                   </button>
-                  <button class="dropdown-item text-sm px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded flex items-center gap-3"
+                  <button class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
                           (click)="toggleThemeMenu()">
                     <span class="material-icons text-base">palette</span>
                     Temas
@@ -412,7 +412,7 @@ export class HeaderComponent {
           name: 'Análisis General',
           icon: 'analytics',
           color: 'blue',
-          link: '/index',
+          link: '/dashboard/analytics',
         }, // 📈 → analytics
         {
           name: 'Objetivos',
@@ -426,18 +426,18 @@ export class HeaderComponent {
           color: 'blue',
           link: '/dashboard/reports',
         }, // 📋 → assessment
-        {
-          name: 'Métricas',
-          icon: 'bar_chart',
-          color: 'blue',
-          link: '/dashboard/metrics',
-        }, // 📊 → bar_chart
-        {
-          name: 'Panel Principal',
-          icon: 'home',
-          color: 'blue',
-          link: '/dashboard/main',
-        }, // 🏠 → home
+        // {
+        //   name: 'Métricas',
+        //   icon: 'bar_chart',
+        //   color: 'blue',
+        //   link: '/dashboard/metrics',
+        // }, // 📊 → bar_chart
+        // {
+        //   name: 'Panel Principal',
+        //   icon: 'home',
+        //   color: 'blue',
+        //   link: '/dashboard/main',
+        // }, // 🏠 → home
       ],
     },
     {

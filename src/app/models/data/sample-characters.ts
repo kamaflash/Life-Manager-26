@@ -20,9 +20,9 @@ export const SAMPLE_CHAR_ALEX: Character = {
     finances: 1500,
   },
   skills: {
-    programming: { key: "programming", xp: 250, level: 3, lastPracticed: new Date().toISOString() },
-    learning: { key: "learning", xp: 120, level: 2, lastPracticed: new Date().toISOString() },
-    communication: { key: "communication", xp: 80, level: 1 },
+    programming: { keyValue: "programming", xp: 250, level: 3, lastPracticed: new Date().toISOString() },
+    learning: { keyValue: "learning", xp: 120, level: 2, lastPracticed: new Date().toISOString() },
+    communication: { keyValue: "communication", xp: 80, level: 1 },
   },
   education: [],
   jobs: [],
@@ -52,9 +52,9 @@ export const SAMPLE_CHAR_BETH: Character = {
     finances: 3200
   },
   skills: {
-    marketing: { key: 'marketing', xp: 400, level: 5, lastPracticed: new Date().toISOString() },
-    communication: { key: 'communication', xp: 200, level: 3 },
-    leadership: { key: 'leadership', xp: 150, level: 2 }
+    marketing: { keyValue: 'marketing', xp: 400, level: 5, lastPracticed: new Date().toISOString() },
+    communication: { keyValue: 'communication', xp: 200, level: 3 },
+    leadership: { keyValue: 'leadership', xp: 150, level: 2 }
   },
   education: [],
   jobs: [],

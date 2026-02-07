@@ -45,18 +45,22 @@ export interface FormField {
   required?: boolean;
   disabled?: boolean;
   hidden?: boolean;
-  grid?: boolean;  // Ocupa múltiples columnas en grid
-  fullWidth?: boolean;  // Ocupa todo el ancho disponible
+  grid?: boolean; // Ocupa múltiples columnas en grid
+  fullWidth?: boolean; // Ocupa todo el ancho disponible
   minDate?: string; // Para campos de fecha
   maxDate?: string;
 
   // Para selects
   options?: {
-    label: string;
-    value: any;
-    icon?: string;
-    description?: string;
-    checked?: boolean;
+    label?:string;
+    keyValue?: string;
+    xp?: number;
+    level?: number;
+    lastPracticed?: string;
+    decayRate?: string;
+    locked?: boolean;
+    icon?:string;
+    description?:string;
   }[];
 
   maxSelections?: number; // Para checkbox-group
@@ -88,7 +92,7 @@ export interface FormSection {
   title?: string;
   icon?: string;
   description?: string;
-  fullWidth?: boolean;  // Toda la sección en ancho completo
+  fullWidth?: boolean; // Toda la sección en ancho completo
   fields: FormField[];
 }
 
@@ -184,7 +188,12 @@ export interface CharacterPersonalInfo {
   birthplace?: string;
   nationality?: string;
   occupation?: string;
-  relationshipStatus?: 'SINGLE' | 'DATING' | 'MARRIED' | 'DIVORCED' | 'COMPLICATED';
+  relationshipStatus?:
+    | 'SINGLE'
+    | 'DATING'
+    | 'MARRIED'
+    | 'DIVORCED'
+    | 'COMPLICATED';
   personalityTraits?: string[];
   biography?: string;
   avatarUrl?: string;
@@ -533,17 +542,48 @@ export type Gender = 'male' | 'female' | 'nonbinary' | 'prefer_not_say';
 export type Difficulty = 'BASIC' | 'INTERMEDIATE' | 'ADVANCED' | 'EXPERT';
 export type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY' | 'ONE_TIME';
 export type TransactionType = 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'INVESTMENT';
-export type RelationshipType = 'FRIEND' | 'FAMILY' | 'ROMANTIC' | 'PROFESSIONAL' | 'RIVAL';
-export type ItemType = 'EQUIPMENT' | 'CONSUMABLE' | 'MATERIAL' | 'DOCUMENT' | 'KEY_ITEM';
-export type AchievementCategory = 'GENERAL' | 'ACADEMIC' | 'FINANCIAL' | 'SOCIAL' | 'SKILL';
+export type RelationshipType =
+  | 'FRIEND'
+  | 'FAMILY'
+  | 'ROMANTIC'
+  | 'PROFESSIONAL'
+  | 'RIVAL';
+export type ItemType =
+  | 'EQUIPMENT'
+  | 'CONSUMABLE'
+  | 'MATERIAL'
+  | 'DOCUMENT'
+  | 'KEY_ITEM';
+export type AchievementCategory =
+  | 'GENERAL'
+  | 'ACADEMIC'
+  | 'FINANCIAL'
+  | 'SOCIAL'
+  | 'SKILL';
 export type Season = 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER';
 export type TimeOfDay = 'MORNING' | 'AFTERNOON' | 'EVENING' | 'NIGHT';
 
 // ==================== TIPOS PARA COMPONENTES ====================
 
 export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-export type SpinnerType = 'circle' | 'dots' | 'ring' | 'pulse' | 'bars' | 'dual-ring';
-export type SpinnerColor = 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'danger' | 'light' | 'dark' | 'white' | 'theme';
+export type SpinnerType =
+  | 'circle'
+  | 'dots'
+  | 'ring'
+  | 'pulse'
+  | 'bars'
+  | 'dual-ring';
+export type SpinnerColor =
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'light'
+  | 'dark'
+  | 'white'
+  | 'theme';
 
 export type SpinnerMode = 'inline' | 'fullscreen' | 'container';
 
@@ -624,4 +664,121 @@ export interface FileAttachment {
   url: string;
   uploadedAt: string;
   description?: string;
+}
+
+// Interfaces para tipado
+export interface MetricCard {
+  id: string;
+  title: string;
+  value: number | string;
+  change: number;
+  changeType: 'positive' | 'negative' | 'neutral';
+  icon: string;
+  color:
+    | 'primary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'info'
+    | 'indigo'
+    | 'purple';
+  format?: 'number' | 'percent' | 'currency' | 'duration';
+  suffix?: string;
+  prefix?: string;
+  description?: string;
+  loading?: boolean;
+}
+
+export interface ChartData {
+  labels: string[];
+  datasets: {
+    label: string;
+    data: number[];
+    color?: string;
+    type?: 'line' | 'bar';
+    fill?: boolean;
+  }[];
+}
+
+export interface ActivityItem {
+  id: string;
+  title: string;
+  description: string;
+  timestamp: Date;
+  type: 'success' | 'error' | 'warning' | 'info' | 'update';
+  user?: string;
+  userAvatar?: string;
+  metadata?: any;
+}
+
+export interface TopItem {
+  id: string;
+  name: string;
+  value: number;
+  change: number;
+  avatar?: string;
+  icon?: string;
+  color?: string;
+}
+
+export interface QuickStat {
+  id: string;
+  label: string;
+  value: number | string;
+  icon: string;
+  trend: 'up' | 'down' | 'stable';
+  color: string;
+  format?: string;
+}
+
+export enum SkillTabType {
+  DASHBOARD = 'dashboard',
+  SKILLS = 'skills',
+  GAPS = 'gaps',
+}
+
+export interface SkillTab {
+  id: SkillTabType;
+  label: string;
+  icon: string;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  category:
+    | 'frontend'
+    | 'backend'
+    | 'database'
+    | 'devops'
+    | 'cloud'
+    | 'mobile'
+    | 'ai-ml'
+    | 'tools'
+    | 'soft'
+    | 'other';
+  level: number; // 1-5
+  experience: number; // meses de experiencia
+  lastUsed: Date;
+  favorite: boolean;
+  projects: number;
+  certified: boolean;
+  description: string;
+  tags: string[];
+}
+
+export interface SkillCategory {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+  count: number;
+  totalLevel: number;
+}
+
+export interface SkillProgress {
+  label: string;
+  value: number;
+  target: number;
+  progress: number;
 }

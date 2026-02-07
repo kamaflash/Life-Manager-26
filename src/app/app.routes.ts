@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -6,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     redirectTo: '/index',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
   {
     path: '',
@@ -21,30 +20,24 @@ export const routes: Routes = [
       {
         path: 'profile',
         loadComponent: () =>
-          import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+          import('./features/profile/profile.component').then(
+            (m) => m.ProfileComponent,
+          ),
       },
 
       {
         path: 'settings',
         loadComponent: () =>
-          import('./features/setting/setting.component').then((m) => m.SettingsComponent),
-      },
-      // {
-      //   path: 'settings',
-      //   loadComponent: () =>
-      //     import('./features/settings/settings.component').then((m) => m.SettingsComponent),
-      // },
-      {
-        path: 'create-person',
-        loadComponent: () =>
-          import('./features/auth/create-person/create-person.component').then(
-            (m) => m.CreatePersonComponent,
+          import('./features/setting/setting.component').then(
+            (m) => m.SettingsComponent,
           ),
       },
       {
         path: 'games',
         loadComponent: () =>
-          import('./features/games/games.component').then((m) => m.GamesComponent),
+          import('./features/games/games.component').then(
+            (m) => m.GamesComponent,
+          ),
       },
       {
         path: 'simulator',
@@ -56,9 +49,139 @@ export const routes: Routes = [
       {
         path: 'admin',
         loadComponent: () =>
-          import('./features/admin/admin.component').then((m) => m.AdminComponent),
+          import('./features/admin/admin.component').then(
+            (m) => m.AdminComponent,
+          ),
+      },
+      {
+        path: 'dashboard',
+        children: [
+          {
+            path: '',
+            redirectTo: 'analytics',
+            pathMatch: 'full',
+          },
+          {
+            path: 'analytics',
+            loadComponent: () =>
+              import('./features/dashboard/analytics/analytics.component').then(
+                (m) => m.AnalyticsComponent,
+              ),
+          },
+          {
+            path: 'goals',
+            loadComponent: () =>
+              import('./features/dashboard/objectives/objectives.component').then(
+                (m) => m.ObjectivesComponent,
+              ),
+          },
+          {
+            path: 'reports',
+            loadComponent: () =>
+              import('./features/dashboard/reports/reports.component').then(
+                (m) => m.ReportsComponent,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'development',
+        children: [
+          {
+            path: '',
+            redirectTo: 'courses',
+            pathMatch: 'full',
+          },
+          {
+            path: 'courses',
+            loadComponent: () =>
+              import('./features/development/courses-certifications/courses-certifications.component').then(
+                (m) => m.CoursesCertificationsComponent,
+              ),
+          },
+          {
+            path: 'skills',
+            loadComponent: () =>
+              import('./features/development/skills/skills.component').then(
+                (m) => m.SkillsComponent,
+              ),
+          },
+          {
+            path: 'learning-goals',
+            loadComponent: () =>
+              import('./features/development/learning-goals/learning-goals.component').then(
+                (m) => m.LearningGoalsComponent,
+              ),
+          },
+          {
+            path: 'projects',
+            loadComponent: () =>
+              import('./features/development/personal-projects/personal-projects.component').then(
+                (m) => m.PersonalProjectsComponent,
+              ),
+          },
+          {
+            path: 'languages',
+            loadComponent: () =>
+              import('./features/development/languages/languages.component').then(
+                (m) => m.LanguagesComponent,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'finance',
+        children: [
+          {
+            path: '',
+            redirectTo: 'budget',
+            pathMatch: 'full',
+          },
+          {
+            path: 'budget',
+            loadComponent: () =>
+              import('./features/finance/budget/budget.component').then(
+                (m) => m.BudgetComponent,
+              ),
+          },
+          {
+            path: 'income',
+            loadComponent: () =>
+              import('./features/finance/income/income.component').then(
+                (m) => m.IncomeComponent,
+              ),
+          },
+          {
+            path: 'investments',
+            loadComponent: () =>
+              import('./features/development/learning-goals/learning-goals.component').then(
+                (m) => m.LearningGoalsComponent,
+              ),
+          },
+          {
+            path: 'savings',
+            loadComponent: () =>
+              import('./features/development/personal-projects/personal-projects.component').then(
+                (m) => m.PersonalProjectsComponent,
+              ),
+          },
+          {
+            path: 'debts',
+            loadComponent: () =>
+              import('./features/development/languages/languages.component').then(
+                (m) => m.LanguagesComponent,
+              ),
+          },
+        ],
       },
     ],
+  },
+  {
+    path: 'create-person',
+    loadComponent: () =>
+      import('./features/auth/create-person/create-person.component').then(
+        (m) => m.CreatePersonComponent,
+      ),
   },
   {
     path: 'login',
@@ -66,6 +189,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/index'
+    redirectTo: '/index',
   },
 ];

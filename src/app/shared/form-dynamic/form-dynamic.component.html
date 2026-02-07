@@ -153,7 +153,7 @@
               </option>
               <option
                 *ngFor="let option of field.options || []"
-                [value]="option.value"
+                [value]="option.keyValue"
                 class="theme-option"
               >
                 {{ option.label }}
@@ -350,21 +350,21 @@
             <div *ngFor="let option of field.options" class="relative">
               <input
                 type="checkbox"
-                [id]="'checkbox-' + field.name + '-' + option.value"
-                [checked]="isOptionChecked(field.name, option.value)"
-                (change)="toggleCheckbox(field, option.value)"
-                [disabled]="isCheckboxDisabled(field, option.value)"
+                [id]="'checkbox-' + field.name + '-' + option.keyValue"
+                [checked]="isOptionChecked(field.name, option.keyValue!)"
+                (change)="toggleCheckbox(field, option.keyValue!)"
+                [disabled]="isCheckboxDisabled(field, option.keyValue!)"
                 class="sr-only peer"
               />
               <label
-                [for]="'checkbox-' + field.name + '-' + option.value"
+                [for]="'checkbox-' + field.name + '-' + option.keyValue"
                 class="theme-checkbox-option"
               >
                 <div class="flex items-center gap-3">
                   <!-- Checkbox visual -->
                   <div class="theme-checkbox-option-visual">
                     <svg
-                      *ngIf="isOptionChecked(field.name, option.value)"
+                      *ngIf="isOptionChecked(field.name, option.keyValue!)"
                       class="w-3 h-3 theme-checkbox-option-check"
                       fill="none"
                       stroke="currentColor"

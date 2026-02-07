@@ -3,7 +3,7 @@ import { CharacterExpenses, FormConfig } from '../../../core/interfaces';
 import { CommonModule } from '@angular/common';
 import { environment } from '../../../../enviroments/environment';
 import { Router } from '@angular/router';
-import { PROVINCIAS_ESPAÑA } from '../../../core/constantes';
+import { EXPECTATIONS_DATA, GENDER_OPTIONS_DATA, LIFE_GOALS_DATA, PROVINCIAS_ESPAÑA, SOFT_SKILLS_DATA, TECHNICAL_SKILLS_DATA } from '../../../core/constantes';
 import { FormDynamicComponent } from '../../../shared/form-dynamic/form-dynamic.component';
 import { CharacterPreview } from '../../../models/entities/player.model';
 import { BaseService } from '../../../models/services/base/base-service.service';
@@ -11,7 +11,7 @@ import { UserService } from '../../../models/services/users/users.service';
 import { Character, Stats } from '../../../models/entities/character.entity';
 import { SkillState } from '../../../models/entities/skill.entity';
 import { EducationExperience } from '../../../models/entities/experience.entity';
-import { ProfileComponent } from "../../profile/profile.component";
+import { ProfileComponent } from '../../profile/profile.component';
 
 const endpoint = environment.baseUrlSpring + 'characters';
 
@@ -24,14 +24,14 @@ const endpoint = environment.baseUrlSpring + 'characters';
 export class CreatePersonComponent implements OnInit {
   created: boolean = false;
   isLoading: boolean = false;
-  character:any
+  character: any;
   characterPreview: CharacterPreview = {
     fullName: 'Nuevo Personaje',
     age: 0,
     currentSituation: 'high_school',
     newIncome: 0,
-    newExpense:0,
-    city: { label: 'Madrid', value: 'madrid', avgRoomRent: 600 },
+    newExpense: 0,
+    city: { label: 'Madrid', keyValue: 'madrid', avgRoomRent: 600 },
     residentialCity: 'si',
     careerInterest: 'technology',
     aspiration: 'university',
@@ -114,16 +114,7 @@ export class CreatePersonComponent implements OnInit {
             icon: 'wc',
             required: true,
             fullWidth: false,
-            options: [
-              { label: 'Hombre', value: 'male', icon: 'man' },
-              { label: 'Mujer', value: 'female', icon: 'woman' },
-              { label: 'No binario', value: 'nonbinary', icon: 'person' },
-              {
-                label: 'Prefiero no decirlo',
-                value: 'unspecified',
-                icon: 'sentiment_satisfied',
-              },
-            ],
+            options: GENDER_OPTIONS_DATA,
           },
           {
             name: 'city',
@@ -142,8 +133,8 @@ export class CreatePersonComponent implements OnInit {
             required: true,
             fullWidth: false,
             options: [
-              { label: 'SI, vivo con mi familia', value: 'si' },
-              { label: 'No, alquilo habitación', value: 'no' },
+              { label: 'SI, vivo con mi familia', keyValue: 'si' },
+              { label: 'No, alquilo habitación', keyValue: 'no' },
             ],
           },
         ],
@@ -191,8 +182,8 @@ export class CreatePersonComponent implements OnInit {
             required: true,
             fullWidth: true,
             options: [
-              { label: 'Si', value: 'basic' },
-              { label: 'No', value: 'none' },
+              { label: 'Si', keyValue: 'basic' },
+              { label: 'No', keyValue: 'none' },
             ],
           },
           {
@@ -203,10 +194,10 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: false,
             options: [
-              { label: 'Bajo', value: 'low' },
-              { label: 'Promedio', value: 'average' },
-              { label: 'Alto', value: 'high' },
-              { label: 'Excelente', value: 'excellent' },
+              { label: 'Bajo', keyValue: 'low' },
+              { label: 'Promedio', keyValue: 'average' },
+              { label: 'Alto', keyValue: 'high' },
+              { label: 'Excelente', keyValue: 'excellent' },
             ],
           },
         ],
@@ -293,32 +284,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 3,
-            options: [
-              {
-                label: 'Matemáticas y lógica',
-                value: 'math_logic',
-                checked: false,
-              },
-              {
-                label: 'Comunicación verbal',
-                value: 'verbal_communication',
-                checked: false,
-              },
-              { label: 'Creatividad', value: 'creativity', checked: false },
-              { label: 'Trabajo en equipo', value: 'teamwork', checked: false },
-              {
-                label: 'Responsabilidad',
-                value: 'responsibility',
-                checked: false,
-              },
-              { label: 'Adaptabilidad', value: 'adaptability', checked: false },
-              { label: 'Liderazgo', value: 'leadership', checked: false },
-              {
-                label: 'Resolución de problemas',
-                value: 'problem_solving',
-                checked: false,
-              },
-            ],
+            options: SOFT_SKILLS_DATA
           },
           {
             name: 'technicalSkills',
@@ -328,32 +294,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 2,
-            options: [
-              {
-                label: 'Informática básica',
-                value: 'basic_computer',
-                checked: false,
-              },
-              {
-                label: 'Ofimática (Word, Excel)',
-                value: 'office',
-                checked: false,
-              },
-              {
-                label: 'Programación básica',
-                value: 'basic_programming',
-                checked: false,
-              },
-              {
-                label: 'Diseño gráfico',
-                value: 'graphic_design',
-                checked: false,
-              },
-              { label: 'Mecánica', value: 'mechanics', checked: false },
-              { label: 'Electricidad', value: 'electricity', checked: false },
-              { label: 'Cocina', value: 'cooking', checked: false },
-              { label: 'Idiomas', value: 'languages', checked: false },
-            ],
+            options: TECHNICAL_SKILLS_DATA,
           },
         ],
       },
@@ -374,17 +315,17 @@ export class CreatePersonComponent implements OnInit {
             options: [
               {
                 label: 'Familia con recursos estables',
-                value: 'stable_family',
+                keyValue: 'stable_family',
                 description: 'Apoyo económico para estudios',
               },
               {
                 label: 'Familia acomodada',
-                value: 'working_family',
+                keyValue: 'working_family',
                 description: 'Recursos abundantes, economía fluida',
               },
               {
                 label: 'Situación complicada',
-                value: 'difficult_situation',
+                keyValue: 'difficult_situation',
                 description: 'Barreras económicas/sociales importantes',
               },
             ],
@@ -396,33 +337,7 @@ export class CreatePersonComponent implements OnInit {
             icon: 'theater_comedy',
             required: false,
             fullWidth: true,
-            options: [
-              {
-                label: 'Que estudie una carrera',
-                value: 'expect_university',
-                checked: false,
-              },
-              {
-                label: 'Que aprenda un oficio',
-                value: 'expect_trade',
-                checked: false,
-              },
-              {
-                label: 'Que ayude en el negocio familiar',
-                value: 'expect_family_business',
-                checked: false,
-              },
-              {
-                label: 'Que trabaje cuanto antes',
-                value: 'expect_work',
-                checked: false,
-              },
-              {
-                label: 'Que decida por mí mismo',
-                value: 'expect_independence',
-                checked: false,
-              },
-            ],
+            options: EXPECTATIONS_DATA
           },
         ],
       },
@@ -441,44 +356,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 2,
-            options: [
-              {
-                label: 'Tener una carrera estable',
-                value: 'stable_career',
-                checked: false,
-              },
-              {
-                label: 'Crear mi propio negocio',
-                value: 'own_business',
-                checked: false,
-              },
-              {
-                label: 'Viajar y conocer mundo',
-                value: 'travel',
-                checked: false,
-              },
-              { label: 'Formar una familia', value: 'family', checked: false },
-              {
-                label: 'Contribuir a la sociedad',
-                value: 'contribute',
-                checked: false,
-              },
-              {
-                label: 'Ser reconocido en mi campo',
-                value: 'recognition',
-                checked: false,
-              },
-              {
-                label: 'Equilibrio vida-trabajo',
-                value: 'work_life_balance',
-                checked: false,
-              },
-              {
-                label: 'Independencia financiera',
-                value: 'financial_independence',
-                checked: false,
-              },
-            ],
+            options: LIFE_GOALS_DATA
           },
           {
             name: 'shortTermGoals',
@@ -488,44 +366,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 3,
-            options: [
-              {
-                label: 'Terminar mis estudios actuales',
-                value: 'finish_studies',
-                checked: false,
-              },
-              {
-                label: 'Aprender una nueva habilidad',
-                value: 'learn_skill',
-                checked: false,
-              },
-              {
-                label: 'Conseguir mi primer trabajo',
-                value: 'first_job',
-                checked: false,
-              },
-              { label: 'Ahorrar dinero', value: 'save_money', checked: false },
-              {
-                label: 'Mejorar mis notas',
-                value: 'improve_grades',
-                checked: false,
-              },
-              {
-                label: 'Hacer nuevos amigos',
-                value: 'new_friends',
-                checked: false,
-              },
-              {
-                label: 'Participar en actividades extraescolares',
-                value: 'extracurricular',
-                checked: false,
-              },
-              {
-                label: 'Tomar decisiones sobre mi futuro',
-                value: 'future_decisions',
-                checked: false,
-              },
-            ],
+            options: LIFE_GOALS_DATA,
           },
           {
             name: 'submit',
@@ -550,10 +391,10 @@ export class CreatePersonComponent implements OnInit {
     private router: Router,
     private userService: UserService,
   ) {
-
-    const saved = localStorage.getItem("lm_theme") || "light";
+    const saved = localStorage.getItem('lm_theme') || 'light';
     this.applyTheme(saved);
-    if (localStorage.getItem("lm_compact") === "1") document.body.classList.add("compact");
+    if (localStorage.getItem('lm_compact') === '1')
+      document.body.classList.add('compact');
   }
   ngOnInit(): void {}
 
@@ -574,7 +415,7 @@ export class CreatePersonComponent implements OnInit {
           fullName: 'Ana Martínez López',
           birthDate: this.getDateYearsAgo(16),
           gender: 'female',
-          city: { label: 'Madrid', value: 'madrid', avgRoomRent: 600 },
+          city: { label: 'Madrid', keyValue: 'madrid', avgRoomRent: 600 },
           currentSituation: 'high_school',
           educationLevel: 'highschool',
           academicPerformance: 'high',
@@ -618,7 +459,7 @@ export class CreatePersonComponent implements OnInit {
           fullName: 'Sofía Chen Wang',
           birthDate: this.getDateYearsAgo(17),
           gender: 'female',
-          city: { label: 'Álava', value: 'alava', avgRoomRent: 450 },
+          city: { label: 'Álava', keyValue: 'alava', avgRoomRent: 450 },
           currentSituation: 'high_school',
           educationLevel: 'highschool',
           academicPerformance: 'excellent',
@@ -645,7 +486,7 @@ export class CreatePersonComponent implements OnInit {
           fullName: 'Alex Torres Ruiz',
           birthDate: this.getDateYearsAgo(16),
           gender: 'nonbinary',
-          city: { label: 'Álava', value: 'alava', avgRoomRent: 450 },
+          city: { label: 'Álava', keyValue: 'alava', avgRoomRent: 450 },
           currentSituation: 'high_school',
           educationLevel: 'basic',
           academicPerformance: 'average',
@@ -675,8 +516,11 @@ export class CreatePersonComponent implements OnInit {
     this.character = character;
 
     this.baseService.postItem(endpoint, this.character).subscribe({
-      next: (resp) => {
+      next: (resp: any) => {
         if (resp) {
+          if (this.userService.user) {
+            this.userService.user.persons = resp;
+          }
           this.router.navigate(['/index']);
         }
       },
@@ -691,192 +535,192 @@ export class CreatePersonComponent implements OnInit {
   }
 
   mapFormToCharacter(formValue: any): Character {
-  const now = new Date().toISOString().split('.')[0];
+    const now = new Date().toISOString().split('.')[0];
 
-  return {
-    name: formValue.fullName,
-    age: 16,
-    birthDate: new Date(formValue.birthDate).toISOString().split('.')[0],
-    newIncome: this.formatCurrencyEconomy(formValue.familySituation,true),
+    return {
+      name: formValue.fullName,
+      age: 16,
+      birthDate: new Date(formValue.birthDate).toISOString().split('.')[0],
+      newIncome: this.formatCurrencyEconomy(formValue.familySituation, true),
       newExpense: this.getMonthlyExpensesSummary().reduce(
         (sum, expense) => sum + expense.amount,
         0,
       ),
-    city: formValue.city,
-    residentialCity: formValue.residentialCity,
-    gender: formValue.gender,
-    uid:Number(this.userService.user?.id) || 1,
-    stats: this.calculateStats(formValue),
-    skills: this.mapSkills(formValue),
-    interests: this.mapInterests(formValue),
+      city: formValue.city,
+      residentialCity: formValue.residentialCity,
+      gender: formValue.gender,
+      uid: Number(this.userService.user?.id) || 1,
+      stats: this.calculateStats(formValue),
+      skills: this.mapSkills(formValue),
+      interests: this.mapInterests(formValue),
 
-    education: this.mapEducation(formValue),
-    jobs: [],
-    social: [],
+      education: this.mapEducation(formValue),
+      jobs: [],
+      social: [],
 
-    friends: [],
-    partnerId: undefined,
-    familyIds: [],
-    relationships: [],
-    inventory: [],
+      friends: [],
+      partnerId: undefined,
+      familyIds: [],
+      relationships: [],
+      inventory: [],
 
-    createdAt: now,
-    updatedAt: now,
-  };
-}
-private calculateStats(formValue: any): Stats {
-  const base = {
-    intelligence: 0,
-    charisma: 0,
-    creativity: 0,
-    resilience: 0,
-    health: 60,
-    energy: 100,
-    happiness: 55,
-    stress: 30,
-    finances: 0,
-  };
+      createdAt: now,
+      updatedAt: now,
+    };
+  }
+  private calculateStats(formValue: any): Stats {
+    const base = {
+      intelligence: 0,
+      charisma: 0,
+      creativity: 0,
+      resilience: 0,
+      health: 60,
+      energy: 100,
+      happiness: 55,
+      stress: 30,
+      finances: 0,
+    };
 
-  // Situación educativa
-  switch (formValue.currentSituation) {
-    case 'high_school':
-      base.intelligence += 10;
-      base.stress += 5;
-      break;
+    // Situación educativa
+    switch (formValue.currentSituation) {
+      case 'high_school':
+        base.intelligence += 10;
+        base.stress += 5;
+        break;
 
-    case 'vocational_training':
-      base.intelligence += 8;
-      base.finances += 5;
-      break;
+      case 'vocational_training':
+        base.intelligence += 8;
+        base.finances += 5;
+        break;
 
-    case 'not_studying':
+      case 'not_studying':
+        base.stress += 10;
+        base.happiness -= 5;
+        break;
+    }
+
+    // Rendimiento académico
+    if (formValue.academicPerformance) {
+      const map: Record<string, number> = {
+        low: -5,
+        average: 0,
+        high: 5,
+        excellent: 10,
+      };
+      base.intelligence += map[formValue.academicPerformance] ?? 0;
+    }
+
+    // Intereses profesionales
+    if (formValue.careerInterest === 'technology') {
+      base.intelligence += 5;
+    }
+
+    if (formValue.careerInterest === 'creative') {
+      base.creativity += 10;
+    }
+
+    if (formValue.careerInterest === 'social') {
+      base.charisma += 10;
+    }
+
+    // Contexto familiar
+    if (formValue.familySituation === 'difficult_situation') {
+      base.resilience += 15;
       base.stress += 10;
-      base.happiness -= 5;
-      break;
+    }
+
+    if (formValue.familySituation === 'working_family') {
+      base.finances += 10;
+    }
+
+    return this.clampStats(base);
+  }
+  private clampStats(stats: Stats): Stats {
+    const clamped = {} as Stats;
+
+    (Object.keys(stats) as (keyof Stats)[]).forEach((key) => {
+      clamped[key] = Math.max(0, Math.min(100, stats[key]));
+    });
+
+    return clamped;
+  }
+  private mapSkills(formValue: any): Record<string, SkillState> {
+    const skills: Record<string, SkillState> = {};
+
+    const allSkills = [
+      ...(formValue.strengths ?? []),
+      ...(formValue.technicalSkills ?? []),
+    ];
+
+    allSkills.forEach((skill) => {
+      skills[skill] = {
+        keyValue: skill,
+        level: 1,
+        xp: 50,
+        locked: false,
+      };
+    });
+
+    return skills;
+  }
+  private mapInterests(formValue: any): string[] {
+    return [
+      formValue.careerInterest,
+      ...(formValue.longTermGoals ?? []),
+      ...(formValue.shortTermGoals ?? []),
+    ].filter(Boolean);
+  }
+  private mapEducation(formValue: any): EducationExperience[] {
+    return [
+      {
+        institution: this.mapInstitution(formValue),
+        courseName: this.mapCourseName(formValue),
+
+        type: formValue.currentSituation,
+        level: formValue.educationLevel,
+        performance: this.mapPerformance(formValue.academicPerformance),
+
+        startDate: new Date().toISOString(),
+        completed: false,
+      },
+    ];
+  }
+  private mapInstitution(formValue: any): string {
+    switch (formValue.currentSituation) {
+      case 'high_school':
+        return 'Centro de Educación Secundaria';
+      case 'vocational_training':
+        return 'Centro de Formación Profesional';
+      case 'not_studying':
+        return 'Sin institución educativa';
+      default:
+        return 'Institución desconocida';
+    }
   }
 
-  // Rendimiento académico
-  if (formValue.academicPerformance) {
+  private mapCourseName(formValue: any): string {
+    switch (formValue.currentSituation) {
+      case 'high_school':
+        return 'Educación Secundaria';
+      case 'vocational_training':
+        return 'Formación Profesional';
+      case 'not_studying':
+        return 'Sin estudios actuales';
+      default:
+        return 'No especificado';
+    }
+  }
+
+  private mapPerformance(value: any): number | undefined {
     const map: Record<string, number> = {
-      low: -5,
-      average: 0,
-      high: 5,
-      excellent: 10,
+      low: 40,
+      average: 60,
+      high: 80,
+      excellent: 95,
     };
-    base.intelligence += map[formValue.academicPerformance] ?? 0;
+
+    return map[value];
   }
-
-  // Intereses profesionales
-  if (formValue.careerInterest === 'technology') {
-    base.intelligence += 5;
-  }
-
-  if (formValue.careerInterest === 'creative') {
-    base.creativity += 10;
-  }
-
-  if (formValue.careerInterest === 'social') {
-    base.charisma += 10;
-  }
-
-  // Contexto familiar
-  if (formValue.familySituation === 'difficult_situation') {
-    base.resilience += 15;
-    base.stress += 10;
-  }
-
-  if (formValue.familySituation === 'working_family') {
-    base.finances += 10;
-  }
-
-  return this.clampStats(base);
-}
-private clampStats(stats: Stats): Stats {
-  const clamped = {} as Stats;
-
-  (Object.keys(stats) as (keyof Stats)[]).forEach(key => {
-    clamped[key] = Math.max(0, Math.min(100, stats[key]));
-  });
-
-  return clamped;
-}
-private mapSkills(formValue: any): Record<string, SkillState> {
-  const skills: Record<string, SkillState> = {};
-
-  const allSkills = [
-    ...(formValue.strengths ?? []),
-    ...(formValue.technicalSkills ?? []),
-  ];
-
-  allSkills.forEach(skill => {
-    skills[skill] = {
-      key: skill,
-      level: 1,
-      xp: 0,
-      locked: false,
-    };
-  });
-
-  return skills;
-}
-private mapInterests(formValue: any): string[] {
-  return [
-    formValue.careerInterest,
-    ...(formValue.longTermGoals ?? []),
-    ...(formValue.shortTermGoals ?? []),
-  ].filter(Boolean);
-}
-private mapEducation(formValue: any): EducationExperience[] {
-  return [
-    {
-      institution: this.mapInstitution(formValue),
-      courseName: this.mapCourseName(formValue),
-
-      type: formValue.currentSituation,
-      level: formValue.educationLevel,
-      performance: this.mapPerformance(formValue.academicPerformance),
-
-      startDate: new Date().toISOString(),
-      completed: false,
-    },
-  ];
-}
-private mapInstitution(formValue: any): string {
-  switch (formValue.currentSituation) {
-    case 'high_school':
-      return 'Centro de Educación Secundaria';
-    case 'vocational_training':
-      return 'Centro de Formación Profesional';
-    case 'not_studying':
-      return 'Sin institución educativa';
-    default:
-      return 'Institución desconocida';
-  }
-}
-
-private mapCourseName(formValue: any): string {
-  switch (formValue.currentSituation) {
-    case 'high_school':
-      return 'Educación Secundaria';
-    case 'vocational_training':
-      return 'Formación Profesional';
-    case 'not_studying':
-      return 'Sin estudios actuales';
-    default:
-      return 'No especificado';
-  }
-}
-
-private mapPerformance(value: any): number | undefined {
-  const map: Record<string, number> = {
-    low: 40,
-    average: 60,
-    high: 80,
-    excellent: 95,
-  };
-
-  return map[value];
-}
 
   private calculateAge(birthDate: Date): number {
     const today = new Date();
@@ -1137,7 +981,10 @@ private mapPerformance(value: any): number | undefined {
       maximumFractionDigits: 0,
     }).format(amount);
   }
-  formatCurrencyEconomy(familySituation: string,onlyNumber:boolean = false): any {
+  formatCurrencyEconomy(
+    familySituation: string,
+    onlyNumber: boolean = false,
+  ): any {
     let amount = 0;
     switch (familySituation) {
       case 'stable_family':
@@ -1154,7 +1001,7 @@ private mapPerformance(value: any): number | undefined {
         break;
     }
     if (amount === undefined || amount === null) amount = 0;
-    if(onlyNumber) return amount;
+    if (onlyNumber) return amount;
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
       currency: 'EUR',
@@ -1233,44 +1080,47 @@ private mapPerformance(value: any): number | undefined {
   }
 
   getMonthlyExpensesSummaryBack(): CharacterExpenses {
-  const expenses: CharacterExpenses = {
-    housing: 0,
-    food: 0,
-    transport: 0,
-    education: 0,
-    other: 0,
-  };
-
-  // Vivienda
-  if (this.characterPreview.residentialCity === 'no') {
-    expenses.housing = this.characterPreview.city?.avgRoomRent || 0;
-  }
-
-  // Alimentación
-  expenses.food = this.characterPreview.expenses?.food || 200;
-
-  // Transporte
-  expenses.transport = this.characterPreview.expenses?.transport || 50;
-
-  // Educación
-  if ((this.characterPreview.expenses?.education || 0) > 0) {
-    expenses.education = this.characterPreview.expenses.education;
-  }
-
-  // Otros gastos
-  if ((this.characterPreview.expenses?.other || 0) > 0) {
-    expenses.other = this.characterPreview.expenses.other;
-  }
-
-  return expenses;
-}
-getMonthlyIncomesSummary(): { category: string; amount: number } {
-  const incomes = {
-      category: 'Familia',
-      amount: this.formatCurrencyEconomy(this.characterPreview.familySituation,true),
+    const expenses: CharacterExpenses = {
+      housing: 0,
+      food: 0,
+      transport: 0,
+      education: 0,
+      other: 0,
     };
-  return incomes;
-}
+
+    // Vivienda
+    if (this.characterPreview.residentialCity === 'no') {
+      expenses.housing = this.characterPreview.city?.avgRoomRent || 0;
+    }
+
+    // Alimentación
+    expenses.food = this.characterPreview.expenses?.food || 200;
+
+    // Transporte
+    expenses.transport = this.characterPreview.expenses?.transport || 50;
+
+    // Educación
+    if ((this.characterPreview.expenses?.education || 0) > 0) {
+      expenses.education = this.characterPreview.expenses.education;
+    }
+
+    // Otros gastos
+    if ((this.characterPreview.expenses?.other || 0) > 0) {
+      expenses.other = this.characterPreview.expenses.other;
+    }
+
+    return expenses;
+  }
+  getMonthlyIncomesSummary(): { category: string; amount: number } {
+    const incomes = {
+      category: 'Familia',
+      amount: this.formatCurrencyEconomy(
+        this.characterPreview.familySituation,
+        true,
+      ),
+    };
+    return incomes;
+  }
   calculateMonthlyBalance(): number {
     let income = 0;
     switch (this.characterPreview.familySituation) {
@@ -1644,14 +1494,14 @@ getMonthlyIncomesSummary(): { category: string; amount: number } {
     this.characterPreview = {
       fullName: data.fullName || 'Nuevo Personaje',
       age: age,
-      newIncome: this.formatCurrencyEconomy(data.familySituation,true),
+      newIncome: this.formatCurrencyEconomy(data.familySituation, true),
       newExpense: this.getMonthlyExpensesSummary().reduce(
         (sum, expense) => sum + expense.amount,
         0,
       ),
       currentSituation: data.currentSituation || 'high_school',
       city: PROVINCIAS_ESPAÑA.find(
-        (p) => p.value.toLowerCase() === data.city.toLowerCase(),
+        (p) => p.keyValue.toLowerCase() === data.city.toLowerCase(),
       ),
       residentialCity: data.residentialCity || 'si',
       careerInterest: data.careerInterest || 'technology',
@@ -1726,16 +1576,17 @@ getMonthlyIncomesSummary(): { category: string; amount: number } {
   applyTheme(theme: string) {
     // remove theme classes
     document.documentElement.classList.remove(
-      "dark",
-      "theme-indigo",
-      "theme-emerald",
-      "theme-rose",
-      "theme-sapphire",
-      "theme-teal",
-      "theme-amber",
+      'dark',
+      'theme-indigo',
+      'theme-emerald',
+      'theme-rose',
+      'theme-sapphire',
+      'theme-teal',
+      'theme-amber',
     );
-    if (theme === "dark") document.documentElement.classList.add("dark");
-    else if (theme !== "light") document.documentElement.classList.add(`theme-${theme}`);
-    localStorage.setItem("lm_theme", theme);
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+    else if (theme !== 'light')
+      document.documentElement.classList.add(`theme-${theme}`);
+    localStorage.setItem('lm_theme', theme);
   }
 }

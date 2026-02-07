@@ -1,17 +1,20 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { ModalComponent } from "../modal/modal.component";
+import { SearchComponent } from "./components/search/search.component";
 
 @Component({
   selector: 'app-sidebar',
-  imports: [CommonModule],
+  imports: [CommonModule, ModalComponent, SearchComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
 export class SidebarComponent implements OnInit {
   // Variables para controlar acordeón
   expandedStates: boolean[] = [];
-  sidebarOpen = true;
-
+  sidebarOpen:boolean = true;
+  showModal:boolean = false;
+  tipeModal:string = "null"
   // Tus categorías de acciones
   actionCategories = [
   {
@@ -420,14 +423,18 @@ export class SidebarComponent implements OnInit {
     switch(action.name) {
       case 'Buscar Trabajo':
         this.openJobSearch();
+        this.tipeModal = "search"
         break;
       case 'Buscar curso':
         this.openCourseSearch();
+        this.tipeModal = "search"
+
         break;
       // ... otros casos
       default:
         this.showActionModal(action, category);
     }
+    this.showModal = true;
   }
 
   // Formatear costo para mostrar
@@ -459,5 +466,12 @@ export class SidebarComponent implements OnInit {
   private showActionModal(action: any, category: any): void {
     console.log(`Mostrando modal para ${action.name}`);
     // this.modalService.open(ActionModalComponent, { data: { action, category } });
+  }
+
+  openModal(category: any): void {
+    console.log(`Abriendo modal para categoría ${category.name}`);
+    this.showModal = true;
+    // Aquí podrías abrir un modal específico para la categoría
+    // this.modalService.open(CategoryModalComponent, { data: { category } });
   }
 }
