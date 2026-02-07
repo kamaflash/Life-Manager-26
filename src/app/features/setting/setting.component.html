@@ -310,3 +310,13 @@
   [size]="'xl'"
   [color]="'theme'">
 </app-spinner>
+<app-snackbar
+  *ngIf="showSaveNotification"
+
+  [message]="'Cambios guardados exitosamente'"
+  [title]="'Operación completada'"
+  [type]="'success'"
+  [duration]="3000"
+  [position]="'top-right'"
+  [actionText]="'Deshacer'"
+></app-snackbar>

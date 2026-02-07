@@ -4,6 +4,7 @@ import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from '../../models/services/spinner/spinner.service';
 import { SpinnerComponent } from "../../shared/spinner/spinner.component";
+import { SnackbarComponent } from "../../shared/snackbar/snackbar.component";
 
 // Interface para temas
 interface ThemeOption {
@@ -29,7 +30,7 @@ interface UserSettings {
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, SpinnerComponent],
+  imports: [CommonModule, FormsModule, SpinnerComponent, SnackbarComponent],
   templateUrl: './setting.component.html',
   styleUrl: './setting.component.scss'
 })
