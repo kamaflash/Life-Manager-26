@@ -1,0 +1,21 @@
+/* Estilos para pestañas */
+.tab-active {
+  border-bottom: 2px solid var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.tab-inactive {
+  border-bottom: 2px solid transparent;
+  color: var(--theme-text-secondary);
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--theme-text);
+    border-bottom-color: var(--theme-border);
+  }
+}
+
+/* Animación para cambios de pestaña */
+:host {
+  display: block;
+}

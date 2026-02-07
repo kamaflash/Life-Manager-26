@@ -1,3 +1,7 @@
+// app/interfaces/all-interfaces.ts
+
+// ==================== REGISTRO Y FORMULARIOS ====================
+
 // Tipos para el formulario de registro
 export interface RegisterFormData {
   fullName: string;
@@ -11,15 +15,14 @@ export interface RegisterFormData {
   newsletter: boolean;
 }
 
-
 // Tipos para país
 export interface Country {
   code: string;
   name: string;
   flag: string;
 }
-// form-interfaces.ts
-// form-interfaces.ts
+
+// Tipos para formularios dinámicos
 export interface FormField {
   name: string;
   label: string;
@@ -43,13 +46,22 @@ export interface FormField {
   disabled?: boolean;
   hidden?: boolean;
   grid?: boolean;  // Ocupa múltiples columnas en grid
-  fullWidth?: boolean;  // NUEVO: Ocupa todo el ancho disponible
-minDate?: string; // Para campos de fecha
-maxDate?: string;
+  fullWidth?: boolean;  // Ocupa todo el ancho disponible
+  minDate?: string; // Para campos de fecha
+  maxDate?: string;
+
   // Para selects
-  options?: { label: string; value: any; icon?: string, description?: string ,checked?: boolean}[];
+  options?: {
+    label: string;
+    value: any;
+    icon?: string;
+    description?: string;
+    checked?: boolean;
+  }[];
+
   maxSelections?: number; // Para checkbox-group
-description?: string;
+  description?: string;
+
   // Para difficulty-selector
   buttons?: {
     label: string;
@@ -76,7 +88,7 @@ export interface FormSection {
   title?: string;
   icon?: string;
   description?: string;
-  fullWidth?: boolean;  // NUEVO: Toda la sección en ancho completo
+  fullWidth?: boolean;  // Toda la sección en ancho completo
   fields: FormField[];
 }
 
@@ -94,6 +106,9 @@ export interface PasswordStrength {
   text: string;
   color: string;
 }
+
+// ==================== DATOS DE CUENTA Y PERSONAJE ====================
+
 export interface AccountData {
   email: string;
   username: string;
@@ -109,6 +124,7 @@ export interface CharacterData {
   startingCity: 'madrid' | 'barcelona' | 'nyc' | 'silicon_valley';
   careerPath: 'software' | 'data' | 'finance' | 'marketing' | 'management';
 }
+
 export interface CompleteRegistrationData {
   account: AccountData;
   character: CharacterData;
@@ -121,11 +137,256 @@ export interface CharacterExpenses {
   education: number;
   other: number;
 }
+
 export interface CharacterIncome {
   nomina: number;
   educationIncome: number;
   otherIncome: number;
 }
+
+// ==================== PERSONAJE Y SISTEMA DE JUEGO ====================
+
+// Interfaz principal del personaje
+export interface Character {
+  id: string;
+  name: string;
+  age: number;
+  gender: string;
+  stats: {
+    intelligence: number;
+    charisma: number;
+    creativity: number;
+    resilience: number;
+    health: number;
+    energy: number;
+    happiness: number;
+    stress: number;
+    finances: number;
+  };
+  skills: {
+    [key: string]: {
+      keyValue: string;
+      level: number;
+      xp: number;
+      locked: boolean;
+    };
+  };
+  interests: string[];
+  education: Education[];
+  createdAt: string;
+  updatedAt: string;
+  accounts: Account[];
+}
+
+// Información personal extendida del personaje
+export interface CharacterPersonalInfo {
+  birthDate?: string;
+  birthplace?: string;
+  nationality?: string;
+  occupation?: string;
+  relationshipStatus?: 'SINGLE' | 'DATING' | 'MARRIED' | 'DIVORCED' | 'COMPLICATED';
+  personalityTraits?: string[];
+  biography?: string;
+  avatarUrl?: string;
+}
+
+// Metas y objetivos del personaje
+export interface Goal {
+  id: string;
+  title: string;
+  description: string;
+  type: 'CAREER' | 'EDUCATION' | 'FINANCIAL' | 'PERSONAL' | 'SOCIAL' | 'HEALTH';
+  targetValue: number;
+  currentValue: number;
+  deadline?: string;
+  completed: boolean;
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  rewards?: {
+    xp: number;
+    money: number;
+    items?: string[];
+    unlockables?: string[];
+  };
+}
+
+// Relaciones sociales del personaje
+export interface Relationship {
+  id: string;
+  characterId: string;
+  characterName: string;
+  type: 'FRIEND' | 'FAMILY' | 'ROMANTIC' | 'PROFESSIONAL' | 'RIVAL';
+  level: number;
+  trust: number;
+  lastInteraction: string;
+  history: Interaction[];
+  status: 'ACTIVE' | 'INACTIVE' | 'BROKEN';
+}
+
+export interface Interaction {
+  id: string;
+  date: string;
+  type: string;
+  description: string;
+  relationshipChange: number;
+}
+
+// Inventario del personaje
+export interface InventoryItem {
+  id: string;
+  name: string;
+  type: 'EQUIPMENT' | 'CONSUMABLE' | 'MATERIAL' | 'DOCUMENT' | 'KEY_ITEM';
+  quantity: number;
+  value: number;
+  description: string;
+  usable: boolean;
+  equipped?: boolean;
+  effects?: ItemEffect[];
+}
+
+export interface ItemEffect {
+  stat: string;
+  value: number;
+  duration?: number; // en horas
+}
+
+// Logros del personaje
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  unlocked: boolean;
+  unlockDate?: string;
+  icon: string;
+  points: number;
+  secret: boolean;
+  category: 'GENERAL' | 'ACADEMIC' | 'FINANCIAL' | 'SOCIAL' | 'SKILL';
+}
+
+// Estado del juego
+export interface GameState {
+  day: number;
+  week: number;
+  month: number;
+  year: number;
+  season: 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER';
+  timeOfDay: 'MORNING' | 'AFTERNOON' | 'EVENING' | 'NIGHT';
+  location: string;
+}
+
+// Configuración del personaje
+export interface CharacterSettings {
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD' | 'EXPERT';
+  autoSave: boolean;
+  notifications: boolean;
+  theme: string;
+  language: string;
+}
+
+// Personaje detallado (extensión de Character)
+export interface DetailedCharacter extends Character {
+  personalInfo?: CharacterPersonalInfo;
+  goals?: Goal[];
+  relationships?: Relationship[];
+  inventory?: InventoryItem[];
+  achievements?: Achievement[];
+  gameState?: GameState;
+  settings?: CharacterSettings;
+}
+
+// ==================== EDUCACIÓN ====================
+
+export interface Education {
+  id: string;
+  institution: string;
+  courseName: string;
+  type: string;
+  level: string;
+  performance: number;
+  startDate: string;
+  completed: boolean;
+  endDate?: string;
+  description?: string;
+  gpa?: number;
+}
+
+// ==================== FINANZAS ====================
+
+export interface Account {
+  id: number;
+  ownerType: 'CHARACTER' | 'USER' | 'BUSINESS';
+  ownerId: number;
+  balance: number;
+  savings?: number | null;
+  debt?: number | null;
+  incomes: Income[];
+  expenses: Expense[];
+  transactions?: Transaction[];
+}
+
+export interface Income {
+  id: number;
+  source: string;
+  amount: number;
+  frequency: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY' | 'ONE_TIME';
+  active: boolean;
+  externalRefType: string;
+  externalRefId: number;
+  description?: string;
+  category?: IncomeCategory;
+  startDate?: string;
+  endDate?: string | null;
+}
+
+export interface Expense {
+  id: number;
+  concept: string;
+  amount: number;
+  category: ExpenseCategory;
+  frequency: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY' | 'ONE_TIME';
+  essential: boolean;
+  startDate: string;
+  endDate: string | null;
+  active: boolean;
+  externalRefType: string;
+  externalRefId: number;
+  description?: string;
+}
+
+export interface Transaction {
+  id: number;
+  type: 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'INVESTMENT';
+  amount: number;
+  description: string;
+  date: string;
+  category: string;
+  accountId: number;
+  balanceAfter: number;
+}
+
+export type IncomeCategory =
+  | 'SALARY'
+  | 'FREELANCE'
+  | 'INVESTMENT'
+  | 'GIFT'
+  | 'ALLOWANCE'
+  | 'BUSINESS'
+  | 'OTHER';
+
+export type ExpenseCategory =
+  | 'HOUSING'
+  | 'FOOD'
+  | 'TRANSPORT'
+  | 'UTILITIES'
+  | 'HEALTHCARE'
+  | 'EDUCATION'
+  | 'ENTERTAINMENT'
+  | 'SHOPPING'
+  | 'DEBT_PAYMENT'
+  | 'SAVINGS'
+  | 'OTHER';
+
+// ==================== ACCIONES Y CATEGORÍAS ====================
+
 export interface Action {
   name: string;
   description: string;
@@ -152,6 +413,7 @@ export type ProgressLevel =
   | 'LEVEL_4'
   | 'LEVEL_5';
 
+// ==================== FORMACIÓN Y CURSOS ====================
 
 export interface Formation {
   id: number;
@@ -175,6 +437,9 @@ export interface Formation {
   repeatable: boolean;
   active: boolean;
 }
+
+// ==================== TARJETAS DE ACCIÓN ====================
+
 export interface ActionCard {
   id: number;
   name: string;
@@ -184,4 +449,179 @@ export interface ActionCard {
   costType: 'subscribe' | 'money';
   academicXpReward: string;
   showArrow: boolean;
+}
+
+// ==================== CONFIGURACIÓN Y TEMAS ====================
+
+export interface ThemeOption {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  swatchClass: string;
+  gradient: string;
+}
+
+export interface UserSettings {
+  theme: string;
+  notifications: boolean;
+  compactMode: boolean;
+  soundEnabled: boolean;
+  autoSave: boolean;
+  language: string;
+  fontSize: 'small' | 'medium' | 'large';
+}
+
+// ==================== NOTIFICACIONES ====================
+
+export interface Notification {
+  id: number;
+  type: 'message' | 'event' | 'system' | 'achievement' | 'warning';
+  title: string;
+  message: string;
+  time: string;
+  read: boolean;
+  priority: 'low' | 'medium' | 'high';
+  actionUrl?: string;
+  actionLabel?: string;
+}
+
+// ==================== CALENDARIO Y EVENTOS ====================
+
+export interface CalendarEvent {
+  id: number;
+  title: string;
+  description?: string;
+  date: string;
+  time: string;
+  duration: number; // en minutos
+  type: 'MEETING' | 'TASK' | 'REMINDER' | 'EVENT' | 'DEADLINE';
+  color: string;
+  location?: string;
+  attendees?: string[];
+  repeat?: 'NONE' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+  completed: boolean;
+}
+
+// ==================== ESTADÍSTICAS Y MÉTRICAS ====================
+
+export interface StatsSummary {
+  totalIncome: number;
+  totalExpenses: number;
+  netBalance: number;
+  totalDebt: number;
+  totalSavings: number;
+  skillCount: number;
+  avgSkillLevel: number;
+  activeEducationCount: number;
+  completedGoals: number;
+  achievementPoints: number;
+  playTimeHours: number;
+}
+
+export interface MonthlyFinancialRecord {
+  month: string;
+  income: number;
+  expenses: number;
+  balance: number;
+  savings: number;
+}
+
+// ==================== ENUMS Y TIPOS UTILITARIOS ====================
+
+export type Gender = 'male' | 'female' | 'nonbinary' | 'prefer_not_say';
+export type Difficulty = 'BASIC' | 'INTERMEDIATE' | 'ADVANCED' | 'EXPERT';
+export type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY' | 'ONE_TIME';
+export type TransactionType = 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'INVESTMENT';
+export type RelationshipType = 'FRIEND' | 'FAMILY' | 'ROMANTIC' | 'PROFESSIONAL' | 'RIVAL';
+export type ItemType = 'EQUIPMENT' | 'CONSUMABLE' | 'MATERIAL' | 'DOCUMENT' | 'KEY_ITEM';
+export type AchievementCategory = 'GENERAL' | 'ACADEMIC' | 'FINANCIAL' | 'SOCIAL' | 'SKILL';
+export type Season = 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER';
+export type TimeOfDay = 'MORNING' | 'AFTERNOON' | 'EVENING' | 'NIGHT';
+
+// ==================== TIPOS PARA COMPONENTES ====================
+
+export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type SpinnerType = 'circle' | 'dots' | 'ring' | 'pulse' | 'bars' | 'dual-ring';
+export type SpinnerColor = 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'danger' | 'light' | 'dark' | 'white' | 'theme';
+
+export type SpinnerMode = 'inline' | 'fullscreen' | 'container';
+
+// ==================== TIPOS PARA HEADER Y NAVEGACIÓN ====================
+
+export interface NavItem {
+  id: string;
+  name: string;
+  icon: string;
+  link?: string;
+  dropdown?: NavDropdownItem[];
+}
+
+export interface NavDropdownItem {
+  name: string;
+  icon: string;
+  link: string;
+  description?: string;
+  badge?: string;
+}
+
+// ==================== RESPUESTAS DE API ====================
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  message?: string;
+  error?: string;
+  timestamp: string;
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+// ==================== FILTROS Y BÚSQUEDAS ====================
+
+export interface FilterOptions {
+  search?: string;
+  category?: string;
+  difficulty?: Difficulty;
+  minCost?: number;
+  maxCost?: number;
+  activeOnly?: boolean;
+  sortBy?: 'name' | 'cost' | 'difficulty' | 'date';
+  sortOrder?: 'asc' | 'desc';
+}
+
+// ==================== ESTADOS Y PROGRESO ====================
+
+export interface ProgressBar {
+  current: number;
+  max: number;
+  label: string;
+  color: string;
+  showPercentage?: boolean;
+}
+
+export interface LevelProgress {
+  currentLevel: number;
+  currentXp: number;
+  xpToNextLevel: number;
+  totalXp: number;
+  percentage: number;
+}
+
+// ==================== ARCHIVOS Y RECURSOS ====================
+
+export interface FileAttachment {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+  url: string;
+  uploadedAt: string;
+  description?: string;
 }

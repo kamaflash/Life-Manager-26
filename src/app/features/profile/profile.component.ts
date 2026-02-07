@@ -1,64 +1,139 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../../models/services/users/users.service';
-interface Character {
-  id: string;
-  name: string;
-  age: number;
-  gender: string;
-  stats: {
-    intelligence: number;
-    charisma: number;
-    creativity: number;
-    resilience: number;
-    health: number;
-    energy: number;
-    happiness: number;
-    stress: number;
-    finances: number;
-  };
-  skills: {
-    [keyValue: string]: {
-      keyValue: string;
-      level: number;
-      xp: number;
-      locked: boolean;
-    };
-  };
-  interests: string[];
-  education: Array<{
-    id: string;
-    institution: string;
-    courseName: string;
-    type: string;
-    level: string;
-    performance: number;
-    startDate: string;
-    completed: boolean;
-  }>;
-  createdAt: string;
-  updatedAt: string;
-}
+import { Account, Character } from '../../core/interfaces';
+
 @Component({
   selector: 'app-profile',
   imports: [CommonModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
-export class ProfileComponent implements OnInit {
+export class ProfileComponent implements OnInit, OnChanges {
   @Input() character!: Character;
 
-  constructor(private router: Router, private userService:UserService) {}
+  // Sistema de pestañas
+  activeTab: string = 'summary';
+  tabs = [
+    { id: 'summary', label: 'Resumen', icon: 'dashboard' },
+    { id: 'skills', label: 'Habilidades', icon: 'psychology' },
+    { id: 'finances', label: 'Finanzas', icon: 'account_balance' },
+    { id: 'education', label: 'Educación', icon: 'school' },
+    { id: 'work', label: 'Trabajo', icon: 'work', disabled: true },
+    { id: 'relationships', label: 'Relaciones', icon: 'people', disabled: true },
+    { id: 'family', label: 'Familia', icon: 'family_restroom', disabled: true },
+    { id: 'inventory', label: 'Inventario', icon: 'inventory', disabled: true }
+  ];
+
+  // Para almacenar cálculos financieros
+  financialSummary = {
+    totalBalance: 0,
+    totalMonthlyIncome: 0,
+    totalMonthlyExpenses: 0,
+    netMonthlyBalance: 0,
+    totalSavings: 0,
+    totalDebt: 0,
+    accountsCount: 0
+  };
+
+  Math = Math;
+
+  constructor(private router: Router, private userService: UserService) {}
 
   ngOnInit(): void {
-    // Si no hay character de entrada, cargar desde localStorage o servicio
     if (!this.character) {
       this.loadCharacter();
+    } else {
+      this.calculateFinancialSummary();
     }
   }
 
-  // Métodos de utilidad para datos
+  ngOnChanges(): void {
+    if (this.character) {
+      this.calculateFinancialSummary();
+    }
+  }
+
+  setActiveTab(tabId: string): void {
+    this.activeTab = tabId;
+  }
+
+  // ============= CÁLCULOS FINANCIEROS =============
+
+  private calculateFinancialSummary(): void {
+    if (!this.character?.accounts) {
+      this.financialSummary = {
+        totalBalance: 0,
+        totalMonthlyIncome: 0,
+        totalMonthlyExpenses: 0,
+        netMonthlyBalance: 0,
+        totalSavings: 0,
+        totalDebt: 0,
+        accountsCount: 0
+      };
+      return;
+    }
+
+    let totalBalance = 0;
+    let totalMonthlyIncome = 0;
+    let totalMonthlyExpenses = 0;
+    let totalSavings = 0;
+    let totalDebt = 0;
+
+    this.character.accounts.forEach(account => {
+      // Sumar balance
+      totalBalance += account.balance;
+
+      // Sumar ahorros y deudas
+      if (account.savings) totalSavings += account.savings;
+      if (account.debt) totalDebt += account.debt;
+
+      // Calcular ingresos mensuales
+      account.incomes.forEach(income => {
+        if (income.active) {
+          totalMonthlyIncome += this.calculateMonthlyAmount(income.amount, income.frequency);
+        }
+      });
+
+      // Calcular gastos mensuales
+      account.expenses.forEach(expense => {
+        if (expense.active) {
+          totalMonthlyExpenses += this.calculateMonthlyAmount(expense.amount, expense.frequency);
+        }
+      });
+    });
+
+    this.financialSummary = {
+      totalBalance,
+      totalMonthlyIncome,
+      totalMonthlyExpenses,
+      netMonthlyBalance: totalMonthlyIncome - totalMonthlyExpenses,
+      totalSavings,
+      totalDebt,
+      accountsCount: this.character.accounts.length
+    };
+  }
+
+  private calculateMonthlyAmount(amount: number, frequency: string): number {
+    switch (frequency) {
+      case 'DAILY':
+        return amount * 30;
+      case 'WEEKLY':
+        return amount * 4;
+      case 'MONTHLY':
+        return amount;
+      case 'YEARLY':
+        return amount / 12;
+      case 'ONE_TIME':
+        return amount / 12; // Distribuido en un año
+      default:
+        return amount;
+    }
+  }
+
+  // ============= MÉTODOS DE UTILIDAD PARA DATOS =============
+
   getCharacterEmoji(character: Character): string {
     const emojiMap: { [key: string]: string } = {
       male: '👨',
@@ -111,35 +186,31 @@ export class ProfileComponent implements OnInit {
   }
 
   getSkillLabel(skillKey: string | null | undefined): string {
-  if (!skillKey) {
-    return '—'; // o 'SIN DEFINIR', o ''
+    if (!skillKey) {
+      return '—';
+    }
+
+    const labels: { [key: string]: string } = {
+      math_logic: 'Matemáticas y Lógica',
+      creativity: 'Creatividad',
+      responsibility: 'Responsibilidad',
+      basic_computer: 'Informática Básica',
+      basic_programming: 'Programación Básica',
+      verbal_communication: 'Comunicación Verbal',
+      teamwork: 'Trabajo en Equipo',
+      adaptability: 'Adaptabilidad',
+      leadership: 'Liderazgo',
+      problem_solving: 'Resolución de Problemas',
+      office: 'Ofimática',
+      graphic_design: 'Diseño Gráfico',
+      mechanics: 'Mecánica',
+      electricity: 'Electricidad',
+      cooking: 'Cocina',
+      languages: 'Idiomas',
+    };
+
+    return labels[skillKey] || skillKey.replace(/_/g, ' ').toUpperCase();
   }
-
-  const labels: { [key: string]: string } = {
-    math_logic: 'Matemáticas y Lógica',
-    creativity: 'Creatividad',
-    responsibility: 'Responsabilidad',
-    basic_computer: 'Informática Básica',
-    basic_programming: 'Programación Básica',
-    verbal_communication: 'Comunicación Verbal',
-    teamwork: 'Trabajo en Equipo',
-    adaptability: 'Adaptabilidad',
-    leadership: 'Liderazgo',
-    problem_solving: 'Resolución de Problemas',
-    office: 'Ofimática',
-    graphic_design: 'Diseño Gráfico',
-    mechanics: 'Mecánica',
-    electricity: 'Electricidad',
-    cooking: 'Cocina',
-    languages: 'Idiomas',
-  };
-
-  return (
-    labels[skillKey] ||
-    skillKey.replace(/_/g, ' ').toUpperCase()
-  );
-}
-
 
   getSkillIcon(skillKey: string): string {
     const icons: { [key: string]: string } = {
@@ -250,7 +321,8 @@ export class ProfileComponent implements OnInit {
     return labels[type] || type;
   }
 
-  // Métodos de cálculo
+  // ============= MÉTODOS DE CÁLCULO =============
+
   getTotalSkills(): number {
     return Object.keys(this.character.skills).length;
   }
@@ -271,15 +343,14 @@ export class ProfileComponent implements OnInit {
   }
 
   calculateEducationalPotential(): number {
-    // Basado en educación actual y estadísticas de inteligencia
     const educationScore = this.character.education.length > 0 ? 2 : 1;
     const intelligenceScore = Math.floor(this.character.stats.intelligence / 33);
     return Math.min(educationScore + intelligenceScore, 3);
   }
 
   calculateFinancialCapacity(): number {
-    // Basado en finanzas y habilidades relevantes
-    const financeScore = Math.floor(this.character.stats.finances / 33);
+    // Usar datos reales de finanzas
+    const financeScore = Math.min(Math.floor(this.character.stats.finances / 25), 3);
     const hasBusinessSkills = Object.keys(this.character.skills).some(skill =>
       ['math_logic', 'responsibility'].includes(skill)
     );
@@ -288,19 +359,15 @@ export class ProfileComponent implements OnInit {
   }
 
   calculateCareerCompatibility(): number {
-    // Puntuación de 1-10 basada en alineación de habilidades, educación e intereses
-    let score = 5; // Puntuación base
+    let score = 5;
 
-    // Bonus por habilidades relevantes
     const relevantSkills = Object.keys(this.character.skills).filter(skill =>
       !['basic_computer', 'basic_programming'].includes(skill)
     ).length;
     score += Math.min(relevantSkills, 3);
 
-    // Bonus por educación en curso
     if (this.character.education.length > 0) score += 2;
 
-    // Penalización si no hay intereses profesionales definidos
     const hasCareerInterests = this.character.interests.some(interest =>
       ['technology', 'health', 'construction', 'business', 'creative',
        'social', 'science', 'hospitality'].includes(interest)
@@ -310,7 +377,39 @@ export class ProfileComponent implements OnInit {
     return Math.min(Math.max(score, 1), 10);
   }
 
-  // Métodos de utilidad
+  // ============= MÉTODOS PARA FINANZAS =============
+
+  getFinancialHealth(): string {
+    const netBalance = this.financialSummary.netMonthlyBalance;
+    const debt = this.financialSummary.totalDebt;
+    const savings = this.financialSummary.totalSavings;
+
+    if (netBalance > 1000 && debt === 0 && savings > 5000) return 'Excelente';
+    if (netBalance > 0 && debt < 1000) return 'Bueno';
+    if (netBalance > -500 && debt < 5000) return 'Regular';
+    if (netBalance > -1000) return 'Precario';
+    return 'Crítico';
+  }
+
+  getFinancialHealthColor(): string {
+    const health = this.getFinancialHealth();
+    const colors: { [key: string]: string } = {
+      'Excelente': 'theme-status-good-text',
+      'Bueno': 'theme-status-good-text',
+      'Regular': 'theme-status-warning-text',
+      'Precario': 'theme-status-warning-text',
+      'Crítico': 'theme-status-bad-text'
+    };
+    return colors[health] || 'theme-text';
+  }
+
+  getPrimaryAccount(): Account | undefined {
+    return this.character.accounts.find(acc => acc.ownerId === parseInt(this.character.id)) ||
+           this.character.accounts[0];
+  }
+
+  // ============= MÉTODOS DE UTILIDAD =============
+
   formatDate(dateString: string): string {
     const date = new Date(dateString);
     return date.toLocaleDateString('es-ES', {
@@ -320,7 +419,17 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  // Métodos de navegación y acciones
+  formatCurrency(amount: number): string {
+    return new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  }
+
+  // ============= MÉTODOS DE NAVEGACIÓN Y ACCIONES =============
+
   goBack(): void {
     this.router.navigate(['/characters']);
   }
@@ -342,19 +451,56 @@ export class ProfileComponent implements OnInit {
   }
 
   shareCharacter(): void {
-    // Lógica para compartir personaje
     console.log('Compartiendo personaje:', this.character.id);
     // Implementar lógica real aquí
   }
 
   saveCharacter(): void {
-    // Lógica para guardar/exportar personaje
     console.log('Guardando personaje:', this.character.id);
     // Implementar lógica real aquí
   }
 
   loadCharacter(): void {
-    // Cargar character desde localStorage o servicio
     this.character = this.userService.user?.persons || null;
+    if (this.character) {
+      this.calculateFinancialSummary();
+    }
   }
+
+  viewFinancialDetails(): void {
+    this.router.navigate(['/finances'], {
+      queryParams: { characterId: this.character.id }
+    });
+  }
+
+  viewAccountDetails(accountId: number): void {
+    this.router.navigate(['/account', accountId]);
+  }
+
+  // ============= MÉTODOS PARA FUTURAS FUNCIONALIDADES =============
+
+  getWorkExperience() {
+    // Futuro: retornar experiencia laboral
+    return [];
+  }
+
+  getRelationships() {
+    // Futuro: retornar relaciones/amistades
+    return [];
+  }
+
+  getFamilyMembers() {
+    // Futuro: retornar miembros de familia
+    return [];
+  }
+
+  getInventoryItems() {
+    // Futuro: retornar items del inventario
+    return [];
+  }
+
+  getActiveTabLabel(): string {
+  const tab = this.tabs.find(t => t.id === this.activeTab);
+  return tab ? tab.label : '';
+}
 }
