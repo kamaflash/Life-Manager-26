@@ -1,11 +1,22 @@
-<app-table
+<div class="search-container">
+
+  <!-- Tabla -->
+  @if (loading && courses.length === 0) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Cargando cursos...</p>
+    </div>
+  } @else {
+    <app-table
       [columns]="columns"
-      [data]="users"
+      [data]="courses.formations"
       [actions]="actions"
-      [config]="tableConfig"
+      [config]="config"
       (rowClick)="onRowClick($event)"
       (actionClick)="onActionClick($event)"
-      (loadMore)="loadMoreData()"
+      (loadMore)="onLoadMore()"
       (selectionChange)="onSelectionChange($event)"
       (onBulkAction)="onBulkAction($event)"
     ></app-table>
+  }
+</div>

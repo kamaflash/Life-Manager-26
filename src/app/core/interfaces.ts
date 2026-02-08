@@ -305,18 +305,25 @@ export interface DetailedCharacter extends Character {
 // ==================== EDUCACIÓN ====================
 
 export interface Education {
-  id: string;
-  institution: string;
-  courseName: string;
-  type: string;
-  level: string;
-  performance: number;
-  startDate: string;
-  completed: boolean;
-  endDate?: string;
-  description?: string;
-  gpa?: number;
+  id?: string;                  // Identificador único del registro educativo
+  institution: string;         // Nombre de la institución educativa
+  courseName: string;          // Nombre del curso, carrera o programa
+  type: string;                // Tipo de curso (ej. "Grado", "Diplomado", "Curso online")
+  level: string;               // Nivel de estudio (ej. "Básico", "Intermedio", "Avanzado")
+  performance: number;         // Rendimiento o progreso (por ejemplo, porcentaje o puntuación)
+  startDate: string;           // Fecha de inicio del curso (ISO o "YYYY-MM-DD")
+  completed: boolean;          // Indica si el curso está completado
+  endDate?: string;            // Fecha de finalización, opcional si no se ha completado
+  description?: string;        // Descripción general del curso o experiencia
+  gpa?: number;                // Nota media o GPA, opcional
+  fieldOfStudy?: string;       // Área de estudio o especialización
+  location?: string;           // Ciudad o país donde se realizó el curso
+  certificateUrl?: string;     // URL de un certificado digital o diploma
+  skillsAcquired?: string[];   // Habilidades obtenidas durante el curso
+  isOnline?: boolean;          // Indica si el curso fue online o presencial
 }
+
+
 
 // ==================== FINANZAS ====================
 

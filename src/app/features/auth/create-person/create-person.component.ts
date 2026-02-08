@@ -1,9 +1,20 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CharacterExpenses, FormConfig } from '../../../core/interfaces';
+import {
+  CharacterExpenses,
+  Education,
+  FormConfig,
+} from '../../../core/interfaces';
 import { CommonModule } from '@angular/common';
 import { environment } from '../../../../enviroments/environment';
 import { Router } from '@angular/router';
-import { EXPECTATIONS_DATA, GENDER_OPTIONS_DATA, LIFE_GOALS_DATA, PROVINCIAS_ESPAÑA, SOFT_SKILLS_DATA, TECHNICAL_SKILLS_DATA } from '../../../core/constantes';
+import {
+  EXPECTATIONS_DATA,
+  GENDER_OPTIONS_DATA,
+  LIFE_GOALS_DATA,
+  PROVINCIAS_ESPAÑA,
+  SOFT_SKILLS_DATA,
+  TECHNICAL_SKILLS_DATA,
+} from '../../../core/constantes';
 import { FormDynamicComponent } from '../../../shared/form-dynamic/form-dynamic.component';
 import { CharacterPreview } from '../../../models/entities/player.model';
 import { BaseService } from '../../../models/services/base/base-service.service';
@@ -284,7 +295,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 3,
-            options: SOFT_SKILLS_DATA
+            options: SOFT_SKILLS_DATA,
           },
           {
             name: 'technicalSkills',
@@ -337,7 +348,7 @@ export class CreatePersonComponent implements OnInit {
             icon: 'theater_comedy',
             required: false,
             fullWidth: true,
-            options: EXPECTATIONS_DATA
+            options: EXPECTATIONS_DATA,
           },
         ],
       },
@@ -356,7 +367,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 2,
-            options: LIFE_GOALS_DATA
+            options: LIFE_GOALS_DATA,
           },
           {
             name: 'shortTermGoals',
@@ -553,19 +564,18 @@ export class CreatePersonComponent implements OnInit {
       stats: this.calculateStats(formValue),
       skills: this.mapSkills(formValue),
       interests: this.mapInterests(formValue),
-
       education: this.mapEducation(formValue),
       jobs: [],
       social: [],
-
       friends: [],
       partnerId: undefined,
       familyIds: [],
       relationships: [],
       inventory: [],
-
       createdAt: now,
       updatedAt: now,
+      xpAcademy: this.calculateXpAcademy(formValue.educationLevel, formValue.academicPerformance),
+      xpJobs: 0,
     };
   }
   private calculateStats(formValue: any): Stats {
@@ -670,21 +680,29 @@ export class CreatePersonComponent implements OnInit {
       ...(formValue.shortTermGoals ?? []),
     ].filter(Boolean);
   }
-  private mapEducation(formValue: any): EducationExperience[] {
+  private mapEducation(formValue: any): Education[] {
     return [
       {
-        institution: this.mapInstitution(formValue),
-        courseName: this.mapCourseName(formValue),
-
-        type: formValue.currentSituation,
-        level: formValue.educationLevel,
-        performance: this.mapPerformance(formValue.academicPerformance),
-
-        startDate: new Date().toISOString(),
-        completed: false,
+        institution: this.mapInstitution(formValue), // Mapea la institución desde el formulario
+        courseName: this.mapCourseName(formValue), // Mapea el nombre del curso
+        type: formValue.currentSituation, // Tipo de curso (ej. "Grado", "Diplomado")
+        level: formValue.educationLevel, // Nivel de educación (ej. "Básico", "Avanzado")
+        performance: this.mapPerformance(formValue.academicPerformance) ?? 0, // Rendimiento académico
+        startDate: formValue.startDate || new Date().toISOString(), // Fecha de inicio, o hoy si no hay
+        completed: formValue.completed || false, // Estado de finalización
+        // Opcionales
+        endDate: formValue.endDate || undefined, // Fecha de finalización si aplica
+        description: formValue.description || '', // Descripción del curso
+        gpa: formValue.gpa || undefined, // Nota media, si aplica
+        fieldOfStudy: formValue.fieldOfStudy || '', // Área de estudio
+        location: formValue.location || '', // Ciudad o país del curso
+        certificateUrl: formValue.certificateUrl || '', // URL del certificado
+        skillsAcquired: formValue.skillsAcquired || [], // Array de habilidades obtenidas
+        isOnline: formValue.isOnline || false, // Indica si el curso fue online
       },
     ];
   }
+
   private mapInstitution(formValue: any): string {
     switch (formValue.currentSituation) {
       case 'high_school':
@@ -1589,4 +1607,74 @@ export class CreatePersonComponent implements OnInit {
       document.documentElement.classList.add(`theme-${theme}`);
     localStorage.setItem('lm_theme', theme);
   }
+
+  private calculateXpJobs(jobs: any): number {
+    if (!jobs || jobs.length === 0) {
+      return 0;
+    }
+
+    return jobs.reduce((totalXp: any, job: any) => {
+      const start = new Date(job.startDate);
+      const end = job.endDate ? new Date(job.endDate) : new Date();
+
+      // Duración en meses
+      const months =
+        (end.getFullYear() - start.getFullYear()) * 12 +
+        (end.getMonth() - start.getMonth());
+
+      // XP base por mes trabajado
+      const baseXpPerMonth = 40;
+
+      // Esfuerzo (1–5) → factor 0.8–1.4
+      const effortFactor = job.effort ? 0.6 + job.effort * 0.15 : 1;
+
+      return totalXp + months * baseXpPerMonth * effortFactor;
+    }, 0);
+  }
+  private calculateXpAcademy(education: any, academicPerformance: any): number {
+    let xp: number = 0;
+    if (education === 'basic') {
+      xp = xp + 5;
+      switch (academicPerformance) {
+        case 'average':
+         return xp = xp + 10;
+          case 'high':
+         return xp = xp + 15;
+          case 'excellent':
+         return xp = xp + 20;
+        default:
+          return xp;
+      }
+    } else return 0;
+  }
+
+  // private calculateXpAcademy(education:any): number {
+  //   if (!education || education.length === 0) {
+  //     return 0;
+  //   }
+
+  //   return education.reduce((totalXp:any, edu:any) => {
+  //     // XP base según nivel educativo
+  //     const baseXpByLevel: Record<string, number> = {
+  //       basic: 50,
+  //       secondary: 100,
+  //       vocational: 180,
+  //       technical: 220,
+  //       highschool: 250,
+  //       university: 350,
+  //     };
+
+  //     const baseXp = baseXpByLevel[edu.level] ?? 50;
+
+  //     // Performance (0–100) → factor 0.5–1.2
+  //     const performanceFactor = edu.performance
+  //       ? Math.max(0.5, edu.performance / 100)
+  //       : 0.7;
+
+  //     // Si no está completado, solo cuenta parcialmente
+  //     const completionFactor = edu.completed ? 1 : 0.4;
+
+  //     return totalXp + baseXp * performanceFactor * completionFactor;
+  //   }, 0);
+  // }
 }

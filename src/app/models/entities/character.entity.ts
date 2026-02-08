@@ -52,4 +52,6 @@ export interface Character {
   inventory: Item[];
   createdAt: string;
   updatedAt?: string;
+  xpAcademy?:number;
+  xpJobs?:number;
 }
