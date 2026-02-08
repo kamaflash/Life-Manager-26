@@ -1,5 +1,4 @@
 <div class="search-container">
-
   <!-- Tabla -->
   @if (loading && courses.length === 0) {
     <div class="loading-spinner">
@@ -7,16 +6,38 @@
       <p>Cargando cursos...</p>
     </div>
   } @else {
-    <app-table
-      [columns]="columns"
-      [data]="courses.formations"
-      [actions]="actions"
-      [config]="config"
-      (rowClick)="onRowClick($event)"
-      (actionClick)="onActionClick($event)"
-      (loadMore)="onLoadMore()"
-      (selectionChange)="onSelectionChange($event)"
-      (onBulkAction)="onBulkAction($event)"
-    ></app-table>
+    @if (showModal === false) {
+      <app-table
+        [columns]="columns"
+        [data]="courses.formations"
+        [actions]="actions"
+        [config]="config"
+        (rowClick)="onRowClick($event)"
+        (actionClick)="onActionClick($event)"
+        (loadMore)="onLoadMore()"
+        (selectionChange)="onSelectionChange($event)"
+        (onBulkAction)="onBulkAction($event)"
+      ></app-table>
+    } @else {
+      <app-course-card
+        [course]="row"
+        [isLoading]="isLoading"
+        [balance]="this.account.balance"
+        (backDetails)="showModal = false"
+        (subscribe)="subscribe($event)"
+
+      ></app-course-card>
+
+      @if (showSaveNotification) {
+      <app-snackbar
+        *ngIf="showSaveNotification"
+        [message]="'Cambios guardados exitosamente'"
+        [title]="'Operación completada'"
+        [type]="'success'"
+        [duration]="3000"
+        [position]="'top-right'"
+        [actionText]="'Deshacer'"
+      ></app-snackbar>}
+    }
   }
 </div>

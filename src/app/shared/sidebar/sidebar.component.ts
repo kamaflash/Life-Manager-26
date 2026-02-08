@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ModalComponent } from "../modal/modal.component";
 import { SearchComponent } from "./components/search/search.component";
+import { UserService } from '../../models/services/users/users.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -397,11 +398,18 @@ export class SidebarComponent implements OnInit {
     ],
   },
 ];
+balance:number = 0;
+actionTitle:any = []
+pa:number=0;
+constructor(private userService: UserService) {
 
+}
   ngOnInit(): void {
     // Inicializamos con la primera categoría expandida
     this.expandedStates = new Array(this.actionCategories.length).fill(false);
     this.expandedStates[0] = true; // Primera categoría expandida por defecto
+    this.balance = this.userService.user?.persons?.accounts[0]?.balance || 0;
+    this.pa = JSON.parse(sessionStorage.getItem('pa')! || "4")
   }
 
   // Métodos para el acordeón
@@ -418,6 +426,7 @@ export class SidebarComponent implements OnInit {
     console.log('Ejecutando acción:', action.name, 'de', category.name);
     // Aquí implementarías la lógica de la acción
     // Por ejemplo: navegar, abrir modal, etc.
+    this.actionTitle = action.name
 
     // Ejemplo de implementación:
     switch(action.name) {
@@ -465,6 +474,7 @@ export class SidebarComponent implements OnInit {
 
   private showActionModal(action: any, category: any): void {
     console.log(`Mostrando modal para ${action.name}`);
+    this.actionTitle = action.name
     // this.modalService.open(ActionModalComponent, { data: { action, category } });
   }
 

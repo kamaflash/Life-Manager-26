@@ -789,3 +789,46 @@ export interface SkillProgress {
   target: number;
   progress: number;
 }
+export interface Course {
+  id: number;
+  code: string;
+  name: string;
+  description: string;
+  category: string;
+  type: string;
+  difficulty: string;
+  minEducationLevel: string;
+  minAcademicLevel: number;
+  minAcademicXp: number;
+  maxAcademicXp: number;
+  allowedCareers: string[];
+  durationHours: number;
+  cost: number;
+  effort: number;
+  academicXpReward: number;
+  skillsUnlocked: string[];
+  repeatable: boolean;
+  active: boolean;
+  xp: number | null;
+  level: number | null;
+  lastPracticed: string | null;
+  decayRate: number | null;
+  locked: boolean | null;
+}
+
+
+export interface CharacterTrainingDto {
+  id: number | null;
+  characterId: number;
+  trainingId: number;
+  trainingName: string;
+  trainingType: string;
+  trainingDifficulty: string;
+  status: string;
+  progress: number;
+  investedHours: number;
+  startedAt: string | null;
+  finishedAt: string | null;
+  academicXpGained: number | null;
+  applied: boolean;
+}

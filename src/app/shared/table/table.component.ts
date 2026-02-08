@@ -8,7 +8,6 @@ import {
   ViewChild,
   ElementRef,
   AfterViewInit,
-  HostListener,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,10 +19,11 @@ export interface TableColumn {
   sortable?: boolean;
   filterable?: boolean;
   width?: string;
-  type?: 'text' | 'number' | 'date' | 'boolean' | 'status' | 'action' | 'badge';
+  type?: 'text' | 'number' | 'date' | 'boolean' | 'status' | 'action' | 'badge' | 'skills';
   align?: 'left' | 'center' | 'right';
   render?: (value: any, row: any) => any;
   hideInCardView?: boolean;
+  skillColors?: { [key: string]: string }; // Colores personalizados para habilidades
 }
 
 export interface TableAction {
@@ -383,6 +383,29 @@ export interface TableConfig {
                               </span>
                             </span>
                           }
+                          @case ('skills') {
+  <span class="skills-cell">
+    <div class="skills-container">
+      @if (isArray(row[column.key])) {
+        @for (skill of row[column.key]; track skill) {
+          <span
+            class="skill-badge"
+            [style.background-color]="getSkillColor(skill, column)"
+          >
+            {{ skill }}
+          </span>
+        }
+      } @else if (row[column.key]) {
+        <span
+          class="skill-badge"
+          [style.background-color]="getSkillColor(row[column.key], column)"
+        >
+          {{ row[column.key] }}
+        </span>
+      }
+    </div>
+  </span>
+}
                           @default {
                             <span>
                               {{
@@ -490,11 +513,33 @@ export interface TableConfig {
                       <div class="card-field">
                         <span class="field-label">{{ column.label }}:</span>
                         <span class="field-value">
-                          {{
-                            column.render
-                              ? column.render(row[column.key], row)
-                              : formatCellValue(row[column.key], column)
-                          }}
+                          @if (column.type === 'skills') {
+                            <div class="skills-container">
+                              @if (isArray(row[column.key])) {
+                                @for (skill of row[column.key]; track skill) {
+                                  <span
+                                    class="skill-badge"
+                                    [style.background-color]="getSkillColor(skill, column)"
+                                  >
+                                    {{ skill }}
+                                  </span>
+                                }
+                              } @else if (row[column.key]) {
+                                <span
+                                  class="skill-badge"
+                                  [style.background-color]="getSkillColor(row[column.key], column)"
+                                >
+                                  {{ row[column.key] }}
+                                </span>
+                              }
+                            </div>
+                          } @else {
+                            {{
+                              column.render
+                                ? column.render(row[column.key], row)
+                                : formatCellValue(row[column.key], column)
+                            }}
+                          }
                         </span>
                       </div>
                     }
@@ -1206,6 +1251,93 @@ export interface TableConfig {
         color: #64748b;
       }
 
+      /* Skills Badges */
+      .skills-cell {
+        padding: 0.5rem 0;
+      }
+
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        align-items: center;
+      }
+
+      .skill-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.75rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: white;
+        white-space: nowrap;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+      }
+
+      .skill-badge:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Colores por defecto para habilidades */
+      .skill-angular {
+        background: linear-gradient(135deg, #dd0031, #c3002f);
+      }
+
+      .skill-react {
+        background: linear-gradient(135deg, #61dafb, #21a1f1);
+      }
+
+      .skill-vue {
+        background: linear-gradient(135deg, #42b883, #35495e);
+      }
+
+      .skill-javascript {
+        background: linear-gradient(135deg, #f7df1e, #d6ba00);
+        color: #333;
+      }
+
+      .skill-typescript {
+        background: linear-gradient(135deg, #3178c6, #235a97);
+      }
+
+      .skill-node {
+        background: linear-gradient(135deg, #339933, #267326);
+      }
+
+      .skill-python {
+        background: linear-gradient(135deg, #3776ab, #2d618d);
+      }
+
+      .skill-java {
+        background: linear-gradient(135deg, #007396, #005a75);
+      }
+
+      .skill-html {
+        background: linear-gradient(135deg, #e34c26, #c44121);
+      }
+
+      .skill-css {
+        background: linear-gradient(135deg, #264de4, #1d3bb8);
+      }
+
+      .skill-sql {
+        background: linear-gradient(135deg, #336791, #2a577a);
+      }
+
+      .skill-git {
+        background: linear-gradient(135deg, #f1502f, #d14023);
+      }
+
+      .skill-docker {
+        background: linear-gradient(135deg, #2496ed, #1d7bc4);
+      }
+
+      .skill-aws {
+        background: linear-gradient(135deg, #ff9900, #e68900);
+      }
+
       .actions-col {
         width: 150px;
       }
@@ -1402,6 +1534,10 @@ export interface TableConfig {
         min-width: 0;
       }
 
+      .field-value .skills-container {
+        justify-content: flex-end;
+      }
+
       .card-footer {
         padding-top: 0.75rem;
         border-top: 1px solid var(--btn-primary-border);
@@ -1559,6 +1695,14 @@ export interface TableConfig {
           flex-direction: column;
           text-align: center;
         }
+
+        .skills-container {
+          justify-content: flex-start !important;
+        }
+
+        .field-value .skills-container {
+          justify-content: flex-end !important;
+        }
       }
     `,
   ],
@@ -1616,6 +1760,61 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
   private observer?: IntersectionObserver;
+
+  // Mapeo de colores para habilidades comunes
+  private defaultSkillColors: { [key: string]: string } = {
+    // Frontend
+    'Angular': 'linear-gradient(135deg, #dd0031, #c3002f)',
+    'React': 'linear-gradient(135deg, #61dafb, #21a1f1)',
+    'Vue.js': 'linear-gradient(135deg, #42b883, #35495e)',
+    'Vue': 'linear-gradient(135deg, #42b883, #35495e)',
+    'JavaScript': 'linear-gradient(135deg, #f7df1e, #d6ba00)',
+    'TypeScript': 'linear-gradient(135deg, #3178c6, #235a97)',
+    'HTML': 'linear-gradient(135deg, #e34c26, #c44121)',
+    'CSS': 'linear-gradient(135deg, #264de4, #1d3bb8)',
+    'SASS': 'linear-gradient(135deg, #cc6699, #b35989)',
+    'Bootstrap': 'linear-gradient(135deg, #7952b3, #65479d)',
+    'Tailwind CSS': 'linear-gradient(135deg, #38b2ac, #319795)',
+
+    // Backend
+    'Node.js': 'linear-gradient(135deg, #339933, #267326)',
+    'Node': 'linear-gradient(135deg, #339933, #267326)',
+    'Python': 'linear-gradient(135deg, #3776ab, #2d618d)',
+    'Java': 'linear-gradient(135deg, #007396, #005a75)',
+    'C#': 'linear-gradient(135deg, #239120, #1c7a1a)',
+    'PHP': 'linear-gradient(135deg, #777bb4, #65699c)',
+    'Ruby': 'linear-gradient(135deg, #cc342d, #b32c26)',
+    'Go': 'linear-gradient(135deg, #00add8, #0093b8)',
+    'Rust': 'linear-gradient(135deg, #dea584, #c99470)',
+
+    // Bases de datos
+    'SQL': 'linear-gradient(135deg, #336791, #2a577a)',
+    'MySQL': 'linear-gradient(135deg, #4479a1, #38678a)',
+    'PostgreSQL': 'linear-gradient(135deg, #336791, #2a577a)',
+    'MongoDB': 'linear-gradient(135deg, #47a248, #3d8b3e)',
+    'Redis': 'linear-gradient(135deg, #d82c20, #c2261b)',
+
+    // DevOps
+    'Git': 'linear-gradient(135deg, #f1502f, #d14023)',
+    'Docker': 'linear-gradient(135deg, #2496ed, #1d7bc4)',
+    'Kubernetes': 'linear-gradient(135deg, #326ce5, #2a5bc4)',
+    'AWS': 'linear-gradient(135deg, #ff9900, #e68900)',
+    'Azure': 'linear-gradient(135deg, #0089d6, #0074b8)',
+    'GCP': 'linear-gradient(135deg, #4285f4, #3367d6)',
+
+    // Testing
+    'Jest': 'linear-gradient(135deg, #c21325, #a81020)',
+    'Cypress': 'linear-gradient(135deg, #17202c, #0f151f)',
+    'Testing': 'linear-gradient(135deg, #8a4182, #74376d)',
+
+    // Otros
+    'Agile': 'linear-gradient(135deg, #0d9d57, #0b874a)',
+    'Scrum': 'linear-gradient(135deg, #0d9d57, #0b874a)',
+    'CI/CD': 'linear-gradient(135deg, #2496ed, #1d7bc4)',
+    'Microservicios': 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
+    'REST API': 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
+    'GraphQL': 'linear-gradient(135deg, #e10098, #c80086)',
+  };
 
   ngOnInit() {
     this.initializeTable();
@@ -1964,12 +2163,45 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
     return labels[status] || status || 'Desconocido';
   }
 
+  // Método para obtener color de habilidad
+  getSkillColor(skill: string, column: TableColumn): string {
+    // Primero busca en colores personalizados de la columna
+    if (column.skillColors && column.skillColors[skill]) {
+      return column.skillColors[skill];
+    }
+
+    // Luego busca en los colores por defecto
+    if (this.defaultSkillColors[skill]) {
+      return this.defaultSkillColors[skill];
+    }
+
+    // Si no encuentra, genera un color basado en el hash del string
+    return this.generateColorFromString(skill);
+  }
+
+  // Genera un color consistente basado en el string
+  private generateColorFromString(str: string): string {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    // Colores más vibrantes para habilidades
+    const hue = Math.abs(hash % 360);
+
+    // Evitar colores muy claros o muy oscuros
+    const saturation = 70 + Math.abs(hash % 20); // 70-90%
+    const lightness = 45 + Math.abs(hash % 15); // 45-60%
+
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  }
+
   // Métodos helpers
   getUniqueValues(columnKey: string): any[] {
     const values = new Set();
     this.originalData.forEach((row) => {
       if (row[columnKey] != null) {
-        values.add(row[columnKey]);
+        values.add(row[columnKey ]);
       }
     });
     return Array.from(values).slice(0, 20);
@@ -2016,6 +2248,10 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
+    if (event && (event.target as HTMLElement).closest('.skill-badge')) {
+      return;
+    }
+
     this.rowClick.emit(row);
   }
 
@@ -2025,6 +2261,10 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if ((event.target as HTMLElement).closest('.card-action-btn')) {
+      return;
+    }
+
+    if ((event.target as HTMLElement).closest('.skill-badge')) {
       return;
     }
 
@@ -2048,7 +2288,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
   private loadMoreData() {
     if (this.loading) return;
 
-    this.loading = true;
+    // this.loading = true;
     this.loadMore.emit();
 
     setTimeout(() => {
@@ -2062,7 +2302,9 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
     this.filteredData = this.applyFilters(this.originalData);
     this.totalItems = newData.length;
   }
-
+isArray(value: any): boolean {
+  return Array.isArray(value);
+}
   // Nuevo input para configuración dinámica
   @Input() dataType?: string;
 
@@ -2168,7 +2410,13 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     if (typeof value === 'boolean') return 'boolean';
     if (value instanceof Date || this.isValidDate(value)) return 'date';
-    if (Array.isArray(value)) return 'text';
+    if (Array.isArray(value)) {
+      // Si es un array de strings, podría ser de habilidades
+      if (value.length > 0 && typeof value[0] === 'string') {
+        return 'skills';
+      }
+      return 'text';
+    }
     return 'text';
   }
 
@@ -2266,12 +2514,17 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
           };
           return statusMap[value] || value;
         };
+      case 'skills':
+        return (value: any) => {
+          if (Array.isArray(value)) {
+            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
+          }
+          return value;
+        };
       default:
         return (value: any) => {
           if (Array.isArray(value)) {
-            return (
-              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
-            );
+            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
           }
           return value;
         };

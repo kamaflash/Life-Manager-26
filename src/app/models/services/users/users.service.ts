@@ -53,6 +53,7 @@ export class UserService {
     if (this.isBrowser()) {
       if (newUser) {
         sessionStorage.setItem('us', JSON.stringify(newUser));
+        sessionStorage.setItem('pa',"5");
       } else {
         sessionStorage.removeItem('us');
       }
