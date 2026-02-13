@@ -122,9 +122,10 @@
   [showCloseButton]="true"
   [footerActionsTemplate]="true"
   [closeOnBackdropClick]="false"
-  (closeModal)="showModal = false; tipeModal = 'null';"
+  (closeModal)="closedModal()"
 >
   <!-- Contenido que ocupa toda la pantalla -->
-        <app-search *ngIf="tipeModal === 'search'"></app-search>
+        <app-search *ngIf="tipeModal === 'searchJobs'" typeSearch="searchJobs"></app-search>
+        <app-search *ngIf="tipeModal === 'searchFormations'" typeSearch="searchFormations"></app-search>
 
 </app-modal>

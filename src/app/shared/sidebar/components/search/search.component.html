@@ -9,7 +9,7 @@
     @if (showModal === false) {
       <app-table
         [columns]="columns"
-        [data]="courses.formations"
+        [data]="courses"
         [actions]="actions"
         [config]="config"
         (rowClick)="onRowClick($event)"
@@ -19,15 +19,21 @@
         (onBulkAction)="onBulkAction($event)"
       ></app-table>
     } @else {
+      @if (typeSearch === 'searchFormations' || typeSearch === 'course') {
       <app-course-card
         [course]="row"
         [isLoading]="isLoading"
         [balance]="this.account.balance"
+        [buttons]="typeSearch === 'searchFormations' ? true : false"
         (backDetails)="showModal = false"
         (subscribe)="subscribe($event)"
 
       ></app-course-card>
-
+} @else {
+  <app-job-offer-card [jobOffer]="row"
+                    (apply)="subscribe($event)">
+</app-job-offer-card>
+}
       @if (showSaveNotification) {
       <app-snackbar
         *ngIf="showSaveNotification"

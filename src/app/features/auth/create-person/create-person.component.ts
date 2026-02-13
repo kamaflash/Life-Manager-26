@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import {
   CharacterExpenses,
   Education,
+  Formation,
   FormConfig,
 } from '../../../core/interfaces';
 import { CommonModule } from '@angular/common';
@@ -9,7 +10,10 @@ import { environment } from '../../../../enviroments/environment';
 import { Router } from '@angular/router';
 import {
   EXPECTATIONS_DATA,
+  FORMACION_PROFESIONAL,
   GENDER_OPTIONS_DATA,
+  HIGH_SCHOOL,
+  LIFE_GOAL_DATA_2,
   LIFE_GOALS_DATA,
   PROVINCIAS_ESPAÑA,
   SOFT_SKILLS_DATA,
@@ -377,7 +381,7 @@ export class CreatePersonComponent implements OnInit {
             required: false,
             fullWidth: true,
             maxSelections: 3,
-            options: LIFE_GOALS_DATA,
+            options: LIFE_GOAL_DATA_2,
           },
           {
             name: 'submit',
@@ -564,7 +568,7 @@ export class CreatePersonComponent implements OnInit {
       stats: this.calculateStats(formValue),
       skills: this.mapSkills(formValue),
       interests: this.mapInterests(formValue),
-      education: this.mapEducation(formValue),
+      education: this.setFormationForms(formValue.currentSituation),
       jobs: [],
       social: [],
       friends: [],
@@ -680,28 +684,7 @@ export class CreatePersonComponent implements OnInit {
       ...(formValue.shortTermGoals ?? []),
     ].filter(Boolean);
   }
-  private mapEducation(formValue: any): Education[] {
-    return [
-      {
-        institution: this.mapInstitution(formValue), // Mapea la institución desde el formulario
-        courseName: this.mapCourseName(formValue), // Mapea el nombre del curso
-        type: formValue.currentSituation, // Tipo de curso (ej. "Grado", "Diplomado")
-        level: formValue.educationLevel, // Nivel de educación (ej. "Básico", "Avanzado")
-        performance: this.mapPerformance(formValue.academicPerformance) ?? 0, // Rendimiento académico
-        startDate: formValue.startDate || new Date().toISOString(), // Fecha de inicio, o hoy si no hay
-        completed: formValue.completed || false, // Estado de finalización
-        // Opcionales
-        endDate: formValue.endDate || undefined, // Fecha de finalización si aplica
-        description: formValue.description || '', // Descripción del curso
-        gpa: formValue.gpa || undefined, // Nota media, si aplica
-        fieldOfStudy: formValue.fieldOfStudy || '', // Área de estudio
-        location: formValue.location || '', // Ciudad o país del curso
-        certificateUrl: formValue.certificateUrl || '', // URL del certificado
-        skillsAcquired: formValue.skillsAcquired || [], // Array de habilidades obtenidas
-        isOnline: formValue.isOnline || false, // Indica si el curso fue online
-      },
-    ];
-  }
+
 
   private mapInstitution(formValue: any): string {
     switch (formValue.currentSituation) {
@@ -1648,6 +1631,43 @@ export class CreatePersonComponent implements OnInit {
     } else return 0;
   }
 
+  setFormationForms(tipe:string):any{
+    let education: any[] = []
+      switch(tipe){
+        case "high_school":
+          education.push(this.mapperEducation(HIGH_SCHOOL))
+        return education;
+        case "vocational_training":
+          education.push(this.mapperEducation(FORMACION_PROFESIONAL))
+
+          return education;
+        default:
+          return
+      }
+  }
+
+
+  private mapperEducation(
+    formation: any,
+  ): Education {
+
+    return {
+      id: 0,
+  characterId: 0,
+  trainingId: formation.id,
+  trainingName: formation.name,
+  trainingType: formation.type,
+  trainingDifficulty: formation.difficulty,
+  status: formation.locked ? 'AVAILABLE' : 'AVAILABLE',
+  progress: 0,
+  investedHours: 0,
+  startedAt: formation.lastPracticed ?? null,
+  finishedAt: null,
+  academicXpGained: formation.xp,
+  applied: false,
+
+};
+  }
   // private calculateXpAcademy(education:any): number {
   //   if (!education || education.length === 0) {
   //     return 0;

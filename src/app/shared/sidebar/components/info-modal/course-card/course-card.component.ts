@@ -163,6 +163,35 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         }
       </div>
 
+      <!-- Sección de Stats del Personaje -->
+      @if (course.stats) {
+        <div class="stats-section">
+          <h4 class="stats-title">
+            <span class="material-icons">analytics</span>
+            Estadísticas del Personaje
+          </h4>
+          <div class="stats-grid">
+            @for (stat of getStatsArray(); track stat.key) {
+              <div class="stat-card">
+                <div class="stat-header">
+                  <span class="material-icons stat-icon">{{ getStatIcon(stat.key) }}</span>
+                  <span class="stat-name">{{ stat.label }}</span>
+                </div>
+                <div class="stat-value-container">
+                  <div class="stat-bar">
+                    <div
+                      class="stat-bar-fill"
+                      [style.width.%]="getStatPercentage(stat.value, stat.key)"
+                    ></div>
+                  </div>
+                  <span class="stat-number">{{ stat.value }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
       <!-- Estado y progreso compacto -->
       <div class="compact-status-grid">
         <div class="status-item">
@@ -183,6 +212,13 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
           </span>
         </div>
 
+        @if (course.decayRate !== null) {
+          <div class="status-item">
+            <span class="theme-muted status-label">Decay Rate:</span>
+            <span class="theme-text status-value">{{ course.decayRate }}</span>
+          </div>
+        }
+
         @if (course.xp !== null) {
           <div class="status-item">
             <span class="theme-muted status-label">Progreso:</span>
@@ -198,6 +234,15 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
             <span class="theme-text status-value">{{
               course.lastPracticed | date: 'dd/MM/yy'
             }}</span>
+          </div>
+        }
+
+        @if (course.locked !== null) {
+          <div class="status-item">
+            <span class="theme-muted status-label">Bloqueado:</span>
+            <span class="theme-text status-value">
+              {{ course.locked ? 'Sí' : 'No' }}
+            </span>
           </div>
         }
       </div>
@@ -221,28 +266,29 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
             <span class="material-icons btn-icon">arrow_back</span>
             <span>Atrás</span>
           </button>
-
-          <button
-            class="btn-primary"
-            [class.disabled]="!course.active || course.locked|| setDisabledButton(course)"
-            [disabled]="!course.active || course.locked || setDisabledButton(course)"
-            (click)="onSubscribeClick()"
-          >
-            @if (isLoading) {
-              <app-spinner
-                [fullScreen]="false"
-                [type]="'circle'"
-                [size]="'xs'"
-                [color]="'theme'"
-              >
-              </app-spinner>
-            } @else {
-            <span class="material-icons btn-icon">{{ getButtonIcon() }}</span>
+          @if (buttons === true) {
+            <button
+              class="btn-primary"
+              [class.disabled]="!course.active || course.locked"
+              [disabled]="!course.active || course.locked"
+              (click)="onSubscribeClick()"
+            >
+              @if (isLoading) {
+                <app-spinner
+                  [fullScreen]="false"
+                  [type]="'circle'"
+                  [size]="'xs'"
+                  [color]="'theme'"
+                >
+                </app-spinner>
+              } @else {
+                <span class="material-icons btn-icon">{{ getButtonIcon() }}</span>
+              }
+              <span>{{ getButtonText() }}</span>
+            </button>
+            @if (setDisabledButton(course)) {
+              <span class="small">No tienes dinero suficiente</span>
             }
-            <span>{{ getButtonText() }}</span>
-          </button>
-          @if (setDisabledButton(course)) {
-            <span class="small">No tienes dinero suficiente</span>
           }
         </div>
       </div>
@@ -262,6 +308,9 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         gap: 0.75rem;
         max-height: calc(100vh - 100px);
         overflow-y: auto;
+        background-color: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
 
       /* Encabezado compacto */
@@ -283,6 +332,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         margin: 0;
         line-height: 1.3;
         flex: 1;
+        color: var(--text);
       }
 
       .header-badges {
@@ -303,6 +353,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
 
       .separator {
         opacity: 0.5;
+        color: var(--muted);
       }
 
       .badge {
@@ -314,47 +365,57 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         white-space: nowrap;
       }
 
-      /* Categorías y dificultades */
+      /* Categorías y dificultades usando variables CSS */
       .category-technology {
-        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-        color: white;
+        background: color-mix(in srgb, var(--header-grad) 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .category-science {
-        background: linear-gradient(135deg, #10b981, #059669);
-        color: white;
+        background: color-mix(in srgb, #10b981 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .category-business {
-        background: linear-gradient(135deg, #f59e0b, #d97706);
-        color: white;
+        background: color-mix(in srgb, #f59e0b 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .category-arts {
-        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-        color: white;
+        background: color-mix(in srgb, #8b5cf6 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .category-health {
-        background: linear-gradient(135deg, #ef4444, #dc2626);
-        color: white;
+        background: color-mix(in srgb, #ef4444 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .category-education {
-        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-        color: white;
+        background: color-mix(in srgb, #8b5cf6 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
 
       .difficulty-basic {
-        background: linear-gradient(135deg, #10b981, #059669);
-        color: white;
+        background: color-mix(in srgb, #10b981 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .difficulty-intermediate {
-        background: linear-gradient(135deg, #f59e0b, #d97706);
-        color: white;
+        background: color-mix(in srgb, #f59e0b 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .difficulty-advanced {
-        background: linear-gradient(135deg, #ef4444, #dc2626);
-        color: white;
+        background: color-mix(in srgb, #ef4444 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
       .difficulty-expert {
-        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-        color: white;
+        background: color-mix(in srgb, #8b5cf6 20%, transparent);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
       }
 
       /* Descripción */
@@ -362,7 +423,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         font-size: 0.85rem;
         line-height: 1.4;
         margin: 0;
-        color: var(--text-secondary);
+        color: var(--muted);
       }
 
       /* Estadísticas compactas */
@@ -371,9 +432,10 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         grid-template-columns: repeat(4, 1fr);
         gap: 0.5rem;
         padding: 0.75rem;
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
         border-radius: 8px;
         margin: 0.25rem 0;
+        border: 1px solid var(--btn-primary-border);
       }
 
       .stat-item {
@@ -385,6 +447,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
       .stat-icon {
         font-size: 1.1rem;
         opacity: 0.8;
+        color: var(--muted);
       }
 
       .stat-content {
@@ -396,20 +459,23 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.03em;
+        color: var(--muted);
       }
 
       .stat-value {
         font-size: 0.9rem;
         font-weight: 600;
         line-height: 1;
+        color: var(--text);
       }
 
       /* Requisitos en línea */
       .compact-requirements {
         padding: 0.5rem;
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
         border-radius: 8px;
         margin: 0.25rem 0;
+        border: 1px solid var(--btn-primary-border);
       }
 
       .requirement-line {
@@ -423,11 +489,13 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
       .req-label {
         font-weight: 500;
         white-space: nowrap;
+        color: var(--muted);
       }
 
       .req-value {
         font-weight: 600;
         margin-right: 0.5rem;
+        color: var(--text);
       }
 
       /* Tags compactos */
@@ -448,6 +516,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         font-size: 0.9rem;
         margin-top: 0.1rem;
         flex-shrink: 0;
+        color: var(--muted);
       }
 
       .tags-container {
@@ -463,17 +532,99 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         font-size: 0.75rem;
         font-weight: 500;
         white-space: nowrap;
+        border: 1px solid var(--btn-primary-border);
+      }
+
+      /* Sección de Stats del Personaje */
+      .stats-section {
+        background: color-mix(in srgb, var(--header-grad) 5%, transparent);
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        border: 1px solid var(--btn-primary-border);
+      }
+
+      .stats-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0 0 0.75rem 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      .stat-card {
+        background: color-mix(in srgb, var(--bg) 90%, var(--text) 10%);
+        border-radius: 8px;
+        padding: 0.75rem;
+        border: 1px solid var(--btn-primary-border);
+      }
+
+      .stat-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-card .stat-icon {
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      .stat-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text);
+        text-transform: capitalize;
+      }
+
+      .stat-value-container {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .stat-bar {
+        flex: 1;
+        height: 6px;
+        background: color-mix(in srgb, var(--text) 10%, transparent);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .stat-bar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.3s ease;
+        background: var(--header-grad);
+      }
+
+      .stat-number {
+        font-size: 0.9rem;
+        font-weight: 700;
+        min-width: 2rem;
+        text-align: right;
+        color: var(--text);
       }
 
       /* Estado compacto */
       .compact-status-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 0.5rem;
         padding: 0.5rem;
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
         border-radius: 8px;
         margin: 0.25rem 0;
+        border: 1px solid var(--btn-primary-border);
       }
 
       .status-item {
@@ -486,30 +637,33 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
       .status-label {
         font-weight: 500;
         opacity: 0.8;
+        color: var(--muted);
       }
 
       .status-value {
         font-weight: 600;
+        color: var(--text);
       }
 
       .text-success {
-        color: #10b981;
+        color: color-mix(in srgb, #10b981 80%, var(--text) 20%);
       }
 
       .text-muted {
         opacity: 0.6;
+        color: var(--muted);
       }
 
       .active {
-        color: #10b981;
+        color: color-mix(in srgb, #10b981 80%, var(--text) 20%);
       }
 
       .locked {
-        color: #ef4444;
+        color: color-mix(in srgb, #ef4444 80%, var(--text) 20%);
       }
 
       .inactive {
-        color: #f59e0b;
+        color: color-mix(in srgb, #f59e0b 80%, var(--text) 20%);
       }
 
       /* Footer compacto */
@@ -530,15 +684,18 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         font-weight: 500;
         padding: 0.3rem 0.6rem;
         border-radius: 6px;
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        border: 1px solid var(--btn-primary-border);
       }
 
       .status-message.locked {
-        background: rgba(239, 68, 68, 0.1);
+        background: color-mix(in srgb, #ef4444 10%, transparent);
+        color: color-mix(in srgb, #ef4444 80%, var(--text) 20%);
       }
 
       .status-message.inactive {
-        background: rgba(245, 158, 11, 0.1);
+        background: color-mix(in srgb, #f59e0b 10%, transparent);
+        color: color-mix(in srgb, #f59e0b 80%, var(--text) 20%);
       }
 
       .footer-buttons {
@@ -563,26 +720,26 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
       }
 
       .btn-secondary {
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
         color: var(--text);
       }
 
       .btn-secondary:hover:not(:disabled) {
-        background: var(--btn-bg-hover);
+        background: color-mix(in srgb, var(--text) 10%, transparent);
       }
 
       .btn-primary {
         background: var(--header-grad);
-        color: white;
+        color: var(--dropdown-text);
       }
 
       .btn-primary:hover:not(:disabled) {
         transform: translateY(-1px);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 2px 6px color-mix(in srgb, var(--text) 20%, transparent);
       }
 
       .btn-primary.disabled {
-        background: var(--btn-bg);
+        background: color-mix(in srgb, var(--text) 10%, transparent);
         color: var(--muted);
         cursor: not-allowed;
         opacity: 0.6;
@@ -590,6 +747,12 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
 
       .btn-icon {
         font-size: 0.9rem;
+      }
+
+      .small {
+        font-size: 0.7rem;
+        color: color-mix(in srgb, #ef4444 80%, var(--text) 20%);
+        font-weight: 500;
       }
 
       /* Material Icons */
@@ -614,6 +777,10 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
           grid-template-columns: 1fr;
         }
 
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
         .header-top {
           flex-direction: column;
           gap: 0.5rem;
@@ -632,6 +799,12 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         .btn-primary {
           width: 100%;
           justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -708,11 +881,28 @@ export class CourseCardComponent implements OnChanges {
     doctorate: 'Doctorado',
     none: 'Sin requisito',
   };
+
+  // Mapeo de estadísticas
+  private statLabels: { [key: string]: string } = {
+    intelligence: 'Inteligencia',
+    charisma: 'Carisma',
+    creativity: 'Creatividad',
+    resilience: 'Resiliencia',
+    health: 'Salud',
+    energy: 'Energía',
+    happiness: 'Felicidad',
+    stress: 'Estrés',
+    finances: 'Finanzas',
+  };
+
+  @Input() buttons: boolean = true;
+
   ngOnChanges(changes: SimpleChanges): void {
-  if (changes['balance']) {
-    this.balance = changes['balance'].currentValue;
+    if (changes['balance']) {
+      this.balance = changes['balance'].currentValue;
+    }
   }
-}
+
   getCategoryLabel(category: string): string {
     return this.categoryLabels[category] || category;
   }
@@ -779,7 +969,51 @@ export class CourseCardComponent implements OnChanges {
     this.backDetails.emit(false);
   }
 
-  setDisabledButton(course:Course) {
+  setDisabledButton(course: Course): boolean {
     return course.cost > this.balance;
+  }
+
+  // Métodos para mostrar las estadísticas
+  getStatsArray(): { key: string; label: string; value: number }[] {
+    if (!this.course.stats) return [];
+
+    return Object.entries(this.course.stats).map(([key, value]) => ({
+      key,
+      label: this.statLabels[key] || key,
+      value: value as number,
+    }));
+  }
+
+  getStatIcon(statKey: string): string {
+    const icons: { [key: string]: string } = {
+      intelligence: 'psychology',
+      charisma: 'people',
+      creativity: 'palette',
+      resilience: 'shield',
+      health: 'favorite',
+      energy: 'bolt',
+      happiness: 'emoji_emotions',
+      stress: 'warning',
+      finances: 'attach_money',
+    };
+    return icons[statKey] || 'info';
+  }
+
+  getStatPercentage(value: number, statKey: string): number {
+    // Valores máximos para cada estadística
+    const maxValues: { [key: string]: number } = {
+      intelligence: 100,
+      charisma: 100,
+      creativity: 100,
+      resilience: 100,
+      health: 100,
+      energy: 100,
+      happiness: 100,
+      stress: 100,
+      finances: 1000,
+    };
+
+    const max = maxValues[statKey] || 100;
+    return Math.min((value / max) * 100, 100);
   }
 }

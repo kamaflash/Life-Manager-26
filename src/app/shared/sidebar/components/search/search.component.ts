@@ -1,4 +1,10 @@
-import { Component, OnInit, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+} from '@angular/core';
 import {
   TableAction,
   TableColumn,
@@ -11,10 +17,23 @@ import { environment } from '../../../../../enviroments/environment';
 import { TableConfigService } from '../../../../models/services/table-config.service';
 import { ModalComponent } from '../../../modal/modal.component';
 import { CourseCardComponent } from '../info-modal/course-card/course-card.component';
-import { CharacterTrainingDto, Course } from '../../../../core/interfaces';
+import {
+  CharacterTrainingDto,
+  CONTRACT_LABELS,
+  Course,
+  Skill,
+  WORK_MODALITY_LABELS,
+} from '../../../../core/interfaces';
 import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { SnackbarComponent } from '../../../snackbar/snackbar.component';
 import { Character } from '../../../../models/entities/character.entity';
+import { JobOfferCardComponent } from '../info-modal/job-offer-card/job-offer-card.component';
+import {
+  CATEGORY_LABELS,
+  EDUCATION_LABELS,
+  SKILL_LABELS,
+} from '../../../../core/constantes';
+import { finalize } from 'rxjs';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -22,15 +41,15 @@ const endpoint = environment.baseUrlSpring;
   selector: 'app-search',
   imports: [
     TableComponent,
-    ModalComponent,
     CourseCardComponent,
-    SpinnerComponent,
     SnackbarComponent,
+    JobOfferCardComponent,
   ],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
 })
-export class SearchComponent implements OnInit {
+export class SearchComponent implements OnInit, OnChanges {
+  @Input() typeSearch: string = 'modal';
   columns: TableColumn[] = [];
   courses: any = []; // Un solo array para los datos
   actions: TableAction[] = [];
@@ -40,7 +59,7 @@ export class SearchComponent implements OnInit {
   showModal = false;
   showSaveNotification = false;
   row: any = {};
-  account!: any
+  account!: any;
   constructor(
     private userService: UserService,
     private baseService: BaseService,
@@ -56,28 +75,57 @@ export class SearchComponent implements OnInit {
       stickyHeader: true,
     };
   }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['typeSearch']) {
+      this.typeSearch = changes['typeSearch'].currentValue;
+    }
+  }
 
   ngOnInit() {
-    this.loadCourses();
+    switch (this.typeSearch) {
+      case 'searchFormations':
+      case 'course':
+        this.loadCoursesCourse();
+        break;
+      case 'searchJobs':
+      case 'jobs':
+        this.loadCoursesJobs();
+        break;
+      default:
+        break;
+    }
     this.account = this.userService.user?.persons.accounts[0];
   }
 
-  loadCourses() {
+  loadCoursesCourse() {
     this.loading = true;
-    const url =
+    let url =
       endpoint +
       'trainer/character/' +
       this.userService.user?.persons.id +
       '/available';
+    if (this.typeSearch === 'course') {
+      url =
+        endpoint +
+        'trainer/character/' +
+        this.userService.user?.persons.id +
+        '/trainings';
+    }
 
     this.baseService.getItems(url).subscribe({
       next: (resp: any) => {
-        this.courses = resp || [];
+        this.courses = resp.formations || resp;
 
         // Configurar columnas basadas en los datos recibidos
         if (this.courses.length > 0) {
           // Generar columnas automáticamente desde el primer objeto
-          this.columns = this.generateColumnsFromCourse(this.courses[0]);
+          if (this.typeSearch === 'searchFormations') {
+            this.columns = this.generateColumnsFromCourseSearch(
+              this.courses[0],
+            );
+          } else if (this.typeSearch === 'course') {
+            this.columns = this.generateColumnsFromCourse(this.courses[0]);
+          }
         } else {
           // Usar columnas predefinidas si no hay datos
           this.columns = this.tableConfig.getCourseColumns();
@@ -94,8 +142,247 @@ export class SearchComponent implements OnInit {
     });
   }
 
+  loadCoursesJobs() {
+    this.loading = true;
+    let url =
+      endpoint +
+      'jobs/positions/category/' +
+      this.userService.user?.persons.interests[0].toUpperCase();
+    if (this.typeSearch === 'course') {
+      url =
+        endpoint +
+        'trainer/character/' +
+        this.userService.user?.persons.id +
+        '/trainings';
+    }
+
+    this.baseService.getItems(url).subscribe({
+      next: (resp: any) => {
+        this.courses = resp.jobs
+          .map((job: any) => ({
+            ...job,
+            match: this.calculateMatch(job, this.userService.user!.persons),
+
+            skillsLabels:
+              job.requiredSkills?.map((skill: any) => SKILL_LABELS[skill]) ||
+              [],
+
+            categoryLabel: CATEGORY_LABELS[job.category],
+
+            educationLabel:
+              EDUCATION_LABELS[
+                this.normalizeEducationLevel(job.requiredEducationLevel)
+              ],
+
+            contractLabel:
+              CONTRACT_LABELS[this.normalizeContractType(job.contractType)],
+
+            workModalityLabel:
+              WORK_MODALITY_LABELS[
+                this.normalizeWorkModality(job.workModality)
+              ],
+          }))
+          .filter((job: any) => {
+            const isRemote = job.workModality === 'REMOTE';
+            const sameCity = job.city
+              ?.toLowerCase()
+              .includes(this.userService.user!.persons.city?.toLowerCase());
+
+            return job.match >= 50 && (isRemote || sameCity);
+          })
+          .sort((a: any, b: any) => b.match - a.match);
+
+        // Configurar columnas basadas en los datos recibidos
+        if (this.courses.length > 0) {
+          // Generar columnas automáticamente desde el primer objeto
+          if (this.typeSearch === 'searchJobs') {
+            this.columns = this.generateColumnsFromJob(this.courses);
+          } else {
+            this.columns = this.generateColumnsFromCourse(this.courses[0]);
+          }
+        } else {
+          // Usar columnas predefinidas si no hay datos
+          this.columns = this.tableConfig.getCourseColumns();
+        }
+
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading courses:', error);
+        this.loading = false;
+        this.courses = [];
+        this.columns = this.tableConfig.getCourseColumns(); // Columnas por defecto
+      },
+    });
+  }
+
+  filterForHability(jobs: any) {}
+  calculateMatch(job: any, character: any): number {
+    const characterXp = (character.xpAcademy ?? 0) + (character.xpJobs ?? 0);
+
+    const requiredXp = Math.max(
+      job.minXp ?? 0,
+      job.experienceRequired?.minXp ?? 0,
+    );
+
+    // 🔥 Si no llega al mínimo requerido → fuera automáticamente
+    if (characterXp < requiredXp) {
+      return 0;
+    }
+
+    return 100; // Si cumple, es apto
+  }
+  normalizeContractType = (type: string) => {
+    switch (type) {
+      case 'FULL_TIME':
+        return 'full_time';
+      case 'PART_TIME':
+        return 'part_time';
+      case 'TEMPORARY':
+        return 'temporary';
+      case 'FREELANCE':
+        return 'freelance';
+      default:
+        return 'full_time';
+    }
+  };
   // Método para generar columnas dinámicamente desde un curso
   private generateColumnsFromCourse(course: any): TableColumn[] {
+    // Devuelve EXACTAMENTE estas columnas, sin filtrar por propiedades del objeto
+    return [
+      {
+        key: 'trainingName',
+        label: 'Nombre',
+        type: 'text',
+        sortable: true,
+        filterable: true,
+        width: '200px',
+        align: 'left',
+      },
+      {
+        key: 'trainingType',
+        label: 'Tipo',
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'left',
+        render: (value) => {
+          const types: { [key: string]: string } = {
+            COURSE: 'Curso',
+            DEGREE: 'Grado',
+            MASTER: 'Máster',
+            CERTIFICATION: 'Certificación',
+            WORKSHOP: 'Taller',
+          };
+          return {
+            label: types[value] || value,
+            type: 'primary',
+          };
+        },
+      },
+      {
+        key: 'trainingDifficulty',
+        label: 'Dificultad',
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'left',
+        render: (value) => {
+          const colors: { [key: string]: string } = {
+            BASIC: 'success',
+            INTERMEDIATE: 'warning',
+            ADVANCED: 'danger',
+            EXPERT: 'danger',
+          };
+          return {
+            label: value
+              ? value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
+              : 'N/A',
+            type: colors[value] || 'default',
+          };
+        },
+      },
+      {
+        key: 'status',
+        label: 'Estado',
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'left',
+        render: (value) => {
+          const statusColors: { [key: string]: string } = {
+            AVAILABLE: 'info',
+            IN_PROGRESS: 'warning',
+            COMPLETED: 'success',
+            FAILED: 'danger',
+          };
+          return {
+            label: value.replace('_', ' '),
+            type: statusColors[value] || 'default',
+          };
+        },
+      },
+      {
+        key: 'progress',
+        label: 'Progreso (%)',
+        type: 'number',
+        sortable: true,
+        width: '100px',
+        align: 'center',
+        render: (value) => `${value || 0}%`,
+      },
+      {
+        key: 'investedHours',
+        label: 'Horas Invertidas',
+        type: 'number',
+        sortable: true,
+        width: '120px',
+        align: 'center',
+      },
+      {
+        key: 'startedAt',
+        label: 'Inicio',
+        type: 'date',
+        sortable: true,
+        width: '160px',
+        align: 'center',
+        render: (value) =>
+          value ? new Date(value).toLocaleString() : 'Sin iniciar',
+      },
+      {
+        key: 'finishedAt',
+        label: 'Fin',
+        type: 'date',
+        sortable: true,
+        width: '160px',
+        align: 'center',
+        render: (value) =>
+          value ? new Date(value).toLocaleString() : 'No finalizado',
+      },
+      {
+        key: 'applied',
+        label: 'Aplicado',
+        type: 'boolean',
+        sortable: true,
+        width: '100px',
+        align: 'center',
+      },
+      {
+        key: 'cost',
+        label: 'Costo (€)',
+        type: 'number',
+        sortable: true,
+        width: '100px',
+        align: 'center',
+        render: (value) =>
+          value ? `$${parseFloat(value).toFixed(2)}` : 'Gratis',
+      },
+    ];
+  }
+  private generateColumnsFromCourseSearch(course: any): TableColumn[] {
     // Devuelve EXACTAMENTE estas columnas, sin filtrar por propiedades del objeto
     return [
       {
@@ -123,18 +410,6 @@ export class SearchComponent implements OnInit {
         filterable: true,
         width: '120px',
         align: 'left',
-        render: (value) => {
-          const categories: { [key: string]: string } = {
-            technology: 'Tecnología',
-            science: 'Ciencia',
-            arts: 'Artes',
-            business: 'Negocios',
-          };
-          return {
-            label: categories[value] || value,
-            type: 'primary',
-          };
-        },
       },
       {
         key: 'difficulty',
@@ -188,11 +463,149 @@ export class SearchComponent implements OnInit {
     ];
   }
 
+  private generateColumnsFromJob(job: any): TableColumn[] {
+    return [
+      {
+        key: 'title',
+        label: 'Título',
+        type: 'text',
+        sortable: true,
+        filterable: true,
+        width: '200px',
+        align: 'left',
+      },
+      {
+        key: 'description',
+        label: 'Descripción',
+        type: 'text',
+        width: '300px',
+        hideInCardView: true,
+        align: 'left',
+      },
+      {
+        key: 'categoryLabel',
+        label: 'Categoría',
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '130px',
+        align: 'left',
+      },
+      {
+        key: 'educationLabel',
+        label: 'Educación',
+        type: 'text',
+        sortable: true,
+        width: '150px',
+        align: 'left',
+        render: (value) => value?.replace(/_/g, ' '),
+      },
+      {
+        key: 'contractLabel',
+        label: 'Contrato',
+        type: 'badge',
+        width: '120px',
+        align: 'center',
+        render: (value) => ({
+          label: value?.replace('_', ' '),
+          type: 'info',
+        }),
+      },
+      {
+        key: 'workModalityLabel',
+        label: 'Modalidad',
+        type: 'badge',
+        width: '120px',
+        align: 'center',
+        render: (value) => ({
+          label: value?.replace('_', ' '),
+          type: 'secondary',
+        }),
+      },
+      {
+        key: 'salaryRange',
+        label: 'Salario',
+        type: 'text',
+        width: '150px',
+        align: 'center',
+        render: (_, row) => `${row.salaryMin}€ - ${row.salaryMax}€`,
+      },
+      {
+        key: 'location',
+        label: 'Ubicación',
+        type: 'text',
+        width: '180px',
+        align: 'left',
+      },
+      {
+        key: 'remoteFriendly',
+        label: 'Remoto',
+        type: 'boolean',
+        width: '100px',
+        align: 'center',
+      },
+      {
+        key: 'visaSponsorship',
+        label: 'Visa',
+        type: 'boolean',
+        width: '100px',
+        align: 'center',
+      },
+      {
+        key: 'perks',
+        label: 'Beneficios',
+        type: 'text',
+        width: '250px',
+        hideInCardView: true,
+        align: 'left',
+      },
+      {
+        key: 'skillsLabels',
+        label: 'Habilidades',
+        type: 'badge',
+        width: '250px',
+        align: 'left',
+        render: (skills: string[]) =>
+          skills?.map((s) => s.replace(/_/g, ' ')).join(', '),
+      },
+      {
+        key: 'vacancies',
+        label: 'Vacantes',
+        type: 'text',
+        width: '180px',
+        align: 'center',
+        render: (vacancies: any[]) => {
+          if (!vacancies?.length) return '0';
+          return `${vacancies.length} abierta(s)`;
+        },
+      },
+      {
+        key: 'active',
+        label: 'Activo',
+        type: 'boolean',
+        sortable: true,
+        width: '100px',
+        align: 'center',
+      },
+    ];
+  }
+
   // Event handlers
   onRowClick(row: any) {
-    this.row = row;
-    console.log('Fila clickeada:', row);
-    this.showModal = true;
+    if (this.typeSearch === 'searchFormations') {
+      this.row = row;
+      this.showModal = true;
+    } else if (this.typeSearch === 'searchJobs') {
+      this.row = row;
+      this.showModal = true;
+    } else {
+      const url: string = endpoint + 'formations/' + row.trainingId;
+      console.log(url);
+      this.baseService.getItems(url).subscribe((resp: any) => {
+        this.row = resp;
+        this.showModal = true;
+      });
+    }
   }
 
   onActionClick(event: { action: TableAction; row: any }) {
@@ -210,7 +623,18 @@ export class SearchComponent implements OnInit {
         break;
     }
   }
-
+  normalizeWorkModality = (modality: string) => {
+    switch (modality) {
+      case 'ONSITE':
+        return 'onsite';
+      case 'HYBRID':
+        return 'hybrid';
+      case 'REMOTE':
+        return 'remote';
+      default:
+        return 'onsite';
+    }
+  };
   onLoadMore() {
     console.log('Cargando más datos...');
     // Implementar paginación si es necesario
@@ -241,7 +665,7 @@ export class SearchComponent implements OnInit {
 
   // Método para recargar datos
   refreshData() {
-    this.loadCourses();
+    this.loadCoursesCourse();
   }
 
   subscribe(event: any) {
@@ -253,8 +677,9 @@ export class SearchComponent implements OnInit {
       event,
     );
     this.baseService.postItem(url, entity).subscribe((resp: any) => {
-      this.loadCourses();
+      this.loadCoursesCourse();
       setTimeout(() => {
+        this.userService.reloadData();
         this.isLoading = false;
         this.showSaveNotification = true;
         this.showModal = false;
@@ -285,5 +710,47 @@ export class SearchComponent implements OnInit {
 
   setLoanding(event: any) {
     this.loading = event;
+  }
+  normalizeEducationLevel = (level: string) => {
+    switch (level) {
+      case 'NONE':
+        return 'none';
+      case 'BASIC':
+        return 'basic';
+      case 'SECONDARY':
+        return 'secondary';
+      case 'VOCATIONAL':
+        return 'vocational';
+      case 'TECHNICAL':
+        return 'technical';
+      case 'HIGH_SCHOOL':
+        return 'highschool';
+      case 'UNIVERSITY':
+        return 'university';
+      default:
+        return 'none';
+    }
+  };
+
+  sharedJobs(vacancie:any) {
+    const url:string = endpoint +"/vacancies/subscribe"
+this.isLoading=true;
+    let application:any;
+    application.characterId = this.userService.user?.persons.id;
+    application.vacancyId =vacancie.id;
+    application.appliedAt = new Date();
+    application.status =true;
+    application.matchedSkills =0;
+    application.matchScore =0;
+    this.baseService.postItem(url, application)
+  .pipe(finalize(() => this.isLoading = false))
+  .subscribe({
+    next: (resp: any) => {
+      console.log(resp);
+    },
+    error: (error) => {
+      console.error(error);
+    }
+  });
   }
 }

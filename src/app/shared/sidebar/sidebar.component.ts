@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ModalComponent } from "../modal/modal.component";
 import { SearchComponent } from "./components/search/search.component";
 import { UserService } from '../../models/services/users/users.service';
@@ -10,7 +10,7 @@ import { UserService } from '../../models/services/users/users.service';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
-export class SidebarComponent implements OnInit {
+export class SidebarComponent implements OnInit, OnChanges {
   // Variables para controlar acordeón
   expandedStates: boolean[] = [];
   sidebarOpen:boolean = true;
@@ -404,6 +404,9 @@ pa:number=0;
 constructor(private userService: UserService) {
 
 }
+  ngOnChanges(changes: SimpleChanges): void {
+    throw new Error('Method not implemented.');
+  }
   ngOnInit(): void {
     // Inicializamos con la primera categoría expandida
     this.expandedStates = new Array(this.actionCategories.length).fill(false);
@@ -431,12 +434,10 @@ constructor(private userService: UserService) {
     // Ejemplo de implementación:
     switch(action.name) {
       case 'Buscar Trabajo':
-        this.openJobSearch();
-        this.tipeModal = "search"
+        this.tipeModal = "searchJobs"
         break;
       case 'Buscar curso':
-        this.openCourseSearch();
-        this.tipeModal = "search"
+        this.tipeModal = "searchFormations"
 
         break;
       // ... otros casos
@@ -461,17 +462,6 @@ constructor(private userService: UserService) {
     this.sidebarOpen = !this.sidebarOpen;
   }
 
-  // Métodos de ejemplo para acciones
-  private openJobSearch(): void {
-    console.log('Abriendo búsqueda de trabajo...');
-    // this.router.navigate(['/jobs/search']);
-  }
-
-  private openCourseSearch(): void {
-    console.log('Abriendo búsqueda de cursos...');
-    // this.router.navigate(['/courses/search']);
-  }
-
   private showActionModal(action: any, category: any): void {
     console.log(`Mostrando modal para ${action.name}`);
     this.actionTitle = action.name
@@ -483,5 +473,12 @@ constructor(private userService: UserService) {
     this.showModal = true;
     // Aquí podrías abrir un modal específico para la categoría
     // this.modalService.open(CategoryModalComponent, { data: { category } });
+  }
+
+  closedModal() {
+    this.userService.reloadData()
+    this.balance = this.userService.user?.persons?.accounts[0]?.balance || 0;
+    this.showModal = false;
+    this.tipeModal = 'null';
   }
 }

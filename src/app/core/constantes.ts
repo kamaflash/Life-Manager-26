@@ -337,3 +337,245 @@ export const LIFE_GOALS_DATA = [
     locked: false,
   },
 ];
+
+export const LIFE_GOAL_DATA_2 = [
+              {
+                label: 'Terminar mis estudios actuales',
+                value: 'finish_studies',
+                checked: false,
+              },
+              {
+                label: 'Aprender una nueva habilidad',
+                value: 'learn_skill',
+                checked: false,
+              },
+              {
+                label: 'Conseguir mi primer trabajo',
+                value: 'first_job',
+                checked: false,
+              },
+              { label: 'Ahorrar dinero', value: 'save_money', checked: false },
+              {
+                label: 'Mejorar mis notas',
+                value: 'improve_grades',
+                checked: false,
+              },
+              {
+                label: 'Hacer nuevos amigos',
+                value: 'new_friends',
+                checked: false,
+              },
+              {
+                label: 'Participar en actividades extraescolares',
+                value: 'extracurricular',
+                checked: false,
+              },
+              {
+                label: 'Tomar decisiones sobre mi futuro',
+                value: 'future_decisions',
+                checked: false,
+              },
+            ]
+export const TRAINING_STATUS_LABEL = {
+  AVAILABLE: 'Disponible',
+  IN_PROGRESS: 'En curso',
+  COMPLETED: 'Completado',
+  FAILED: 'Fallido'
+};
+
+export const TRAINING_TYPE_LABEL = {
+  COURSE: 'Curso',
+  DEGREE: 'Grado',
+  MASTER: 'Máster',
+  CERTIFICATION: 'Certificación',
+  WORKSHOP: 'Taller',
+  VOCATIONAL_TRAINING: 'Formación Profesional',
+  HIGH_SCHOOL: 'Bachillerato'
+};
+
+export const DIFFICULTY_LABEL = {
+  BASIC: 'Básico',
+  INTERMEDIATE: 'Intermedio',
+  ADVANCED: 'Avanzado',
+  EXPERT: 'Experto'
+};
+
+export const HIGH_SCHOOL = {
+  "id": 105,
+  "code": "HIGH_SCHOOL_01",
+  "name": "Estudios Secundaria",
+  "description": "Estudiando Bachillerato",
+  "category": "education",
+  "type": "HIGH_SCHOOL",
+  "difficulty": "BASIC",
+  "minEducationLevel": "none",
+  "minAcademicLevel": 0,
+  "minAcademicXp": 0,
+  "maxAcademicXp": 100,
+  "allowedCareers": [
+    "other"
+  ],
+  "durationHours": 300,
+  "cost": 0,
+  "effort": 30,
+  "academicXpReward": 180,
+  "skillsUnlocked": [
+    "reading",
+    "writing",
+    "basic_math"
+  ],
+  "repeatable": false,
+  "active": true,
+  "xp": 180,
+  "level": 1,
+  "lastPracticed": "2026-02-07T23:25:08.819Z",
+  "decayRate": 0.03,
+  "locked": false
+};
+
+export const FORMACION_PROFESIONAL = {
+  "id": 104,
+  "code": "FORMACION_PROFESIONAL_01",
+  "name": "Formación Profesional",
+  "description": "Curso de formación profesional orientado a habilidades prácticas y desarrollo académico.",
+  "category": "education",
+  "type": "VOCATIONAL_TRAINING",
+  "difficulty": "BASIC",
+  "minEducationLevel": "technical",
+  "minAcademicLevel": 0,
+  "minAcademicXp": 0,
+  "maxAcademicXp": 100,
+  "allowedCareers": [
+    "technology",
+    "science",
+    "other"
+  ],
+  "durationHours": 300,
+  "cost": 0,
+  "effort": 50,
+  "academicXpReward": 180,
+  "skillsUnlocked": [
+    "basic_skills",
+    "logic_thinking",
+    "communication"
+  ],
+  "repeatable": false,
+  "active": true,
+  "xp": 80,
+  "level": 1,
+  "lastPracticed": "2026-02-07T23:25:08.819Z",
+  "decayRate": 0.05,
+  "locked": false
+
+};
+export const SKILL_LABELS: Record<any, string> = {
+  basic_programming: 'Programación básica',
+  git: 'Git',
+  problem_solving: 'Resolución de problemas',
+  java: 'Java',
+  spring: 'Spring',
+  sql: 'SQL',
+  api_design: 'Diseño de APIs',
+  javascript: 'JavaScript',
+  angular: 'Angular',
+  react: 'React',
+  css: 'CSS',
+  docker: 'Docker',
+  kubernetes: 'Kubernetes',
+  ci_cd: 'CI/CD',
+  aws: 'AWS',
+  selenium: 'Selenium',
+  api_testing: 'Testing de APIs',
+
+  patient_care: 'Atención al paciente',
+  medical_records: 'Gestión de historiales médicos',
+  basic_first_aid: 'Primeros auxilios básicos',
+  medication_management: 'Gestión de medicación',
+  first_aid: 'Primeros auxilios',
+  physiotherapy: 'Fisioterapia',
+  rehabilitation_plans: 'Planes de rehabilitación',
+  sample_preparation: 'Preparación de muestras',
+  lab_equipment: 'Manejo de equipo de laboratorio',
+  data_entry: 'Entrada de datos',
+  customer_service: 'Atención al cliente',
+  scheduling: 'Gestión de citas',
+
+  adobe_photoshop: 'Adobe Photoshop',
+  illustrator: 'Adobe Illustrator',
+  creativity: 'Creatividad',
+  art_history: 'Historia del arte',
+  curation: 'Curaduría',
+  organization: 'Organización',
+  painting: 'Pintura',
+  sculpture: 'Escultura',
+  digital_art: 'Arte digital',
+  teaching: 'Enseñanza',
+  animation: 'Animación',
+  adobe_after_effects: 'Adobe After Effects',
+
+  business_analysis: 'Análisis de negocio',
+  excel: 'Excel',
+  presentation: 'Presentación',
+  project_management: 'Gestión de proyectos',
+  communication: 'Comunicación',
+  planning: 'Planificación',
+  financial_analysis: 'Análisis financiero',
+  reporting: 'Elaboración de informes',
+  recruitment: 'Reclutamiento',
+  conflict_resolution: 'Resolución de conflictos',
+  strategic_planning: 'Planificación estratégica',
+  market_analysis: 'Análisis de mercado',
+
+  curriculum_design: 'Diseño curricular',
+  pedagogy: 'Pedagogía',
+  digital_tools: 'Herramientas digitales',
+  edtech_tools: 'Herramientas EdTech',
+  technical_support: 'Soporte técnico',
+  training: 'Formación',
+  programming: 'Programación',
+  student_support: 'Apoyo al estudiante',
+  assessment_design: 'Diseño de evaluaciones',
+
+  social_media: 'Redes sociales',
+  basic_design: 'Diseño básico',
+  typing: 'Mecanografía',
+  teamwork: 'Trabajo en equipo',
+  punctuality: 'Puntualidad',
+  basic_computer: 'Informática básica'
+};
+export enum Category {
+  TECHNOLOGY = 'TECHNOLOGY',
+  HEALTH = 'HEALTH',
+  CONSTRUCTION = 'CONSTRUCTION',
+  BUSINESS = 'BUSINESS',
+  CREATIVE = 'CREATIVE',
+  SOCIAL = 'SOCIAL',
+  SCIENCE = 'SCIENCE',
+  HOSPITALITY = 'HOSPITALITY',
+  ARTS = 'ARTS',
+  EDUCATION = 'EDUCATION',
+  OTHER = 'OTHER'
+}
+export const CATEGORY_LABELS: Record<any, string> = {
+  [Category.TECHNOLOGY]: 'Tecnología',
+  [Category.HEALTH]: 'Salud',
+  [Category.CONSTRUCTION]: 'Construcción',
+  [Category.BUSINESS]: 'Negocios',
+  [Category.CREATIVE]: 'Creativo',
+  [Category.SOCIAL]: 'Social',
+  [Category.SCIENCE]: 'Ciencia',
+  [Category.HOSPITALITY]: 'Hostelería',
+  [Category.ARTS]: 'Arte',
+  [Category.EDUCATION]: 'Educación',
+  [Category.OTHER]: 'Otros'
+};
+
+export const EDUCATION_LABELS = {
+  none: 'Ninguno',
+  basic: 'Básico',
+  secondary: 'Secundaria',
+  vocational: 'Vocacional',
+  technical: 'Técnico',
+  highschool: 'Bachillerato',
+  university: 'Universidad',
+};

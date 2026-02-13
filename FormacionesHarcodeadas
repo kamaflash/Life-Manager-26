@@ -29,7 +29,18 @@
     "level": null,
     "lastPracticed": null,
     "decayRate": null,
-    "locked": null
+    "locked": null,
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    }
   },
   {
     "id": 6,
@@ -61,7 +72,18 @@
     "level": null,
     "lastPracticed": null,
     "decayRate": null,
-    "locked": null
+    "locked": null,
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    }
   },
   {
     "id": 7,
@@ -94,7 +116,18 @@
     "level": null,
     "lastPracticed": null,
     "decayRate": null,
-    "locked": null
+    "locked": null,
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    }
   },
   {
     "id": 8,
@@ -126,7 +159,18 @@
     "level": null,
     "lastPracticed": null,
     "decayRate": null,
-    "locked": null
+    "locked": null,
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    }
   },
   {
     "id": 9,
@@ -134,6 +178,17 @@
     "name": "Introducción a Python",
     "description": "Aprende los fundamentos de Python y programación orientada a objetos.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -166,6 +221,17 @@
     "name": "Frameworks Frontend (React y Angular)",
     "description": "Aprende a crear aplicaciones web modernas usando React y Angular.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -199,6 +265,17 @@
     "name": "Fundamentos de DevOps",
     "description": "Conceptos de integración y despliegue continuo, y gestión de entornos.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -232,6 +309,17 @@
     "name": "Introducción a la Nube",
     "description": "Aprende conceptos de cloud computing, AWS, Azure y Google Cloud.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -266,6 +354,17 @@
     "name": "Inteligencia Artificial Básica",
     "description": "Curso introductorio a IA y Machine Learning con ejemplos prácticos.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "university",
@@ -299,6 +398,17 @@
     "name": "Programación Avanzada en Java",
     "description": "Aprende conceptos avanzados de Java, patrones de diseño y buenas prácticas.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "technical",
@@ -331,6 +441,17 @@
     "name": "Seguridad Web y Ciberseguridad",
     "description": "Conoce las técnicas de seguridad web y protección frente a ataques informáticos.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -363,6 +484,17 @@
     "name": "Analítica de Datos y Big Data",
     "description": "Aprende a analizar datos, crear dashboards y comprender Big Data.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -397,6 +529,17 @@
     "name": "Desarrollo de Aplicaciones Móviles",
     "description": "Crea apps móviles para iOS y Android con frameworks modernos.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -430,6 +573,17 @@
     "name": "Robótica y Física Aplicada",
     "description": "Curso práctico sobre robótica, automatización y principios de física aplicada.",
     "category": "technology",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 0,
+        "creativity": 5,
+        "resilience": 8,
+        "health": 50,
+        "energy": 80,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "technical",
@@ -463,6 +617,17 @@
     "name": "Fundamentos de Salud Pública",
     "description": "Introducción a la salud pública, epidemiología y promoción de la salud.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -495,6 +660,17 @@
     "name": "Nutrición y Dietética",
     "description": "Principios de nutrición, planificación de dietas y hábitos saludables.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -527,6 +703,17 @@
     "name": "Primeros Auxilios y Emergencias",
     "description": "Aprende técnicas de primeros auxilios y manejo de situaciones de emergencia.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -559,6 +746,17 @@
     "name": "Anatomía Humana",
     "description": "Estudio del cuerpo humano, sistemas y funciones principales.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -591,6 +789,17 @@
     "name": "Introducción a la Fisioterapia",
     "description": "Conceptos básicos de fisioterapia y técnicas de rehabilitación.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "secondary",
@@ -623,6 +832,17 @@
     "name": "Salud Mental y Bienestar",
     "description": "Aprende técnicas para promover el bienestar mental y emocional.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -656,6 +876,17 @@
     "name": "Fundamentos de Farmacología",
     "description": "Principios básicos de farmacología y administración de medicamentos.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -688,6 +919,17 @@
     "name": "Técnicas de Diagnóstico Médico",
     "description": "Aprende sobre pruebas médicas, diagnóstico y procedimientos clínicos básicos.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -720,6 +962,17 @@
     "name": "Cuidado y Enfermería",
     "description": "Aprende los principios básicos de enfermería y cuidado del paciente.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -752,6 +1005,17 @@
     "name": "Introducción a la Biomedicina",
     "description": "Curso sobre fundamentos de biomedicina y tecnología aplicada a la salud.",
     "category": "health",
+    "stats": {
+        "intelligence": 8,      // habilidades de observación y conocimiento
+        "charisma": 2,          // comunicación en emergencias
+        "creativity": 3,        // soluciones rápidas
+        "resilience": 10,       // resistencia al estrés
+        "health": 60,           // conciencia sobre bienestar físico
+        "energy": 70,           // capacidad de mantener actividad
+        "happiness": 50,        // satisfacción personal
+        "stress": 15,           // leve estrés por situaciones de emergencia
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "technical",
@@ -786,6 +1050,17 @@
     "name": "Introducción a la Construcción",
     "description": "Conceptos básicos de construcción, materiales y técnicas iniciales.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "secondary",
@@ -818,6 +1093,17 @@
     "name": "Albañilería y Estructuras",
     "description": "Aprende técnicas de albañilería, construcción de muros y estructuras básicas.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -849,6 +1135,17 @@
     "name": "Fontanería y Sistemas Hidráulicos",
     "description": "Instalación, mantenimiento y reparación de sistemas de fontanería.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -881,6 +1178,17 @@
     "name": "Instalaciones Eléctricas",
     "description": "Principios y técnicas para la instalación y mantenimiento eléctrico.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -913,6 +1221,17 @@
     "name": "Carpintería Básica",
     "description": "Aprende técnicas de carpintería, herramientas y construcción de estructuras de madera.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "secondary",
@@ -945,6 +1264,17 @@
     "name": "Seguridad en la Construcción",
     "description": "Normas y procedimientos para garantizar la seguridad en obras y proyectos.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "secondary",
@@ -977,6 +1307,17 @@
     "name": "Lectura de Planos y Diagramas",
     "description": "Interpretación de planos arquitectónicos y diagramas de construcción.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -1009,6 +1350,17 @@
     "name": "Tecnología del Hormigón",
     "description": "Estudio de materiales, mezclas y técnicas de construcción con hormigón.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "technical",
@@ -1040,6 +1392,17 @@
     "name": "Instalación de Sistemas HVAC",
     "description": "Aprende a instalar y mantener sistemas de calefacción, ventilación y aire acondicionado.",
     "category": "construction",
+    "stats": {
+        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "charisma": 0,
+        "creativity": 2,     // aplicar soluciones básicas
+        "resilience": 12,    // resistencia física y mental
+        "health": 80,        // seguridad personal
+        "energy": 70,
+        "happiness": 55,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "technical",
@@ -1104,6 +1467,17 @@
     "name": "Introducción a la Administración",
     "description": "Fundamentos de administración y gestión de empresas.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1135,6 +1509,17 @@
     "name": "Marketing Digital",
     "description": "Conceptos y herramientas de marketing online y redes sociales.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1165,6 +1550,17 @@
     "name": "Finanzas Personales",
     "description": "Aprende a gestionar tus ingresos, gastos y ahorros.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1196,6 +1592,17 @@
     "name": "Liderazgo y Gestión de Equipos",
     "description": "Desarrolla habilidades de liderazgo y gestión efectiva de equipos.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1227,6 +1634,17 @@
     "name": "Emprendimiento y Startups",
     "description": "Cómo crear y gestionar tu propio negocio desde cero.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "highschool",
@@ -1259,6 +1677,17 @@
     "name": "Fundamentos de Economía",
     "description": "Principios básicos de economía y su aplicación en los negocios.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1290,6 +1719,17 @@
     "name": "Gestión de Proyectos",
     "description": "Técnicas y herramientas para planificar y ejecutar proyectos con éxito.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1321,6 +1761,17 @@
     "name": "Técnicas de Venta",
     "description": "Aprende a vender productos y servicios de manera efectiva.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1352,6 +1803,17 @@
     "name": "Negociación y Resolución de Conflictos",
     "description": "Desarrolla habilidades de negociación y manejo de conflictos.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1384,6 +1846,17 @@
     "name": "Estrategia Empresarial",
     "description": "Aprende a formular estrategias efectivas para tu empresa.",
     "category": "business",
+    "stats": {
+        "intelligence": 10,  // conocimientos administrativos
+        "charisma": 5,       // comunicación básica
+        "creativity": 5,     // resolución de problemas
+        "resilience": 8,     // soportar presión laboral
+        "health": 60,
+        "energy": 70,
+        "happiness": 55,
+        "stress": 20,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "highschool",
@@ -1415,6 +1888,17 @@
     "name": "Diseño Gráfico Básico",
     "description": "Fundamentos del diseño gráfico, teoría del color y composición visual.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1446,6 +1930,17 @@
     "name": "Fotografía Digital",
     "description": "Técnicas de fotografía, iluminación y composición para principiantes.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1477,6 +1972,17 @@
     "name": "Ilustración Digital",
     "description": "Técnicas de dibujo e ilustración utilizando herramientas digitales.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1508,6 +2014,17 @@
     "name": "Diseño de Interfaces y Experiencia de Usuario",
     "description": "Principios de UX/UI para aplicaciones web y móviles.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1539,6 +2056,17 @@
     "name": "Teoría Musical Básica",
     "description": "Fundamentos de teoría musical, notas, escalas y ritmo.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1571,6 +2099,17 @@
     "name": "Fotografía Avanzada",
     "description": "Técnicas avanzadas de fotografía y edición profesional.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "highschool",
@@ -1602,6 +2141,17 @@
     "name": "Edición de Video",
     "description": "Aprende a editar videos profesionales para proyectos creativos.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1634,6 +2184,17 @@
     "name": "Escritura Creativa",
     "description": "Desarrolla técnicas de narrativa y redacción literaria.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1666,6 +2227,17 @@
     "name": "Animación Digital",
     "description": "Fundamentos de animación 2D y 3D para proyectos creativos.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1698,6 +2270,17 @@
     "name": "Producción Musical",
     "description": "Aprende a producir música usando software profesional.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1730,6 +2313,17 @@
     "name": "Diseño Web Creativo",
     "description": "Aprende diseño web con enfoque creativo y UX/UI.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1761,6 +2355,17 @@
     "name": "Gestión de Redes Sociales",
     "description": "Aprende a gestionar redes sociales y crear contenido creativo.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1792,6 +2397,17 @@
     "name": "Diseño de Interiores",
     "description": "Principios y técnicas de diseño de espacios interiores.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -1823,6 +2439,17 @@
     "name": "Diseño de Moda",
     "description": "Conceptos y técnicas para crear colecciones de moda.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "highschool",
@@ -1855,6 +2482,17 @@
     "name": "Diseño de Videojuegos",
     "description": "Aprende diseño creativo y mecánicas para videojuegos.",
     "category": "creative",
+    "stats": {
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 15,
+        "resilience": 8,
+        "health": 60,
+        "energy": 70,
+        "happiness": 70,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "highschool",
@@ -1888,6 +2526,17 @@
     "name": "Fundamentos de Educación",
     "description": "Introducción a la pedagogía y métodos educativos para principiantes.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1919,6 +2568,17 @@
     "name": "Psicología Infantil",
     "description": "Principios básicos de la psicología infantil y desarrollo cognitivo.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -1981,6 +2641,17 @@
     "name": "Psicología Avanzada",
     "description": "Conceptos avanzados de psicología y análisis de comportamiento humano.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2012,6 +2683,17 @@
     "name": "Tecnología Educativa",
     "description": "Uso de herramientas digitales para la enseñanza y aprendizaje.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2044,6 +2726,17 @@
     "name": "Terapia y Counseling",
     "description": "Técnicas de counseling y acompañamiento emocional.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2075,6 +2768,17 @@
     "name": "Educación Especial",
     "description": "Fundamentos y técnicas de educación para estudiantes con necesidades especiales.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2106,6 +2810,17 @@
     "name": "Políticas Sociales",
     "description": "Análisis de políticas públicas y programas sociales.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2138,6 +2853,17 @@
     "name": "Counseling Avanzado",
     "description": "Métodos avanzados de acompañamiento psicológico y coaching.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2169,6 +2895,17 @@
     "name": "Trabajo con Jóvenes",
     "description": "Programas y técnicas para el desarrollo de jóvenes en riesgo.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2201,6 +2938,17 @@
     "name": "Desarrollo Comunitario",
     "description": "Técnicas de planificación y gestión de proyectos comunitarios.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2232,6 +2980,17 @@
     "name": "Políticas Educativas",
     "description": "Estudio de políticas y regulaciones del sistema educativo.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2264,6 +3023,17 @@
     "name": "Psicología Comunitaria",
     "description": "Aplicación de técnicas psicológicas para mejorar la calidad de vida de comunidades.",
     "category": "social",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 10,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2296,6 +3066,17 @@
     "name": "Biología General",
     "description": "Introducción a la biología, estructuras celulares y funciones básicas.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -2327,6 +3108,17 @@
     "name": "Química General",
     "description": "Principios fundamentales de química, elementos y reacciones básicas.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -2358,6 +3150,17 @@
     "name": "Física General",
     "description": "Fundamentos de la física clásica y principios mecánicos.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -2389,6 +3192,17 @@
     "name": "Genética Básica",
     "description": "Introducción a los genes, herencia y variación biológica.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2420,6 +3234,17 @@
     "name": "Microbiología",
     "description": "Estudio de microorganismos y su papel en la vida y la industria.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2451,6 +3276,17 @@
     "name": "Química Orgánica",
     "description": "Principios de química orgánica y reacciones de compuestos carbonados.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2482,6 +3318,17 @@
     "name": "Bioquímica",
     "description": "Estudio de procesos químicos en organismos vivos.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2514,6 +3361,17 @@
     "name": "Ciencias Ambientales",
     "description": "Estudio del medio ambiente, ecosistemas y sostenibilidad.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2545,6 +3403,17 @@
     "name": "Métodos de Investigación",
     "description": "Técnicas y metodologías para la investigación científica.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2576,6 +3445,17 @@
     "name": "Ingeniería Genética",
     "description": "Técnicas de manipulación genética y biotecnología aplicada.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2607,6 +3487,17 @@
     "name": "Análisis Químico",
     "description": "Técnicas de laboratorio para análisis de sustancias químicas.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "university",
@@ -2638,6 +3529,17 @@
     "name": "Ecología",
     "description": "Estudio de los ecosistemas, biodiversidad y relaciones ambientales.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "highschool",
@@ -2669,6 +3571,17 @@
     "name": "Seguridad en Laboratorio",
     "description": "Normas y procedimientos para un trabajo seguro en laboratorios científicos.",
     "category": "science",
+    "stats": {
+        "intelligence": 18,
+        "charisma": 4,
+        "creativity": 15,
+        "resilience": 15,
+        "health": 60,
+        "energy": 80,
+        "happiness": 75,
+        "stress": 25,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "highschool",
@@ -2701,6 +3614,17 @@
     "name": "Cocina Básica",
     "description": "Introducción a técnicas culinarias fundamentales y preparación de platos sencillos.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "none",
@@ -2732,6 +3656,17 @@
     "name": "Repostería Básica",
     "description": "Técnicas iniciales de repostería, bizcochos, galletas y postres simples.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "none",
@@ -2763,6 +3698,17 @@
     "name": "Cocina Intermedia",
     "description": "Preparación de platos más complejos y técnicas culinarias intermedias.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "none",
@@ -2794,6 +3740,17 @@
     "name": "Higiene y Seguridad Alimentaria",
     "description": "Normas básicas de higiene y seguridad en cocina y manipulación de alimentos.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "none",
@@ -2825,6 +3782,17 @@
     "name": "Cocina Internacional",
     "description": "Exploración de recetas y técnicas culinarias de distintas culturas.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "none",
@@ -2856,6 +3824,17 @@
     "name": "Gestión de Restaurantes",
     "description": "Administración, planificación y organización de un restaurante.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "secondary",
@@ -2887,6 +3866,17 @@
     "name": "Técnicas de Barista",
     "description": "Preparación profesional de café y bebidas de especialidad.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "none",
@@ -2918,6 +3908,17 @@
     "name": "Planificación de Eventos",
     "description": "Organización de eventos, logística y atención al cliente.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -2950,6 +3951,17 @@
     "name": "Gestión Turística",
     "description": "Principios de administración en empresas turísticas y hoteles.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "secondary",
@@ -2982,6 +3994,17 @@
     "name": "Presentación de Alimentos",
     "description": "Técnicas de emplatado y presentación profesional de platos.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "none",
@@ -3013,6 +4036,17 @@
     "name": "Operaciones Hoteleras",
     "description": "Gestión diaria de hoteles, atención al cliente y logística.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "ADVANCED",
     "minEducationLevel": "secondary",
@@ -3045,6 +4079,17 @@
     "name": "Control de Costes de Alimentos",
     "description": "Gestión de inventario y control de costes en cocina y restaurantes.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "secondary",
@@ -3077,6 +4122,17 @@
     "name": "Atención al Cliente en Hostelería",
     "description": "Técnicas de atención al cliente y servicio profesional en restaurantes y hoteles.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "BASIC",
     "minEducationLevel": "none",
@@ -3108,6 +4164,17 @@
     "name": "Preparación de Cócteles",
     "description": "Técnicas para preparar y presentar cócteles profesionales.",
     "category": "hospitality",
+    "stats": {
+        "intelligence": 8,
+        "charisma": 12,
+        "creativity": 5,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 75,
+        "stress": 15,
+        "finances": 0
+    },
     "type": "COURSE",
     "difficulty": "INTERMEDIATE",
     "minEducationLevel": "none",
@@ -3132,5 +4199,74 @@
     "lastPracticed": null,
     "decayRate": null,
     "locked": null
-  }
+  },
+  {
+  "id": 104,
+  "code": "FORMACION_PROFESIONAL_01",
+  "name": "Formación Profesional",
+  "description": "Curso de formación profesional orientado a habilidades prácticas y desarrollo académico.",
+  "category": "education",
+  "type": "VOCATIONAL_TRAINING",
+  "difficulty": "BASIC",
+  "minEducationLevel": "technical",
+  "minAcademicLevel": 0,
+  "minAcademicXp": 0,
+  "maxAcademicXp": 100,
+  "allowedCareers": [
+    "technology",
+    "science",
+    "other"
+  ],
+  "durationHours": 300,
+  "cost": 0,
+  "effort": 50,
+  "academicXpReward": 180,
+  "skillsUnlocked": [
+    "basic_skills",
+    "logic_thinking",
+    "communication"
+  ],
+  "repeatable": false,
+  "active": true,
+  "xp": 80,
+  "level": 1,
+  "lastPracticed": "2026-02-07T23:25:08.819Z",
+  "decayRate": 0.05,
+  "locked": false
+
+},
+{
+  "id": 105,
+  "code": "HIGH_SCHOOL_01",
+  "name": "Estudios Secundaria",
+  "description": "Estudiando Bachillerato",
+  "category": "education",
+  "type": "HIGH_SCHOOL",
+  "difficulty": "BASIC",
+  "minEducationLevel": "none",
+  "minAcademicLevel": 0,
+  "minAcademicXp": 0,
+  "maxAcademicXp": 100,
+  "allowedCareers": [
+    "other"
+  ],
+  "durationHours": 300,
+  "cost": 0,
+  "effort": 30,
+  "academicXpReward": 180,
+  "skillsUnlocked": [
+    "reading",
+    "writing",
+    "basic_math"
+  ],
+  "repeatable": false,
+  "active": true,
+  "xp": 180,
+  "level": 1,
+  "lastPracticed": "2026-02-07T23:25:08.819Z",
+  "decayRate": 0.03,
+  "locked": false
+}
+
+
 ]

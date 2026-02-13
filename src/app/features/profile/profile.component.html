@@ -2,16 +2,12 @@
   <div class="max-w-7xl mx-auto">
     <!-- Header -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
           <h1 class="text-3xl font-bold theme-text mb-2">Tu Personaje</h1>
           <p class="theme-muted">Detalles completos de tu personaje creado</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <button class="header-btn header-btn-primary" (click)="editCharacter()">
-            <span class="material-icons text-sm mr-1">edit</span>
-            Editar
-          </button>
         </div>
       </div>
     </div>
@@ -19,35 +15,54 @@
     <!-- Navegación por pestañas -->
     <div class="mb-6">
       <div class="flex flex-wrap gap-2 border-b theme-border">
-        <button *ngFor="let tab of tabs"
-                class="px-4 py-3 flex items-center gap-2 transition-all relative"
-                [class.opacity-50]="tab.disabled"
-                [class]="activeTab === tab.id
-                  ? 'theme-text border-b-2 border-theme-accent font-medium'
-                  : 'theme-text-subtle hover:theme-text'"
-                (click)="!tab.disabled && setActiveTab(tab.id)">
+        <button
+          *ngFor="let tab of tabs"
+          class="px-4 py-3 flex items-center gap-2 transition-all relative"
+          [class.opacity-50]="tab.disabled"
+          [class]="
+            activeTab === tab.id
+              ? 'theme-text border-b-2 border-theme-accent font-medium'
+              : 'theme-text-subtle hover:theme-text'
+          "
+          (click)="!tab.disabled && setActiveTab(tab.id)"
+        >
           <span class="material-icons text-sm">{{ tab.icon }}</span>
           <span class="text-sm">{{ tab.label }}</span>
-          <span *ngIf="tab.disabled" class="material-icons text-xs ml-1 opacity-70">lock</span>
+          <span
+            *ngIf="tab.disabled"
+            class="material-icons text-xs ml-1 opacity-70"
+            >lock</span
+          >
         </button>
       </div>
     </div>
 
-    <!-- Contenido de pestañas -->
+    <!-- Contenido de pestañas - SWITCH PRINCIPAL -->
     <div [ngSwitch]="activeTab">
-
-      <!-- Pestaña: Resumen -->
+      <!-- ========== PESTAÑA: RESUMEN (SOLO DATOS PERSONALES REALES) ========== -->
       <div *ngSwitchCase="'summary'" class="space-y-6">
-        <!-- Tarjeta de perfil -->
+        <!-- Tarjeta de perfil básico -->
         <div class="theme-card rounded-2xl p-6">
-          <div class="flex flex-col md:flex-row gap-6">
-            <!-- Avatar y info básica -->
-            <div class="md:w-1/3 text-center md:text-left">
-              <div class="inline-flex items-center justify-center w-24 h-24 theme-gradient rounded-3xl mb-4">
-                <span class="text-5xl theme-text">{{ getCharacterEmoji(character) }}</span>
+          <div
+            class="flex flex-col md:flex-row gap-6 items-center md:items-start"
+          >
+            <!-- Avatar e info esencial -->
+            <div class="text-center md:text-left">
+              <div
+                class="inline-flex items-center justify-center w-24 h-24 theme-gradient rounded-3xl mb-4"
+              >
+                <span class="text-5xl theme-text">{{
+                  getCharacterEmoji(character)
+                }}</span>
               </div>
-              <h2 class="text-2xl font-bold theme-text mb-2">{{ character.name }}</h2>
-              <div class="inline-flex flex-wrap gap-2 mb-3">
+            </div>
+
+            <!-- Mini descripción genérica (no se inventa bio) -->
+            <div class="md:flex-1 rounded-xl p-5 w-full">
+              <h2 class="text-2xl font-bold theme-text mb-2">
+                {{ character.name }}
+              </h2>
+              <div class="flex flex-wrap justify-center md:justify-start gap-2">
                 <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
                   {{ character.age }} años
                 </span>
@@ -55,152 +70,231 @@
                   {{ getGenderLabel(character.gender) }}
                 </span>
               </div>
-              <div class="mb-4">
-                <span class="rounded-full px-3 py-1 text-sm font-medium"
-                      [ngClass]="getFinancialHealthColor()">
-                  {{ getFinancialHealth() }}
-                </span>
-              </div>
             </div>
-
-            <!-- Estadísticas rápidas -->
-            <div class="md:w-2/3">
-              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="text-center theme-panel rounded-xl p-4">
-                  <div class="text-3xl font-bold theme-accent-text mb-2">{{ getAverageSkillLevel() }}</div>
-                  <div class="theme-muted text-sm">Nivel promedio</div>
-                </div>
-                <div class="text-center theme-panel rounded-xl p-4">
-                  <div class="text-3xl font-bold theme-accent-text mb-2">{{ getTotalSkills() }}</div>
-                  <div class="theme-muted text-sm">Habilidades</div>
-                </div>
-                <div class="text-center theme-panel rounded-xl p-4">
-                  <div class="text-3xl font-bold theme-accent-text mb-2">{{ financialSummary.accountsCount }}</div>
-                  <div class="theme-muted text-sm">Cuentas</div>
-                </div>
-                <div class="text-center theme-panel rounded-xl p-4">
-                  <div class="text-3xl font-bold theme-accent-text mb-2">{{ getTotalXP() }}</div>
-                  <div class="theme-muted text-sm">XP Total</div>
-                </div>
-              </div>
-
-              <!-- Balance financiero rápido -->
-              <div class="mt-6 theme-panel rounded-xl p-4">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="theme-text font-medium">Balance total</span>
-                  <span class="font-bold text-lg"
-                        [class]="financialSummary.totalBalance >= 0 ? 'theme-status-good-text' : 'theme-status-bad-text'">
-                    {{ formatCurrency(financialSummary.totalBalance) }}
-                  </span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="theme-text-subtle text-sm">Balance mensual neto</span>
-                  <span class="font-medium"
-                        [class]="financialSummary.netMonthlyBalance >= 0 ? 'theme-status-good-text' : 'theme-status-bad-text'">
-                    {{ formatCurrency(financialSummary.netMonthlyBalance) }}
-                  </span>
-                </div>
-              </div>
+            <div class="flex items-center gap-3">
+              <button
+                class="header-btn header-btn-primary"
+                (click)="editCharacter()"
+              >
+                <span class="material-icons text-sm mr-1">edit</span>
+                Editar
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Sección inferior: Estado general y acciones -->
+        <!-- Datos personales detallados (solo lo que existe en character) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Estado general -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-              <span class="material-icons">dashboard</span>
-              Estado General
+          <!-- Formación (Educación) -->
+          <div
+            class="theme-card rounded-2xl p-6"
+            *ngIf="character.education?.length"
+          >
+            <h3
+              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
+            >
+              <span class="material-icons">school</span>
+              Formación
             </h3>
-            <div class="space-y-4">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="theme-text-subtle text-sm">Potencial educativo</span>
-                  <div class="flex items-center gap-1">
-                    <span *ngFor="let i of [1, 2, 3]"
-                          class="w-2 h-4 rounded-sm"
-                          [ngClass]="{
-                            'theme-potential-active': i <= calculateEducationalPotential(),
-                            'theme-potential-inactive': i > calculateEducationalPotential()
-                          }">
+            <div class="space-y-3">
+              <div
+                *ngFor="let training of character.education.slice(0, 3)"
+                class="flex items-start gap-3 theme-panel rounded-xl p-3"
+              >
+                <div
+                  class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-icons text-sm">school</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-medium theme-text truncate">
+                    {{ training.trainingName }}
+                  </p>
+                  <p class="theme-muted text-xs">
+                    {{ training.trainingType }} · {{ training.progress }}%
+                  </p>
+                </div>
+              </div>
+              <button
+                *ngIf="character.education.length > 3"
+                class="text-sm theme-accent-text flex items-center gap-1 mt-1"
+                (click)="setActiveTab('education')"
+              >
+                Ver todas ({{ character.education.length }})
+                <span class="material-icons text-sm">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Intereses (desde getInterestGroups) -->
+          <div class="theme-card rounded-2xl p-6">
+            <h3
+              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
+            >
+              <span class="material-icons">interests</span>
+              Intereses
+            </h3>
+            <div class="space-y-3">
+              <ng-container *ngFor="let group of getInterestGroups()">
+                <div *ngIf="group.items.length" class="space-y-1">
+                  <h4
+                    class="theme-text-subtle text-xs uppercase tracking-wider"
+                  >
+                    {{ group.category }}
+                  </h4>
+                  <div class="flex flex-wrap gap-1">
+                    <span
+                      *ngFor="let item of group.items.slice(0, 3)"
+                      class="theme-tag-default rounded-full px-2 py-0.5 text-xs"
+                    >
+                      {{ getInterestLabel(item) }}
+                    </span>
+                    <span
+                      *ngIf="group.items.length > 3"
+                      class="theme-muted text-xs flex items-center"
+                    >
+                      +{{ group.items.length - 3 }} más
                     </span>
                   </div>
                 </div>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="theme-text-subtle text-sm">Capacidad financiera</span>
-                  <div class="flex items-center gap-1">
-                    <span *ngFor="let i of [1, 2, 3]"
-                          class="w-2 h-4 rounded-sm"
-                          [ngClass]="{
-                            'theme-potential-active': i <= calculateFinancialCapacity(),
-                            'theme-potential-inactive': i > calculateFinancialCapacity()
-                          }">
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="theme-text-subtle text-sm">Compatibilidad carrera</span>
-                  <span class="font-bold theme-status-good-text">
-                    {{ calculateCareerCompatibility() }}/10
-                  </span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-1.5">
-                  <div class="h-1.5 rounded-full theme-progress-good"
-                       [style.width.%]="calculateCareerCompatibility() * 10"></div>
-                </div>
+              </ng-container>
+              <div
+                *ngIf="getInterestGroups().length === 0"
+                class="theme-muted text-sm"
+              >
+                Sin intereses registrados.
               </div>
             </div>
           </div>
 
-          <!-- Acciones rápidas -->
+          <!-- Habilidades destacadas (top 3 por nivel) -->
           <div class="theme-card rounded-2xl p-6">
-            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-              <span class="material-icons">rocket_launch</span>
-              Comenzar Aventura
+            <h3
+              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
+            >
+              <span class="material-icons">psychology</span>
+              Habilidades destacadas
             </h3>
-            <div class="space-y-3">
-              <button class="w-full theme-btn justify-center" (click)="startGame()">
-                <span class="material-icons mr-2">play_arrow</span>
-                Comenzar Juego
-              </button>
-              <button class="w-full header-btn justify-center" (click)="viewChallenges()">
-                <span class="material-icons mr-2">flag</span>
-                Ver Desafíos
+            <div class="space-y-2">
+              <div
+                *ngFor="let skill of getTopSkills(3)"
+                class="flex items-center justify-between"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="material-icons text-sm theme-text-subtle">{{
+                    getSkillIcon(skill.keyValue)
+                  }}</span>
+                  <span class="theme-text text-sm">{{
+                    getSkillLabel(skill.keyValue)
+                  }}</span>
+                </div>
+                <span class="theme-tag-info text-xs px-2 py-0.5 rounded-full">
+                  Nv. {{ skill.level }}
+                </span>
+              </div>
+              <button
+                *ngIf="getSkillsArray().length > 3"
+                class="text-sm theme-accent-text flex items-center gap-1 mt-2"
+                (click)="setActiveTab('skills')"
+              >
+                Ver todas las habilidades
+                <span class="material-icons text-sm">arrow_forward</span>
               </button>
             </div>
+          </div>
+
+          <!-- Detalles del personaje (ID y fechas) -->
+          <div class="theme-card rounded-2xl p-6">
+            <h3
+              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
+            >
+              <span class="material-icons">info</span>
+              Detalles del personaje
+            </h3>
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <dt class="theme-muted">ID</dt>
+                <dd class="theme-text font-mono text-xs">{{ character.id }}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="theme-muted">Creado</dt>
+                <dd class="theme-text">
+                  {{ character.createdAt | date: "dd/MM/yyyy" }}
+                </dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="theme-muted">Actualizado</dt>
+                <dd class="theme-text">
+                  {{ character.updatedAt | date: "dd/MM/yyyy" }}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas (se mantienen) -->
+        <div class="theme-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">rocket_launch</span>
+            Comenzar Aventura
+          </h3>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              class="flex-1 theme-btn justify-center"
+              (click)="startGame()"
+            >
+              <span class="material-icons mr-2">play_arrow</span>
+              Comenzar Juego
+            </button>
+            <button
+              class="flex-1 header-btn justify-center"
+              (click)="viewChallenges()"
+            >
+              <span class="material-icons mr-2">flag</span>
+              Ver Desafíos
+            </button>
           </div>
         </div>
       </div>
+      <!-- Fin *ngSwitchCase="'summary'" -->
 
-      <!-- Pestaña: Habilidades -->
+      <!-- ========== PESTAÑA: HABILIDADES (sin cambios) ========== -->
       <div *ngSwitchCase="'skills'" class="space-y-6">
-        <!-- Habilidades (mismo contenido que tenías) -->
         <div class="theme-card rounded-2xl p-6">
           <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
             <span class="material-icons">psychology</span>
             Habilidades Adquiridas
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div *ngFor="let skill of getSkillsArray()" class="theme-panel rounded-xl p-4">
-              <!-- Mantén el contenido de habilidades aquí -->
+            <div
+              *ngFor="let skill of getSkillsArray()"
+              class="theme-panel rounded-xl p-4"
+            >
               <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center">
-                    <span class="material-icons text-sm">{{ getSkillIcon(skill.keyValue) }}</span>
+                  <div
+                    class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center"
+                  >
+                    <span class="material-icons text-sm">{{
+                      getSkillIcon(skill.keyValue)
+                    }}</span>
                   </div>
                   <div>
-                    <h4 class="font-bold theme-text">{{ getSkillLabel(skill.keyValue) }}</h4>
+                    <h4 class="font-bold theme-text">
+                      {{ getSkillLabel(skill.keyValue) }}
+                    </h4>
                     <p class="theme-muted text-xs">Nivel {{ skill.level }}</p>
                   </div>
                 </div>
-                <span class="theme-tag-info rounded-full px-2 py-1 text-xs"
-                      [ngClass]="skill.locked ? 'theme-status-bad-text' : 'theme-status-good-text'">
-                  {{ skill.locked ? 'Bloqueada' : 'Disponible' }}
+                <span
+                  class="theme-tag-info rounded-full px-2 py-1 text-xs"
+                  [ngClass]="
+                    skill.locked
+                      ? 'theme-status-bad-text'
+                      : 'theme-status-good-text'
+                  "
+                >
+                  {{ skill.locked ? "Bloqueada" : "Disponible" }}
                 </span>
               </div>
               <div class="space-y-2">
@@ -209,7 +303,10 @@
                   <span class="theme-text">{{ skill.xp }}/100 XP</span>
                 </div>
                 <div class="w-full theme-progress-bg rounded-full h-1.5">
-                  <div class="h-1.5 rounded-full theme-progress-good" [style.width.%]="skill.xp"></div>
+                  <div
+                    class="h-1.5 rounded-full theme-progress-good"
+                    [style.width.%]="skill.xp"
+                  ></div>
                 </div>
               </div>
             </div>
@@ -217,66 +314,105 @@
         </div>
       </div>
 
-      <!-- Pestaña: Finanzas -->
+      <!-- ========== PESTAÑA: FINANZAS (sin cambios) ========== -->
       <div *ngSwitchCase="'finances'" class="space-y-6">
-        <!-- Resumen Financiero (mismo contenido) -->
-        <div class="theme-card rounded-2xl p-6" *ngIf="financialSummary.accountsCount > 0">
+        <div
+          class="theme-card rounded-2xl p-6"
+          *ngIf="financialSummary.accountsCount > 0"
+        >
           <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">account_balance</span>
             Resumen Financiero
           </h3>
-          <!-- Mantén todo el contenido financiero aquí -->
           <div class="mb-4">
             <div class="flex items-center justify-between mb-1">
               <span class="theme-text-subtle text-sm">Balance Total</span>
-              <span class="font-bold theme-text" [class]="financialSummary.totalBalance >= 0 ? 'theme-status-good-text' : 'theme-status-bad-text'">
+              <span
+                class="font-bold theme-text"
+                [class]="
+                  financialSummary.totalBalance >= 0
+                    ? 'theme-status-good-text'
+                    : 'theme-status-bad-text'
+                "
+              >
                 {{ formatCurrency(financialSummary.totalBalance) }}
               </span>
             </div>
             <div class="w-full theme-progress-bg rounded-full h-2">
-              <div class="h-2 rounded-full"
-                   [ngClass]="financialSummary.totalBalance >= 0 ? 'theme-progress-good' : 'theme-progress-bad'"
-                   [style.width.%]="Math.min(Math.abs(financialSummary.totalBalance) / 1000 * 100, 100)">
-              </div>
+              <div
+                class="h-2 rounded-full"
+                [ngClass]="
+                  financialSummary.totalBalance >= 0
+                    ? 'theme-progress-good'
+                    : 'theme-progress-bad'
+                "
+                [style.width.%]="
+                  Math.min(
+                    (Math.abs(financialSummary.totalBalance) / 1000) * 100,
+                    100
+                  )
+                "
+              ></div>
             </div>
           </div>
-          <!-- ... resto del contenido financiero ... -->
+          <!-- ... resto del contenido financiero (se mantiene igual) ... -->
         </div>
-
-        <!-- Cuentas del Personaje -->
-        <div class="theme-card rounded-2xl p-6" *ngIf="character.accounts && character.accounts.length > 0">
+        <div
+          class="theme-card rounded-2xl p-6"
+          *ngIf="character.accounts && character.accounts.length > 0"
+        >
           <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
             <span class="material-icons">account_balance_wallet</span>
             Cuentas del Personaje
           </h3>
-          <!-- Mantén el contenido de cuentas aquí -->
           <div class="space-y-4">
-            <div *ngFor="let account of character.accounts" class="theme-panel rounded-xl p-4">
+            <div
+              *ngFor="let account of character.accounts"
+              class="theme-panel rounded-xl p-4"
+            >
               <div class="flex items-center justify-between mb-3">
                 <div>
                   <h4 class="font-bold theme-text">Cuenta #{{ account.id }}</h4>
-                  <p class="theme-muted text-xs">Tipo: {{ account.ownerType }} • ID: {{ account.ownerId }}</p>
+                  <p class="theme-muted text-xs">
+                    Tipo: {{ account.ownerType }} • ID: {{ account.ownerId }}
+                  </p>
                 </div>
-                <span class="font-bold text-lg" [ngClass]="account.balance >= 0 ? 'theme-status-good-text' : 'theme-status-bad-text'">
+                <span
+                  class="font-bold text-lg"
+                  [ngClass]="
+                    account.balance >= 0
+                      ? 'theme-status-good-text'
+                      : 'theme-status-bad-text'
+                  "
+                >
                   {{ formatCurrency(account.balance) }}
                 </span>
               </div>
               <div class="grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <div class="theme-text-subtle text-xs">Ingresos</div>
-                  <div class="font-medium theme-text">{{ account.incomes.length }}</div>
+                  <div class="font-medium theme-text">
+                    {{ account.incomes.length }}
+                  </div>
                 </div>
                 <div>
                   <div class="theme-text-subtle text-xs">Gastos</div>
-                  <div class="font-medium theme-text">{{ account.expenses.length }}</div>
+                  <div class="font-medium theme-text">
+                    {{ account.expenses.length }}
+                  </div>
                 </div>
                 <div>
                   <div class="theme-text-subtle text-xs">Transacciones</div>
-                  <div class="font-medium theme-text">{{ account.transactions?.length || 0 }}</div>
+                  <div class="font-medium theme-text">
+                    {{ account.transactions?.length || 0 }}
+                  </div>
                 </div>
               </div>
               <div class="flex gap-2 mt-3">
-                <button class="flex-1 header-btn text-xs py-1" (click)="viewAccountDetails(account.id)">
+                <button
+                  class="flex-1 header-btn text-xs py-1"
+                  (click)="viewAccountDetails(account.id)"
+                >
                   Ver detalles
                 </button>
               </div>
@@ -285,35 +421,52 @@
         </div>
       </div>
 
-      <!-- Pestaña: Educación -->
+      <!-- ========== PESTAÑA: EDUCACIÓN (sin cambios) ========== -->
       <div *ngSwitchCase="'education'" class="space-y-6">
-        <!-- Educación actual -->
-        <div class="theme-card rounded-2xl p-6" *ngIf="character.education && character.education.length > 0">
+        <div
+          class="theme-card rounded-2xl p-6"
+          *ngIf="character.education && character.education.length > 0"
+        >
           <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">school</span>
-            Educación Actual
+            Formación
           </h3>
           <div class="space-y-4">
-            <div *ngFor="let edu of character.education" class="theme-panel rounded-xl p-4">
+            <div
+              *ngFor="let training of character.education"
+              class="theme-panel rounded-xl p-4"
+            >
               <div class="flex items-start gap-3">
                 <div class="flex-shrink-0">
-                  <div class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center">
+                  <div
+                    class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center"
+                  >
                     <span class="material-icons">school</span>
                   </div>
                 </div>
                 <div class="flex-1">
-                  <h4 class="font-bold theme-text mb-1">{{ edu.courseName }}</h4>
-                  <p class="theme-muted text-sm mb-2">{{ edu.institution }}</p>
+                  <h4 class="font-bold theme-text mb-1">
+                    {{ training.trainingName }}
+                  </h4>
+                  <p class="theme-muted text-sm mb-2">
+                    {{ TRAINING_TYPE_LABEL[training.trainingType] }} ·
+                    {{ DIFFICULTY_LABEL[training.trainingDifficulty] }}
+                  </p>
                   <div class="flex items-center justify-between">
                     <span class="theme-tag-info rounded-full px-2 py-1 text-xs">
-                      {{ getEducationTypeLabel(edu.type) }}
+                      {{ TRAINING_STATUS_LABEL[training.status] }}
                     </span>
                     <div class="flex items-center gap-2">
                       <span class="theme-text-subtle text-sm">
-                        {{ edu.completed ? 'Completado' : 'En curso' }}
+                        {{ training.progress }}%
                       </span>
-                      <div class="w-16 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div class="h-full bg-green-500" [style.width.%]="edu.performance || 0"></div>
+                      <div
+                        class="w-16 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+                      >
+                        <div
+                          class="h-full bg-green-500"
+                          [style.width.%]="training.progress"
+                        ></div>
                       </div>
                     </div>
                   </div>
@@ -322,8 +475,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Intereses -->
         <div class="theme-card rounded-2xl p-6">
           <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">interests</span>
@@ -331,10 +482,14 @@
           </h3>
           <div class="space-y-3">
             <div *ngFor="let interest of getInterestGroups()" class="space-y-2">
-              <h4 class="font-medium theme-text-subtle text-sm">{{ interest.category }}</h4>
+              <h4 class="font-medium theme-text-subtle text-sm">
+                {{ interest.category }}
+              </h4>
               <div class="flex flex-wrap gap-2">
-                <span *ngFor="let item of interest.items"
-                      class="theme-tag-info rounded-full px-3 py-1 text-xs">
+                <span
+                  *ngFor="let item of interest.items"
+                  class="theme-tag-info rounded-full px-3 py-1 text-xs"
+                >
                   {{ getInterestLabel(item) }}
                 </span>
               </div>
@@ -343,66 +498,97 @@
         </div>
       </div>
 
-      <!-- Pestaña: Trabajo (futura) -->
+      <!-- ========== PESTAÑAS FUTURAS (sin cambios) ========== -->
       <div *ngSwitchCase="'work'" class="space-y-6">
         <div class="theme-card rounded-2xl p-6 text-center py-12">
-          <span class="material-icons text-5xl theme-text-subtle mb-4">work</span>
+          <span class="material-icons text-5xl theme-text-subtle mb-4"
+            >work</span
+          >
           <h3 class="text-xl font-bold theme-text mb-2">Experiencia Laboral</h3>
-          <p class="theme-muted mb-6">Esta sección estará disponible próximamente</p>
+          <p class="theme-muted mb-6">
+            Esta sección estará disponible próximamente
+          </p>
           <div class="theme-gradient-light rounded-xl p-4 max-w-md mx-auto">
-            <p class="theme-text text-sm">Próximamente podrás gestionar tu historial laboral, empleos actuales y solicitudes de trabajo.</p>
+            <p class="theme-text text-sm">
+              Próximamente podrás gestionar tu historial laboral, empleos
+              actuales y solicitudes de trabajo.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Pestaña: Relaciones (futura) -->
       <div *ngSwitchCase="'relationships'" class="space-y-6">
         <div class="theme-card rounded-2xl p-6 text-center py-12">
-          <span class="material-icons text-5xl theme-text-subtle mb-4">people</span>
-          <h3 class="text-xl font-bold theme-text mb-2">Relaciones y Amistades</h3>
-          <p class="theme-muted mb-6">Esta sección estará disponible próximamente</p>
+          <span class="material-icons text-5xl theme-text-subtle mb-4"
+            >people</span
+          >
+          <h3 class="text-xl font-bold theme-text mb-2">
+            Relaciones y Amistades
+          </h3>
+          <p class="theme-muted mb-6">
+            Esta sección estará disponible próximamente
+          </p>
           <div class="theme-gradient-light rounded-xl p-4 max-w-md mx-auto">
-            <p class="theme-text text-sm">Próximamente podrás gestionar tus relaciones, amistades y contactos importantes.</p>
+            <p class="theme-text text-sm">
+              Próximamente podrás gestionar tus relaciones, amistades y
+              contactos importantes.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Pestaña: Familia (futura) -->
       <div *ngSwitchCase="'family'" class="space-y-6">
         <div class="theme-card rounded-2xl p-6 text-center py-12">
-          <span class="material-icons text-5xl theme-text-subtle mb-4">family_restroom</span>
+          <span class="material-icons text-5xl theme-text-subtle mb-4"
+            >family_restroom</span
+          >
           <h3 class="text-xl font-bold theme-text mb-2">Familia</h3>
-          <p class="theme-muted mb-6">Esta sección estará disponible próximamente</p>
+          <p class="theme-muted mb-6">
+            Esta sección estará disponible próximamente
+          </p>
           <div class="theme-gradient-light rounded-xl p-4 max-w-md mx-auto">
-            <p class="theme-text text-sm">Próximamente podrás gestionar los miembros de tu familia y sus relaciones.</p>
+            <p class="theme-text text-sm">
+              Próximamente podrás gestionar los miembros de tu familia y sus
+              relaciones.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Pestaña: Inventario (futura) -->
       <div *ngSwitchCase="'inventory'" class="space-y-6">
         <div class="theme-card rounded-2xl p-6 text-center py-12">
-          <span class="material-icons text-5xl theme-text-subtle mb-4">inventory</span>
+          <span class="material-icons text-5xl theme-text-subtle mb-4"
+            >inventory</span
+          >
           <h3 class="text-xl font-bold theme-text mb-2">Inventario</h3>
-          <p class="theme-muted mb-6">Esta sección estará disponible próximamente</p>
+          <p class="theme-muted mb-6">
+            Esta sección estará disponible próximamente
+          </p>
           <div class="theme-gradient-light rounded-xl p-4 max-w-md mx-auto">
-            <p class="theme-text text-sm">Próximamente podrás gestionar tus posesiones, objetos y equipamiento.</p>
+            <p class="theme-text text-sm">
+              Próximamente podrás gestionar tus posesiones, objetos y
+              equipamiento.
+            </p>
           </div>
         </div>
       </div>
-
     </div>
+    <!-- Fin [ngSwitch]="activeTab" -->
 
     <!-- Pie de página con información adicional -->
     <div class="theme-border border-t mt-8 pt-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Personaje creado</div>
-          <div class="theme-text font-medium">{{ formatDate(character.createdAt) }}</div>
+          <div class="theme-text font-medium">
+            {{ formatDate(character.createdAt) }}
+          </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Última actualización</div>
-          <div class="theme-text font-medium">{{ formatDate(character.updatedAt) }}</div>
+          <div class="theme-text font-medium">
+            {{ formatDate(character.updatedAt) }}
+          </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">ID del personaje</div>
@@ -415,4 +601,6 @@
       </div>
     </div>
   </div>
+  <!-- Fin max-w-7xl -->
 </div>
+<!-- Fin min-h-screen -->

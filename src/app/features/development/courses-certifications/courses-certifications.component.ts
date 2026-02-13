@@ -1,7 +1,14 @@
+import { Character } from './../../../models/entities/character.entity';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { environment } from '../../../../enviroments/environment';
+import { UserService } from '../../../models/services/users/users.service';
+import { BaseService } from '../../../models/services/base/base-service.service';
+import { TECHNICAL_SKILLS_DATA } from '../../../core/constantes';
+import { SearchComponent } from "../../../shared/sidebar/components/search/search.component";
+const endpoint = environment.baseUrlSpring + 'trainer';
 
 export interface Course {
   id: string;
@@ -41,7 +48,7 @@ export interface Certification {
 @Component({
   selector: 'app-courses-certifications',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SearchComponent],
   template: `
     <!-- Header -->
     <div class="courses-header">
@@ -88,441 +95,10 @@ export interface Certification {
     </div>
 
     <!-- Main Content -->
-    <div class="courses-container">
-      <!-- Sidebar -->
-      <div class="courses-sidebar">
-        <div class="sidebar-section">
-          <div class="tab-switcher">
-            <button
-              [class.active]="activeTab === 'courses'"
-              (click)="activeTab = 'courses'"
-            >
-              📚 Cursos
-            </button>
-            <button
-              [class.active]="activeTab === 'certifications'"
-              (click)="activeTab = 'certifications'"
-            >
-              🏆 Certificaciones
-            </button>
-          </div>
-        </div>
-
-        <div class="sidebar-section">
-          <h3>Filtros</h3>
-
-          <!-- Course Filters -->
-          <div *ngIf="activeTab === 'courses'">
-            <div class="filter-group">
-              <label>Categoría</label>
-              <div class="filter-options">
-                <button
-                  *ngFor="let category of courseCategories"
-                  [class.active]="activeCourseCategory === category.id"
-                  (click)="filterCoursesByCategory(category.id)"
-                >
-                  {{ category.label }}
-                </button>
-              </div>
-            </div>
-
-            <div class="filter-group">
-              <label>Nivel</label>
-              <div class="filter-options">
-                <button
-                  *ngFor="let level of levels"
-                  [class.active]="activeCourseLevel === level.id"
-                  (click)="filterCoursesByLevel(level.id)"
-                >
-                  {{ level.label }}
-                </button>
-              </div>
-            </div>
-
-            <div class="filter-group">
-              <label>Estado</label>
-              <div class="filter-options">
-                <button
-                  *ngFor="let status of courseStatuses"
-                  [class.active]="activeCourseStatus === status.id"
-                  (click)="filterCoursesByStatus(status.id)"
-                >
-                  {{ status.label }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Certification Filters -->
-          <div *ngIf="activeTab === 'certifications'">
-            <div class="filter-group">
-              <label>Tipo</label>
-              <div class="filter-options">
-                <button
-                  *ngFor="let type of certificationTypes"
-                  [class.active]="activeCertType === type.id"
-                  (click)="filterCertsByType(type.id)"
-                >
-                  {{ type.label }}
-                </button>
-              </div>
-            </div>
-
-            <div class="filter-group">
-              <label>Categoría</label>
-              <div class="filter-options">
-                <button
-                  *ngFor="let category of certCategories"
-                  [class.active]="activeCertCategory === category.id"
-                  (click)="filterCertsByCategory(category.id)"
-                >
-                  {{ category.label }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Common Filters -->
-          <div class="filter-group">
-            <label>Favoritos</label>
-            <button
-              class="favorite-filter"
-              [class.active]="showFavoritesOnly"
-              (click)="toggleFavorites()"
-            >
-              <span class="star">{{ showFavoritesOnly ? '★' : '☆' }}</span>
-              Solo Favoritos
-            </button>
-          </div>
-
-          <button class="btn-small clear-btn" (click)="clearAllFilters()">
-            Limpiar Filtros
-          </button>
-        </div>
-
-        <!-- Skill Cloud -->
-        <div class="sidebar-section">
-          <h3>Habilidades</h3>
-          <div class="skill-cloud">
-            <span
-              *ngFor="let skill of topSkills"
-              class="skill-tag"
-              [class.highlight]="selectedSkill === skill.name"
-              (click)="filterBySkill(skill.name)"
-            >
-              {{ skill.name }} ({{ skill.count }})
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Area -->
-      <div class="courses-main">
-        <!-- Courses Tab -->
-        <div *ngIf="activeTab === 'courses'" class="tab-content">
-          <div class="list-header">
-            <h2>Mis Cursos ({{ filteredCourses.length }})</h2>
-            <div class="view-controls">
-              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">◼</button>
-              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
-              <button [class.active]="viewMode === 'timeline'" (click)="viewMode = 'timeline'">📅</button>
-            </div>
-          </div>
-
-          <!-- Grid View -->
-          <div *ngIf="viewMode === 'grid'" class="courses-grid">
-            <div
-              *ngFor="let course of filteredCourses"
-              class="course-card"
-              [class.completed]="course.status === 'completed'"
-            >
-              <div class="card-header">
-                <span class="platform-badge">{{ getPlatformIcon(course.platform) }}</span>
-                <span class="level-badge">{{ getLevelLabel(course.level) }}</span>
-                <button
-                  class="favorite-btn"
-                  (click)="toggleFavoriteCourse(course.id); $event.stopPropagation()"
-                >
-                  {{ course.favorite ? '★' : '☆' }}
-                </button>
-              </div>
-
-              <div class="card-body" (click)="selectCourse(course)">
-                <div class="progress-container">
-                  <div class="progress-bar">
-                    <div
-                      class="progress-fill"
-                      [style.width.%]="course.progress"
-                    ></div>
-                  </div>
-                  <span class="progress-text">{{ course.progress }}%</span>
-                </div>
-
-                <h3>{{ course.title }}</h3>
-                <p class="provider">{{ course.provider }}</p>
-
-                <div class="course-meta">
-                  <span>⏱️ {{ course.duration }}h</span>
-                  <span>📅 {{ course.startDate ? formatDate(course.startDate) : 'No iniciado' }}</span>
-                </div>
-
-                <div class="skill-tags">
-                  <span *ngFor="let skill of course.skills.slice(0, 3)" class="skill-tag-small">
-                    {{ skill }}
-                  </span>
-                  <span *ngIf="course.skills.length > 3" class="skill-tag-small">
-                    +{{ course.skills.length - 3 }}
-                  </span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <button
-                  class="btn-small"
-                  [class.completed-btn]="course.status === 'completed'"
-                  [class.in-progress-btn]="course.status === 'in-progress'"
-                  [class.planned-btn]="course.status === 'planned'"
-                >
-                  {{ getStatusLabel(course.status) }}
-                </button>
-                <div class="card-actions">
-                  <button class="icon-btn" (click)="viewCertificate(course); $event.stopPropagation()" title="Certificado">
-                    📄
-                  </button>
-                  <button class="icon-btn" (click)="editCourse(course); $event.stopPropagation()" title="Editar">
-                    ✏️
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- List View -->
-          <div *ngIf="viewMode === 'list'" class="courses-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Curso</th>
-                  <th>Plataforma</th>
-                  <th>Nivel</th>
-                  <th>Progreso</th>
-                  <th>Duración</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let course of filteredCourses">
-                  <td>
-                    <div class="course-title">
-                      <span class="course-icon">{{ getPlatformIcon(course.platform) }}</span>
-                      <div>
-                        <strong>{{ course.title }}</strong>
-                        <small>{{ course.provider }}</small>
-                      </div>
-                    </div>
-                  </td>
-                  <td>{{ getPlatformLabel(course.platform) }}</td>
-                  <td><span class="badge">{{ getLevelLabel(course.level) }}</span></td>
-                  <td>
-                    <div class="progress-container-small">
-                      <div class="progress-bar-small">
-                        <div
-                          class="progress-fill-small"
-                          [style.width.%]="course.progress"
-                        ></div>
-                      </div>
-                      <span>{{ course.progress }}%</span>
-                    </div>
-                  </td>
-                  <td>{{ course.duration }}h</td>
-                  <td>
-                    <span class="status-badge" [class]="course.status">
-                      {{ getStatusLabel(course.status) }}
-                    </span>
-                  </td>
-                  <td>
-                    <div class="action-buttons">
-                      <button class="icon-btn-small" (click)="toggleFavoriteCourse(course.id)" title="Favorito">
-                        {{ course.favorite ? '★' : '☆' }}
-                      </button>
-                      <button class="icon-btn-small" (click)="selectCourse(course)" title="Ver">
-                        👁️
-                      </button>
-                      <button class="icon-btn-small" (click)="viewCertificate(course)" title="Certificado">
-                        📄
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Timeline View -->
-          <div *ngIf="viewMode === 'timeline'" class="courses-timeline">
-            <div class="timeline">
-              <div *ngFor="let course of filteredCourses" class="timeline-item">
-                <div class="timeline-date">
-                  {{ course.startDate ? formatMonthYear(course.startDate) : 'Próximamente' }}
-                </div>
-                <div class="timeline-content">
-                  <div class="timeline-card">
-                    <div class="timeline-header">
-                      <h4>{{ course.title }}</h4>
-                      <span class="platform-badge">{{ getPlatformLabel(course.platform) }}</span>
-                    </div>
-                    <p class="timeline-description">{{ course.description.substring(0, 100) }}...</p>
-                    <div class="timeline-footer">
-                      <span class="status-badge" [class]="course.status">
-                        {{ getStatusLabel(course.status) }}
-                      </span>
-                      <button class="btn-small" (click)="selectCourse(course)">Ver Detalles</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Certifications Tab -->
-        <div *ngIf="activeTab === 'certifications'" class="tab-content">
-          <div class="list-header">
-            <h2>Mis Certificaciones ({{ filteredCertifications.length }})</h2>
-            <div class="view-controls">
-              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">◼</button>
-              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
-            </div>
-          </div>
-
-          <!-- Grid View for Certifications -->
-          <div *ngIf="viewMode === 'grid'" class="certifications-grid">
-            <div
-              *ngFor="let cert of filteredCertifications"
-              class="cert-card"
-              [class.expired]="isCertExpired(cert)"
-            >
-              <div class="card-header">
-                <span class="issuer-badge">{{ getIssuerIcon(cert.issuer) }}</span>
-                <span class="type-badge">{{ getCertTypeLabel(cert.type) }}</span>
-                <button
-                  class="favorite-btn"
-                  (click)="toggleFavoriteCertification(cert.id); $event.stopPropagation()"
-                >
-                  {{ cert.favorite ? '★' : '☆' }}
-                </button>
-              </div>
-
-              <div class="card-body" (click)="selectCertification(cert)">
-                <h3>{{ cert.title }}</h3>
-                <p class="issuer">{{ cert.issuer }}</p>
-
-                <div class="cert-meta">
-                  <div class="meta-item">
-                    <strong>Emitida:</strong>
-                    <span>{{ formatDate(cert.issueDate) }}</span>
-                  </div>
-                  <div class="meta-item" *ngIf="cert.expirationDate">
-                    <strong>Expira:</strong>
-                    <span [class.expiring]="isExpiringSoon(cert)">
-                      {{ formatDate(cert.expirationDate) }}
-                    </span>
-                  </div>
-                  <div class="meta-item" *ngIf="cert.credentialId">
-                    <strong>ID:</strong>
-                    <span class="credential-id">{{ cert.credentialId }}</span>
-                  </div>
-                </div>
-
-                <div class="skill-tags">
-                  <span *ngFor="let skill of cert.skills.slice(0, 4)" class="skill-tag-small">
-                    {{ skill }}
-                  </span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <button
-                  class="btn-small"
-                  [class.expired-btn]="isCertExpired(cert)"
-                  [class.expiring-btn]="isExpiringSoon(cert)"
-                >
-                  {{ getCertStatus(cert) }}
-                </button>
-                <div class="card-actions">
-                  <button class="icon-btn" (click)="viewCredential(cert); $event.stopPropagation()" title="Ver Credencial">
-                    🔗
-                  </button>
-                  <button class="icon-btn" (click)="shareCertification(cert); $event.stopPropagation()" title="Compartir">
-                    📤
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- List View for Certifications -->
-          <div *ngIf="viewMode === 'list'" class="certifications-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Certificación</th>
-                  <th>Emisor</th>
-                  <th>Tipo</th>
-                  <th>Emisión</th>
-                  <th>Expiración</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let cert of filteredCertifications" [class.expired-row]="isCertExpired(cert)">
-                  <td>
-                    <div class="cert-title">
-                      <span class="cert-icon">{{ getIssuerIcon(cert.issuer) }}</span>
-                      <div>
-                        <strong>{{ cert.title }}</strong>
-                        <small *ngIf="cert.credentialId">ID: {{ cert.credentialId }}</small>
-                      </div>
-                    </div>
-                  </td>
-                  <td>{{ cert.issuer }}</td>
-                  <td><span class="badge">{{ getCertTypeLabel(cert.type) }}</span></td>
-                  <td>{{ formatDate(cert.issueDate) }}</td>
-                  <td>
-                    <span [class.expiring]="isExpiringSoon(cert)" [class.expired]="isCertExpired(cert)">
-                      {{ cert.expirationDate ? formatDate(cert.expirationDate) : 'No expira' }}
-                    </span>
-                  </td>
-                  <td>
-                    <span class="status-badge" [class]="getCertStatus(cert)">
-                      {{ getCertStatus(cert) }}
-                    </span>
-                  </td>
-                  <td>
-                    <div class="action-buttons">
-                      <button class="icon-btn-small" (click)="viewCredential(cert)" title="Ver Credencial">
-                        🔗
-                      </button>
-                      <button class="icon-btn-small" (click)="shareCertification(cert)" title="Compartir">
-                        📤
-                      </button>
-                      <button class="icon-btn-small" (click)="selectCertification(cert)" title="Ver">
-                        👁️
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+<app-search typeSearch="course"></app-search>
 
     <!-- Detail Panel -->
-    <div *ngIf="selectedCourse || selectedCertification" class="detail-panel-overlay" (click)="closeDetailPanel()">
+    <!-- <div *ngIf="selectedCourse || selectedCertification" class="detail-panel-overlay" (click)="closeDetailPanel()">
       <div class="detail-panel" (click)="$event.stopPropagation()">
         <button class="close-btn" (click)="closeDetailPanel()">×</button>
 
@@ -716,7 +292,7 @@ export interface Certification {
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
 
 
   `,
@@ -1759,73 +1335,7 @@ export interface Certification {
 })
 export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   // Datos de ejemplo
-  courses: Course[] = [
-    {
-      id: '1',
-      title: 'Angular: De Cero a Experto',
-      provider: 'Udemy',
-      platform: 'udemy',
-      category: 'web',
-      level: 'intermediate',
-      duration: 45,
-      progress: 100,
-      status: 'completed',
-      favorite: true,
-      tags: ['angular', 'typescript', 'frontend', 'spa'],
-      startDate: new Date('2024-01-15'),
-      endDate: new Date('2024-02-28'),
-      certificateUrl: 'https://udemy.com/certificates/angular-123',
-      skills: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Testing', 'Performance'],
-      description: 'Curso completo de Angular que cubre desde los fundamentos hasta conceptos avanzados como observables, gestión de estado, testing y optimización.'
-    },
-    {
-      id: '2',
-      title: 'AWS Certified Solutions Architect',
-      provider: 'Amazon Web Services',
-      platform: 'custom',
-      category: 'cloud',
-      level: 'advanced',
-      duration: 60,
-      progress: 75,
-      status: 'in-progress',
-      favorite: true,
-      tags: ['aws', 'cloud', 'architecture', 'certification'],
-      startDate: new Date('2024-03-01'),
-      skills: ['AWS', 'Cloud Architecture', 'Security', 'Networking', 'Cost Optimization'],
-      description: 'Preparación para la certificación AWS Solutions Architect Associate. Cubre diseño de sistemas resilientes, escalables y seguros en AWS.'
-    },
-    {
-      id: '3',
-      title: 'Machine Learning Specialization',
-      provider: 'Stanford University',
-      platform: 'coursera',
-      category: 'ai',
-      level: 'intermediate',
-      duration: 120,
-      progress: 30,
-      status: 'in-progress',
-      favorite: false,
-      tags: ['ml', 'ai', 'data-science', 'python'],
-      startDate: new Date('2024-02-15'),
-      skills: ['Python', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'ML Algorithms'],
-      description: 'Especialización en Machine Learning impartida por Andrew Ng. Cubre algoritmos fundamentales, redes neuronales y aplicaciones prácticas.'
-    },
-    {
-      id: '4',
-      title: 'DevOps Essentials',
-      provider: 'LinkedIn Learning',
-      platform: 'linkedin',
-      category: 'devops',
-      level: 'beginner',
-      duration: 15,
-      progress: 0,
-      status: 'planned',
-      favorite: false,
-      tags: ['devops', 'ci-cd', 'docker', 'kubernetes'],
-      skills: ['Docker', 'CI/CD', 'Kubernetes', 'Monitoring', 'Infrastructure as Code'],
-      description: 'Introducción a las prácticas de DevOps, incluyendo integración continua, despliegue continuo y herramientas esenciales.'
-    }
-  ];
+  courses: Course[] = [];
 
   certifications: Certification[] = [
     {
@@ -1900,17 +1410,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   activeTab: 'courses' | 'certifications' = 'courses';
 
   // Filtros
-  courseCategories = [
-    { id: 'all', label: 'Todas' },
-    { id: 'web', label: 'Desarrollo Web' },
-    { id: 'mobile', label: 'Desarrollo Mobile' },
-    { id: 'devops', label: 'DevOps' },
-    { id: 'data', label: 'Ciencia de Datos' },
-    { id: 'ai', label: 'IA & Machine Learning' },
-    { id: 'cloud', label: 'Cloud Computing' },
-    { id: 'security', label: 'Seguridad' },
-    { id: 'soft-skills', label: 'Habilidades Blandas' }
-  ];
+  courseCategories = this.getCategory();
 
   certCategories = [
     { id: 'all', label: 'Todas' },
@@ -1966,8 +1466,12 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
   private searchSubject = new Subject<string>();
+  character!:any
+  constructor(private userService:UserService, private baseService:BaseService){
 
+  }
   ngOnInit() {
+    this.character = this.userService.user?.persons
     this.calculateStats();
     this.filteredCourses = [...this.courses];
     this.filteredCertifications = [...this.certifications];
@@ -1988,10 +1492,14 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   }
 
   calculateStats() {
+    const url: string = endpoint+'/character/'+this.character.id+'/trainings'
+    this.baseService.getItems(url).subscribe((resp:any) => {
+      this.courses = resp;
     this.totalCourses = this.courses.length;
     this.totalCertifications = this.certifications.length;
     this.completedCourses = this.courses.filter(c => c.status === 'completed').length;
     this.inProgressCourses = this.courses.filter(c => c.status === 'in-progress').length;
+    })
   }
 
   calculateTopSkills() {
@@ -2405,4 +1913,14 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
     return `${percentage}% completado, ${100 - percentage}% restante`;
   }
+
+  getCategory() {
+  return [
+    {
+      label: 'Todos',
+      keyValue: 'all',
+    },
+    ...TECHNICAL_SKILLS_DATA
+  ];
+}
 }

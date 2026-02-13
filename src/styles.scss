@@ -5,13 +5,13 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root {
-  --bg: #f8fafc;
-  --text: #0f172a;
-  --muted: #475569;
-  --header-grad: linear-gradient(90deg,#e0e7ff,#e9d5ff,#fee2e2);
-  --dropdown-bg: rgba(255,255,255,0.96);
-  --dropdown-text: #0f172a;
-  --dropdown-hover: rgba(0,0,0,0.04);
+  --bg: #f4f6f9; /* gris muy claro, no blanco puro */
+  --text: #111827; /* gris casi negro */
+  --muted: #6b7280; /* gris medio */
+  --header-grad: linear-gradient(90deg,#e5e7eb,#f3f4f6);
+  --dropdown-bg: rgba(255,255,255,0.97);
+  --dropdown-text: #111827;
+  --dropdown-hover: rgba(0,0,0,0.035);
   --btn-primary-border: rgba(0,0,0,0.08);
 }
 
@@ -25,7 +25,16 @@
   --dropdown-hover: rgba(255,255,255,0.06);
   --btn-primary-border: rgba(255,255,255,0.1);
 }
-
+.dark2 {
+  --bg: #0f172a; /* azul-negro */
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --header-grad: linear-gradient(90deg,#111827,#1f2933);
+  --dropdown-bg: #111827;
+  --dropdown-text: #e5e7eb;
+  --dropdown-hover: rgba(255,255,255,0.06);
+  --btn-primary-border: rgba(255,255,255,0.12);
+}
 /* Theme Indigo - equilibrado, oscuro pero brillante */
 .theme-indigo {
   --bg: #1e1b4b;
@@ -39,7 +48,18 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255,255,255,0.15);
 }
-
+.theme-indigo2 {
+  --bg: #101827;
+  --text: #e6ebf2;
+  --muted: #94a3b8;
+  --header-grad: linear-gradient(90deg,#1e3a8a,#1d4ed8,#2563eb);
+  --dropdown-bg: rgba(16,24,39,0.96);
+  --dropdown-text: #e6ebf2;
+  --dropdown-hover: rgba(255,255,255,0.07);
+  --btn-primary-bg: linear-gradient(135deg,#2563eb,#3b82f6);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(255,255,255,0.14);
+}
 
 /* Theme Emerald - fresco, claro */
 .theme-emerald {
@@ -54,21 +74,44 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.1);
 }
+.theme-emerald2 {
+  --bg: #f1f8f5;
+  --text: #064e3b;
+  --muted: #4b7f6a;
+  --header-grad: linear-gradient(90deg,#065f46,#047857,#059669);
+  --dropdown-bg: rgba(241,248,245,0.96);
+  --dropdown-text: #064e3b;
+  --dropdown-hover: rgba(0,0,0,0.04);
+  --btn-primary-bg: linear-gradient(135deg,#047857,#059669);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(0,0,0,0.12);
+}
 
 /* Theme Rose - elegante, vibrante */
 .theme-rose {
-  --bg: #2b0a12;
-  --text: #ffe4ec;
-  --muted: #f9a8d4;
-  --header-grad: linear-gradient(90deg,#be185d,#ec4899,#f472b6);
-  --dropdown-bg: rgba(43,10,18,0.95);
-  --dropdown-text: #ffe4ec;
+  --bg: #1a0d12;
+  --text: #f4e8ec;
+  --muted: #c08599;
+  --header-grad: linear-gradient(90deg,#7f1d1d,#9f1239,#be123c);
+  --dropdown-bg: rgba(26,13,18,0.96);
+  --dropdown-text: #f4e8ec;
   --dropdown-hover: rgba(255,255,255,0.08);
-  --btn-primary-bg: linear-gradient(135deg,#ec4899,#f472b6);
+  --btn-primary-bg: linear-gradient(135deg,#9f1239,#be123c);
   --btn-primary-text: #ffffff;
-  --btn-primary-border: rgba(255,255,255,0.15);
+  --btn-primary-border: rgba(255,255,255,0.16);
 }
-
+.theme-rose2 {
+  --bg: #1a0d12;
+  --text: #f4e8ec;
+  --muted: #c08599;
+  --header-grad: linear-gradient(90deg,#7f1d1d,#9f1239,#be123c);
+  --dropdown-bg: rgba(26,13,18,0.96);
+  --dropdown-text: #f4e8ec;
+  --dropdown-hover: rgba(255,255,255,0.08);
+  --btn-primary-bg: linear-gradient(135deg,#9f1239,#be123c);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(255,255,255,0.16);
+}
 /* Theme Sapphire - luminoso y limpio */
 .theme-sapphire {
   --bg: #eef5ff;
@@ -82,20 +125,33 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.1);
 }
+.theme-sapphire2 {
+  --bg: #f6f8fb;
+  --text: #0f172a;
+  --muted: #475569;
+  --header-grad: linear-gradient(90deg,#1e293b,#334155);
+  --dropdown-bg: rgba(246,248,251,0.97);
+  --dropdown-text: #0f172a;
+  --dropdown-hover: rgba(0,0,0,0.04);
+  --btn-primary-bg: linear-gradient(135deg,#334155,#475569);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(0,0,0,0.12);
+}
 
 /* Theme Teal - oscuro y moderno */
 .theme-teal {
-  --bg: #052e2b;
-  --text: #ecfeff;
-  --muted: #5eead4;
-  --header-grad: linear-gradient(90deg,#0f766e,#14b8a6,#2dd4bf);
-  --dropdown-bg: rgba(5,46,43,0.95);
-  --dropdown-text: #ecfeff;
+  --bg: #06221f;
+  --text: #e6f9f6;
+  --muted: #7dd3c7;
+  --header-grad: linear-gradient(90deg,#064e3b,#0f766e,#14b8a6);
+  --dropdown-bg: rgba(6,34,31,0.96);
+  --dropdown-text: #e6f9f6;
   --dropdown-hover: rgba(255,255,255,0.08);
-  --btn-primary-bg: linear-gradient(135deg,#14b8a6,#2dd4bf);
+  --btn-primary-bg: linear-gradient(135deg,#0f766e,#14b8a6);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255,255,255,0.15);
 }
+
 
 /* Theme Amber - cálido y suave */
 .theme-amber {
@@ -1064,7 +1120,7 @@ position: relative;
   width: 100%;
   padding: 1rem 2rem;
   background: var(--header-grad);
-  color: white;
+  color: var(--text);
   border: none;
   border-radius: 1rem;
   font-size: 1rem;
@@ -1137,7 +1193,8 @@ position: relative;
   position: relative;
   display: inline-block;
   padding: 0 1rem;
-  background: var(--bg);
+  background: var(--dropdown-bg);
+
   color: var(--muted);
   font-size: 0.875rem;
 }

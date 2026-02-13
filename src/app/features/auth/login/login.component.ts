@@ -1,19 +1,20 @@
-import { Component, EventEmitter, Output } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
-import { FormConfig } from "../../../core/interfaces";
-import { FormDynamicComponent } from "../../../shared/form-dynamic/form-dynamic.component";
-import { UserService } from "../../../models/services/users/users.service";
-import { BaseService } from "../../../models/services/base/base-service.service";
-import { Router } from "@angular/router";
-import { environment } from "../../../../enviroments/environment";
-import { User } from "../../../core/auth.service";
+import { Component, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FormConfig } from '../../../core/interfaces';
+import { FormDynamicComponent } from '../../../shared/form-dynamic/form-dynamic.component';
+import { UserService } from '../../../models/services/users/users.service';
+import { BaseService } from '../../../models/services/base/base-service.service';
+import { Router } from '@angular/router';
+import { environment } from '../../../../enviroments/environment';
+import { User } from '../../../core/auth.service';
+import { SnackbarComponent } from '../../../shared/snackbar/snackbar.component';
 const endpoint = environment.baseUrlSpring + 'users';
 
 @Component({
-  selector: "app-login",
+  selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, FormDynamicComponent],
+  imports: [CommonModule, FormsModule, FormDynamicComponent, SnackbarComponent],
   template: `
     <div class="fixed inset-0 flex items-center justify-center">
       <div class="auth-card">
@@ -31,21 +32,27 @@ const endpoint = environment.baseUrlSpring + 'users';
           (socialLogin)="onSocialLogin($event)"
         >
         </app-form-dynamic>
-
-
       </div>
     </div>
-  `
+    <app-snackbar
+      *ngIf="error"
+      [message]="'Las credenciales no coinciden con ningun usuario'"
+      [title]="'Usuario no localizado'"
+      [type]="'error'"
+      [duration]="3000"
+      [position]="'top-right'"
+    ></app-snackbar>
+  `,
 })
 export class LoginComponent {
-  username = "";
-  password = "";
+  username = '';
+  password = '';
 
   @Output() login = new EventEmitter<{ username: string; password: string }>();
   @Output() createAccount = new EventEmitter<void>();
 
   isLoading: boolean = false;
-
+  error: boolean = false;
   registrationConfig: FormConfig = {
     sections: [
       {
@@ -57,7 +64,7 @@ export class LoginComponent {
             icon: 'email',
             placeholder: 'ejemplo@email.com',
             required: true,
-            fullWidth: true
+            fullWidth: true,
           },
           {
             name: 'password',
@@ -66,40 +73,40 @@ export class LoginComponent {
             icon: 'lock',
             placeholder: '••••••••',
             required: true,
-            fullWidth: true
+            fullWidth: true,
           },
           {
             name: 'submit',
             label: 'Iniciar Sesión',
             type: 'submit-button',
             fullWidth: true,
-          }
-        ]
+          },
+        ],
       },
     ],
     columns: 2,
     showProgress: false,
     currentStep: 1,
     totalSteps: 1,
-    showSocialLogin: true
+    showSocialLogin: true,
   };
 
   submit() {
     this.login.emit({
       username: this.username,
-      password: this.password
+      password: this.password,
     });
   }
-
 
   constructor(
     private userService: UserService,
     private baseService: BaseService,
-    private router: Router
+    private router: Router,
   ) {
-    const saved = localStorage.getItem("lm_theme") || "light";
+    const saved = localStorage.getItem('lm_theme') || 'light';
     this.applyTheme(saved);
-    if (localStorage.getItem("lm_compact") === "1") document.body.classList.add("compact");
+    if (localStorage.getItem('lm_compact') === '1')
+      document.body.classList.add('compact');
   }
 
   /**
@@ -111,34 +118,40 @@ export class LoginComponent {
     const url = `${endpoint}/validate`;
     const loginUser = {
       usernamemail: data.email,
-      password: data.password
+      password: data.password,
     };
 
     this.baseService.postItemSinToken(url, loginUser).subscribe({
-      next: (resp:any) => {
+      next: (resp: any) => {
         if (resp) {
           this.userService.user = resp as User;
-          if(resp.persons) {
-          this.completeLogin(data, '/index');
+          if (resp.persons) {
+            this.completeLogin(data, '/profile');
           } else {
-          this.completeLogin(data, '/create-person');
-
+            this.completeLogin(data, '/create-person');
           }
-
         } else {
-          this.handleLoginError('Credenciales inválidas');
+          this.error = true;
+        setTimeout(() => {
+          this.isLoading = false;
+          this.error = false;
+        }, 3000);
         }
       },
       error: (error) => {
-        this.handleLoginError(error.message || 'Error en el servidor');
-      }
+        this.error = true;
+        setTimeout(() => {
+          this.isLoading = false;
+          this.error = false;
+        }, 3000);
+      },
     });
   }
 
   /**
    * Completa el proceso de login después de validar credenciales
    */
-  private completeLogin(data: any, url:string): void {
+  private completeLogin(data: any, url: string): void {
     this.userService.login(data).subscribe({
       next: () => {
         this.router.navigate([url]);
@@ -148,7 +161,7 @@ export class LoginComponent {
       },
       complete: () => {
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -159,7 +172,6 @@ export class LoginComponent {
     // console.error('Error en el login:', errorMessage);
     //  this.snack.error('Error en el login.');
     // this.isLoading = false;
-
     // Aquí puedes agregar lógica para mostrar mensajes de error al usuario
     // Ejemplo: this.toastService.showError(errorMessage);
   }
@@ -186,18 +198,18 @@ export class LoginComponent {
       google: {
         email: 'usuario.google@gmail.com',
         name: 'Usuario Google',
-        provider: 'google'
+        provider: 'google',
       },
       linkedin: {
         email: 'usuario@linkedin.com',
         name: 'Usuario LinkedIn',
-        provider: 'linkedin'
+        provider: 'linkedin',
       },
       facebook: {
         email: 'usuario@facebook.com',
         name: 'Usuario Facebook',
-        provider: 'facebook'
-      }
+        provider: 'facebook',
+      },
     };
 
     return providers[provider as keyof typeof providers] || {};
@@ -206,17 +218,17 @@ export class LoginComponent {
   applyTheme(theme: string) {
     // remove theme classes
     document.documentElement.classList.remove(
-      "dark",
-      "theme-indigo",
-      "theme-emerald",
-      "theme-rose",
-      "theme-sapphire",
-      "theme-teal",
-      "theme-amber",
+      'dark',
+      'theme-indigo',
+      'theme-emerald',
+      'theme-rose',
+      'theme-sapphire',
+      'theme-teal',
+      'theme-amber',
     );
-    if (theme === "dark") document.documentElement.classList.add("dark");
-    else if (theme !== "light") document.documentElement.classList.add(`theme-${theme}`);
-    localStorage.setItem("lm_theme", theme);
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+    else if (theme !== 'light')
+      document.documentElement.classList.add(`theme-${theme}`);
+    localStorage.setItem('lm_theme', theme);
   }
-
 }

@@ -8,6 +8,8 @@ import {
   ViewChild,
   ElementRef,
   AfterViewInit,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -474,6 +476,15 @@ export interface TableConfig {
             <span>Cargando más datos...</span>
           </div>
         }
+        <!-- Botón extra cuando hay 10 o más registros -->
+@if (filteredData.length >= 10) {
+  <div class="table-extra-button">
+    <button class="extra-btn" (click)="onExtraButtonClick()">
+      Ver más resultados
+    </button>
+  </div>
+}
+
       </div>
     }
 
@@ -1661,7 +1672,24 @@ export interface TableConfig {
         height: 20px;
         width: 100%;
       }
+.table-extra-button {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
 
+.extra-btn {
+  cursor: pointer;
+  font-weight: 600;
+  color:var(--text);
+  transition: 0.2s ease;
+}
+
+.extra-btn:hover {
+    font-weight: 620;
+    color:var(--muted);
+
+}
       /* Responsive */
       @media (max-width: 768px) {
         .table-controls {
@@ -1707,7 +1735,12 @@ export interface TableConfig {
     `,
   ],
 })
-export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
+export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChanges {
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes['data']) {
+      this.data = changes['data'].currentValue
+    };
+  }
   @Input() columns: TableColumn[] = [];
   @Input() data: any[] = [];
   @Input() actions: TableAction[] = [];
@@ -1726,6 +1759,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() loadMore = new EventEmitter<void>();
   @Output() selectionChange = new EventEmitter<any[]>();
   @Output() onBulkAction = new EventEmitter<any[]>();
+  @Output() onPlusData = new EventEmitter<number>();
 
   @ViewChild('tableContainer') tableContainer!: ElementRef;
   @ViewChild('cardsContainer') cardsContainer!: ElementRef;
@@ -2530,4 +2564,14 @@ isArray(value: any): boolean {
         };
     }
   }
+
+  onExtraButtonClick() {
+  console.log('Botón pulsado');
+  // Aquí puedes:
+  // - Ir a otra página
+  // - Cargar más datos
+  // - Cambiar vista
+  // - Lo que necesites
+  this.onPlusData.emit(1);
+}
 }

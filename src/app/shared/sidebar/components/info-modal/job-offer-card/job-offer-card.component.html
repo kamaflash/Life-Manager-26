@@ -1,0 +1,217 @@
+<div class="rounded-xl p-4 pt-1 space-y-3 text-sm">
+
+  <!-- ========== CABECERA ========== -->
+  <div class="flex items-start justify-between gap-2">
+    <div class="min-w-0">
+      <h3 class="text-base font-bold theme-text truncate">{{ jobOffer.title }}</h3>
+      <div class="flex flex-wrap items-center gap-1 mt-0.5">
+        <!-- Empresa -->
+        <span class="theme-tag-info rounded-full px-2 py-0.5 text-xs">
+          {{ jobOffer.companyName || 'Empresa #' + jobOffer.companyId }}
+        </span>
+        <!-- Categoría -->
+        <span class="theme-tag-success rounded-full px-2 py-0.5 text-xs">
+          {{ getCategoryLabel(jobOffer.category) }}
+        </span>
+        <!-- Estado oferta -->
+        <span class="rounded-full px-2 py-0.5 text-xs font-medium"
+              [ngClass]="jobOffer.active ? 'theme-status-good-text bg-green-100 dark:bg-green-900/20' : 'theme-status-bad-text bg-red-100 dark:bg-red-900/20'">
+          {{ jobOffer.active ? 'Activa' : 'Cerrada' }}
+        </span>
+        <!-- Tipo de contrato -->
+        <span class="theme-tag-default rounded-full px-2 py-0.5 text-xs bg-gray-100 dark:bg-gray-800">
+          {{ getContractTypeLabel(jobOffer.contractType) }}
+        </span>
+        <!-- Modalidad de trabajo -->
+        <span class="theme-tag-default rounded-full px-2 py-0.5 text-xs bg-gray-100 dark:bg-gray-800">
+          {{ getWorkModalityLabel(jobOffer.workModality) }}
+        </span>
+        <!-- Remoto amigable -->
+        <span *ngIf="jobOffer.remoteFriendly"
+              class="rounded-full px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">
+          🌍 Remoto
+        </span>
+        <!-- Patrocinio visa -->
+        <span *ngIf="jobOffer.visaSponsorship"
+              class="rounded-full px-2 py-0.5 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
+          🛂 Visa
+        </span>
+        <!-- Ubicación principal -->
+        <span class="theme-text-subtle text-xs flex items-center gap-0.5">
+          <span class="material-icons text-xs">location_on</span>
+          {{ jobOffer.location }}
+        </span>
+      </div>
+    </div>
+    <!-- ID Oferta -->
+    <div class="theme-text-subtle text-xs whitespace-nowrap">
+      #{{ jobOffer.id }}
+    </div>
+  </div>
+
+  <!-- ========== DESCRIPCIÓN ========== -->
+  <div class="theme-panel rounded-lg p-3 text-xs">
+    <p class="theme-text leading-tight">{{ jobOffer.description }}</p>
+  </div>
+
+  <!-- ========== MÉTRICAS RÁPIDAS (3 columnas) ========== -->
+  <div class="grid grid-cols-3 gap-2">
+    <!-- XP mínima -->
+    <div class="theme-panel rounded-lg p-2 text-center">
+      <div class="text-lg font-bold theme-accent-text leading-none">{{ jobOffer.minXp }}</div>
+      <div class="theme-muted text-2xs leading-tight">XP mín.</div>
+    </div>
+    <!-- Educación requerida -->
+    <div class="theme-panel rounded-lg p-2 text-center">
+      <div class="text-xs font-bold theme-text leading-tight">
+        {{ getEducationLevelLabel(jobOffer.requiredEducationLevel) }}
+      </div>
+      <div class="theme-muted text-2xs leading-tight">Educación</div>
+    </div>
+    <!-- Número de skills requeridas -->
+    <div class="theme-panel rounded-lg p-2 text-center">
+      <div class="text-lg font-bold theme-accent-text leading-none">{{ jobOffer.requiredSkills.length }}</div>
+      <div class="theme-muted text-2xs leading-tight">Skills</div>
+    </div>
+  </div>
+
+  <!-- ========== INFORMACIÓN ECONÓMICA Y BENEFICIOS ========== -->
+  <div class="grid grid-cols-2 gap-2">
+    <!-- Rango salarial -->
+    <div class="theme-panel rounded-lg p-2 flex flex-col items-center justify-center">
+      <div class="text-base font-bold theme-accent-text leading-tight">
+        {{ formatCurrency(jobOffer.salaryMin) }} – {{ formatCurrency(jobOffer.salaryMax) }}
+      </div>
+      <div class="theme-muted text-2xs leading-tight">Salario / mes</div>
+    </div>
+    <!-- Perks destacados -->
+    <div class="theme-panel rounded-lg p-2 flex flex-col justify-center">
+      <div class="text-xs font-medium theme-text truncate" [title]="jobOffer.perks">
+        🎁 {{ jobOffer.perks }}
+      </div>
+      <div class="theme-muted text-2xs leading-tight">Beneficios</div>
+    </div>
+  </div>
+
+  <!-- ========== HABILIDADES REQUERIDAS ========== -->
+  <div class="flex flex-wrap gap-1">
+    <span *ngFor="let skill of jobOffer.requiredSkills"
+          class="theme-tag-info rounded-full px-2 py-0.5 text-xs flex items-center gap-0.5">
+      <span class="material-icons text-xs">code</span>
+      {{ getSkillLabel(skill) }}
+    </span>
+  </div>
+
+  <!-- ========== EXPERIENCIA REQUERIDA (con skills obligatorios/opcionales) ========== -->
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs theme-panel rounded-lg p-2">
+    <span class="theme-text-subtle">Exp.:</span>
+    <span>{{ getCategoryLabel(jobOffer.experienceRequired.category) }}</span>
+    <span>{{ jobOffer.experienceRequired.minYears }}a</span>
+    <span>Nivel {{ jobOffer.experienceRequired.minLevel }}</span>
+    <span>{{ jobOffer.experienceRequired.minXp }} XP</span>
+    <div class="flex flex-wrap gap-1">
+      <!-- Skills obligatorias -->
+      <span *ngFor="let skill of jobOffer.experienceRequired.requiredSkills"
+            class="bg-gray-200 dark:bg-gray-700 rounded px-1.5 py-0.5 text-2xs">
+        {{ getSkillLabel(skill) }}
+      </span>
+      <!-- Skills opcionales -->
+      <span *ngIf="jobOffer.experienceRequired.optionalSkills?.length"
+            class="text-2xs theme-text-subtle"
+            [title]="'Opcionales: ' + getOptionalSkillsLabels(jobOffer.experienceRequired.optionalSkills)">
+        +{{ jobOffer.experienceRequired.optionalSkills.length }} opt.
+      </span>
+    </div>
+  </div>
+
+  <!-- ========== VACANTES ========== -->
+  <div>
+    <div class="flex items-center justify-between mb-1">
+      <span class="text-xs font-bold theme-text flex items-center gap-1">
+        <span class="material-icons text-sm">groups</span>
+        Vacantes ({{ jobOffer.vacancies.length }})
+      </span>
+    </div>
+    <div class="space-y-1.5">
+      <div *ngFor="let vacancy of jobOffer.vacancies"
+           class="flex flex-col gap-1 theme-panel rounded-lg p-3 text-xs">
+        <!-- Primera fila: ID, salario, estado, botón -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded theme-gradient flex items-center justify-center flex-shrink-0">
+              <span class="material-icons text-sm">work</span>
+            </div>
+            <div class="min-w-0">
+              <div class="font-medium theme-text truncate">Vacante #{{ vacancy.id }}</div>
+              <div class="flex items-center gap-1 text-2xs">
+                <span class="theme-status-good-text font-medium">{{ formatCurrency(vacancy.salary) }}/mes</span>
+                <span class="theme-muted">({{ vacancy.payNumber }}p)</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <!-- Estado vacante + plazas -->
+            <span class="text-2xs rounded-full px-1.5 py-0.5"
+                  [ngClass]="vacancy.active ? 'theme-tag-info' : 'bg-gray-200 dark:bg-gray-700'">
+              {{ vacancy.active ? 'Disp.' : 'Cub.' }}
+            </span>
+            <span *ngIf="vacancy.availableSlots! > 1" class="text-2xs theme-muted">
+              ({{ vacancy.availableSlots }} plazas)
+            </span>
+            <button class="theme-btn text-xs px-2 py-1" (click)="applyToVacancy(vacancy.id)">
+              Solicitar
+            </button>
+          </div>
+        </div>
+        <!-- Segunda fila: fechas, ubicación, condiciones específicas -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-2xs theme-text-subtle mt-1">
+          <!-- Fechas (si existen) -->
+          <span *ngIf="vacancy.openingDate" class="flex items-center gap-0.5">
+            <span class="material-icons text-xs">event</span>
+            {{ vacancy.openingDate | date:'dd/MM/yy' }} – {{ vacancy.closingDate | date:'dd/MM/yy' }}
+          </span>
+          <!-- Ubicación (si difiere de la oferta) -->
+          <span *ngIf="vacancy.location && vacancy.location !== jobOffer.location"
+                class="flex items-center gap-0.5">
+            <span class="material-icons text-xs">location_on</span>
+            {{ vacancy.location }}
+          </span>
+          <!-- Tipo de contrato específico -->
+          <span *ngIf="vacancy.contractType && vacancy.contractType !== jobOffer.contractType"
+                class="bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5">
+            {{ getContractTypeLabel(vacancy.contractType) }}
+          </span>
+          <!-- Remoto específico -->
+          <span *ngIf="vacancy.remoteFriendly !== undefined && vacancy.remoteFriendly !== jobOffer.remoteFriendly"
+                class="flex items-center gap-0.5">
+            {{ vacancy.remoteFriendly ? '🌍 Remoto' : '🏢 Presencial' }}
+          </span>
+          <!-- Visa sponsorship específico -->
+          <span *ngIf="vacancy.visaSponsorship !== undefined && vacancy.visaSponsorship !== jobOffer.visaSponsorship"
+                class="flex items-center gap-0.5">
+            {{ vacancy.visaSponsorship ? '🛂 Visa' : '🚫 Sin visa' }}
+          </span>
+          <!-- Perks específicos (si se definen y son distintos) -->
+          <span *ngIf="vacancy.perks && vacancy.perks !== jobOffer.perks"
+                class="truncate max-w-[150px]" [title]="vacancy.perks">
+            🎁 {{ vacancy.perks }}
+          </span>
+          <!-- Si no hay diferencias, no mostramos nada adicional para no repetir -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BOTONES DE ACCIÓN ========== -->
+  <div class="flex gap-2 pt-1">
+    <button class="flex-1 header-btn text-xs py-1.5 justify-center" (click)="saveJobOffer()">
+      <span class="material-icons text-sm mr-0.5">bookmark_border</span>
+      Guardar
+    </button>
+    <button class="flex-1 theme-btn text-xs py-1.5 justify-center" (click)="shareJobOffer()">
+      <span class="material-icons text-sm mr-0.5">share</span>
+      Solcitar empleo
+    </button>
+  </div>
+
+</div>

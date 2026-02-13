@@ -1,5 +1,7 @@
 // app/interfaces/all-interfaces.ts
 
+import { Stats } from "../models/entities/character.entity";
+
 // ==================== REGISTRO Y FORMULARIOS ====================
 
 // Tipos para el formulario de registro
@@ -305,23 +307,40 @@ export interface DetailedCharacter extends Character {
 // ==================== EDUCACIÓN ====================
 
 export interface Education {
-  id?: string;                  // Identificador único del registro educativo
-  institution: string;         // Nombre de la institución educativa
-  courseName: string;          // Nombre del curso, carrera o programa
-  type: string;                // Tipo de curso (ej. "Grado", "Diplomado", "Curso online")
-  level: string;               // Nivel de estudio (ej. "Básico", "Intermedio", "Avanzado")
-  performance: number;         // Rendimiento o progreso (por ejemplo, porcentaje o puntuación)
-  startDate: string;           // Fecha de inicio del curso (ISO o "YYYY-MM-DD")
-  completed: boolean;          // Indica si el curso está completado
-  endDate?: string;            // Fecha de finalización, opcional si no se ha completado
-  description?: string;        // Descripción general del curso o experiencia
-  gpa?: number;                // Nota media o GPA, opcional
-  fieldOfStudy?: string;       // Área de estudio o especialización
-  location?: string;           // Ciudad o país donde se realizó el curso
-  certificateUrl?: string;     // URL de un certificado digital o diploma
-  skillsAcquired?: string[];   // Habilidades obtenidas durante el curso
-  isOnline?: boolean;          // Indica si el curso fue online o presencial
+  id: number;
+  characterId: number;
+  trainingId: number;
+  trainingName: string;
+  trainingType: TrainingType;
+  trainingDifficulty: TrainingDifficulty;
+  status: TrainingStatus;
+  progress: number;
+  investedHours: number;
+  startedAt: string;      // ISO string
+  finishedAt: string | null;
+  academicXpGained: number | null;
+  applied: boolean;
 }
+
+export type TrainingStatus =
+  | 'AVAILABLE'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'FAILED';
+export type TrainingType =
+  | 'COURSE'
+  | 'DEGREE'
+  | 'MASTER'
+  | 'CERTIFICATION'
+  | 'WORKSHOP'
+  | 'VOCATIONAL_TRAINING'  // FP
+  | 'HIGH_SCHOOL';
+export type TrainingDifficulty =
+  | 'BASIC'
+  | 'INTERMEDIATE'
+  | 'ADVANCED'
+  | 'EXPERT';
+
 
 
 
@@ -439,19 +458,17 @@ export interface Formation {
   category: string;
   type: 'COURSE' | 'WORKSHOP' | 'CERTIFICATION';
   difficulty: 'BASIC' | 'INTERMEDIATE' | 'ADVANCED';
-
   minEducationLevel: string;
   minAcademicLevel: number;
   minAcademicXp: number;
   maxAcademicXp: number;
-
   durationHours: number;
   cost: number;
   effort: number;
   academicXpReward: number;
-
   repeatable: boolean;
   active: boolean;
+  stats: Stats;
 }
 
 // ==================== TARJETAS DE ACCIÓN ====================
@@ -814,6 +831,8 @@ export interface Course {
   lastPracticed: string | null;
   decayRate: number | null;
   locked: boolean | null;
+  stats: Stats;
+
 }
 
 
@@ -832,3 +851,15 @@ export interface CharacterTrainingDto {
   academicXpGained: number | null;
   applied: boolean;
 }
+export const CONTRACT_LABELS = {
+  full_time: 'Jornada completa',
+  part_time: 'Media jornada',
+  temporary: 'Temporal',
+  freelance: 'Freelance',
+};
+
+export const WORK_MODALITY_LABELS = {
+  onsite: 'Presencial',
+  hybrid: 'Híbrido',
+  remote: 'Remoto',
+};

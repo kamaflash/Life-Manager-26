@@ -12,11 +12,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/pages/pages.component').then((m) => m.PagesComponent),
     children: [
-      {
-        path: 'index',
-        loadComponent: () =>
-          import('./features/home/home.component').then((m) => m.HomeComponent),
-      },
+
       {
         path: 'profile',
         loadComponent: () =>
@@ -183,6 +179,11 @@ export const routes: Routes = [
         (m) => m.CreatePersonComponent,
       ),
   },
+  {
+        path: 'index',
+        loadComponent: () =>
+          import('./features/home/home.component').then((m) => m.HomeComponent),
+      },
   {
     path: 'login',
     component: LoginComponent,

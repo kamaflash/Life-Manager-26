@@ -3,6 +3,7 @@ import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../../models/services/users/users.service';
 import { Account, Character } from '../../core/interfaces';
+import { DIFFICULTY_LABEL, TRAINING_STATUS_LABEL, TRAINING_TYPE_LABEL } from '../../core/constantes';
 
 @Component({
   selector: 'app-profile',
@@ -12,7 +13,9 @@ import { Account, Character } from '../../core/interfaces';
 })
 export class ProfileComponent implements OnInit, OnChanges {
   @Input() character!: Character;
-
+TRAINING_TYPE_LABEL = TRAINING_TYPE_LABEL;
+DIFFICULTY_LABEL = DIFFICULTY_LABEL;
+TRAINING_STATUS_LABEL = TRAINING_STATUS_LABEL;
   // Sistema de pestañas
   activeTab: string = 'summary';
   tabs = [
@@ -502,5 +505,14 @@ export class ProfileComponent implements OnInit, OnChanges {
   getActiveTabLabel(): string {
   const tab = this.tabs.find(t => t.id === this.activeTab);
   return tab ? tab.label : '';
+}
+getTopSkills(limit: number): any[] {
+  const skills = this.getSkillsArray();
+  if (!skills || skills.length === 0) return [];
+  // Ordenar por nivel descendente y tomar los primeros 'limit'
+  return skills
+    .filter(s => !s.locked)       // Solo disponibles
+    .sort((a, b) => b.level - a.level)
+    .slice(0, limit);
 }
 }

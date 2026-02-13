@@ -14,6 +14,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { environment } from '../../../../enviroments/environment';
 import { User } from '../../entities/user';
+import { BaseService } from '../base/base-service.service';
 
 
 const endpoint = environment.baseUrlSpring;
@@ -26,6 +27,7 @@ export class UserService {
   constructor(
     private http: HttpClient,
     private router: Router,
+    private baseService: BaseService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     if (this.isBrowser()) {
@@ -197,4 +199,14 @@ export class UserService {
       return 'Ocurrió un error inesperado. Intenta más tarde.';
     }
   }
+
+  reloadData() {
+  if (!this.user) return;
+
+  const url = endpoint + 'characters/id/full/' + this.user.persons.id;
+
+  this.baseService.getItems(url).subscribe((resp: any) => {
+    this.user!.persons = resp;
+  });
+}
 }

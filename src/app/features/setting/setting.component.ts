@@ -14,6 +14,7 @@ interface ThemeOption {
   icon: string;
   swatchClass: string;
   gradient: string;
+  cssClass: string; // Nueva propiedad para la clase CSS real
 }
 
 // Interface para ajustes
@@ -35,77 +36,130 @@ interface UserSettings {
   styleUrl: './setting.component.scss'
 })
 export class SettingsComponent implements OnInit {
-  // Temas disponibles
+  // Temas disponibles - actualizados para coincidir con tu CSS
   themes: ThemeOption[] = [
-  {
-    id: 'light',
-    name: 'Claro',
-    description: 'Tema claro por defecto',
-    icon: 'light_mode',
-    swatchClass: 'swatch--light',
-    gradient: 'linear-gradient(90deg,#eef2ff,#e9d5ff,#fee2e2)'
-  },
-  {
-    id: 'dark',
-    name: 'Oscuro',
-    description: 'Tema oscuro por defecto',
-    icon: 'dark_mode',
-    swatchClass: 'swatch--indigo',
-    gradient: 'linear-gradient(90deg,#6366F1,#8B5CF6,#EC4899)'
-  },
-  {
-    id: 'indigo',  // Cambiado de 'theme-indigo' a 'indigo'
-    name: 'Índigo',
-    description: 'Oscuro pero brillante',
-    icon: 'palette',
-    swatchClass: 'swatch--indigo',
-    gradient: 'linear-gradient(90deg,#4f46e5,#7c3aed,#a78bfa)'
-  },
-  {
-    id: 'emerald', // Cambiado de 'theme-emerald' a 'emerald'
-    name: 'Esmeralda',
-    description: 'Fresco y claro',
-    icon: 'park',
-    swatchClass: 'swatch--emerald',
-    gradient: 'linear-gradient(90deg,#10b981,#34d399,#6ee7b7)'
-  },
-  {
-    id: 'rose',    // Cambiado de 'theme-rose' a 'rose'
-    name: 'Rosa',
-    description: 'Elegante y vibrante',
-    icon: 'favorite',
-    swatchClass: 'swatch--rose',
-    gradient: 'linear-gradient(90deg,#c026d3,#f43f5e,#fb7185)'
-  },
-  {
-    id: 'sapphire', // Cambiado de 'theme-sapphire' a 'sapphire'
-    name: 'Zafiro',
-    description: 'Luminoso y limpio',
-    icon: 'water_drop',
-    swatchClass: 'swatch--sapphire',
-    gradient: 'linear-gradient(90deg,#60a5fa,#93c5fd,#bfdbfe)'
-  },
-  {
-    id: 'teal',    // Cambiado de 'theme-teal' a 'teal'
-    name: 'Verde Azulado',
-    description: 'Oscuro y moderno',
-    icon: 'waves',
-    swatchClass: 'swatch--teal',
-    gradient: 'linear-gradient(90deg,#0d9488,#14b8a6,#2dd4bf)'
-  },
-  {
-    id: 'amber',   // Cambiado de 'theme-amber' a 'amber'
-    name: 'Ámbar',
-    description: 'Cálido y suave',
-    icon: 'wb_sunny',
-    swatchClass: 'swatch--amber',
-    gradient: 'linear-gradient(90deg,#fde68a,#fcd34d,#f59e0b)'
-  }
-];
+    {
+      id: 'light',
+      name: 'Claro',
+      description: 'Tema claro por defecto',
+      icon: 'light_mode',
+      swatchClass: 'swatch--light',
+      gradient: 'linear-gradient(90deg,#e5e7eb,#f3f4f6)',
+      cssClass: 'light'
+    },
+    {
+      id: 'dark',
+      name: 'Oscuro',
+      description: 'Tema oscuro por defecto',
+      icon: 'dark_mode',
+      swatchClass: 'swatch--dark',
+      gradient: 'linear-gradient(90deg,#6366F1,#8B5CF6,#EC4899)',
+      cssClass: 'dark'
+    },
+    {
+      id: 'dark2',
+      name: 'Oscuro 2',
+      description: 'Tema oscuro profundo',
+      icon: 'dark_mode',
+      swatchClass: 'swatch--dark2',
+      gradient: 'linear-gradient(90deg,#111827,#1f2933)',
+      cssClass: 'dark2'
+    },
+    {
+      id: 'indigo',
+      name: 'Índigo',
+      description: 'Oscuro pero brillante',
+      icon: 'palette',
+      swatchClass: 'swatch--indigo',
+      gradient: 'linear-gradient(90deg,#4f46e5,#6366f1,#8b5cf6)',
+      cssClass: 'theme-indigo'
+    },
+    {
+      id: 'indigo2',
+      name: 'Índigo 2',
+      description: 'Variante más oscura',
+      icon: 'palette',
+      swatchClass: 'swatch--indigo2',
+      gradient: 'linear-gradient(90deg,#1e3a8a,#1d4ed8,#2563eb)',
+      cssClass: 'theme-indigo2'
+    },
+    {
+      id: 'emerald',
+      name: 'Esmeralda',
+      description: 'Fresco y claro',
+      icon: 'park',
+      swatchClass: 'swatch--emerald',
+      gradient: 'linear-gradient(90deg,#059669,#10b981,#34d399)',
+      cssClass: 'theme-emerald'
+    },
+    {
+      id: 'emerald2',
+      name: 'Esmeralda 2',
+      description: 'Variante más suave',
+      icon: 'park',
+      swatchClass: 'swatch--emerald2',
+      gradient: 'linear-gradient(90deg,#065f46,#047857,#059669)',
+      cssClass: 'theme-emerald2'
+    },
+    {
+      id: 'rose',
+      name: 'Rosa',
+      description: 'Elegante y vibrante',
+      icon: 'favorite',
+      swatchClass: 'swatch--rose',
+      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      cssClass: 'theme-rose'
+    },
+    {
+      id: 'rose2',
+      name: 'Rosa 2',
+      description: 'Variante más intensa',
+      icon: 'favorite',
+      swatchClass: 'swatch--rose2',
+      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      cssClass: 'theme-rose2'
+    },
+    {
+      id: 'sapphire',
+      name: 'Zafiro',
+      description: 'Luminoso y limpio',
+      icon: 'water_drop',
+      swatchClass: 'swatch--sapphire',
+      gradient: 'linear-gradient(90deg,#3b82f6,#60a5fa,#93c5fd)',
+      cssClass: 'theme-sapphire'
+    },
+    {
+      id: 'sapphire2',
+      name: 'Zafiro 2',
+      description: 'Variante más oscura',
+      icon: 'water_drop',
+      swatchClass: 'swatch--sapphire2',
+      gradient: 'linear-gradient(90deg,#1e293b,#334155)',
+      cssClass: 'theme-sapphire2'
+    },
+    {
+      id: 'teal',
+      name: 'Verde Azulado',
+      description: 'Oscuro y moderno',
+      icon: 'waves',
+      swatchClass: 'swatch--teal',
+      gradient: 'linear-gradient(90deg,#064e3b,#0f766e,#14b8a6)',
+      cssClass: 'theme-teal'
+    },
+    {
+      id: 'amber',
+      name: 'Ámbar',
+      description: 'Cálido y suave',
+      icon: 'wb_sunny',
+      swatchClass: 'swatch--amber',
+      gradient: 'linear-gradient(90deg,#fbbf24,#f59e0b,#f97316)',
+      cssClass: 'theme-amber'
+    }
+  ];
 
   // Configuración del usuario
   settings: UserSettings = {
-    theme: 'light', // Cambiado a 'light' por defecto
+    theme: 'light',
     notifications: true,
     compactMode: false,
     soundEnabled: true,
@@ -131,8 +185,9 @@ export class SettingsComponent implements OnInit {
 
   activeTab: 'theme' | 'general' | 'appearance' | 'account' = 'theme';
   showSaveNotification = false;
-isLoading = false;
-  constructor(@Inject(DOCUMENT) private document: Document,private spinner: SpinnerService) {
+  isLoading = false;
+
+  constructor(@Inject(DOCUMENT) private document: Document, private spinner: SpinnerService) {
     const saved = localStorage.getItem('lm_theme') || 'light';
     this.applyTheme(saved);
     if (localStorage.getItem('lm_compact') === '1')
@@ -142,12 +197,12 @@ isLoading = false;
   ngOnInit(): void {
     this.loadSettings();
     // Mostrar spinner
-this.spinner.show('Procesando solicitud...');
+    this.spinner.show('Procesando solicitud...');
 
-setTimeout(() => {
-  // Ocultar spinner después de 2 segundos (simulando una operación)
-  this.spinner.hide();
-}, 2000);
+    setTimeout(() => {
+      // Ocultar spinner después de 2 segundos (simulando una operación)
+      this.spinner.hide();
+    }, 2000);
   }
 
   // Cargar configuración guardada
@@ -183,22 +238,69 @@ setTimeout(() => {
     this.saveSettings();
   }
 
-  // Aplicar tema al documento
-  applyTheme(theme: string) {
-    // remove theme classes
-    document.documentElement.classList.remove(
+  // Aplicar tema al documento - Método mejorado
+  applyTheme(themeId: string): void {
+    // Encontrar el tema en el array
+    const theme = this.themes.find(t => t.id === themeId);
+    if (!theme) return;
+
+    // Remover todas las clases de tema posibles
+    const themeClasses = [
       'dark',
+      'dark2',
       'theme-indigo',
+      'theme-indigo2',
       'theme-emerald',
+      'theme-emerald2',
       'theme-rose',
+      'theme-rose2',
       'theme-sapphire',
+      'theme-sapphire2',
       'theme-teal',
-      'theme-amber',
-    );
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else if (theme !== 'light')
-      document.documentElement.classList.add(`theme-${theme}`);
-    localStorage.setItem('lm_theme', theme);
+      'theme-amber'
+    ];
+
+    themeClasses.forEach(cls => {
+      document.documentElement.classList.remove(cls);
+    });
+
+    // Aplicar la clase del tema (si no es light, que usa :root por defecto)
+    if (themeId !== 'light') {
+      document.documentElement.classList.add(theme.cssClass);
+    }
+
+    // Guardar en localStorage
+    localStorage.setItem('lm_theme', themeId);
+  }
+
+  // Método alternativo más simple si prefieres
+  applyThemeSimple(themeId: string): void {
+    // Lista de todas las clases de tema
+    const allThemeClasses = [
+      'dark', 'dark2',
+      'theme-indigo', 'theme-indigo2',
+      'theme-emerald', 'theme-emerald2',
+      'theme-rose', 'theme-rose2',
+      'theme-sapphire', 'theme-sapphire2',
+      'theme-teal', 'theme-amber'
+    ];
+
+    // Remover todas las clases
+    allThemeClasses.forEach(cls => {
+      document.documentElement.classList.remove(cls);
+    });
+
+    // Aplicar el tema correspondiente
+    if (themeId === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (themeId === 'dark2') {
+      document.documentElement.classList.add('dark2');
+    } else if (themeId !== 'light') {
+      // Para los temas con prefijo 'theme-'
+      document.documentElement.classList.add(`theme-${themeId}`);
+    }
+
+    localStorage.setItem('lm_theme', themeId);
   }
 
   // Cambiar modo compacto
@@ -247,7 +349,7 @@ setTimeout(() => {
   resetSettings(): void {
     if (confirm('¿Estás seguro de que quieres resetear toda la configuración a los valores por defecto?')) {
       this.settings = {
-        theme: 'light', // Cambiado a 'light'
+        theme: 'light',
         notifications: true,
         compactMode: false,
         soundEnabled: true,
@@ -277,9 +379,9 @@ setTimeout(() => {
   // Exportar configuración
   exportSettings(): void {
     const dataStr = JSON.stringify(this.settings, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
 
-    const exportFileDefaultName = `configuracion-juego-${new Date().toISOString().slice(0,10)}.json`;
+    const exportFileDefaultName = `configuracion-juego-${new Date().toISOString().slice(0, 10)}.json`;
 
     const linkElement = this.document.createElement('a');
     linkElement.setAttribute('href', dataUri);
@@ -321,5 +423,10 @@ setTimeout(() => {
     };
 
     reader.readAsText(file);
+  }
+
+  // Método para obtener el tema actual
+  getCurrentTheme(): ThemeOption | undefined {
+    return this.themes.find(t => t.id === this.settings.theme);
   }
 }
