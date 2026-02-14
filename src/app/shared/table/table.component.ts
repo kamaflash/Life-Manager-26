@@ -477,7 +477,7 @@ export interface TableConfig {
           </div>
         }
         <!-- Botón extra cuando hay 10 o más registros -->
-@if (filteredData.length >= 10) {
+@if (data.length < totalItems)  {
   <div class="table-extra-button">
     <button class="extra-btn" (click)="onExtraButtonClick()">
       Ver más resultados
@@ -1739,9 +1739,16 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChange
   ngOnChanges(changes: SimpleChanges): void {
     if(changes['data']) {
       this.data = changes['data'].currentValue
+      this.filteredData =this.data
+  this.loading= false
+
     };
+    if(changes['pageSelect']) {
+    this.pageSelect = changes['pageSelect'].currentValue
+    }
   }
   @Input() columns: TableColumn[] = [];
+  @Input() pageSelect: number = 0;
   @Input() data: any[] = [];
   @Input() actions: TableAction[] = [];
   @Input() config: TableConfig = {
@@ -1788,8 +1795,8 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChange
   // Datos procesados
   originalData: any[] = [];
   filteredData: any[] = [];
-  totalItems: number = 0;
-
+  @Input() totalItems: number = 0;
+totalItemsData: number = 0;
   // Observables
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
@@ -1875,7 +1882,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChange
   private initializeTable() {
     this.originalData = [...this.data];
     this.filteredData = [...this.data];
-    this.totalItems = this.data.length;
+    this.totalItemsData = this.data.length;
 
     this.hiddenColumns = this.columns
       .filter((col) => col.hideInCardView)
@@ -2334,7 +2341,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChange
   updateData(newData: any[]) {
     this.originalData = [...newData];
     this.filteredData = this.applyFilters(this.originalData);
-    this.totalItems = newData.length;
+    this.totalItemsData = newData.length;
   }
 isArray(value: any): boolean {
   return Array.isArray(value);
@@ -2572,6 +2579,7 @@ isArray(value: any): boolean {
   // - Cargar más datos
   // - Cambiar vista
   // - Lo que necesites
+  this.loading= true
   this.onPlusData.emit(1);
 }
 }

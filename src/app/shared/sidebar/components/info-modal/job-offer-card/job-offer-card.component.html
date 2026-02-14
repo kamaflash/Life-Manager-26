@@ -102,8 +102,8 @@
     </span>
   </div>
 
-  <!-- ========== EXPERIENCIA REQUERIDA (con skills obligatorios/opcionales) ========== -->
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs theme-panel rounded-lg p-2">
+  <!-- ========== EXPERIENCIA REQUERIDA (solo si existe) ========== -->
+  <div *ngIf="jobOffer.experienceRequired" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs theme-panel rounded-lg p-2">
     <span class="theme-text-subtle">Exp.:</span>
     <span>{{ getCategoryLabel(jobOffer.experienceRequired.category) }}</span>
     <span>{{ jobOffer.experienceRequired.minYears }}a</span>
@@ -158,9 +158,6 @@
             <span *ngIf="vacancy.availableSlots! > 1" class="text-2xs theme-muted">
               ({{ vacancy.availableSlots }} plazas)
             </span>
-            <button class="theme-btn text-xs px-2 py-1" (click)="applyToVacancy(vacancy.id)">
-              Solicitar
-            </button>
           </div>
         </div>
         <!-- Segunda fila: fechas, ubicación, condiciones específicas -->
@@ -205,12 +202,12 @@
   <!-- ========== BOTONES DE ACCIÓN ========== -->
   <div class="flex gap-2 pt-1">
     <button class="flex-1 header-btn text-xs py-1.5 justify-center" (click)="saveJobOffer()">
-      <span class="material-icons text-sm mr-0.5">bookmark_border</span>
-      Guardar
+      <span class="material-icons text-sm mr-0.5">back</span>
+      Volver
     </button>
     <button class="flex-1 theme-btn text-xs py-1.5 justify-center" (click)="shareJobOffer()">
       <span class="material-icons text-sm mr-0.5">share</span>
-      Solcitar empleo
+      Solicitar
     </button>
   </div>
 

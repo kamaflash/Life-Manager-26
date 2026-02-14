@@ -837,19 +837,13 @@ export interface Course {
 
 
 export interface CharacterTrainingDto {
-  id: number | null;
+  id:number,
   characterId: number;
-  trainingId: number;
-  trainingName: string;
-  trainingType: string;
-  trainingDifficulty: string;
+  vacancyId: number;
+  appliedAt: string | null;
   status: string;
-  progress: number;
-  investedHours: number;
-  startedAt: string | null;
-  finishedAt: string | null;
-  academicXpGained: number | null;
-  applied: boolean;
+  matchedSkills: string[];
+  matchScore: number;
 }
 export const CONTRACT_LABELS = {
   full_time: 'Jornada completa',

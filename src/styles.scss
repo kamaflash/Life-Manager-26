@@ -5,8 +5,9 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root {
-  --bg: #f4f6f9; /* gris muy claro, no blanco puro */
-  --text: #111827; /* gris casi negro */
+  --bg: #f4f6f9;
+  --text: #111827;
+  --text-buton: #111827; /* gris casi negro */
   --muted: #6b7280; /* gris medio */
   --header-grad: linear-gradient(90deg,#e5e7eb,#f3f4f6);
   --dropdown-bg: rgba(255,255,255,0.97);
@@ -18,6 +19,7 @@
 .dark {
   --bg: #0b1220;
   --text: #e5e7eb;
+  --text-buton: #e5e7eb;
   --muted: #9ca3af;
   --header-grad: linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);
   --dropdown-bg: #111827;
@@ -28,6 +30,7 @@
 .dark2 {
   --bg: #0f172a; /* azul-negro */
   --text: #e5e7eb;
+  --text-buton: #e5e7eb;
   --muted: #9ca3af;
   --header-grad: linear-gradient(90deg,#111827,#1f2933);
   --dropdown-bg: #111827;
@@ -39,6 +42,7 @@
 .theme-indigo {
   --bg: #1e1b4b;
   --text: #eef2ff;
+  --text-buton: #eef2ff;
   --muted: #c7d2fe;
   --header-grad: linear-gradient(90deg,#4f46e5,#6366f1,#8b5cf6);
   --dropdown-bg: rgba(30,27,75,0.95);
@@ -51,6 +55,7 @@
 .theme-indigo2 {
   --bg: #101827;
   --text: #e6ebf2;
+  --text-buton: #e6ebf2;
   --muted: #94a3b8;
   --header-grad: linear-gradient(90deg,#1e3a8a,#1d4ed8,#2563eb);
   --dropdown-bg: rgba(16,24,39,0.96);
@@ -65,6 +70,7 @@
 .theme-emerald {
   --bg: #ecfdf5;
   --text: #064e3b;
+  --text-buton: #064e3b;
   --muted: #047857;
   --header-grad: linear-gradient(90deg,#059669,#10b981,#34d399);
   --dropdown-bg: rgba(236,253,245,0.96);
@@ -77,6 +83,7 @@
 .theme-emerald2 {
   --bg: #f1f8f5;
   --text: #064e3b;
+  --text-buton: #f1f8f5;
   --muted: #4b7f6a;
   --header-grad: linear-gradient(90deg,#065f46,#047857,#059669);
   --dropdown-bg: rgba(241,248,245,0.96);
@@ -91,6 +98,7 @@
 .theme-rose {
   --bg: #1a0d12;
   --text: #f4e8ec;
+  --text-buton: #f4e8ec;
   --muted: #c08599;
   --header-grad: linear-gradient(90deg,#7f1d1d,#9f1239,#be123c);
   --dropdown-bg: rgba(26,13,18,0.96);
@@ -103,6 +111,7 @@
 .theme-rose2 {
   --bg: #1a0d12;
   --text: #f4e8ec;
+  --text-buton: #f4e8ec;
   --muted: #c08599;
   --header-grad: linear-gradient(90deg,#7f1d1d,#9f1239,#be123c);
   --dropdown-bg: rgba(26,13,18,0.96);
@@ -116,6 +125,7 @@
 .theme-sapphire {
   --bg: #eef5ff;
   --text: #0a2540;
+  --text-buton: #0a2540;
   --muted: #334155;
   --header-grad: linear-gradient(90deg,#3b82f6,#60a5fa,#93c5fd);
   --dropdown-bg: rgba(238,245,255,0.96);
@@ -128,6 +138,7 @@
 .theme-sapphire2 {
   --bg: #f6f8fb;
   --text: #0f172a;
+  --text-buton: #f6f8fb;
   --muted: #475569;
   --header-grad: linear-gradient(90deg,#1e293b,#334155);
   --dropdown-bg: rgba(246,248,251,0.97);
@@ -142,6 +153,7 @@
 .theme-teal {
   --bg: #06221f;
   --text: #e6f9f6;
+  --text-buton: #e6f9f6;
   --muted: #7dd3c7;
   --header-grad: linear-gradient(90deg,#064e3b,#0f766e,#14b8a6);
   --dropdown-bg: rgba(6,34,31,0.96);
@@ -157,6 +169,7 @@
 .theme-amber {
   --bg: #fffbeb;
   --text: #78350f;
+  --text-buton: #78350f;
   --muted: #92400e;
   --header-grad: linear-gradient(90deg,#fbbf24,#f59e0b,#f97316);
   --dropdown-bg: rgba(255,251,235,0.96);
@@ -336,9 +349,9 @@ header.site-header {
 .theme-indigo .site-header .header-btn-primary { color: #0f172a !important; }
 .theme-rose .site-header .header-btn-primary { color: #0f172a !important; }
 .theme-teal .site-header .header-btn-primary { color: #0f172a !important; }
-.header-btn-icon { padding: 0.35rem; display: inline-flex; align-items: center; justify-content: center; }
-.header-btn-bg { padding: 0.35rem; display: inline-flex; align-items: center; justify-content: center; background-color: transparent; font-weight: 600;}
-
+.header-btn-icon { padding: 0.35rem; display: inline-flex; align-items: center; justify-content: center; color:var(--text-buton)}
+.header-btn-bg { padding: 0.35rem; display: inline-flex; align-items: center; justify-content: center; background-color: transparent; font-weight: 600; color:var(--text-buton)}
+.text-color-button{color:var(--text-buton)}
 
 /* Compact mode tweaks */
 body.compact header div { padding-top: 3px; padding-bottom: 3px; }
@@ -1120,7 +1133,7 @@ position: relative;
   width: 100%;
   padding: 1rem 2rem;
   background: var(--header-grad);
-  color: var(--text);
+  color: var(--text-buton);
   border: none;
   border-radius: 1rem;
   font-size: 1rem;
@@ -1436,10 +1449,10 @@ position: relative;
   transition: all 0.3s ease;
 }
 
-.theme-card:hover,
-.theme-panel:hover {
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15);
-}
+// .theme-card:hover,
+// .theme-panel:hover {
+//   box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15);
+// }
 
 /* Estilos para botones de acción específicos */
 .game-action-btn {
@@ -1825,10 +1838,6 @@ position: relative;
   cursor: pointer;
 }
 
-.theme-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.1);
-}
 
 /* Barra de progreso */
 .theme-progress-bg {

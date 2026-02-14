@@ -12,11 +12,14 @@
         [data]="courses"
         [actions]="actions"
         [config]="config"
+        [totalItems]="totalItems"
+        [pageSelect]="pageSelect"
         (rowClick)="onRowClick($event)"
         (actionClick)="onActionClick($event)"
         (loadMore)="onLoadMore()"
         (selectionChange)="onSelectionChange($event)"
         (onBulkAction)="onBulkAction($event)"
+        (onPlusData)="loadCoursesJobs($event)"
       ></app-table>
     } @else {
       @if (typeSearch === 'searchFormations' || typeSearch === 'course') {
@@ -31,7 +34,7 @@
       ></app-course-card>
 } @else {
   <app-job-offer-card [jobOffer]="row"
-                    (apply)="subscribe($event)">
+                    (subscribe)="subscribe($event)" (share)="sharedJobs(row)">
 </app-job-offer-card>
 }
       @if (showSaveNotification) {

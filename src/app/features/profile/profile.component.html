@@ -604,3 +604,20 @@
   <!-- Fin max-w-7xl -->
 </div>
 <!-- Fin min-h-screen -->
+<app-modal
+  [open]="showModal"
+  title="Modificar"
+  size="md"
+  [showCloseButton]="true"
+  [footerActionsTemplate]="true"
+  [closeOnBackdropClick]="true"
+
+  (closeModal)="closedModal()"
+>
+<app-form-dynamic
+              [config]="characterConfig"
+              [isLoading]="isLoading"
+              [initialData]="initialData"
+              (formSubmit)="onFormSubmit($event)"
+            >
+            </app-form-dynamic></app-modal>

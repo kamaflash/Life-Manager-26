@@ -51,7 +51,7 @@ export interface JobOffer {
   requiredSkills: string[];
   companyId: number;
   companyName: string | null;
-  experienceRequired: ExperienceRequired;
+  experienceRequired: ExperienceRequired | null;  // Ahora puede ser null
   vacancies: Vacancy[];
 }
 
@@ -66,7 +66,7 @@ export class JobOfferCardComponent {
   @Input() jobOffer!: JobOffer;
   @Output() apply = new EventEmitter<number>();
   @Output() save = new EventEmitter<void>();
-  @Output() share = new EventEmitter<void>();
+  @Output() subscribe = new EventEmitter<any>();
 
   // ------------------------------------------------------------
   // MAPEOS PARA CATEGORÍAS, EDUCACIÓN, SKILLS (ya existentes)
@@ -96,7 +96,9 @@ export class JobOfferCardComponent {
     git: 'Git',
     problem_solving: 'Resolución',
     teamwork: 'Equipo',
-    communication: 'Comunicación'
+    communication: 'Comunicación',
+    typing: 'Mecanografía',
+    customer_service: 'Atención al cliente'
     // puedes agregar más según tu catálogo
   };
 
@@ -157,9 +159,9 @@ export class JobOfferCardComponent {
   }
 
   // ------------------------------------------------------------
-  // MÉTODO PARA OBTENER LAS ETIQUETAS DE SKILLS OPCIONALES
+  // MÉTODO PARA OBTENER LAS ETIQUETAS DE SKILLS OPCIONALES (ahora seguro)
   // ------------------------------------------------------------
-  getOptionalSkillsLabels(optionalSkills: string[]): string {
+  getOptionalSkillsLabels(optionalSkills: string[] | undefined): string {
     if (!optionalSkills || optionalSkills.length === 0) return '';
     return optionalSkills
       .map(skill => this.getSkillLabel(skill))
@@ -193,6 +195,6 @@ export class JobOfferCardComponent {
   }
 
   shareJobOffer() {
-    this.share.emit();
+    this.subscribe.emit(this.jobOffer);
   }
 }

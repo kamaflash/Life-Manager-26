@@ -1,3 +1,4 @@
+import { Vacancy } from './../info-modal/job-offer-card/job-offer-card.component';
 import {
   Component,
   Input,
@@ -15,25 +16,21 @@ import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { environment } from '../../../../../enviroments/environment';
 import { TableConfigService } from '../../../../models/services/table-config.service';
-import { ModalComponent } from '../../../modal/modal.component';
 import { CourseCardComponent } from '../info-modal/course-card/course-card.component';
 import {
   CharacterTrainingDto,
   CONTRACT_LABELS,
   Course,
-  Skill,
   WORK_MODALITY_LABELS,
 } from '../../../../core/interfaces';
-import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { SnackbarComponent } from '../../../snackbar/snackbar.component';
-import { Character } from '../../../../models/entities/character.entity';
 import { JobOfferCardComponent } from '../info-modal/job-offer-card/job-offer-card.component';
+import { finalize } from 'rxjs';
 import {
   CATEGORY_LABELS,
   EDUCATION_LABELS,
   SKILL_LABELS,
 } from '../../../../core/constantes';
-import { finalize } from 'rxjs';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -51,7 +48,7 @@ const endpoint = environment.baseUrlSpring;
 export class SearchComponent implements OnInit, OnChanges {
   @Input() typeSearch: string = 'modal';
   columns: TableColumn[] = [];
-  courses: any = []; // Un solo array para los datos
+  courses: any[] = []; // Un solo array para los datos
   actions: TableAction[] = [];
   config: TableConfig;
   loading = false;
@@ -60,6 +57,9 @@ export class SearchComponent implements OnInit, OnChanges {
   showSaveNotification = false;
   row: any = {};
   account!: any;
+
+  totalItems: number = 0;
+  pageSelect: number = 0;
   constructor(
     private userService: UserService,
     private baseService: BaseService,
@@ -75,6 +75,7 @@ export class SearchComponent implements OnInit, OnChanges {
       stickyHeader: true,
     };
   }
+  page: number = 0;
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['typeSearch']) {
       this.typeSearch = changes['typeSearch'].currentValue;
@@ -142,12 +143,30 @@ export class SearchComponent implements OnInit, OnChanges {
     });
   }
 
-  loadCoursesJobs() {
+  loadCoursesJobs(page: number = 0): void {
     this.loading = true;
-    let url =
-      endpoint +
-      'jobs/positions/category/' +
-      this.userService.user?.persons.interests[0].toUpperCase();
+    this.pageSelect = page;
+
+    const category =
+      this.userService.user?.persons.interests[0]?.toUpperCase() || '';
+      const userXpAcademy =
+      this.userService.user?.persons.xpAcademy || 0;
+      const userXpJobs =
+      this.userService.user?.persons.xpJobs || 0;
+    const city = this.userService.user?.persons.city || '';
+    const minMatch = 50;
+    const skillsObj = this.userService.user?.persons.skills || {};
+    const skills: string[] = Object.values(skillsObj).map(
+      (skill: any) => skill.keyValue,
+    );
+
+    // Ahora sí puedes crear los parámetros
+    const skillParams = skills
+      .map((skill) => `skills=${encodeURIComponent(skill)}`)
+      .join('&');
+
+    let url = `${endpoint}jobs/positions/category/${category}/${encodeURIComponent(city)}/${userXpAcademy}/${userXpJobs}?minMatch=${minMatch}&page=${page}&size=10${skillParams ? '&' + skillParams : ''}`;
+
     if (this.typeSearch === 'course') {
       url =
         endpoint +
@@ -158,65 +177,57 @@ export class SearchComponent implements OnInit, OnChanges {
 
     this.baseService.getItems(url).subscribe({
       next: (resp: any) => {
-        this.courses = resp.jobs
-          .map((job: any) => ({
-            ...job,
-            match: this.calculateMatch(job, this.userService.user!.persons),
+        this.totalItems = resp.totalItems ?? 0;
 
-            skillsLabels:
-              job.requiredSkills?.map((skill: any) => SKILL_LABELS[skill]) ||
-              [],
+        const mappedJobs = (resp.jobs || []).map((job: any) => ({
+          ...job,
+          skillsLabels:
+            job.requiredSkills?.map((skill: any) => SKILL_LABELS[skill]) || [],
+          categoryLabel: CATEGORY_LABELS[job.category],
+          educationLabel:
+            EDUCATION_LABELS[
+              this.normalizeEducationLevel(job.requiredEducationLevel)
+            ],
+          contractLabel:
+            CONTRACT_LABELS[this.normalizeContractType(job.contractType)],
+          workModalityLabel:
+            WORK_MODALITY_LABELS[this.normalizeWorkModality(job.workModality)],
+        }));
 
-            categoryLabel: CATEGORY_LABELS[job.category],
+        // Si es primera página → resetea
+        if (page === 0) {
+          this.courses = [];
+        }
 
-            educationLabel:
-              EDUCATION_LABELS[
-                this.normalizeEducationLevel(job.requiredEducationLevel)
-              ],
+        // Añadir datos nuevos (inmutabilidad)
+        this.courses = [...this.courses, ...mappedJobs];
 
-            contractLabel:
-              CONTRACT_LABELS[this.normalizeContractType(job.contractType)],
 
-            workModalityLabel:
-              WORK_MODALITY_LABELS[
-                this.normalizeWorkModality(job.workModality)
-              ],
-          }))
-          .filter((job: any) => {
-            const isRemote = job.workModality === 'REMOTE';
-            const sameCity = job.city
-              ?.toLowerCase()
-              .includes(this.userService.user!.persons.city?.toLowerCase());
 
-            return job.match >= 50 && (isRemote || sameCity);
-          })
-          .sort((a: any, b: any) => b.match - a.match);
-
-        // Configurar columnas basadas en los datos recibidos
+        // Generar columnas correctamente
         if (this.courses.length > 0) {
-          // Generar columnas automáticamente desde el primer objeto
           if (this.typeSearch === 'searchJobs') {
-            this.columns = this.generateColumnsFromJob(this.courses);
+            // 👇 PASA SOLO UN OBJETO, no el array entero
+            this.columns = this.generateColumnsFromJob(this.courses[0]);
           } else {
             this.columns = this.generateColumnsFromCourse(this.courses[0]);
           }
         } else {
-          // Usar columnas predefinidas si no hay datos
           this.columns = this.tableConfig.getCourseColumns();
         }
 
         this.loading = false;
       },
+
       error: (error) => {
         console.error('Error loading courses:', error);
         this.loading = false;
         this.courses = [];
-        this.columns = this.tableConfig.getCourseColumns(); // Columnas por defecto
+        this.columns = this.tableConfig.getCourseColumns();
       },
     });
   }
 
-  filterForHability(jobs: any) {}
   calculateMatch(job: any, character: any): number {
     const characterXp = (character.xpAcademy ?? 0) + (character.xpJobs ?? 0);
 
@@ -647,6 +658,9 @@ export class SearchComponent implements OnInit, OnChanges {
   onBulkAction(selectedIds: any[]) {
     console.log('Acción masiva en:', selectedIds);
   }
+  onPlusData(selectedIds: any) {
+    console.log('Acción masiva en:', selectedIds);
+  }
 
   editCourse(course: any) {
     // Lógica para editar curso
@@ -670,7 +684,7 @@ export class SearchComponent implements OnInit, OnChanges {
 
   subscribe(event: any) {
     this.isLoading = true;
-    const url = endpoint + 'trainer/subscribe';
+    const url = endpoint + 'jobs/applications';
 
     const entity: CharacterTrainingDto = this.mapToCharacterTraining(
       this.userService.user?.persons?.id,
@@ -689,25 +703,18 @@ export class SearchComponent implements OnInit, OnChanges {
 
   mapToCharacterTraining(
     characterId: number,
-    training: Course,
+    training: any,
   ): CharacterTrainingDto {
     return {
-      id: null, // se genera luego en backend si hace falta
+      id: 0, // se genera luego en backend si hace falta
       characterId: characterId,
-      trainingId: training.id,
-      trainingName: training.name,
-      trainingType: training.type, // puedes hacer conversión si es necesario
-      trainingDifficulty: training.difficulty,
+      vacancyId: training.vacancies[0].id,
+      appliedAt: "",
       status: 'AVAILABLE', // estado inicial
-      progress: 0,
-      investedHours: 0,
-      startedAt: null,
-      finishedAt: null,
-      academicXpGained: null,
-      applied: false,
+      matchedSkills: [],
+      matchScore: 0,
     };
   }
-
   setLoanding(event: any) {
     this.loading = event;
   }
@@ -732,25 +739,26 @@ export class SearchComponent implements OnInit, OnChanges {
     }
   };
 
-  sharedJobs(vacancie:any) {
-    const url:string = endpoint +"/vacancies/subscribe"
-this.isLoading=true;
-    let application:any;
+  sharedJobs(vacancie: any) {
+    const url: string = endpoint + '/vacancies/subscribe';
+    this.isLoading = true;
+    let application: any;
     application.characterId = this.userService.user?.persons.id;
-    application.vacancyId =vacancie.id;
+    application.vacancyId = vacancie.id;
     application.appliedAt = new Date();
-    application.status =true;
-    application.matchedSkills =0;
-    application.matchScore =0;
-    this.baseService.postItem(url, application)
-  .pipe(finalize(() => this.isLoading = false))
-  .subscribe({
-    next: (resp: any) => {
-      console.log(resp);
-    },
-    error: (error) => {
-      console.error(error);
-    }
-  });
+    application.status = true;
+    application.matchedSkills = 0;
+    application.matchScore = 0;
+    this.baseService
+      .postItem(url, application)
+      .pipe(finalize(() => (this.isLoading = false)))
+      .subscribe({
+        next: (resp: any) => {
+          console.log(resp);
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
   }
 }

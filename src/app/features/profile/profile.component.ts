@@ -2,12 +2,16 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../../models/services/users/users.service';
-import { Account, Character } from '../../core/interfaces';
+import { Account, Character, FormConfig } from '../../core/interfaces';
 import { DIFFICULTY_LABEL, TRAINING_STATUS_LABEL, TRAINING_TYPE_LABEL } from '../../core/constantes';
-
+import { ModalComponent } from "../../shared/modal/modal.component";
+import { FormDynamicComponent } from "../../shared/form-dynamic/form-dynamic.component";
+import { environment } from '../../../enviroments/environment';
+import { BaseService } from '../../models/services/base/base-service.service';
+const endpoint = environment.baseUrlSpring + 'characters/';
 @Component({
   selector: 'app-profile',
-  imports: [CommonModule],
+  imports: [CommonModule, ModalComponent, FormDynamicComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
@@ -28,6 +32,8 @@ TRAINING_STATUS_LABEL = TRAINING_STATUS_LABEL;
     { id: 'family', label: 'Familia', icon: 'family_restroom', disabled: true },
     { id: 'inventory', label: 'Inventario', icon: 'inventory', disabled: true }
   ];
+  showModal:boolean = false;
+actionTitle:any = []
 
   // Para almacenar cálculos financieros
   financialSummary = {
@@ -41,8 +47,40 @@ TRAINING_STATUS_LABEL = TRAINING_STATUS_LABEL;
   };
 
   Math = Math;
+characterConfig: FormConfig = {
+    sections: [
+      // Sección 1: Información Básica
+      {
+        fields: [
+          {
+            name: 'name',
+            label: 'Nombre completo',
+            type: 'text',
+            icon: 'badge',
+            placeholder: 'Ej: Carlos Rodríguez Pérez',
+            required: true,
+            fullWidth: true,
+            max: 50,
+          },
+          {
+            name: 'button',
+            label: 'Aceptar',
+            type: 'submit-button',
+          },
+        ],
+      },
+    ],
 
-  constructor(private router: Router, private userService: UserService) {}
+    columns: 2,
+    showProgress: false,
+    currentStep: 1,
+    totalSteps: 9,
+    showSocialLogin: false,
+  };
+  isLoading: boolean = false;
+initialData = {
+};
+  constructor(private router: Router, private userService: UserService, private baseService: BaseService) {}
 
   ngOnInit(): void {
     if (!this.character) {
@@ -438,7 +476,7 @@ TRAINING_STATUS_LABEL = TRAINING_STATUS_LABEL;
   }
 
   editCharacter(): void {
-    this.router.navigate(['/character/edit', this.character.id]);
+    this.showModal=true
   }
 
   startGame(): void {
@@ -465,6 +503,9 @@ TRAINING_STATUS_LABEL = TRAINING_STATUS_LABEL;
 
   loadCharacter(): void {
     this.character = this.userService.user?.persons || null;
+    this.initialData = {
+  name: this.character.name,
+};
     if (this.character) {
       this.calculateFinancialSummary();
     }
@@ -515,4 +556,42 @@ getTopSkills(limit: number): any[] {
     .sort((a, b) => b.level - a.level)
     .slice(0, limit);
 }
+closedModal() {
+    this.userService.reloadData()
+    this.showModal = false;
+  }
+  onFormSubmit(data: any): void {
+    this.isLoading = true;
+    const url:string = endpoint + this.userService.user?.persons.id
+    const name = data.name
+    this.baseService.putItem(url, name).subscribe((resp:any) => {
+      this.character = resp
+this.userService.reloadData();
+setTimeout(() => {
+          this.isLoading = false;
+          this.showModal =false
+        }, 3000);
+
+    })
+    // const character = this.mapFormToCharacter(data);
+    // this.character = character;
+
+    // this.baseService.postItem(endpoint, this.character).subscribe({
+    //   next: (resp: any) => {
+    //     if (resp) {
+    //       if (this.userService.user) {
+    //         this.userService.user.persons = resp;
+    //       }
+    //       this.router.navigate(['/index']);
+    //     }
+    //   },
+    //   error: (error) => {
+    //     console.log(error);
+    //   },
+    //   complete: () => {
+    //     this.isLoading = false;
+    //   },
+    // });
+    // console.log('Character to submit:', character);
+  }
 }

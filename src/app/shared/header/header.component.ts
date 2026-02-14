@@ -18,7 +18,7 @@ import { UserService } from '../../models/services/users/users.service';
 >
   <div class="mx-auto px-4 py-4 flex items-center justify-between relative">
     <!-- LOGO + NAV -->
-    <div class="flex items-center gap-4 flex-1">
+    <div class="flex items-center gap-4 flex-1  text-color-button">
       <div class="text-2xl font-bold tracking-tight">Life Manager</div>
 
       <!-- NAV CENTRADO -->
@@ -239,9 +239,9 @@ import { UserService } from '../../models/services/users/users.service';
           </div>
 
           <!-- AVATAR Y MENÚ DE USUARIO -->
-          <div class="relative">
+          <div class="relative ">
             <button
-              class="flex items-center gap-2 header-btn hover:bg-opacity-80 transition-all duration-200"
+              class="flex items-center gap-2 header-btn hover:bg-opacity-80 transition-all duration-200 text-color-button"
               (click)="toggleOptions($event)"
               aria-label="Menú de usuario"
             >
