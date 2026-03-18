@@ -44,7 +44,7 @@ export class SettingsComponent implements OnInit {
       description: 'Tema claro por defecto',
       icon: 'light_mode',
       swatchClass: 'swatch--light',
-      gradient: 'linear-gradient(90deg,#e5e7eb,#f3f4f6)',
+      gradient: 'linear-gradient(90deg,#eef2ff,#e9d5ff,#fee2e2)',
       cssClass: 'light'
     },
     {
@@ -53,7 +53,7 @@ export class SettingsComponent implements OnInit {
       description: 'Tema oscuro por defecto',
       icon: 'dark_mode',
       swatchClass: 'swatch--dark',
-      gradient: 'linear-gradient(90deg,#6366F1,#8B5CF6,#EC4899)',
+      gradient: 'linear-gradient(90deg, #4f46e5, #d946ef, #ec4899)',
       cssClass: 'dark'
     },
     {
@@ -71,7 +71,7 @@ export class SettingsComponent implements OnInit {
       description: 'Oscuro pero brillante',
       icon: 'palette',
       swatchClass: 'swatch--indigo',
-      gradient: 'linear-gradient(90deg,#4f46e5,#6366f1,#8b5cf6)',
+      gradient: 'linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5)',
       cssClass: 'theme-indigo'
     },
     {
@@ -80,7 +80,7 @@ export class SettingsComponent implements OnInit {
       description: 'Variante más oscura',
       icon: 'palette',
       swatchClass: 'swatch--indigo2',
-      gradient: 'linear-gradient(90deg,#1e3a8a,#1d4ed8,#2563eb)',
+      gradient: 'linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5)',
       cssClass: 'theme-indigo2'
     },
     {
@@ -89,7 +89,7 @@ export class SettingsComponent implements OnInit {
       description: 'Fresco y claro',
       icon: 'park',
       swatchClass: 'swatch--emerald',
-      gradient: 'linear-gradient(90deg,#059669,#10b981,#34d399)',
+      gradient: 'linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b)',
       cssClass: 'theme-emerald'
     },
     {
@@ -98,7 +98,7 @@ export class SettingsComponent implements OnInit {
       description: 'Variante más suave',
       icon: 'park',
       swatchClass: 'swatch--emerald2',
-      gradient: 'linear-gradient(90deg,#065f46,#047857,#059669)',
+      gradient: 'linear-gradient(90deg, #6a994e, #8cc63f, #a5d600)',
       cssClass: 'theme-emerald2'
     },
     {
@@ -107,7 +107,7 @@ export class SettingsComponent implements OnInit {
       description: 'Elegante y vibrante',
       icon: 'favorite',
       swatchClass: 'swatch--rose',
-      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
       cssClass: 'theme-rose'
     },
     {
@@ -116,7 +116,7 @@ export class SettingsComponent implements OnInit {
       description: 'Variante más intensa',
       icon: 'favorite',
       swatchClass: 'swatch--rose2',
-      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
       cssClass: 'theme-rose2'
     },
     {
@@ -125,7 +125,7 @@ export class SettingsComponent implements OnInit {
       description: 'Luminoso y limpio',
       icon: 'water_drop',
       swatchClass: 'swatch--sapphire',
-      gradient: 'linear-gradient(90deg,#3b82f6,#60a5fa,#93c5fd)',
+      gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9',
       cssClass: 'theme-sapphire'
     },
     {
@@ -134,7 +134,7 @@ export class SettingsComponent implements OnInit {
       description: 'Variante más oscura',
       icon: 'water_drop',
       swatchClass: 'swatch--sapphire2',
-      gradient: 'linear-gradient(90deg,#1e293b,#334155)',
+      gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9)',
       cssClass: 'theme-sapphire2'
     },
     {
@@ -143,7 +143,7 @@ export class SettingsComponent implements OnInit {
       description: 'Oscuro y moderno',
       icon: 'waves',
       swatchClass: 'swatch--teal',
-      gradient: 'linear-gradient(90deg,#064e3b,#0f766e,#14b8a6)',
+      gradient: 'linear-gradient(90deg, #24292e, #2b3137, #333b41)',
       cssClass: 'theme-teal'
     },
     {
@@ -152,7 +152,7 @@ export class SettingsComponent implements OnInit {
       description: 'Cálido y suave',
       icon: 'wb_sunny',
       swatchClass: 'swatch--amber',
-      gradient: 'linear-gradient(90deg,#fbbf24,#f59e0b,#f97316)',
+      gradient: 'linear-gradient(90deg, #161b22, #21262d, #30363d)',
       cssClass: 'theme-amber'
     }
   ];
@@ -188,10 +188,7 @@ export class SettingsComponent implements OnInit {
   isLoading = false;
 
   constructor(@Inject(DOCUMENT) private document: Document, private spinner: SpinnerService) {
-    const saved = localStorage.getItem('lm_theme') || 'light';
-    this.applyTheme(saved);
-    if (localStorage.getItem('lm_compact') === '1')
-      document.body.classList.add('compact');
+
   }
 
   ngOnInit(): void {

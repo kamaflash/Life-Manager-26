@@ -28,17 +28,17 @@ export function computeXpMultiplier(character: Character, skillKey: string) {
 
   // trabajo
   let workBoost = 0;
-  character.jobs.forEach((j) => {
-    (j.skillsGained || []).forEach((s) => {
-      if (s.key === skillKey) {
-        // months -> bonus, asumimos cada 12 meses -> +0.05
-        const start = new Date(j.startDate).getTime();
-        const end = j.endDate ? new Date(j.endDate).getTime() : Date.now();
-        const months = Math.max(0, Math.floor((end - start) / (1000 * 60 * 60 * 24 * 30)));
-        workBoost += Math.min(0.4, (months / 12) * 0.05);
-      }
-    });
-  });
+  // character.jobs.forEach((j) => {
+  //   (j.skillsGained || []).forEach((s) => {
+  //     if (s.key === skillKey) {
+  //       // months -> bonus, asumimos cada 12 meses -> +0.05
+  //       const start = new Date(j.startDate).getTime();
+  //       const end = j.endDate ? new Date(j.endDate).getTime() : Date.now();
+  //       const months = Math.max(0, Math.floor((end - start) / (1000 * 60 * 60 * 24 * 30)));
+  //       workBoost += Math.min(0.4, (months / 12) * 0.05);
+  //     }
+  //   });
+  // });
   mult += workBoost;
 
   // mastery: level-based bonus

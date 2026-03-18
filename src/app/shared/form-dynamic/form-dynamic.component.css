@@ -1,0 +1,29 @@
+.theme-image-btn {
+  width: 100%;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--dropdown-bg);
+}
+
+.theme-image-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(2, 6, 23, 0.2);
+}
+
+.theme-image-btn-active {
+  border-color: var(--accent, #6366f1);
+  background: var(--dropdown-bg);
+  box-shadow: 0 0 0 2px var(--accent, #6366f1);
+}
+
+.theme-image-btn-inactive {
+  border: 2px solid var(--btn-primary-border);
+  background: var(--dropdown-bg);
+}
+
+.theme-image-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

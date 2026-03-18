@@ -1,11 +1,13 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import {
   CharacterExpenses,
   Education,
   Formation,
   FormConfig,
+  ThemeOption,
+  UserSettings,
 } from '../../../core/interfaces';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { environment } from '../../../../enviroments/environment';
 import { Router } from '@angular/router';
 import {
@@ -27,21 +29,37 @@ import { Character, Stats } from '../../../models/entities/character.entity';
 import { SkillState } from '../../../models/entities/skill.entity';
 import { EducationExperience } from '../../../models/entities/experience.entity';
 import { ProfileComponent } from '../../profile/profile.component';
+import { ModalComponent } from '../../../shared/modal/modal.component';
 
 const endpoint = environment.baseUrlSpring + 'characters';
 
 @Component({
   selector: 'app-create-person',
-  imports: [FormDynamicComponent, CommonModule, ProfileComponent],
+  imports: [
+    FormDynamicComponent,
+    CommonModule,
+    ProfileComponent,
+    ModalComponent,
+  ],
   templateUrl: './create-person.component.html',
   styleUrl: './create-person.component.css',
 })
 export class CreatePersonComponent implements OnInit {
+  avatars: string[] = [
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png'
+  ];
+  selectedAvatar: string | null = null;
   created: boolean = false;
   isLoading: boolean = false;
   character: any;
   characterPreview: CharacterPreview = {
     fullName: 'Nuevo Personaje',
+    avatar:'',
     age: 0,
     currentSituation: 'high_school',
     newIncome: 0,
@@ -101,6 +119,58 @@ export class CreatePersonComponent implements OnInit {
         icon: 'person',
         description: 'Datos básicos de tu personaje',
         fields: [
+          {
+            name: 'avatar',
+            label: 'Elige tu avatar',
+            type: 'image-selector',
+            required: true,
+            buttons: [
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
+                label: 'Avatar 1',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
+              },
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
+                label: 'Avatar 2',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
+              },
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
+                label: 'Avatar 3',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
+              },
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
+                label: 'Avatar 4',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
+              },
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+                label: 'Avatar 2',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+              },
+              {
+                value:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
+                label: 'Avatar 2',
+                image:
+                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
+              },
+            ],
+            fullWidth: true,
+
+          },
           {
             name: 'fullName',
             label: 'Nombre completo',
@@ -400,19 +470,176 @@ export class CreatePersonComponent implements OnInit {
     totalSteps: 9,
     showSocialLogin: false,
   };
+  themes: ThemeOption[] = [
+    {
+      id: 'light',
+      name: 'Claro',
+      description: 'Tema claro por defecto',
+      icon: 'light_mode',
+      swatchClass: 'swatch--light',
+      gradient: 'linear-gradient(90deg,#e5e7eb,#f3f4f6)',
+      cssClass: 'light',
+    },
+    {
+      id: 'dark',
+      name: 'Oscuro',
+      description: 'Tema oscuro por defecto',
+      icon: 'dark_mode',
+      swatchClass: 'swatch--dark',
+      gradient: 'linear-gradient(90deg,#6366F1,#8B5CF6,#EC4899)',
+      cssClass: 'dark',
+    },
+    {
+      id: 'dark2',
+      name: 'Oscuro 2',
+      description: 'Tema oscuro profundo',
+      icon: 'dark_mode',
+      swatchClass: 'swatch--dark2',
+      gradient: 'linear-gradient(90deg,#111827,#1f2933)',
+      cssClass: 'dark2',
+    },
+    {
+      id: 'indigo',
+      name: 'Índigo',
+      description: 'Oscuro pero brillante',
+      icon: 'palette',
+      swatchClass: 'swatch--indigo',
+      gradient: 'linear-gradient(90deg,#4f46e5,#6366f1,#8b5cf6)',
+      cssClass: 'theme-indigo',
+    },
+    {
+      id: 'indigo2',
+      name: 'Índigo 2',
+      description: 'Variante más oscura',
+      icon: 'palette',
+      swatchClass: 'swatch--indigo2',
+      gradient: 'linear-gradient(90deg,#1e3a8a,#1d4ed8,#2563eb)',
+      cssClass: 'theme-indigo2',
+    },
+    {
+      id: 'emerald',
+      name: 'Esmeralda',
+      description: 'Fresco y claro',
+      icon: 'park',
+      swatchClass: 'swatch--emerald',
+      gradient: 'linear-gradient(90deg,#059669,#10b981,#34d399)',
+      cssClass: 'theme-emerald',
+    },
+    {
+      id: 'emerald2',
+      name: 'Esmeralda 2',
+      description: 'Variante más suave',
+      icon: 'park',
+      swatchClass: 'swatch--emerald2',
+      gradient: 'linear-gradient(90deg,#065f46,#047857,#059669)',
+      cssClass: 'theme-emerald2',
+    },
+    {
+      id: 'rose',
+      name: 'Rosa',
+      description: 'Elegante y vibrante',
+      icon: 'favorite',
+      swatchClass: 'swatch--rose',
+      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      cssClass: 'theme-rose',
+    },
+    {
+      id: 'rose2',
+      name: 'Rosa 2',
+      description: 'Variante más intensa',
+      icon: 'favorite',
+      swatchClass: 'swatch--rose2',
+      gradient: 'linear-gradient(90deg,#7f1d1d,#9f1239,#be123c)',
+      cssClass: 'theme-rose2',
+    },
+    {
+      id: 'sapphire',
+      name: 'Zafiro',
+      description: 'Luminoso y limpio',
+      icon: 'water_drop',
+      swatchClass: 'swatch--sapphire',
+      gradient: 'linear-gradient(90deg,#3b82f6,#60a5fa,#93c5fd)',
+      cssClass: 'theme-sapphire',
+    },
+    {
+      id: 'sapphire2',
+      name: 'Zafiro 2',
+      description: 'Variante más oscura',
+      icon: 'water_drop',
+      swatchClass: 'swatch--sapphire2',
+      gradient: 'linear-gradient(90deg,#1e293b,#334155)',
+      cssClass: 'theme-sapphire2',
+    },
+    {
+      id: 'teal',
+      name: 'Verde Azulado',
+      description: 'Oscuro y moderno',
+      icon: 'waves',
+      swatchClass: 'swatch--teal',
+      gradient: 'linear-gradient(90deg,#064e3b,#0f766e,#14b8a6)',
+      cssClass: 'theme-teal',
+    },
+    {
+      id: 'amber',
+      name: 'Ámbar',
+      description: 'Cálido y suave',
+      icon: 'wb_sunny',
+      swatchClass: 'swatch--amber',
+      gradient: 'linear-gradient(90deg,#fbbf24,#f59e0b,#f97316)',
+      cssClass: 'theme-amber',
+    },
+  ];
+  settings: UserSettings = {
+    theme: 'light',
+    notifications: true,
+    compactMode: false,
+    soundEnabled: true,
+    autoSave: true,
+    language: 'es',
+    fontSize: 'medium',
+  };
 
+  showModal: boolean = true;
   constructor(
     public baseService: BaseService,
     private router: Router,
     private userService: UserService,
+    @Inject(DOCUMENT) private document: Document,
   ) {
-    const saved = localStorage.getItem('lm_theme') || 'light';
-    this.applyTheme(saved);
     if (localStorage.getItem('lm_compact') === '1')
       document.body.classList.add('compact');
   }
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    const saved = localStorage.getItem('lm_theme') || 'light';
 
+    this.applyTheme(saved);
+    this.typeLine();
+    this.selectedAvatar = this.avatars[0];
+  }
+  loadSettings(): void {
+    const saved = localStorage.getItem('userSettings');
+    if (saved) {
+      this.settings = { ...this.settings, ...JSON.parse(saved) };
+    }
+
+    // Si no hay configuración guardada, usar tema claro por defecto
+    if (!saved) {
+      this.settings.theme = 'light';
+    }
+
+    // Aplicar tema actual
+    this.applyTheme(this.settings.theme);
+
+    // Aplicar modo compacto
+    if (this.settings.compactMode) {
+      this.document.body.classList.add('compact');
+    } else {
+      this.document.body.classList.remove('compact');
+    }
+
+    // Aplicar tamaño de fuente
+    // this.applyFontSize(this.settings.fontSize);
+  }
   // Helper methods
   private getDateYearsAgo(years: number): string {
     const date = new Date();
@@ -554,6 +781,7 @@ export class CreatePersonComponent implements OnInit {
 
     return {
       name: formValue.fullName,
+      avatar: formValue.avatar,
       age: 16,
       birthDate: new Date(formValue.birthDate).toISOString().split('.')[0],
       newIncome: this.formatCurrencyEconomy(formValue.familySituation, true),
@@ -578,7 +806,10 @@ export class CreatePersonComponent implements OnInit {
       inventory: [],
       createdAt: now,
       updatedAt: now,
-      xpAcademy: this.calculateXpAcademy(formValue.educationLevel, formValue.academicPerformance),
+      xpAcademy: this.calculateXpAcademy(
+        formValue.educationLevel,
+        formValue.academicPerformance,
+      ),
       xpJobs: 0,
     };
   }
@@ -588,10 +819,10 @@ export class CreatePersonComponent implements OnInit {
       charisma: 0,
       creativity: 0,
       resilience: 0,
-      health: 60,
+      health: 100,
       energy: 100,
       happiness: 55,
-      stress: 30,
+      stress: 50,
       finances: 0,
     };
 
@@ -684,7 +915,6 @@ export class CreatePersonComponent implements OnInit {
       ...(formValue.shortTermGoals ?? []),
     ].filter(Boolean);
   }
-
 
   private mapInstitution(formValue: any): string {
     switch (formValue.currentSituation) {
@@ -1054,29 +1284,18 @@ export class CreatePersonComponent implements OnInit {
     } else {
       expenses.push({ category: 'Vivienda', amount: 0 });
     }
-    expenses.push({
-      category: 'Alimentación',
-      amount: this.characterPreview.expenses.food || 200,
-    });
-    expenses.push({
-      category: 'Transporte',
-      amount: this.characterPreview.expenses.transport || 50,
-    });
-
     if (this.characterPreview.expenses.education > 0) {
       expenses.push({
         category: 'Educación',
         amount: this.characterPreview.expenses.education,
       });
     }
-
     if (this.characterPreview.expenses.other > 0) {
       expenses.push({
         category: 'Otros',
         amount: this.characterPreview.expenses.other,
       });
     }
-
     return expenses;
   }
 
@@ -1491,8 +1710,9 @@ export class CreatePersonComponent implements OnInit {
   // Método para actualizar la vista previa con los datos del formulario
   updateCharacterPreview(data: any): void {
     const age = this.calculateYearsDifference(data.birthDate);
-
+this.selectedAvatar = data.avatar;
     this.characterPreview = {
+      avatar:data.avatar,
       fullName: data.fullName || 'Nuevo Personaje',
       age: age,
       newIncome: this.formatCurrencyEconomy(data.familySituation, true),
@@ -1574,99 +1794,88 @@ export class CreatePersonComponent implements OnInit {
 
     return Math.max(0, years);
   }
-  applyTheme(theme: string) {
-    // remove theme classes
-    document.documentElement.classList.remove(
+  applyTheme(themeId: string): void {
+    // Encontrar el tema en el array
+    const theme = this.themes.find((t) => t.id === themeId);
+    if (!theme) return;
+
+    // Remover todas las clases de tema posibles
+    const themeClasses = [
       'dark',
+      'dark2',
       'theme-indigo',
+      'theme-indigo2',
       'theme-emerald',
+      'theme-emerald2',
       'theme-rose',
+      'theme-rose2',
       'theme-sapphire',
+      'theme-sapphire2',
       'theme-teal',
       'theme-amber',
-    );
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else if (theme !== 'light')
-      document.documentElement.classList.add(`theme-${theme}`);
-    localStorage.setItem('lm_theme', theme);
-  }
+    ];
 
-  private calculateXpJobs(jobs: any): number {
-    if (!jobs || jobs.length === 0) {
-      return 0;
+    themeClasses.forEach((cls) => {
+      document.documentElement.classList.remove(cls);
+    });
+
+    // Aplicar la clase del tema (si no es light, que usa :root por defecto)
+    if (themeId !== 'light') {
+      document.documentElement.classList.add(theme.cssClass);
     }
 
-    return jobs.reduce((totalXp: any, job: any) => {
-      const start = new Date(job.startDate);
-      const end = job.endDate ? new Date(job.endDate) : new Date();
-
-      // Duración en meses
-      const months =
-        (end.getFullYear() - start.getFullYear()) * 12 +
-        (end.getMonth() - start.getMonth());
-
-      // XP base por mes trabajado
-      const baseXpPerMonth = 40;
-
-      // Esfuerzo (1–5) → factor 0.8–1.4
-      const effortFactor = job.effort ? 0.6 + job.effort * 0.15 : 1;
-
-      return totalXp + months * baseXpPerMonth * effortFactor;
-    }, 0);
+    // Guardar en localStorage
+    localStorage.setItem('lm_theme', themeId);
   }
+
   private calculateXpAcademy(education: any, academicPerformance: any): number {
     let xp: number = 0;
     if (education === 'basic') {
       xp = xp + 5;
       switch (academicPerformance) {
         case 'average':
-         return xp = xp + 10;
-          case 'high':
-         return xp = xp + 15;
-          case 'excellent':
-         return xp = xp + 20;
+          return (xp = xp + 10);
+        case 'high':
+          return (xp = xp + 15);
+        case 'excellent':
+          return (xp = xp + 20);
         default:
           return xp;
       }
     } else return 0;
   }
 
-  setFormationForms(tipe:string):any{
-    let education: any[] = []
-      switch(tipe){
-        case "high_school":
-          education.push(this.mapperEducation(HIGH_SCHOOL))
+  setFormationForms(tipe: string): any {
+    let education: any[] = [];
+    switch (tipe) {
+      case 'high_school':
+        education.push(this.mapperEducation(HIGH_SCHOOL));
         return education;
-        case "vocational_training":
-          education.push(this.mapperEducation(FORMACION_PROFESIONAL))
+      case 'vocational_training':
+        education.push(this.mapperEducation(FORMACION_PROFESIONAL));
 
-          return education;
-        default:
-          return
-      }
+        return education;
+      default:
+        return;
+    }
   }
 
-
-  private mapperEducation(
-    formation: any,
-  ): Education {
-
+  private mapperEducation(formation: any): Education {
     return {
       id: 0,
-  characterId: 0,
-  trainingId: formation.id,
-  trainingName: formation.name,
-  trainingType: formation.type,
-  trainingDifficulty: formation.difficulty,
-  status: formation.locked ? 'AVAILABLE' : 'AVAILABLE',
-  progress: 0,
-  investedHours: 0,
-  startedAt: formation.lastPracticed ?? null,
-  finishedAt: null,
-  academicXpGained: formation.xp,
-  applied: false,
-
-};
+      characterId: 0,
+      trainingId: formation.id,
+      trainingName: formation.name,
+      trainingType: formation.type,
+      trainingDifficulty: formation.difficulty,
+      status: formation.locked ? 'AVAILABLE' : 'AVAILABLE',
+      progress: 0,
+      investedHours: 0,
+      startedAt: formation.lastPracticed ?? null,
+      finishedAt: null,
+      academicXpGained: formation.xp,
+      applied: false,
+    };
   }
   // private calculateXpAcademy(education:any): number {
   //   if (!education || education.length === 0) {
@@ -1697,4 +1906,64 @@ export class CreatePersonComponent implements OnInit {
   //     return totalXp + baseXp * performanceFactor * completionFactor;
   //   }, 0);
   // }
+  fullLines: { plain: string; html: string }[] = [
+    { plain: '¡Hola! 👋', html: '¡Hola! 👋' },
+    {
+      plain:
+        'Soy Valentina, tu asesora en Ciudad Vida. Me alegra tenerte aquí.',
+      html: 'Soy <span class="font-semibold text-blue-600 dark:text-blue-400">Valentina</span>, tu asesora en <span class="font-semibold">Ciudad Vida</span>. Me alegra tenerte aquí.',
+    },
+    {
+      plain: 'Para comenzar, crea tu personaje. Será tu identidad en el juego.',
+      html: 'Para comenzar, <span class="font-semibold">crea tu personaje</span>. Será tu identidad en el juego.',
+    },
+    {
+      plain:
+        'Con él te relacionarás, trabajarás y vivirás experiencias únicas.',
+      html: 'Con él te relacionarás, trabajarás y vivirás experiencias únicas.',
+    },
+    {
+      plain: 'Solo te tomará un minuto. ¡Las puertas de la ciudad te esperan!',
+      html: 'Solo te tomará un minuto. ¡Las puertas de la ciudad te esperan!',
+    },
+  ];
+  bubbleMinHeight = '120px';
+  displayedLines: string[] = [];
+  currentLineText: string | null = null;
+  isTypingComplete = false;
+  private currentLineIndex = 0;
+  private typingSpeed = 40; // ms por carácter
+  private linePause = 800; // pausa entre líneas
+
+  typeLine() {
+    if (this.currentLineIndex >= this.fullLines.length) {
+      this.isTypingComplete = true;
+      this.currentLineText = null;
+      return;
+    }
+
+    const line = this.fullLines[this.currentLineIndex];
+    const plainText = line.plain;
+    let charIndex = 0;
+    this.currentLineText = '';
+
+    const interval = setInterval(() => {
+      if (charIndex < plainText.length) {
+        this.currentLineText = plainText.substring(0, charIndex + 1);
+        charIndex++;
+      } else {
+        clearInterval(interval);
+        // Terminó la línea: guardamos la versión con HTML y pasamos a la siguiente
+        this.displayedLines.push(line.html);
+        this.currentLineText = null;
+        this.currentLineIndex++;
+        setTimeout(() => this.typeLine(), this.linePause);
+      }
+    }, this.typingSpeed);
+  }
+  changeAvatar(): void {
+    const currentIndex = this.avatars.indexOf(this.selectedAvatar!);
+    const nextIndex = (currentIndex + 1) % this.avatars.length;
+    this.selectedAvatar = this.avatars[nextIndex];
+  }
 }

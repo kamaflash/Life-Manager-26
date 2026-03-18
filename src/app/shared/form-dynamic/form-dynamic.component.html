@@ -50,7 +50,7 @@
     <!-- Grid de campos con tema -->
     <div
       *ngIf="!section.fullWidth"
-      class="grid gap-6 mb-8"
+      class="grid gap-1 mb-1"
       [class.grid-cols-1]="config.columns === 1"
       [class.grid-cols-2]="config.columns === 2"
       [class.grid-cols-3]="config.columns === 3"
@@ -218,7 +218,36 @@
             </span>
           </div>
         </div>
+<!-- Image Selector -->
+<!-- Image Selector (similar a difficulty-selector) -->
+<div
+  *ngIf="field.type === 'image-selector'"
+  [ngClass]="getFieldContainerClasses(field)"
+  class="theme-field-group"
+>
+  <label class="theme-form-label">
+    {{ field.label }}
+    <span *ngIf="field.required" class="theme-required">*</span>
+  </label>
 
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+    <button
+      *ngFor="let button of field.buttons || []"
+      type="button"
+      class="theme-image-btn w-full h-full"
+      [class.theme-image-btn-active]="form.get(field.name)?.value === button.value"
+      [class.theme-image-btn-inactive]="form.get(field.name)?.value !== button.value"
+      [disabled]="isFieldDisabled(field.name)"
+      (click)="selectImage(field.name, button.value)"
+    >
+      <div class="flex flex-col items-center p-2">
+        <div class="rounded-lg overflow-hidden mb-2">
+          <img [src]="button.image" [alt]="button.label" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </button>
+  </div>
+</div>
         <!-- Selector de dificultad (botones) -->
         <div
           *ngIf="field.type === 'difficulty-selector'"

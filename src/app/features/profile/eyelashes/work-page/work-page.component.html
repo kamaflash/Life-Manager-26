@@ -1,0 +1,102 @@
+<!-- Si hay trabajos -->
+        <div
+          class="theme-card rounded-2xl p-6"
+          *ngIf="getJobs().length > 0; else noJobs"
+        >
+          <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
+            <span class="material-icons">work</span>
+            Experiencia Laboral
+          </h3>
+          <div class="space-y-4">
+            <div
+              *ngFor="let job of getJobs()"
+              class="theme-panel rounded-xl p-4"
+            >
+              <div class="flex items-start gap-3">
+                <!-- Icono -->
+                <div class="flex-shrink-0">
+                  <div
+                    class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center"
+                  >
+                    <span class="material-icons">business_center</span>
+                  </div>
+                </div>
+                <!-- Contenido -->
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h4 class="font-bold theme-text">{{ job.title }}</h4>
+                      <p class="theme-muted text-sm">{{ job.companyName }}</p>
+                    </div>
+                    <span class="theme-tag-info rounded-full px-3 py-1 text-xs">
+                      {{ formatContractType(job.contractType) }}
+                    </span>
+                  </div>
+                  <!-- Detalles en grid -->
+                  <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                    <div class="flex items-center gap-1">
+                      <span class="material-icons text-xs theme-muted"
+                        >payments</span
+                      >
+                      <span class="theme-text"
+                        >{{ formatCurrency(job.salaryMin) }} -
+                        {{ formatCurrency(job.salaryMax) }}</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="material-icons text-xs theme-muted"
+                        >location_on</span
+                      >
+                      <span class="theme-text">{{ job.location }}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="material-icons text-xs theme-muted"
+                        >work_outline</span
+                      >
+                      <span class="theme-text">{{
+                        formatWorkModality(job.workModality)
+                      }}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="material-icons text-xs theme-muted"
+                        >school</span
+                      >
+                      <span class="theme-text">{{
+                        formatEducationLevel(job.requiredEducationLevel)
+                      }}</span>
+                    </div>
+                  </div>
+                  <!-- Descripción -->
+                  <div class="mt-2">
+                    <p class="theme-muted text-xs">{{ job.description }}</p>
+                  </div>
+                  <!-- Habilidades requeridas -->
+                  <div class="flex flex-wrap gap-1 mt-2">
+                    <span
+                      *ngFor="let skill of job.requiredSkills"
+                      class="theme-tag-default rounded-full px-2 py-0.5 text-xs"
+                    >
+                      {{ skill }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado vacío -->
+        <ng-template #noJobs>
+          <div class="theme-card rounded-2xl p-6 text-center py-12">
+            <span class="material-icons text-5xl theme-text-subtle mb-4"
+              >work_off</span
+            >
+            <h3 class="text-xl font-bold theme-text mb-2">
+              Sin experiencia laboral
+            </h3>
+            <p class="theme-muted mb-6">
+              Aún no has comenzado tu carrera profesional
+            </p>
+          </div>
+        </ng-template>
+

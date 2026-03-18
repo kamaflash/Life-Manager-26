@@ -21,7 +21,15 @@ export interface TableColumn {
   sortable?: boolean;
   filterable?: boolean;
   width?: string;
-  type?: 'text' | 'number' | 'date' | 'boolean' | 'status' | 'action' | 'badge' | 'skills';
+  type?:
+    | 'text'
+    | 'number'
+    | 'date'
+    | 'boolean'
+    | 'status'
+    | 'action'
+    | 'badge'
+    | 'skills';
   align?: 'left' | 'center' | 'right';
   render?: (value: any, row: any) => any;
   hideInCardView?: boolean;
@@ -329,21 +337,33 @@ export interface TableConfig {
                         @switch (column.type) {
                           @case ('text') {
                             <span>
-                              {{
-                                column.render
-                                  ? column.render(row[column.key], row)
-                                  : row[column.key]
-                              }}
+                              @if (column.render) {
+                                <span
+                                  [innerHTML]="
+                                    column.render(row[column.key], row)
+                                  "
+                                ></span>
+                              } @else {
+                                {{ row[column.key] }}
+                              }
                             </span>
                           }
                           @case ('number') {
                             <span class="number-cell">
-                              {{ formatNumber(row[column.key]) }}
+                              @if (column.render) {
+                                {{ column.render(row[column.key], row) }}
+                              } @else {
+                                {{ formatNumber(row[column.key]) }}
+                              }
                             </span>
                           }
                           @case ('date') {
                             <span class="date-cell">
-                              {{ formatDate(row[column.key]) }}
+                              @if (column.render) {
+                                {{ column.render(row[column.key], row) }}
+                              } @else {
+                                {{ formatDate(row[column.key]) }}
+                              }
                             </span>
                           }
                           @case ('boolean') {
@@ -374,40 +394,64 @@ export interface TableConfig {
                           }
                           @case ('badge') {
                             <span class="badge-cell">
-                              <span
-                                class="badge"
-                                [class]="
-                                  'badge-' +
-                                  (row[column.key]?.type || 'default')
-                                "
-                              >
-                                {{ row[column.key]?.label || row[column.key] }}
-                              </span>
+                              @if (column.render) {
+                                <ng-container
+                                  *ngIf="
+                                    column.render(
+                                      row[column.key],
+                                      row
+                                    ) as badgeData
+                                  "
+                                >
+                                  <span
+                                    class="badge"
+                                    [ngClass]="badgeData.class"
+                                  >
+                                    {{ badgeData.text }}
+                                  </span>
+                                </ng-container>
+                              } @else {
+                                <span
+                                  class="badge"
+                                  [class]="
+                                    'badge-' +
+                                    (row[column.key]?.type || 'default')
+                                  "
+                                >
+                                  {{
+                                    row[column.key]?.label || row[column.key]
+                                  }}
+                                </span>
+                              }
                             </span>
                           }
                           @case ('skills') {
-  <span class="skills-cell">
-    <div class="skills-container">
-      @if (isArray(row[column.key])) {
-        @for (skill of row[column.key]; track skill) {
-          <span
-            class="skill-badge"
-            [style.background-color]="getSkillColor(skill, column)"
-          >
-            {{ skill }}
-          </span>
-        }
-      } @else if (row[column.key]) {
-        <span
-          class="skill-badge"
-          [style.background-color]="getSkillColor(row[column.key], column)"
-        >
-          {{ row[column.key] }}
-        </span>
-      }
-    </div>
-  </span>
-}
+                            <span class="skills-cell">
+                              <div class="skills-container">
+                                @if (isArray(row[column.key])) {
+                                  @for (skill of row[column.key]; track skill) {
+                                    <span
+                                      class="skill-badge"
+                                      [style.background-color]="
+                                        getSkillColor(skill, column)
+                                      "
+                                    >
+                                      {{ skill }}
+                                    </span>
+                                  }
+                                } @else if (row[column.key]) {
+                                  <span
+                                    class="skill-badge"
+                                    [style.background-color]="
+                                      getSkillColor(row[column.key], column)
+                                    "
+                                  >
+                                    {{ row[column.key] }}
+                                  </span>
+                                }
+                              </div>
+                            </span>
+                          }
                           @default {
                             <span>
                               {{
@@ -477,136 +521,149 @@ export interface TableConfig {
           </div>
         }
         <!-- Botón extra cuando hay 10 o más registros -->
-@if (data.length < totalItems)  {
-  <div class="table-extra-button">
-    <button class="extra-btn" (click)="onExtraButtonClick()">
-      Ver más resultados
-    </button>
-  </div>
-}
-
+        @if (data.length < totalItems) {
+          <div class="table-extra-button">
+            <button class="extra-btn" (click)="onExtraButtonClick()">
+              Ver más resultados
+            </button>
+          </div>
+        }
       </div>
     }
 
     <!-- Vista tarjetas -->
-    @if (config.viewMode === 'cards') {
-      <div class="cards-view" #cardsContainer>
-        <div class="cards-grid">
-          @for (row of filteredData; track row.id || $index; let i = $index) {
-            <div
-              class="data-card"
-              [class.selected]="selectedRows.has(row.id || i)"
-              (click)="onCardClick(row, $event)"
-            >
-              <!-- Cabecera de la tarjeta -->
-              <div class="card-header">
-                @if (config.selectable) {
-                  <label
-                    class="checkbox-wrapper"
-                    (click)="$event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      [checked]="selectedRows.has(row.id || i)"
-                      (change)="toggleRowSelection(row, i, $event)"
-                    />
-                    <span class="checkbox-visual"></span>
-                  </label>
-                }
-                <h3 class="card-title">{{ getCardTitle(row) }}</h3>
-              </div>
+    <!-- Vista tarjetas -->
+@if (config.viewMode === 'cards') {
+  <div class="cards-view" #cardsContainer>
+    <div class="cards-grid">
+      @for (row of filteredData; track row.id || $index; let i = $index) {
+        <div
+          class="auth-card"
+          [class.selected]="selectedRows.has(row.id || i)"
+          (click)="onCardClick(row, $event)"
+        >
+          <!-- Cabecera de la tarjeta -->
+          <div class="card-header">
+            @if (config.selectable) {
+              <label class="checkbox-wrapper" (click)="$event.stopPropagation()">
+                <input
+                  type="checkbox"
+                  [checked]="selectedRows.has(row.id || i)"
+                  (change)="toggleRowSelection(row, i, $event)"
+                />
+                <span class="checkbox-visual"></span>
+              </label>
+            }
+            <h3 class="card-title">{{ getCardTitle(row) }}</h3>
+          </div>
 
-              <!-- Contenido de la tarjeta -->
-              <div class="card-content">
-                <div class="card-fields">
-                  @for (column of visibleColumns; track column.key) {
-                    @if (!column.hideInCardView) {
-                      <div class="card-field">
-                        <span class="field-label">{{ column.label }}:</span>
-                        <span class="field-value">
-                          @if (column.type === 'skills') {
-                            <div class="skills-container">
-                              @if (isArray(row[column.key])) {
-                                @for (skill of row[column.key]; track skill) {
-                                  <span
-                                    class="skill-badge"
-                                    [style.background-color]="getSkillColor(skill, column)"
-                                  >
-                                    {{ skill }}
-                                  </span>
-                                }
-                              } @else if (row[column.key]) {
-                                <span
-                                  class="skill-badge"
-                                  [style.background-color]="getSkillColor(row[column.key], column)"
-                                >
-                                  {{ row[column.key] }}
-                                </span>
-                              }
-                            </div>
-                          } @else {
-                            {{
-                              column.render
-                                ? column.render(row[column.key], row)
-                                : formatCellValue(row[column.key], column)
-                            }}
+          <!-- Contenido de la tarjeta -->
+          <div class="card-content">
+            <div class="card-fields">
+              @for (column of visibleColumns; track column.key) {
+                @if (!column.hideInCardView) {
+                  <div class="card-field">
+                    <span class="field-label">{{ column.label }}:</span>
+                    <span class="field-value">
+                      <!-- Skills -->
+                      @if (column.type === 'skills') {
+                        <div class="skills-container">
+                          @if (isArray(row[column.key])) {
+                            @for (skill of row[column.key]; track skill) {
+                              <span
+                                class="skill-badge"
+                                [style.background-color]="getSkillColor(skill, column)"
+                              >
+                                {{ skill }}
+                              </span>
+                            }
+                          } @else if (row[column.key]) {
+                            <span
+                              class="skill-badge"
+                              [style.background-color]="getSkillColor(row[column.key], column)"
+                            >
+                              {{ row[column.key] }}
+                            </span>
                           }
-                        </span>
-                      </div>
-                    }
-                  }
-                </div>
-              </div>
+                        </div>
+                      }
 
-              <!-- Pie de tarjeta con acciones -->
-              @if (config.showActions && actions.length > 0) {
-                <div class="card-footer">
-                  <div class="card-actions">
-                    @for (action of getRowActions(row); track action.id) {
-                      <button
-                        class="card-action-btn"
-                        [class]="'action-' + (action.color || 'primary')"
-                        [title]="action.label"
-                        [disabled]="action.disabled && action.disabled(row)"
-                        (click)="onActionClick(action, row, $event)"
-                      >
-                        <span class="material-icons">{{ action.icon }}</span>
-                        @if (action.label.length < 15) {
-                          <span>{{ action.label }}</span>
-                        }
-                      </button>
-                    }
+                      <!-- Badge con render (envuelto en badge-cell) -->
+                      @else if (column.type === 'badge' && column.render) {
+                        <span class="badge-cell">
+                          <ng-container *ngIf="column.render(row[column.key], row) as badgeData">
+                            <span class="badge" [ngClass]="badgeData.class">
+                              {{ badgeData.text }}
+                            </span>
+                          </ng-container>
+                        </span>
+                      }
+
+                      <!-- Texto con render (para iconos) -->
+                      @else if (column.type === 'text' && column.render) {
+                        <span class="icon-text" [innerHTML]="column.render(row[column.key], row)"></span>
+                      }
+
+                      <!-- Resto de casos: render por defecto o valor directo -->
+                      @else {
+                        {{ column.render ? column.render(row[column.key], row) : formatCellValue(row[column.key], column) }}
+                      }
+                    </span>
                   </div>
-                </div>
+                }
               }
             </div>
-          }
+          </div>
 
-          <!-- Sin datos -->
-          @if (filteredData.length === 0) {
-            <div class="no-data-cards">
-              <div class="no-data-content">
-                <span class="material-icons">search_off</span>
-                <p>No se encontraron resultados</p>
-                @if (searchQuery || hasActiveFilters) {
-                  <button class="clear-all-btn" (click)="clearAllFilters()">
-                    Limpiar filtros
+          <!-- Pie de tarjeta con acciones -->
+          @if (config.showActions && actions.length > 0) {
+            <div class="card-footer">
+              <div class="card-actions">
+                @for (action of getRowActions(row); track action.id) {
+                  <button
+                    class="card-action-btn"
+                    [class]="'action-' + (action.color || 'primary')"
+                    [title]="action.label"
+                    [disabled]="action.disabled && action.disabled(row)"
+                    (click)="onActionClick(action, row, $event)"
+                  >
+                    <span class="material-icons">{{ action.icon }}</span>
+                    @if (action.label.length < 15) {
+                      <span>{{ action.label }}</span>
+                    }
                   </button>
                 }
               </div>
             </div>
           }
         </div>
+      }
 
-        <!-- Indicador de carga -->
-        @if (loading) {
-          <div class="loading-indicator">
-            <div class="spinner"></div>
-            <span>Cargando más datos...</span>
+      <!-- Sin datos -->
+      @if (filteredData.length === 0) {
+        <div class="no-data-cards">
+          <div class="no-data-content">
+            <span class="material-icons">search_off</span>
+            <p>No se encontraron resultados</p>
+            @if (searchQuery || hasActiveFilters) {
+              <button class="clear-all-btn" (click)="clearAllFilters()">
+                Limpiar filtros
+              </button>
+            }
           </div>
-        }
+        </div>
+      }
+    </div>
+
+    <!-- Indicador de carga -->
+    @if (loading) {
+      <div class="loading-indicator">
+        <div class="spinner"></div>
+        <span>Cargando más datos...</span>
       </div>
     }
+  </div>
+}
 
     <!-- Resumen y estadísticas -->
     @if (filteredData.length > 0) {
@@ -1178,12 +1235,6 @@ export interface TableConfig {
         width: 100%;
       }
 
-      .number-cell {
-        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
-        font-feature-settings: 'tnum';
-        font-variant-numeric: tabular-nums;
-      }
-
       .date-cell {
         white-space: nowrap;
       }
@@ -1672,24 +1723,23 @@ export interface TableConfig {
         height: 20px;
         width: 100%;
       }
-.table-extra-button {
-  display: flex;
-  justify-content: center;
-  padding: 16px;
-}
+      .table-extra-button {
+        display: flex;
+        justify-content: center;
+        padding: 16px;
+      }
 
-.extra-btn {
-  cursor: pointer;
-  font-weight: 600;
-  color:var(--text);
-  transition: 0.2s ease;
-}
+      .extra-btn {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text);
+        transition: 0.2s ease;
+      }
 
-.extra-btn:hover {
-    font-weight: 620;
-    color:var(--muted);
-
-}
+      .extra-btn:hover {
+        font-weight: 620;
+        color: var(--muted);
+      }
       /* Responsive */
       @media (max-width: 768px) {
         .table-controls {
@@ -1735,16 +1785,17 @@ export interface TableConfig {
     `,
   ],
 })
-export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChanges {
+export class TableComponent
+  implements OnInit, AfterViewInit, OnDestroy, OnChanges
+{
   ngOnChanges(changes: SimpleChanges): void {
-    if(changes['data']) {
-      this.data = changes['data'].currentValue
-      this.filteredData =this.data
-  this.loading= false
-
-    };
-    if(changes['pageSelect']) {
-    this.pageSelect = changes['pageSelect'].currentValue
+    if (changes['data']) {
+      this.data = changes['data'].currentValue;
+      this.filteredData = this.data;
+      this.loading = false;
+    }
+    if (changes['pageSelect']) {
+      this.pageSelect = changes['pageSelect'].currentValue;
     }
   }
   @Input() columns: TableColumn[] = [];
@@ -1796,7 +1847,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy,OnChange
   originalData: any[] = [];
   filteredData: any[] = [];
   @Input() totalItems: number = 0;
-totalItemsData: number = 0;
+  totalItemsData: number = 0;
   // Observables
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
@@ -1805,56 +1856,56 @@ totalItemsData: number = 0;
   // Mapeo de colores para habilidades comunes
   private defaultSkillColors: { [key: string]: string } = {
     // Frontend
-    'Angular': 'linear-gradient(135deg, #dd0031, #c3002f)',
-    'React': 'linear-gradient(135deg, #61dafb, #21a1f1)',
+    Angular: 'linear-gradient(135deg, #dd0031, #c3002f)',
+    React: 'linear-gradient(135deg, #61dafb, #21a1f1)',
     'Vue.js': 'linear-gradient(135deg, #42b883, #35495e)',
-    'Vue': 'linear-gradient(135deg, #42b883, #35495e)',
-    'JavaScript': 'linear-gradient(135deg, #f7df1e, #d6ba00)',
-    'TypeScript': 'linear-gradient(135deg, #3178c6, #235a97)',
-    'HTML': 'linear-gradient(135deg, #e34c26, #c44121)',
-    'CSS': 'linear-gradient(135deg, #264de4, #1d3bb8)',
-    'SASS': 'linear-gradient(135deg, #cc6699, #b35989)',
-    'Bootstrap': 'linear-gradient(135deg, #7952b3, #65479d)',
+    Vue: 'linear-gradient(135deg, #42b883, #35495e)',
+    JavaScript: 'linear-gradient(135deg, #f7df1e, #d6ba00)',
+    TypeScript: 'linear-gradient(135deg, #3178c6, #235a97)',
+    HTML: 'linear-gradient(135deg, #e34c26, #c44121)',
+    CSS: 'linear-gradient(135deg, #264de4, #1d3bb8)',
+    SASS: 'linear-gradient(135deg, #cc6699, #b35989)',
+    Bootstrap: 'linear-gradient(135deg, #7952b3, #65479d)',
     'Tailwind CSS': 'linear-gradient(135deg, #38b2ac, #319795)',
 
     // Backend
     'Node.js': 'linear-gradient(135deg, #339933, #267326)',
-    'Node': 'linear-gradient(135deg, #339933, #267326)',
-    'Python': 'linear-gradient(135deg, #3776ab, #2d618d)',
-    'Java': 'linear-gradient(135deg, #007396, #005a75)',
+    Node: 'linear-gradient(135deg, #339933, #267326)',
+    Python: 'linear-gradient(135deg, #3776ab, #2d618d)',
+    Java: 'linear-gradient(135deg, #007396, #005a75)',
     'C#': 'linear-gradient(135deg, #239120, #1c7a1a)',
-    'PHP': 'linear-gradient(135deg, #777bb4, #65699c)',
-    'Ruby': 'linear-gradient(135deg, #cc342d, #b32c26)',
-    'Go': 'linear-gradient(135deg, #00add8, #0093b8)',
-    'Rust': 'linear-gradient(135deg, #dea584, #c99470)',
+    PHP: 'linear-gradient(135deg, #777bb4, #65699c)',
+    Ruby: 'linear-gradient(135deg, #cc342d, #b32c26)',
+    Go: 'linear-gradient(135deg, #00add8, #0093b8)',
+    Rust: 'linear-gradient(135deg, #dea584, #c99470)',
 
     // Bases de datos
-    'SQL': 'linear-gradient(135deg, #336791, #2a577a)',
-    'MySQL': 'linear-gradient(135deg, #4479a1, #38678a)',
-    'PostgreSQL': 'linear-gradient(135deg, #336791, #2a577a)',
-    'MongoDB': 'linear-gradient(135deg, #47a248, #3d8b3e)',
-    'Redis': 'linear-gradient(135deg, #d82c20, #c2261b)',
+    SQL: 'linear-gradient(135deg, #336791, #2a577a)',
+    MySQL: 'linear-gradient(135deg, #4479a1, #38678a)',
+    PostgreSQL: 'linear-gradient(135deg, #336791, #2a577a)',
+    MongoDB: 'linear-gradient(135deg, #47a248, #3d8b3e)',
+    Redis: 'linear-gradient(135deg, #d82c20, #c2261b)',
 
     // DevOps
-    'Git': 'linear-gradient(135deg, #f1502f, #d14023)',
-    'Docker': 'linear-gradient(135deg, #2496ed, #1d7bc4)',
-    'Kubernetes': 'linear-gradient(135deg, #326ce5, #2a5bc4)',
-    'AWS': 'linear-gradient(135deg, #ff9900, #e68900)',
-    'Azure': 'linear-gradient(135deg, #0089d6, #0074b8)',
-    'GCP': 'linear-gradient(135deg, #4285f4, #3367d6)',
+    Git: 'linear-gradient(135deg, #f1502f, #d14023)',
+    Docker: 'linear-gradient(135deg, #2496ed, #1d7bc4)',
+    Kubernetes: 'linear-gradient(135deg, #326ce5, #2a5bc4)',
+    AWS: 'linear-gradient(135deg, #ff9900, #e68900)',
+    Azure: 'linear-gradient(135deg, #0089d6, #0074b8)',
+    GCP: 'linear-gradient(135deg, #4285f4, #3367d6)',
 
     // Testing
-    'Jest': 'linear-gradient(135deg, #c21325, #a81020)',
-    'Cypress': 'linear-gradient(135deg, #17202c, #0f151f)',
-    'Testing': 'linear-gradient(135deg, #8a4182, #74376d)',
+    Jest: 'linear-gradient(135deg, #c21325, #a81020)',
+    Cypress: 'linear-gradient(135deg, #17202c, #0f151f)',
+    Testing: 'linear-gradient(135deg, #8a4182, #74376d)',
 
     // Otros
-    'Agile': 'linear-gradient(135deg, #0d9d57, #0b874a)',
-    'Scrum': 'linear-gradient(135deg, #0d9d57, #0b874a)',
+    Agile: 'linear-gradient(135deg, #0d9d57, #0b874a)',
+    Scrum: 'linear-gradient(135deg, #0d9d57, #0b874a)',
     'CI/CD': 'linear-gradient(135deg, #2496ed, #1d7bc4)',
-    'Microservicios': 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
+    Microservicios: 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
     'REST API': 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
-    'GraphQL': 'linear-gradient(135deg, #e10098, #c80086)',
+    GraphQL: 'linear-gradient(135deg, #e10098, #c80086)',
   };
 
   ngOnInit() {
@@ -2242,7 +2293,7 @@ totalItemsData: number = 0;
     const values = new Set();
     this.originalData.forEach((row) => {
       if (row[columnKey] != null) {
-        values.add(row[columnKey ]);
+        values.add(row[columnKey]);
       }
     });
     return Array.from(values).slice(0, 20);
@@ -2343,9 +2394,9 @@ totalItemsData: number = 0;
     this.filteredData = this.applyFilters(this.originalData);
     this.totalItemsData = newData.length;
   }
-isArray(value: any): boolean {
-  return Array.isArray(value);
-}
+  isArray(value: any): boolean {
+    return Array.isArray(value);
+  }
   // Nuevo input para configuración dinámica
   @Input() dataType?: string;
 
@@ -2558,14 +2609,18 @@ isArray(value: any): boolean {
       case 'skills':
         return (value: any) => {
           if (Array.isArray(value)) {
-            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
+            return (
+              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
+            );
           }
           return value;
         };
       default:
         return (value: any) => {
           if (Array.isArray(value)) {
-            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
+            return (
+              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
+            );
           }
           return value;
         };
@@ -2573,13 +2628,13 @@ isArray(value: any): boolean {
   }
 
   onExtraButtonClick() {
-  console.log('Botón pulsado');
-  // Aquí puedes:
-  // - Ir a otra página
-  // - Cargar más datos
-  // - Cambiar vista
-  // - Lo que necesites
-  this.loading= true
-  this.onPlusData.emit(1);
-}
+    console.log('Botón pulsado');
+    // Aquí puedes:
+    // - Ir a otra página
+    // - Cargar más datos
+    // - Cambiar vista
+    // - Lo que necesites
+    this.loading = true;
+    this.onPlusData.emit(1);
+  }
 }

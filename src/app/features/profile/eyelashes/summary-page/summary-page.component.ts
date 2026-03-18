@@ -1,0 +1,280 @@
+import { Component, Input } from '@angular/core';
+import { Character, FormConfig } from '../../../../core/interfaces';
+import { CommonModule } from '@angular/common';
+import { ModalComponent } from "../../../../shared/modal/modal.component";
+import { FormDynamicComponent } from "../../../../shared/form-dynamic/form-dynamic.component";
+import { environment } from '../../../../../enviroments/environment';
+import { Router } from '@angular/router';
+import { UserService } from '../../../../models/services/users/users.service';
+import { BaseService } from '../../../../models/services/base/base-service.service';
+const endpoint = environment.baseUrlSpring + 'characters/';
+
+@Component({
+  selector: 'app-summary-page',
+  imports: [CommonModule, ModalComponent, FormDynamicComponent],
+  templateUrl: './summary-page.component.html',
+  styleUrl: './summary-page.component.scss'
+})
+export class SummaryPageComponent {
+  @Input() character!: Character;
+  showModal: boolean = false;
+  activeTab: string = 'summary';
+  isLoading: boolean = false;
+  initialData = {};
+
+characterConfig: FormConfig = {
+    sections: [
+      // Sección 1: Información Básica
+      {
+        fields: [
+          {
+            name: 'name',
+            label: 'Nombre completo',
+            type: 'text',
+            icon: 'badge',
+            placeholder: 'Ej: Carlos Rodríguez Pérez',
+            required: true,
+            fullWidth: true,
+            max: 50,
+          },
+          {
+            name: 'button',
+            label: 'Aceptar',
+            type: 'submit-button',
+          },
+        ],
+      },
+    ],
+
+    columns: 2,
+    showProgress: false,
+    currentStep: 1,
+    totalSteps: 9,
+    showSocialLogin: false,
+  };
+
+  constructor(
+    private router: Router,
+    private userService: UserService,
+    private baseService: BaseService,
+  ) {}
+
+  ngOnInit(): void {
+
+  }
+  getCharacterEmoji(character: Character): string {
+      const emojiMap: { [key: string]: string } = {
+        male: '👨',
+        female: '👩',
+        nonbinary: '🧑',
+        unspecified: '😊',
+      };
+      return emojiMap[character.gender] || '👤';
+    }
+getGenderLabel(gender: string): string {
+    const labels: { [key: string]: string } = {
+      male: 'Hombre',
+      female: 'Mujer',
+      nonbinary: 'No binario',
+      unspecified: 'Prefiero no decirlo',
+    };
+    return labels[gender] || gender;
+  }
+  editCharacter(): void {
+    this.showModal = true;
+  }
+  setActiveTab(tabId: string): void {
+    this.activeTab = tabId;
+  }
+  getInterestGroups() {
+    const careerInterests = this.character.interests.filter((interest) =>
+      [
+        'technology',
+        'health',
+        'construction',
+        'business',
+        'creative',
+        'social',
+        'science',
+        'hospitality',
+      ].includes(interest),
+    );
+
+    const longTermGoals = this.character.interests.filter((interest) =>
+      [
+        'stable_career',
+        'own_business',
+        'travel',
+        'family',
+        'contribute',
+        'recognition',
+        'work_life_balance',
+        'financial_independence',
+      ].includes(interest),
+    );
+
+    const shortTermGoals = this.character.interests.filter((interest) =>
+      [
+        'finish_studies',
+        'learn_skill',
+        'first_job',
+        'save_money',
+        'improve_grades',
+        'new_friends',
+        'extracurricular',
+        'future_decisions',
+      ].includes(interest),
+    );
+
+    const groups = [];
+
+    if (careerInterests.length > 0) {
+      groups.push({
+        category: 'Intereses Profesionales',
+        items: careerInterests,
+      });
+    }
+
+    if (longTermGoals.length > 0) {
+      groups.push({
+        category: 'Metas a Largo Plazo',
+        items: longTermGoals,
+      });
+    }
+
+    if (shortTermGoals.length > 0) {
+      groups.push({
+        category: 'Metas Inmediatas',
+        items: shortTermGoals,
+      });
+    }
+
+    return groups;
+  }
+  getInterestLabel(interestKey: string): string {
+    const labels: { [key: string]: string } = {
+      // Intereses profesionales
+      technology: 'Tecnología',
+      health: 'Salud',
+      construction: 'Construcción',
+      business: 'Negocios',
+      creative: 'Creativo',
+      social: 'Social',
+      science: 'Ciencia',
+      hospitality: 'Hostelería',
+
+      // Metas a largo plazo
+      stable_career: 'Carrera estable',
+      own_business: 'Negocio propio',
+      travel: 'Viajar',
+      family: 'Formar familia',
+      contribute: 'Contribuir a sociedad',
+      recognition: 'Reconocimiento profesional',
+      work_life_balance: 'Equilibrio vida-trabajo',
+      financial_independence: 'Independencia financiera',
+
+      // Metas inmediatas
+      finish_studies: 'Terminar estudios',
+      learn_skill: 'Aprender habilidad',
+      first_job: 'Primer trabajo',
+      save_money: 'Ahorrar dinero',
+      improve_grades: 'Mejorar notas',
+      new_friends: 'Nuevos amigos',
+      extracurricular: 'Actividades extra',
+      future_decisions: 'Decisiones futuras',
+    };
+    return labels[interestKey] || interestKey.replace('_', ' ');
+  }
+  getSkillsArray() {
+    return Object.values(this.character.skills);
+  }
+  getTopSkills(limit: number): any[] {
+    const skills = this.getSkillsArray();
+    if (!skills || skills.length === 0) return [];
+    // Ordenar por nivel descendente y tomar los primeros 'limit'
+    return skills
+      .filter((s) => !s.locked) // Solo disponibles
+      .sort((a, b) => b.level - a.level)
+      .slice(0, limit);
+  }
+  getSkillIcon(skillKey: string): string {
+    const icons: { [key: string]: string } = {
+      math_logic: 'calculate',
+      creativity: 'palette',
+      responsibility: 'assignment_turned_in',
+      basic_computer: 'computer',
+      basic_programming: 'code',
+      verbal_communication: 'record_voice_over',
+      teamwork: 'group',
+      adaptability: 'sync',
+      leadership: 'star',
+      problem_solving: 'psychology',
+      office: 'description',
+      graphic_design: 'brush',
+      mechanics: 'build',
+      electricity: 'bolt',
+      cooking: 'restaurant',
+      languages: 'translate',
+    };
+    return icons[skillKey] || 'psychology';
+  }
+  getSkillLabel(skillKey: string | null | undefined): string {
+    if (!skillKey) {
+      return '—';
+    }
+
+    const labels: { [key: string]: string } = {
+      math_logic: 'Matemáticas y Lógica',
+      creativity: 'Creatividad',
+      responsibility: 'Responsibilidad',
+      basic_computer: 'Informática Básica',
+      basic_programming: 'Programación Básica',
+      verbal_communication: 'Comunicación Verbal',
+      teamwork: 'Trabajo en Equipo',
+      adaptability: 'Adaptabilidad',
+      leadership: 'Liderazgo',
+      problem_solving: 'Resolución de Problemas',
+      office: 'Ofimática',
+      graphic_design: 'Diseño Gráfico',
+      mechanics: 'Mecánica',
+      electricity: 'Electricidad',
+      cooking: 'Cocina',
+      languages: 'Idiomas',
+    };
+
+    return labels[skillKey] || skillKey.replace(/_/g, ' ').toUpperCase();
+  }
+  private calculateMonthlyAmount(amount: number, frequency: string): number {
+    switch (frequency) {
+      case 'DAILY':
+        return amount * 30;
+      case 'WEEKLY':
+        return amount * 4;
+      case 'MONTHLY':
+        return amount;
+      case 'YEARLY':
+        return amount / 12;
+      case 'ONE_TIME':
+        return amount / 12; // Distribuido en un año
+      default:
+        return amount;
+    }
+  }
+  onFormSubmit(data: any): void {
+    this.isLoading = true;
+    const url: string = endpoint + this.userService.user?.persons.id;
+    const name = data.name;
+    this.baseService.putItem(url, name).subscribe((resp: any) => {
+      this.character = resp;
+      this.userService.reloadData();
+      setTimeout(() => {
+        this.isLoading = false;
+        this.showModal = false;
+      }, 3000);
+    });
+  }
+  closedModal() {
+    this.userService.reloadData();
+    this.showModal = false;
+  }
+}

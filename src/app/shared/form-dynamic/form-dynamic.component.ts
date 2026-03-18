@@ -527,5 +527,19 @@ validateCheckboxGroup(field: any, value: any[]): void {
     this.form.get(field.name)?.setErrors(null);
   }
 }
+// Método para seleccionar una imagen
+selectImage(fieldName: string, imageUrl: string): void {
+  this.form.get(fieldName)?.setValue(imageUrl);
+  this.form.get(fieldName)?.markAsTouched();
+  const field = this.findFieldByName(fieldName);
+  if (field) {
+    this.onFieldChange(field);
+  }
+}
+
+// Método para verificar si una imagen está seleccionada
+isImageSelected(fieldName: string, imageUrl: string): boolean {
+  return this.form.get(fieldName)?.value === imageUrl;
+}
 
 }

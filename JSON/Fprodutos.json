@@ -1,0 +1,960 @@
+[
+  {
+    "name": "Alquiler Estudio",
+    "description": "Pequeño estudio en el centro de la ciudad.",
+    "price": 800,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Amueblar Casa",
+    "description": "Compra de muebles nuevos para mejorar la comodidad.",
+    "price": 2000,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 10
+      },
+      {
+        "category": "INTELLIGENCE",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Reforma Integral",
+    "description": "Renovación completa del hogar para mayor bienestar.",
+    "price": 12000,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 15
+      },
+      {
+        "category": "CHARISMA",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "Comprar Apartamento",
+    "description": "Adquisición de vivienda propia.",
+    "price": 150000,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 20
+      },
+      {
+        "category": "DEFENSE",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "name": "Sistema de Seguridad",
+    "description": "Instalación de alarma y cámaras de vigilancia.",
+    "price": 3500,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "DEFENSE",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "name": "Zona de Estudio Premium",
+    "description": "Espacio optimizado para el estudio y productividad.",
+    "price": 1200,
+    "category": "VIVIENDA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "name": "Chequeo Médico Completo",
+    "description": "Revisión general de la salud con análisis completos.",
+    "price": 250,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Suscripción Gimnasio",
+    "description": "Entrenamiento regular para mejorar la condición física.",
+    "price": 50,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "name": "Clases de Yoga",
+    "description": "Mejora la flexibilidad y reduce el estrés.",
+    "price": 35,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 8
+      },
+      {
+        "category": "CHARISMA",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Terapia de Masajes",
+    "description": "Alivio muscular y relajación profunda.",
+    "price": 70,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "name": "Nutricionista Personal",
+    "description": "Plan alimenticio personalizado para una vida saludable.",
+    "price": 200,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 5
+      },
+      {
+        "category": "ENERGY",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Spa Relax",
+    "description": "Sesión de spa para relajación total.",
+    "price": 120,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 18
+      }
+    ]
+  },
+  {
+    "name": "Meditación Guiada",
+    "description": "Ejercicios de meditación para aumentar concentración y calma.",
+    "price": 25,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 8
+      },
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Clases de Natación",
+    "description": "Mejora la resistencia física y el bienestar general.",
+    "price": 60,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "name": "Terapia de Acupuntura",
+    "description": "Tratamiento tradicional para aliviar dolores y estrés.",
+    "price": 80,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "name": "Suplementos Vitaminicos",
+    "description": "Vitaminas y minerales para mejorar la salud diaria.",
+    "price": 40,
+    "category": "SALUD",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "Bicicleta Urbana",
+    "description": "Bicicleta para desplazamientos cortos en la ciudad.",
+    "price": 300,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Patinete Eléctrico",
+    "description": "Transporte rápido y ecológico para la ciudad.",
+    "price": 600,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "Carnet de Conducir",
+    "description": "Permiso de conducir para coches y motos.",
+    "price": 800,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Abono Transporte Público",
+    "description": "Billete mensual para metro, bus o tranvía.",
+    "price": 50,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Scooter Motorizado",
+    "description": "Scooter para moverse rápido por la ciudad.",
+    "price": 1500,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Coche Compacto",
+    "description": "Vehículo personal para desplazamientos cómodos.",
+    "price": 12000,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 5
+      },
+      {
+        "category": "ENERGY",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "name": "Coche de Lujo",
+    "description": "Vehículo avanzado que mejora el estatus social.",
+    "price": 50000,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 15
+      },
+      {
+        "category": "ENERGY",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "name": "Mantenimiento Vehículo",
+    "description": "Revisión y arreglo del vehículo para mayor fiabilidad.",
+    "price": 500,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "GPS Avanzado",
+    "description": "Dispositivo de navegación que mejora la eficiencia en desplazamientos.",
+    "price": 200,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "Seguro de Vehículo",
+    "description": "Protección completa del vehículo ante cualquier imprevisto.",
+    "price": 1000,
+    "category": "TRANSPORTE",
+    "active": true,
+    "effects": [
+      {
+        "category": "DEFENSE",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "name": "Cine VIP",
+    "description": "Entrada para ver películas en salas premium.",
+    "price": 15,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Concierto en Vivo",
+    "description": "Asistencia a evento musical en directo.",
+    "price": 40,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      },
+      {
+        "category": "CHARISMA",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Videojuego Nuevo",
+    "description": "Último lanzamiento de videojuego para consola o PC.",
+    "price": 60,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Suscripción Streaming",
+    "description": "Acceso a plataforma de series y películas ilimitadas.",
+    "price": 12,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "Escape Room",
+    "description": "Actividad grupal que mejora la lógica y trabajo en equipo.",
+    "price": 30,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 10
+      },
+      {
+        "category": "CHARISMA",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Teatro",
+    "description": "Asistencia a obras de teatro y representaciones culturales.",
+    "price": 25,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "Concierto Online",
+    "description": "Evento musical virtual desde casa.",
+    "price": 15,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Parque de Atracciones",
+    "description": "Entrada a parque temático para diversión y aventura.",
+    "price": 50,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 8
+      },
+      {
+        "category": "CHARISMA",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Clases de Baile",
+    "description": "Aprender danza mejora coordinación y confianza.",
+    "price": 45,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 10
+      },
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Juegos de Mesa",
+    "description": "Sesión de juegos de estrategia para socializar y entrenar la mente.",
+    "price": 20,
+    "category": "ENTRETENIMIENTO",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 7
+      },
+      {
+        "category": "CHARISMA",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Ordenador Portátil",
+    "description": "Equipo personal para trabajo y estudio con buen rendimiento.",
+    "price": 1200,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "name": "Tablet",
+    "description": "Dispositivo ligero para tareas rápidas y lectura.",
+    "price": 500,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Curso de Programación",
+    "description": "Aprender lenguajes de programación y desarrollo de software.",
+    "price": 300,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 150
+      }
+    ]
+  },
+  {
+    "name": "Suscripción a Internet Fibra",
+    "description": "Conexión rápida y estable para trabajo y entretenimiento.",
+    "price": 40,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Smartphone Avanzado",
+    "description": "Teléfono inteligente para comunicación y productividad.",
+    "price": 1000,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 5
+      },
+      {
+        "category": "INTELLIGENCE",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Auriculares Noise-Cancelling",
+    "description": "Aislamiento del ruido para concentrarse mejor.",
+    "price": 200,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "Smartwatch",
+    "description": "Dispositivo para monitorizar salud y actividades diarias.",
+    "price": 300,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Impresora 3D",
+    "description": "Fabricación de objetos y prototipos para proyectos creativos.",
+    "price": 800,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "name": "Cámara Profesional",
+    "description": "Equipo para fotografía y vídeo de alta calidad.",
+    "price": 1500,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Curso de Diseño Gráfico",
+    "description": "Aprender herramientas de diseño digital y creatividad.",
+    "price": 250,
+    "category": "TECNOLOGIA",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 20
+      },
+      {
+        "category": "CHARISMA",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Compra Semanal Supermercado",
+    "description": "Alimentos frescos y básicos para la semana.",
+    "price": 80,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Cena Restaurante",
+    "description": "Comida preparada para disfrutar fuera de casa.",
+    "price": 25,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Comida Casera",
+    "description": "Preparación de platos saludables en casa.",
+    "price": 0,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 8
+      },
+      {
+        "category": "INTELLIGENCE",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Batidos Nutritivos",
+    "description": "Bebidas saludables con vitaminas y proteínas.",
+    "price": 10,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "Frutas y Verduras Premium",
+    "description": "Selección de productos frescos y de alta calidad.",
+    "price": 50,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "name": "Suplementos Vitaminicos",
+    "description": "Vitaminas y minerales para mantener la salud.",
+    "price": 40,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "Clases de Cocina Saludable",
+    "description": "Aprender a preparar platos equilibrados y nutritivos.",
+    "price": 120,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 10
+      },
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Pack de Snacks Saludables",
+    "description": "Alternativas sanas para picar entre comidas.",
+    "price": 15,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "Cena Gourmet",
+    "description": "Experiencia culinaria de alta calidad.",
+    "price": 70,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 5
+      },
+      {
+        "category": "ENERGY",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "Desayuno Energético",
+    "description": "Comida completa para empezar el día con fuerza.",
+    "price": 20,
+    "category": "ALIMENTACION",
+    "active": true,
+    "effects": [
+      {
+        "category": "ENERGY",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "Salir con Amigos",
+    "description": "Reunión social casual para divertirse.",
+    "price": 10,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 5
+      },
+      {
+        "category": "ENERGY",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Cita Romántica",
+    "description": "Encuentro especial para fortalecer la relación.",
+    "price": 30,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "Llamar a un amigo",
+    "description": "Conectarse por teléfono y mantener el vínculo.",
+    "price": 0,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Videollamada",
+    "description": "Hablar con amigos o familiares por video.",
+    "price": 0,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Reunión Familiar",
+    "description": "Compartir tiempo con la familia y fortalecer lazos.",
+    "price": 0,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 4
+      },
+      {
+        "category": "ENERGY",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Evento de Networking",
+    "description": "Conocer personas con intereses similares o profesionales.",
+    "price": 20,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 8
+      },
+      {
+        "category": "INTELLIGENCE",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Fiesta Temática",
+    "description": "Participar en eventos divertidos y sociales.",
+    "price": 15,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 6
+      },
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Club de Lectura",
+    "description": "Compartir ideas y socializar con lectura.",
+    "price": 10,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "INTELLIGENCE",
+        "value": 5
+      },
+      {
+        "category": "CHARISMA",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Voluntariado",
+    "description": "Participar en actividades sociales y ayudar a otros.",
+    "price": 0,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 7
+      },
+      {
+        "category": "ENERGY",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Clase de Baile",
+    "description": "Aprender a bailar y socializar con nuevos contactos.",
+    "price": 25,
+    "category": "SOCIAL",
+    "active": true,
+    "effects": [
+      {
+        "category": "CHARISMA",
+        "value": 8
+      },
+      {
+        "category": "ENERGY",
+        "value": 5
+      }
+    ]
+  }
+]

@@ -22,31 +22,72 @@
         (onPlusData)="loadCoursesJobs($event)"
       ></app-table>
     } @else {
-      @if (typeSearch === 'searchFormations' || typeSearch === 'course') {
-      <app-course-card
-        [course]="row"
-        [isLoading]="isLoading"
-        [balance]="this.account.balance"
-        [buttons]="typeSearch === 'searchFormations' ? true : false"
-        (backDetails)="showModal = false"
-        (subscribe)="subscribe($event)"
-
-      ></app-course-card>
-} @else {
-  <app-job-offer-card [jobOffer]="row"
-                    (subscribe)="subscribe($event)" (share)="sharedJobs(row)">
-</app-job-offer-card>
-}
+      @if (typeSearch === "searchFormations" || typeSearch === "course") {
+        <app-course-card
+          [course]="row"
+          [isLoading]="isLoading"
+          [balance]="this.account.balance"
+          [buttons]="typeSearch === 'searchFormations' ? true : false"
+          (backDetails)="showModal = false"
+          (subscribe)="subscribe($event)"
+        ></app-course-card>
+      } @else {
+        <app-job-offer-card
+          [jobOffer]="row"
+          [isLoading]="isLoading"
+          (subscribe)="subscribe($event)"
+          (backDetails)="showModal = false"
+          (share)="sharedJobs(row)"
+        >
+        </app-job-offer-card>
+      }
       @if (showSaveNotification) {
-      <app-snackbar
-        *ngIf="showSaveNotification"
-        [message]="'Cambios guardados exitosamente'"
-        [title]="'Operación completada'"
-        [type]="'success'"
-        [duration]="3000"
-        [position]="'top-right'"
-        [actionText]="'Deshacer'"
-      ></app-snackbar>}
+        <app-snackbar
+          *ngIf="showSaveNotification"
+          [message]="'Cambios guardados exitosamente'"
+          [title]="'Operación completada'"
+          [type]="'success'"
+          [duration]="3000"
+          [position]="'top-right'"
+          [actionText]="'Deshacer'"
+        ></app-snackbar>
+      }
     }
   }
 </div>
+<app-modal
+  [open]="modalAlert"
+  title="Renuncia de trabajo"
+  size="md"
+  [showCloseButton]="true"
+  [footerActionsTemplate]="true"
+  [closeOnBackdropClick]="true"
+  (closeModal)="closedModal()"
+>
+  <div class="modal-body">
+    <p>¿Estás seguro de que quieres renunciar a tu trabajo actual?</p>
+  </div>
+
+  <div class="flex gap-2 pt-1">
+    <button class="flex-1 header-btn text-xs py-1.5 justify-center">
+      Cancelar</button
+    ><button class="flex-1 theme-btn text-xs py-1.5 justify-center" (click)="subscribe(eventAler)">
+      <span *ngIf="isLoading" class="theme-loading-spinner">
+                <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+              </span>
+       Aceptar
+    </button>
+  </div>
+</app-modal>
+<app-snackbar
+  *ngIf="showSaveNotification"
+
+  [message]="'Tienes un nuevo trabajo'"
+  [title]="'Enhorabuena!'"
+  [type]="'success'"
+  [duration]="3000"
+  [position]="'top-right'"
+></app-snackbar>

@@ -1,10 +1,17 @@
-import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 
 export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
 
 @Component({
-  selector: "app-modal",
+  selector: 'app-modal',
   standalone: true,
   imports: [CommonModule],
   template: `
@@ -15,7 +22,11 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
       (click)="onBackgroundClick($event)"
     >
       <!-- Overlay -->
-      <div class="fixed inset-0 bg-black" [class]="overlayClass"></div>
+      <div
+        class="fixed inset-0 bg-black "
+        [class]="overlayClass"
+        (click)="close()"
+      ></div>
 
       <!-- Modal container -->
       <div class="flex min-h-full items-center justify-center p-4">
@@ -32,11 +43,11 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
           <!-- Close button (top-right) -->
           <button
             *ngIf="showCloseButton"
-            class="absolute top-4 right-4 z-10 p-2 rounded-full hover:bg-opacity-10 hover:bg-black dark:hover:bg-white transition-colors"
+            class="absolute top-4 right-4 z-10 p-2 rounded-full hover:bg-opacity-10 hover:bg-black transition-colors"
             (click)="close()"
             aria-label="Cerrar modal"
           >
-            <span class="material-icons text-xl">close</span>
+            <span class="material-icons ">close</span>
           </button>
 
           <!-- Scrollable content area -->
@@ -90,7 +101,9 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                 class="absolute inset-0 bg-white bg-opacity-80 dark:bg-black dark:bg-opacity-80 flex items-center justify-center"
               >
                 <div class="text-center">
-                  <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-current"></div>
+                  <div
+                    class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-current"
+                  ></div>
                   <p *ngIf="loadingText" class="mt-2">{{ loadingText }}</p>
                 </div>
               </div>
@@ -104,9 +117,16 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
             >
               <div class="flex flex-wrap items-center justify-between gap-4">
                 <!-- Footer left content -->
-                <div class="footer-left" *ngIf="footerLeftContent || footerLeftTemplate">
-                  <ng-container *ngIf="footerLeftTemplate; else defaultFooterLeft">
-                    <ng-container *ngTemplateOutlet="footerLeftTemplate"></ng-container>
+                <div
+                  class="footer-left"
+                  *ngIf="footerLeftContent || footerLeftTemplate"
+                >
+                  <ng-container
+                    *ngIf="footerLeftTemplate; else defaultFooterLeft"
+                  >
+                    <ng-container
+                      *ngTemplateOutlet="footerLeftTemplate"
+                    ></ng-container>
                   </ng-container>
                   <ng-template #defaultFooterLeft>
                     <span *ngIf="footerLeftContent" class="text-sm opacity-75">
@@ -118,7 +138,9 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                 <!-- Footer actions -->
                 <div class="footer-right flex flex-wrap gap-3">
                   <ng-container *ngIf="footerActionsTemplate">
-                    <ng-container *ngTemplateOutlet="footerActionsTemplate"></ng-container>
+                    <ng-container
+                      *ngTemplateOutlet="footerActionsTemplate"
+                    ></ng-container>
                   </ng-container>
 
                   <ng-container *ngIf="!footerActionsTemplate">
@@ -129,7 +151,9 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                       [disabled]="cancelDisabled"
                       (click)="onCancel()"
                     >
-                      <span *ngIf="cancelIcon" class="material-icons mr-2">{{ cancelIcon }}</span>
+                      <span *ngIf="cancelIcon" class="material-icons mr-2">{{
+                        cancelIcon
+                      }}</span>
                       {{ cancelText }}
                     </button>
 
@@ -140,9 +164,14 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                       [disabled]="confirmDisabled || loading"
                       (click)="onConfirm()"
                     >
-                      <span *ngIf="confirmIcon" class="material-icons mr-2">{{ confirmIcon }}</span>
+                      <span *ngIf="confirmIcon" class="material-icons mr-2">{{
+                        confirmIcon
+                      }}</span>
                       {{ confirmText }}
-                      <span *ngIf="loading && confirmText" class="ml-2 inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-current"></span>
+                      <span
+                        *ngIf="loading && confirmText"
+                        class="ml-2 inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-current"
+                      ></span>
                     </button>
                   </ng-container>
                 </div>
@@ -153,101 +182,107 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
       </div>
     </div>
   `,
-  styles: [`
-    /* Animaciones */
-    :host {
-      display: block;
-    }
-
-    /* Transiciones de entrada/salida */
-    .modal-enter {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-
-    .modal-enter-active {
-      opacity: 1;
-      transform: scale(1);
-      transition: opacity 200ms ease-out, transform 200ms ease-out;
-    }
-
-    .modal-leave {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .modal-leave-active {
-      opacity: 0;
-      transform: scale(0.95);
-      transition: opacity 200ms ease-in, transform 200ms ease-in;
-    }
-
-    /* Modal theme styles */
-    .modal-theme {
-      background: var(--dropdown-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.4);
-      transition: all 0.3s ease;
-    }
-
-    .modal-header {
-      background: var(--dropdown-bg);
-      color: var(--text);
-      border-bottom-color: var(--btn-primary-border);
-    }
-
-    .modal-content {
-      background: var(--dropdown-bg);
-      color: var(--text);
-    }
-
-    .modal-footer {
-      background: var(--dropdown-bg);
-      color: var(--text);
-      border-top-color: var(--btn-primary-border);
-    }
-
-    /* Scrollbar personalizado para el modal */
-    .modal-content::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .modal-content::-webkit-scrollbar-track {
-      background: var(--btn-bg);
-    }
-
-    .modal-content::-webkit-scrollbar-thumb {
-      background: var(--muted);
-      border-radius: 3px;
-    }
-
-    .modal-content::-webkit-scrollbar-thumb:hover {
-      background: var(--text);
-      opacity: 0.7;
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .modal-sm,
-      .modal-md,
-      .modal-lg,
-      .modal-xl {
-        width: calc(100vw - 2rem) !important;
-        max-width: calc(100vw - 2rem) !important;
-        margin: 1rem !important;
+  styles: [
+    `
+      /* Animaciones */
+      :host {
+        display: block;
       }
 
-      .modal-full-mobile {
-        width: 100vw !important;
-        height: 100vh !important;
-        max-width: 100vw !important;
-        max-height: 100vh !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
+      /* Transiciones de entrada/salida */
+      .modal-enter {
+        opacity: 0;
+        transform: scale(0.95);
       }
-    }
-  `]
+
+      .modal-enter-active {
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          opacity 200ms ease-out,
+          transform 200ms ease-out;
+      }
+
+      .modal-leave {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .modal-leave-active {
+        opacity: 0;
+        transform: scale(0.95);
+        transition:
+          opacity 200ms ease-in,
+          transform 200ms ease-in;
+      }
+
+      /* Modal theme styles */
+      .modal-theme {
+        background: var(--dropdown-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .modal-header {
+        background: var(--dropdown-bg);
+        color: var(--text);
+        border-bottom-color: var(--btn-primary-border);
+      }
+
+      .modal-content {
+        background: var(--dropdown-bg);
+        color: var(--text);
+      }
+
+      .modal-footer {
+        background: var(--dropdown-bg);
+        color: var(--text);
+        border-top-color: var(--btn-primary-border);
+      }
+
+      /* Scrollbar personalizado para el modal */
+      .modal-content::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .modal-content::-webkit-scrollbar-track {
+        background: var(--btn-bg);
+      }
+
+      .modal-content::-webkit-scrollbar-thumb {
+        background: var(--muted);
+        border-radius: 3px;
+      }
+
+      .modal-content::-webkit-scrollbar-thumb:hover {
+        background: var(--text);
+        opacity: 0.7;
+      }
+
+      /* Responsive */
+      @media (max-width: 640px) {
+        .modal-sm,
+        .modal-md,
+        .modal-lg,
+        .modal-xl {
+          width: calc(100vw - 2rem) !important;
+          max-width: calc(100vw - 2rem) !important;
+          margin: 1rem !important;
+        }
+
+        .modal-full-mobile {
+          width: 100vw !important;
+          height: 100vh !important;
+          max-width: 100vw !important;
+          max-height: 100vh !important;
+          margin: 0 !important;
+          border-radius: 0 !important;
+        }
+      }
+    `,
+  ],
 })
 export class ModalComponent implements OnChanges {
   // Estado
@@ -256,13 +291,13 @@ export class ModalComponent implements OnChanges {
   @Input() loadingText?: string;
 
   // Título y contenido
-  @Input() title = "Modal Title";
+  @Input() title = 'Modal Title';
   @Input() titleId?: string;
   @Input() subtitle?: string;
 
   // Botones de acción
-  @Input() confirmText = "Confirmar";
-  @Input() cancelText = "Cancelar";
+  @Input() confirmText = 'Confirmar';
+  @Input() cancelText = 'Cancelar';
   @Input() confirmIcon?: string;
   @Input() cancelIcon?: string;
   @Input() confirmDisabled = false;
@@ -351,7 +386,9 @@ export class ModalComponent implements OnChanges {
   }
 
   onBackgroundClick(event: MouseEvent) {
-    if (this.closeOnBackdropClick && (event.target as HTMLElement).classList.contains('fixed')) {
+    if (!this.closeOnBackdropClick) return;
+
+    if (event.target === event.currentTarget) {
       this.close();
     }
   }
@@ -390,16 +427,17 @@ export class ModalComponent implements OnChanges {
   // Métodos para obtener clases y estilos
   getModalClasses(): string {
     const sizeClasses = {
-      'xs': 'modal-xs max-w-xs',
-      'sm': 'modal-sm max-w-sm',
-      'md': 'modal-md max-w-md',
-      'lg': 'modal-lg max-w-lg',
-      'xl': 'modal-xl max-w-xl',
-      'full': 'modal-full w-full h-full max-w-none max-h-none',
-      'auto': 'modal-auto max-w-4xl'
+      xs: 'modal-xs max-w-xs',
+      sm: 'modal-sm max-w-sm',
+      md: 'modal-md max-w-md',
+      lg: 'modal-lg max-w-lg',
+      xl: 'modal-xl max-w-xl',
+      full: 'modal-full w-full h-full max-w-none max-h-none',
+      auto: 'modal-auto max-w-4xl',
     };
 
-    const baseClasses = 'modal-theme w-full relative transform overflow-hidden rounded-lg transition-all';
+    const baseClasses =
+      'modal-theme w-full relative transform overflow-hidden rounded-lg transition-all';
     const sizeClass = sizeClasses[this.size] || sizeClasses['md'];
 
     return `${baseClasses} ${sizeClass} ${this.modalClass}`.trim();

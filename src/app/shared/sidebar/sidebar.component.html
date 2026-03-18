@@ -1,23 +1,13 @@
-<aside class="sidebar  left-0 top-0 h-full w-80 theme-bg theme-border border-r z-40 overflow-hidden">
+<aside class="sidebar left-0 top-0 h-full transition-all duration-300 theme-bg theme-border border-r z-40 overflow-hidden"
+       [class.w-80]="sidebarOpen"
+       [class.w-16]="!sidebarOpen">
   <!-- Header del Sidebar -->
   <div class="p-4 border-b theme-border">
     <div class="flex items-center justify-between">
-      <h2 class="text-lg font-bold theme-text">Acciones Rápidas</h2>
-      <button class="header-btn-icon" (click)="toggleSidebar()" aria-label="Cerrar sidebar">
-        <span class="material-icons">chevron_left</span>
+      <h2 class="text-lg font-bold theme-text" *ngIf="sidebarOpen">Acciones Rápidas</h2>
+      <button class="header-btn-icon" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+        <span class="material-icons">{{ sidebarOpen ? 'chevron_left' : 'chevron_right' }}</span>
       </button>
-    </div>
-    <div class="mt-6 pt-4 border-t theme-border">
-      <div class="text-xs theme-muted text-center">
-        <div class="flex items-center justify-between mb-2">
-          <span>AP Disponibles:</span>
-          <span class="font-bold theme-text">{{pa}} AP</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span>Capital Total:</span>
-          <span class="font-bold theme-text">{{balance}} €</span>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -26,9 +16,17 @@
     <!-- Acordeón de categorías -->
     <div class="space-y-2">
       <ng-container *ngFor="let category of actionCategories; let i = index">
-        <!-- Elemento del acordeón -->
-        <div class="accordion-item theme-border rounded-lg overflow-hidden">
-          <!-- Botón del acordeón -->
+        <!-- Modo colapsado: solo ícono que abre modal -->
+        <div *ngIf="!sidebarOpen" class="flex justify-center mb-2">
+          <div [ngClass]="'category-icon-' + category.color"
+               class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+               (click)="openModal(category)">
+            <span class="material-icons text-lg">{{ category.icon }}</span>
+          </div>
+        </div>
+
+        <!-- Modo expandido: acordeón completo -->
+        <div *ngIf="sidebarOpen" class="accordion-item theme-border rounded-lg overflow-hidden">
           <button
             type="button"
             class="accordion-header w-full flex items-center justify-between p-3 theme-bg hover:bg-opacity-80 transition-all duration-200"
@@ -36,7 +34,7 @@
             [attr.aria-expanded]="isExpanded(i)"
           >
             <div class="flex items-center gap-3 flex-1 min-w-0">
-              <!-- Ícono de categoría -->
+              <!-- Ícono de categoría (también abre modal) -->
               <div [ngClass]="'category-icon-' + category.color" class="flex-shrink-0" (click)="openModal(category)">
                 <span class="material-icons text-lg">{{ category.icon }}</span>
               </div>
@@ -46,10 +44,7 @@
                 <div class="font-medium theme-text truncate">{{ category.name }}</div>
               </div>
 
-              <!-- Badge -->
-              <div class="category-badge px-2 py-1 rounded-full text-xs font-medium ml-2 flex-shrink-0">
-                {{ category.badge }}
-              </div>
+
             </div>
 
             <!-- Flecha indicadora -->
@@ -63,40 +58,31 @@
           <div class="accordion-content overflow-hidden transition-all duration-300"
                [style.maxHeight]="isExpanded(i) ? (category.actions.length * 70 + 'px') : '0'">
             <div class="p-2">
-              <!-- Lista de acciones -->
               <div class="space-y-1">
                 @for (action of category.actions; track $index) {
-                <div
-                     class="action-item p-2 rounded-lg hover:theme-hover transition-all duration-150 cursor-pointer"
-                     (click)="executeAction(action, category)">
+                <div class="action-item p-2 rounded-lg hover:theme-hover transition-all duration-150 cursor-pointer"
+                     [class.opacity-50]="pa <= 2"
+                     [class.cursor-not-allowed]="pa <= 2"
+                     (click)="pa >= 2 ? executeAction(action, category):null">
                   <div class="flex items-center gap-3">
-                    <!-- Ícono de la acción -->
                     <div class="action-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0">
                       <span class="material-icons text-sm">{{ action.icon }}</span>
                     </div>
-
-                    <!-- Detalles de la acción -->
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center justify-between">
                         <div class="font-medium theme-text text-sm truncate">{{ action.name }}</div>
                         <div class="flex items-center gap-1 ml-2">
-                          <!-- Costo -->
                           <span *ngIf="action.cost" class="action-cost text-xs px-1.5 py-0.5 rounded">
                             {{ formatCost(action.cost, action.costType) }}
                           </span>
-                          <!-- Flecha -->
                           <span *ngIf="action.showArrow" class="material-icons text-xs theme-muted">
                             arrow_forward
                           </span>
                         </div>
                       </div>
-
-                      <!-- Descripción -->
                       <div *ngIf="action.description" class="text-xs theme-muted truncate mt-0.5">
                         {{ action.description }}
                       </div>
-
-                      <!-- Recompensa XP -->
                       <div *ngIf="action.academicXpReward" class="text-xs theme-accent-text mt-0.5">
                         {{ action.academicXpReward }}
                       </div>
@@ -110,22 +96,25 @@
         </div>
       </ng-container>
     </div>
+    <!-- Información de AP y Capital (solo visible cuando está expandido) -->
+    <div class="mt-6 pt-4 border-t theme-border" *ngIf="sidebarOpen">
+      <div class="text-xs theme-muted text-center">
 
-    <!-- Footer del Sidebar -->
-
+      </div>
+    </div>
   </div>
+
 </aside>
+
 <app-modal
   [open]="showModal"
   [title]="actionTitle"
-  size="full"
+  [size]="'auto'"
   [showCloseButton]="true"
   [footerActionsTemplate]="true"
   [closeOnBackdropClick]="false"
-  (closeModal)="closedModal()"
->
-  <!-- Contenido que ocupa toda la pantalla -->
-        <app-search *ngIf="tipeModal === 'searchJobs'" typeSearch="searchJobs"></app-search>
-        <app-search *ngIf="tipeModal === 'searchFormations'" typeSearch="searchFormations"></app-search>
-
+  (closeModal)="closedModal()">
+  <app-search *ngIf="tipeModal === 'searchJobs'" typeSearch="searchJobs"></app-search>
+  <app-search *ngIf="tipeModal === 'searchFormations'" typeSearch="searchFormations"></app-search>
+  <app-info-product *ngIf="tipeModal === 'product'" [product]="selectedProduct" (closed)="setNotification()"></app-info-product>
 </app-modal>

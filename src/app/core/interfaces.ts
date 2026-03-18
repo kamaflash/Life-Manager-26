@@ -1,6 +1,7 @@
 // app/interfaces/all-interfaces.ts
 
 import { Stats } from "../models/entities/character.entity";
+import { JobOffer } from "../shared/sidebar/components/info-modal/job-offer-card/job-offer-card.component";
 
 // ==================== REGISTRO Y FORMULARIOS ====================
 
@@ -30,6 +31,7 @@ export interface FormField {
   label: string;
   type:
     | 'text'
+    | 'image-selector'
     | 'email'
     | 'number'
     | 'password'
@@ -74,6 +76,7 @@ export interface FormField {
     value: any;
     description?: string;
     icon?: string;
+    image?: string;
   }[];
 
   // Validaciones
@@ -156,6 +159,7 @@ export interface CharacterIncome {
 export interface Character {
   id: string;
   name: string;
+  avatar?:string
   age: number;
   gender: string;
   stats: {
@@ -182,6 +186,7 @@ export interface Character {
   createdAt: string;
   updatedAt: string;
   accounts: Account[];
+  jobs:JobOffer[]
 }
 
 // Información personal extendida del personaje
@@ -493,6 +498,7 @@ export interface ThemeOption {
   icon: string;
   swatchClass: string;
   gradient: string;
+  cssClass: string; // Nueva propiedad para la clase CSS real
 }
 
 export interface UserSettings {
@@ -840,6 +846,7 @@ export interface CharacterTrainingDto {
   id:number,
   characterId: number;
   vacancyId: number;
+  positionId: number;
   appliedAt: string | null;
   status: string;
   matchedSkills: string[];
@@ -857,3 +864,15 @@ export const WORK_MODALITY_LABELS = {
   hybrid: 'Híbrido',
   remote: 'Remoto',
 };
+
+export interface Scholarship {
+  id: number;
+  name: string;
+  description: string;
+  amount: number; // Monto total o mensual (según frecuencia)
+  frequency?: 'ONE_TIME' | 'MONTHLY' | 'YEARLY'; // Opcional
+  requirements: string[]; // Lista de requisitos
+  eligibility?: 'ELIGIBLE' | 'NOT_ELIGIBLE' | 'ALREADY_APPLIED'; // Estado de elegibilidad para el personaje actual
+  deadline?: string; // Fecha límite (ISO)
+  image?: string; // URL de imagen opcional
+}

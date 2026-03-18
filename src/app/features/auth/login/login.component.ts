@@ -124,7 +124,7 @@ export class LoginComponent {
     this.baseService.postItemSinToken(url, loginUser).subscribe({
       next: (resp: any) => {
         if (resp) {
-          this.userService.user = resp as User;
+          this.userService.user = resp;
           if (resp.persons) {
             this.completeLogin(data, '/profile');
           } else {
@@ -219,12 +219,17 @@ export class LoginComponent {
     // remove theme classes
     document.documentElement.classList.remove(
       'dark',
+      'dark2',
       'theme-indigo',
+      'theme-indigo2',
       'theme-emerald',
+      'theme-emerald2',
       'theme-rose',
+      'theme-rose2',
       'theme-sapphire',
+      'theme-sapphire2',
       'theme-teal',
-      'theme-amber',
+      'theme-amber'
     );
     if (theme === 'dark') document.documentElement.classList.add('dark');
     else if (theme !== 'light')

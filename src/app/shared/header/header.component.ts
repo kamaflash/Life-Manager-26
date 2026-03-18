@@ -1,402 +1,522 @@
-import { Component, HostListener, ElementRef } from '@angular/core';
+import { Component, HostListener, ElementRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { CharacterService } from '../../models/services/character.service';
 import { AuthService } from '../../core/auth.service';
 import { ModalComponent } from '../modal/modal.component';
 import { UserService } from '../../models/services/users/users.service';
+import { environment } from '../../../enviroments/environment';
+import { BaseService } from '../../models/services/base/base-service.service';
+import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
+import { Subject, takeUntil } from 'rxjs';
+const endpoint = environment.baseUrlSpring;
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, ModalComponent],
+  imports: [CommonModule, RouterModule, ModalComponent, FechaEsPipe],
   template: `
     <header
-  class="site-header text-white shadow-md"
-  (mouseenter)="headerHover = true"
-  (mouseleave)="headerHover = false; closeSection()"
->
-  <div class="mx-auto px-4 py-4 flex items-center justify-between relative">
-    <!-- LOGO + NAV -->
-    <div class="flex items-center gap-4 flex-1  text-color-button">
-      <div class="text-2xl font-bold tracking-tight">Life Manager</div>
+      class="site-header shadow-md"
+      (mouseenter)="headerHover = true"
+      (mouseleave)="headerHover = false; closeSection()"
+    >
+      <div class="mx-auto px-4 py-4 flex items-center justify-between relative">
+        <!-- LOGO + NAV -->
+        <div class="flex items-center gap-4 flex-1  text-color-button">
+          <div class="text-2xl font-bold tracking-tight">Life Manager</div>
 
-      <!-- NAV CENTRADO -->
-      <div class="flex-1 flex justify-center">
-        <nav class="hidden md:flex gap-4 text-sm">
-          @for (item of mainNav; track item.id) {
-            <div class="relative" (mouseenter)="openSection(item.id)">
-              <!-- BOTÓN -->
-              <button
-                class="header-btn header-btn-bg"
-                aria-label="Opciones"
-              >
-                <span class="material-icons mr-2">{{ item.icon }}</span
-                >{{ item.name }}
-              </button>
+          <!-- NAV CENTRADO -->
+          <div class="flex-1 flex justify-center" *ngIf="this.userService.user">
+            <nav class="hidden md:flex gap-4 text-sm">
+              @for (item of mainNav; track item.id) {
+                <div class="relative" (mouseenter)="openSection(item.id)">
+                  <!-- BOTÓN -->
+                  <button
+                    class="header-btn header-btn-bg"
+                    aria-label="Opciones"
+                  >
+                    <span class="material-icons mr-2">{{ item.icon }}</span
+                    >{{ item.name }}
+                  </button>
 
-              <!-- DROPDOWN -->
-              @if (openMenuId === item.id && headerHover) {
-                <div
-                  class="absolute right-0 w-56 dropdown-menu rounded shadow-lg z-50"
-                  (mouseenter)="headerHover = true"
-                  (mouseleave)="headerHover = false; closeSection()"
-                >
-                  @for (subItem of item.dropdown; track subItem.link) {
-                    <button
-                      class="dropdown-item  px-4 py-2  rounded"
-                      [routerLink]="subItem.link"
+                  <!-- DROPDOWN -->
+                  @if (openMenuId === item.id && headerHover) {
+                    <div
+                      class="absolute right-0 w-56 dropdown-menu rounded shadow-lg z-50"
+                      (mouseenter)="headerHover = true"
+                      (mouseleave)="headerHover = false; closeSection()"
                     >
-                      <span class="material-icons mr-2">{{
-                        subItem.icon
-                      }}</span>
-                      {{ subItem.name }}
-                    </button>
-                  }
-                </div>
-              }
-            </div>
-          }
-        </nav>
-      </div>
-    </div>
-
-    <!-- BOTONES USUARIO -->
-    <div class="flex items-center gap-4">
-      <ng-container *ngIf="this.userService.user; else loggedOut">
-        <div class="flex items-center gap-4">
-
-          <!-- BUSCADOR -->
-          <div class="relative hidden md:block">
-            <button
-              class="header-btn header-btn-icon relative"
-              (click)="toggleSearch()"
-              aria-label="Buscar"
-            >
-              <span class="material-icons">search</span>
-              @if (showSearchBar) {
-                <div class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4">
-                  <div class="flex items-center gap-2">
-                    <span class="material-icons text-gray-400">search</span>
-                    <input
-                      type="text"
-                      (keyup.enter)="performSearch()"
-                      placeholder="Buscar en Life Manager..."
-                      class="w-full bg-transparent border-b border-gray-600 focus:outline-none focus:border-blue-500 text-sm py-1"
-                      autofocus
-                    />
-                    <button
-                      (click)="performSearch()"
-                      class="header-btn header-btn-icon p-1"
-                    >
-                      <span class="material-icons text-sm">arrow_forward</span>
-                    </button>
-                  </div>
-                  <!-- Sugerencias de búsqueda -->
-                  @if (searchQuery && showSearchSuggestions) {
-                    <div class="mt-2 space-y-1">
-                      @for (suggestion of searchSuggestions; track suggestion) {
+                      @for (subItem of item.dropdown; track subItem.link) {
                         <button
-                          class="dropdown-item text-left text-sm p-2  rounded"
-                          (click)="selectSuggestion(suggestion)"
+                          class="dropdown-item  px-4 py-2  rounded"
+                          [routerLink]="subItem.link"
                         >
-                          <span class="material-icons text-xs mr-2">search</span>
-                          {{ suggestion }}
+                          <span class="material-icons mr-2">{{
+                            subItem.icon
+                          }}</span>
+                          {{ subItem.name }}
                         </button>
                       }
                     </div>
                   }
                 </div>
               }
-            </button>
+            </nav>
           </div>
+        </div>
 
-          <!-- CALENDARIO -->
-          <div class="relative">
-            <button
-              class="header-btn header-btn-icon relative"
-              (click)="toggleCalendar()"
-              aria-label="Calendario"
-            >
-              <span class="material-icons">calendar_today</span>
-              <!-- Indicador de eventos próximos -->
-              @if (upcomingEventsCount > 0) {
-                <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                  {{ upcomingEventsCount > 9 ? '9+' : upcomingEventsCount }}
-                </span>
-              }
-            </button>
-
-            <!-- Dropdown de calendario -->
-            @if (showCalendarDropdown) {
-              <div class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4 z-50">
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="font-semibold text-sm">Calendario</h3>
-                  <button class="text-xs header-btn p-1" (click)="goToCalendar()">
-                    Ver todo
-                  </button>
-                </div>
-
-                <!-- Eventos próximos -->
-                <div class="space-y-2 max-h-60 overflow-y-auto">
-                  @for (event of upcomingEvents; track event.id) {
-                    <div class="p-2  rounded cursor-pointer border-l-4"
-                         [style.border-left-color]="event.color"
-                         (click)="viewEvent(event)">
-                      <div class="flex justify-between items-center">
-                        <span class="font-medium text-sm">{{ event.title }}</span>
-                        <span class="text-xs text-gray-500">{{ event.time }}</span>
-                      </div>
-                      <div class="text-xs text-gray-500 mt-1">{{ event.date }}</div>
-                    </div>
-                  }
-                  @empty {
-                    <div class="text-center py-4 text-gray-500 text-sm">
-                      No hay eventos próximos
-                    </div>
-                  }
-                </div>
-
-                <!-- Acción rápida -->
-                <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                  <button class="w-full header-btn header-btn-primary text-sm py-2" (click)="addNewEvent()">
-                    <span class="material-icons text-sm mr-1">add</span>
-                    Nuevo evento
-                  </button>
-                </div>
-              </div>
-            }
-          </div>
-
-          <!-- NOTIFICACIONES -->
-          <div class="relative">
-            <button
-              class="header-btn header-btn-icon relative"
-              (click)="toggleNotifications()"
-              aria-label="Notificaciones"
-            >
-              <span class="material-icons">notifications</span>
-              <!-- Badge de notificaciones no leídas -->
-              @if (unreadNotifications > 0) {
-                <span class="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">
-                  {{ unreadNotifications > 9 ? '9+' : unreadNotifications }}
-                </span>
-              }
-            </button>
-
-            <!-- Dropdown de notificaciones -->
-            @if (showNotificationsDropdown) {
-              <div class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-0 z-50 overflow-hidden">
-                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <div class="flex items-center justify-between">
-                    <h3 class="font-semibold text-sm">Notificaciones</h3>
-                    <button class="text-xs header-btn p-1" (click)="markAllAsRead()">
-                      Marcar todas como leídas
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Lista de notificaciones -->
-                <div class="max-h-80 overflow-y-auto">
-                  @for (notification of notifications; track notification.id) {
-                    <div class="p-3  cursor-pointer border-l-4"
-                         [class.border-blue-500]="!notification.read"
-                         [class.border-transparent]="notification.read"
-                         (click)="openNotification(notification)">
-                      <div class="flex gap-3">
-                        <!-- Ícono de tipo de notificación -->
-                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
-                             [ngClass]="getNotificationIconClass(notification.type)">
-                          <span class="material-icons text-sm">{{ getNotificationIcon(notification.type) }}</span>
-                        </div>
-
-                        <!-- Contenido -->
-                        <div class="flex-1">
-                          <div class="flex justify-between items-start">
-                            <p class="text-sm font-medium">{{ notification.title }}</p>
-                            <span class="text-xs text-gray-500">{{ notification.time }}</span>
-                          </div>
-                          <p class="text-xs text-gray-500 mt-1 truncate">{{ notification.message }}</p>
-                        </div>
-                      </div>
-                    </div>
-                  }
-                  @empty {
-                    <div class="text-center py-8 text-gray-500 text-sm">
-                      No hay notificaciones
-                    </div>
-                  }
-                </div>
-
-                <!-- Footer -->
-                <div class="p-3 border-t border-gray-200 dark:border-gray-700">
-                  <button class="w-full text-center text-sm header-btn py-2" (click)="viewAllNotifications()">
-                    Ver todas las notificaciones
-                  </button>
-                </div>
-              </div>
-            }
-          </div>
-
-          <!-- AVATAR Y MENÚ DE USUARIO -->
-          <div class="relative ">
-            <button
-              class="flex items-center gap-2 header-btn hover:bg-opacity-80 transition-all duration-200 text-color-button"
-              (click)="toggleOptions($event)"
-              aria-label="Menú de usuario"
-            >
-              <!-- Avatar del usuario -->
-              <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold">
-                {{ getUserInitials() }}
-              </div>
-
-              <!-- Nombre y rol -->
-              <div class="hidden md:block text-left">
-                <div class="text-sm font-medium">{{ this.userService.user.persons.name }}</div>
-                <div class="text-xs opacity-75">{{ getUserRole() }}</div>
-              </div>
-
-              <span class="material-icons text-sm">expand_more</span>
-            </button>
-
-            <!-- Menú desplegable del usuario -->
-            @if (optionsOpen) {
-              <div class="absolute right-0 top-full mt-2 w-56 dropdown-menu rounded shadow-lg z-50">
-                <!-- Encabezado del perfil -->
-                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold">
-                      {{ getUserInitials() }}
-                    </div>
-                    <div>
-                      <div class="font-medium text-sm">{{ this.userService.user.persons.name }}</div>
-                      <div class="text-xs text-gray-500">{{ getUserEmail() }}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Enlaces principales -->
-                <div class="py-2">
-                  @for (navItem of userNav; track navItem.link) {
-                    <button
-                      class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
-                      [routerLink]="navItem.link"
-                      (click)="optionsOpen = false"
+        <!-- BOTONES USUARIO -->
+        <div class="flex items-center gap-4">
+          <ng-container *ngIf="this.userService.user; else loggedOut">
+            <div class="flex items-center gap-4">
+              <!-- BUSCADOR -->
+              <div class="relative hidden md:block">
+                <button
+                  class="header-btn header-btn-icon relative"
+                  (click)="toggleSearch()"
+                  aria-label="Buscar"
+                >
+                  <span class="material-icons">search</span>
+                  @if (showSearchBar) {
+                    <div
+                      class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4"
                     >
-                      <span class="material-icons text-base">{{ navItem.icon }}</span>
-                      <span class="flex-1">{{ navItem.name }}</span>
-                      @if (navItem.badge) {
-                        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
-                          {{ navItem.badge }}
-                        </span>
+                      <div class="flex items-center gap-2">
+                        <span class="material-icons text-gray-400">search</span>
+                        <input
+                          type="text"
+                          (keyup.enter)="performSearch()"
+                          placeholder="Buscar en Life Manager..."
+                          class="w-full bg-transparent border-b border-gray-600 focus:outline-none focus:border-blue-500 text-sm py-1"
+                          autofocus
+                        />
+                        <button
+                          (click)="performSearch()"
+                          class="header-btn header-btn-icon p-1"
+                        >
+                          <span class="material-icons text-sm"
+                            >arrow_forward</span
+                          >
+                        </button>
+                      </div>
+                      <!-- Sugerencias de búsqueda -->
+                      @if (searchQuery && showSearchSuggestions) {
+                        <div class="mt-2 space-y-1">
+                          @for (
+                            suggestion of searchSuggestions;
+                            track suggestion
+                          ) {
+                            <button
+                              class="dropdown-item text-left text-sm p-2  rounded"
+                              (click)="selectSuggestion(suggestion)"
+                            >
+                              <span class="material-icons text-xs mr-2"
+                                >search</span
+                              >
+                              {{ suggestion }}
+                            </button>
+                          }
+                        </div>
                       }
-                    </button>
+                    </div>
                   }
-                </div>
-
-                <!-- Divisor -->
-                <div class="border-t border-gray-200 dark:border-gray-700 py-2">
-                  <button class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
-                          routerLink="/settings">
-                    <span class="material-icons text-base">settings</span>
-                    Configuración
-                  </button>
-                  <button class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
-                          (click)="toggleThemeMenu()">
-                    <span class="material-icons text-base">palette</span>
-                    Temas
-                    <span class="ml-auto material-icons text-xs">chevron_right</span>
-                  </button>
-                </div>
-
-                <!-- Cerrar sesión -->
-                <div class="border-t border-gray-200 dark:border-gray-700 p-2">
-                  <button
-                    class="w-full dropdown-item text-sm px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 rounded flex items-center gap-3 justify-center"
-                    (click)="logout()"
-                  >
-                    <span class="material-icons text-base">logout</span>
-                    Cerrar sesión
-                  </button>
-                </div>
+                </button>
               </div>
-            }
-          </div>
-        </div>
-      </ng-container>
 
-      <!-- USUARIO NO LOGUEADO -->
-      <ng-template #loggedOut>
-        <button class="header-btn" routerLink="/login">Iniciar sesión</button>
-        <button
-          class="header-btn header-btn-primary"
-          (click)="onCreateAccount()"
-        >
-          Crear cuenta
-        </button>
-        <!-- opciones modo oscuro/tema -->
-        <div class="relative">
-          <button
-            class="header-btn header-btn-icon"
-            (click)="toggleOptions($event)"
-            aria-label="Opciones"
-          >
-            ⚙
-          </button>
+              <!-- CALENDARIO -->
+              <div class="relative">
+                <button
+                  class="header-btn header-btn-icon relative"
+                  (click)="toggleCalendar()"
+                  aria-label="Calendario"
+                >
+                  <span class="material-icons">calendar_today</span>
+                  <!-- Indicador de eventos próximos -->
+                  @if (upcomingEventsCount > 0) {
+                    <span
+                      class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center"
+                    >
+                      {{ upcomingEventsCount > 9 ? '9+' : upcomingEventsCount }}
+                    </span>
+                  }
+                </button>
 
-          <div
-            *ngIf="optionsOpen"
-            class="absolute right-0 mt-2 w-56 dropdown-menu rounded shadow-lg z-50"
-          >
-            <button class="dropdown-item" (click)="setLight()">
-              <span class="swatch swatch--amber"></span>Tema claro
+                <!-- Dropdown de calendario -->
+                @if (showCalendarDropdown) {
+                  <div
+                    class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4 z-50"
+                  >
+                    <div class="flex items-center justify-between mb-3">
+                      <h3 class="font-semibold text-sm">Calendario</h3>
+                      <h3 class="font-semibold text-sm">
+                        {{ today | fechaEs }}
+                      </h3>
+                    </div>
+
+                    <!-- Eventos próximos -->
+                    <div class="space-y-2 max-h-60 overflow-y-auto">
+                      @for (event of upcomingEvents; track event.id) {
+                        <div
+                          class="p-2  rounded cursor-pointer border-l-4"
+                          [style.border-left-color]="event.color"
+                          (click)="viewEvent(event)"
+                        >
+                          <div class="flex justify-between items-center">
+                            <span class="font-medium text-sm">{{
+                              event.title
+                            }}</span>
+                            <span class="text-xs text-gray-500">{{
+                              event.time
+                            }}</span>
+                          </div>
+                          <div class="text-xs text-gray-500 mt-1">
+                            {{ event.date }}
+                          </div>
+                        </div>
+                      } @empty {
+                        <div class="text-center py-4 text-gray-500 text-sm">
+                          No hay eventos próximos
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Acción rápida -->
+                    <div
+                      class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700"
+                    >
+                      <button
+                        class="w-full header-btn header-btn-primary text-sm py-2"
+                        (click)="addNewEvent()"
+                      >
+                        <span class="material-icons text-sm mr-1">add</span>
+                        Nuevo evento
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- NOTIFICACIONES -->
+              <div class="relative">
+                <button
+                  class="header-btn header-btn-icon relative"
+                  (click)="toggleNotifications()"
+                  aria-label="Notificaciones"
+                >
+                  <span class="material-icons">notifications</span>
+                  <!-- Badge de notificaciones no leídas -->
+                  @if (unreadNotifications > 0) {
+                    <span
+                      class="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center"
+                    >
+                      {{ unreadNotifications > 9 ? '9+' : unreadNotifications }}
+                    </span>
+                  }
+                </button>
+
+                <!-- Dropdown de notificaciones -->
+                @if (showNotificationsDropdown) {
+                  <div
+                    class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-0 z-50 overflow-hidden"
+                  >
+                    <div
+                      class="p-4 border-b border-gray-200 dark:border-gray-700"
+                    >
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-sm">Notificaciones</h3>
+                        <button
+                          class="text-xs header-btn p-1"
+                          (click)="markAllAsRead()"
+                        >
+                          Marcar todas como leídas
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Lista de notificaciones -->
+                    <div class="max-h-80 overflow-y-auto">
+                      @for (
+                        notification of notifications;
+                        track notification.id
+                      ) {
+                        <div
+                          class="p-3  cursor-pointer border-l-4"
+                          [class.border-blue-500]="!notification.read"
+                          [class.border-transparent]="notification.read"
+                          (click)="openNotification(notification)"
+                        >
+                          <div class="flex gap-3">
+                            <!-- Ícono de tipo de notificación -->
+                            <div
+                              class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+                              [ngClass]="
+                                getNotificationIconClass(notification.type)
+                              "
+                            >
+                              <span class="material-icons text-sm">{{
+                                getNotificationIcon(notification.type)
+                              }}</span>
+                            </div>
+
+                            <!-- Contenido -->
+                            <div class="flex-1">
+                              <div class="flex justify-between items-start">
+                                <p class="text-sm font-medium">
+                                  {{ notification.title }}
+                                </p>
+                                <span class="text-xs text-gray-500">{{
+                                  notification.time
+                                }}</span>
+                              </div>
+                              <p class="text-xs text-gray-500 mt-1 truncate">
+                                {{ notification.message }}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      } @empty {
+                        <div class="text-center py-8 text-gray-500 text-sm">
+                          No hay notificaciones
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Footer -->
+                    <div
+                      class="p-3 border-t border-gray-200 dark:border-gray-700"
+                    >
+                      <button
+                        class="w-full text-center text-sm header-btn py-2"
+                        (click)="viewAllNotifications()"
+                      >
+                        Ver todas las notificaciones
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- AVATAR Y MENÚ DE USUARIO -->
+              <div class="relative ">
+                <button
+                  class="flex items-center gap-2 header-btn hover:bg-opacity-80 transition-all duration-200 text-color-button"
+                  (click)="toggleOptions($event)"
+                  aria-label="Menú de usuario"
+                >
+                  <!-- Avatar del usuario -->
+                  <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold"
+                  >
+                    {{ getUserInitials() }}
+                  </div>
+
+                  <!-- Nombre y rol -->
+                  <div class="hidden md:block text-left">
+                    <div class="text-sm font-medium">
+                      {{ this.userService.user.persons.name }}
+                    </div>
+                    <div class="text-xs opacity-75">{{ getUserRole() }}</div>
+                  </div>
+
+                  <span class="material-icons text-sm">expand_more</span>
+                </button>
+
+                <!-- Menú desplegable del usuario -->
+                @if (optionsOpen) {
+                  <div
+                    class="absolute right-0 top-full mt-2 w-56 dropdown-menu rounded shadow-lg z-50"
+                  >
+                    <!-- Encabezado del perfil -->
+                    <div
+                      class="p-4 border-b border-gray-200 dark:border-gray-700"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold"
+                        >
+                          {{ getUserInitials() }}
+                        </div>
+                        <div>
+                          <div class="font-medium text-sm">
+                            {{ this.userService.user.persons.name }}
+                          </div>
+                          <div class="text-xs text-gray-500">
+                            {{ getUserEmail() }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Enlaces principales -->
+                    <div class="py-2">
+                      @for (navItem of userNav; track navItem.link) {
+                        <button
+                          class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
+                          [routerLink]="navItem.link"
+                          (click)="optionsOpen = false"
+                        >
+                          <span class="material-icons text-base">{{
+                            navItem.icon
+                          }}</span>
+                          <span class="flex-1">{{ navItem.name }}</span>
+                          @if (navItem.badge) {
+                            <span
+                              class="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200"
+                            >
+                              {{ navItem.badge }}
+                            </span>
+                          }
+                        </button>
+                      }
+                    </div>
+
+                    <!-- Divisor -->
+                    <div
+                      class="border-t border-gray-200 dark:border-gray-700 py-2"
+                    >
+                      <button
+                        class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
+                        routerLink="/settings"
+                      >
+                        <span class="material-icons text-base">settings</span>
+                        Configuración
+                      </button>
+                      <button
+                        class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
+                        (click)="toggleThemeMenu()"
+                      >
+                        <span class="material-icons text-base">palette</span>
+                        Temas
+                        <span class="ml-auto material-icons text-xs"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </div>
+
+                    <!-- Cerrar sesión -->
+                    <div
+                      class="border-t border-gray-200 dark:border-gray-700 p-2"
+                    >
+                      <button
+                        class="w-full dropdown-item text-sm px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 rounded flex items-center gap-3 justify-center"
+                        (click)="logout()"
+                      >
+                        <span class="material-icons text-base">logout</span>
+                        Cerrar sesión
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- USUARIO NO LOGUEADO -->
+          <ng-template #loggedOut>
+            <button class="header-btn" routerLink="/login">
+              Iniciar sesión
             </button>
-            <button class="dropdown-item" (click)="toggleDark()">
-              <span class="swatch swatch--indigo"></span>Tema oscuro
+            <button
+              class="header-btn header-btn-primary"
+              (click)="onCreateAccount()"
+            >
+              Crear cuenta
             </button>
-            <div class="border-t border-gray-200 dark:border-gray-700 my-2"></div>
-            <div class="px-4 py-2 text-xs text-gray-500">Temas personalizados</div>
-            <button class="dropdown-item" (click)="applyTheme('indigo')">
-              <span class="swatch swatch--indigo"></span>Índigo
-            </button>
-            <button class="dropdown-item" (click)="applyTheme('emerald')">
-              <span class="swatch swatch--emerald"></span>Esmeralda
-            </button>
-            <button class="dropdown-item" (click)="applyTheme('rose')">
-              <span class="swatch swatch--rose"></span>Rosa
-            </button>
-            <button class="dropdown-item" (click)="applyTheme('sapphire')">
-              <span class="swatch swatch--sapphire"></span>Zafiro
-            </button>
-            <button class="dropdown-item" (click)="applyTheme('teal')">
-              <span class="swatch swatch--teal"></span>Verde azulado
-            </button>
-            <button class="dropdown-item" (click)="applyTheme('amber')">
-              <span class="swatch swatch--amber"></span>Ámbar
-            </button>
-          </div>
+            <!-- opciones modo oscuro/tema -->
+            <div class="relative">
+              <button
+                class="header-btn header-btn-icon"
+                (click)="toggleOptions($event)"
+                aria-label="Opciones"
+              >
+                ⚙
+              </button>
+
+              <div
+                *ngIf="optionsOpen"
+                class="absolute right-0 mt-2 w-56 dropdown-menu rounded shadow-lg z-50"
+              >
+                <button class="dropdown-item" (click)="setLight()">
+                  <span class="swatch swatch--amber"></span>Tema claro
+                </button>
+                <button class="dropdown-item" (click)="toggleDark()">
+                  <span class="swatch swatch--indigo"></span>Tema oscuro
+                </button>
+                <div
+                  class="border-t border-gray-200 dark:border-gray-700 my-2"
+                ></div>
+                <div class="px-4 py-2 text-xs text-gray-500">
+                  Temas personalizados
+                </div>
+                <button class="dropdown-item" (click)="applyTheme('indigo')">
+                  <span class="swatch swatch--indigo"></span>Índigo
+                </button>
+                <button class="dropdown-item" (click)="applyTheme('emerald')">
+                  <span class="swatch swatch--emerald"></span>Esmeralda
+                </button>
+                <button class="dropdown-item" (click)="applyTheme('rose')">
+                  <span class="swatch swatch--rose"></span>Rosa
+                </button>
+                <button class="dropdown-item" (click)="applyTheme('sapphire')">
+                  <span class="swatch swatch--sapphire"></span>Zafiro
+                </button>
+                <button class="dropdown-item" (click)="applyTheme('teal')">
+                  <span class="swatch swatch--teal"></span>Verde azulado
+                </button>
+                <button class="dropdown-item" (click)="applyTheme('amber')">
+                  <span class="swatch swatch--amber"></span>Ámbar
+                </button>
+              </div>
+            </div>
+          </ng-template>
         </div>
-      </ng-template>
-    </div>
-  </div>
-</header>
+      </div>
+    </header>
 
     <app-modal
       [open]="showModal"
-      title="Eliminar proyecto"
-      confirmText="Sí, eliminar"
-      cancelText="Cancelar"
-      (cancel)="showModal = false"
+      title="Notificación"
+  size="xl"
+      [footerActionsTemplate]="true"
       (closeModal)="showModal = false"
     >
-      <p>
-        ¿Estás seguro que quieres eliminar este proyecto? Esta acción no se
-        puede deshacer.
-      </p>
+       <!-- Contenido del modal -->
+  <div class="p-4" *ngIf="notification">
+    <div class="flex gap-4">
+      <!-- Ícono grande del tipo -->
+      <div
+        class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center"
+        [ngClass]="getNotificationIconClass(notification.type)"
+      >
+        <span class="material-icons text-xl">{{
+          getNotificationIcon(notification.type)
+        }}</span>
+      </div>
+
+      <!-- Información detallada -->
+      <div class="flex-1">
+        <!-- Título y fecha -->
+        <div class="flex justify-between items-start">
+          <h3 class="font-semibold text-lg">{{ notification.title }}</h3>
+          <span class="text-xs text-gray-500">
+            {{ notification.createdAt | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+        </div>
+
+        <!-- Mensaje completo (sin truncar) -->
+        <div class="mt-3 bg-gray-50 p-3 rounded-lg border border-gray-200">
+          <p class="text-sm text-gray-700 whitespace-pre-wrap">
+            {{ notification.message }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
     </app-modal>
   `,
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   optionsOpen = false;
   menuOpen = false;
   showModal = false;
@@ -608,15 +728,18 @@ export class HeaderComponent {
   ];
 
   userNav = [
-    { name: 'Perfil', icon: 'person', link: '/profile', badge:false },
-    { name: 'Cuenta', icon: 'person', link: '/profile', badge:false },
+    { name: 'Perfil', icon: 'person', link: '/profile', badge: false },
+    { name: 'Cuenta', icon: 'person', link: '/profile', badge: false },
   ];
+  today: any;
+
+  private destroy$ = new Subject<void>();
   constructor(
     private el: ElementRef,
     public auth: AuthService,
-    private characterService: CharacterService,
     public userService: UserService,
-    private router: Router
+    private router: Router,
+    private baseService: BaseService,
   ) {
     // initialize theme based on saved preference
     const saved = localStorage.getItem('lm_theme') || 'light';
@@ -624,10 +747,20 @@ export class HeaderComponent {
     if (localStorage.getItem('lm_compact') === '1')
       document.body.classList.add('compact');
   }
+  ngOnInit(): void {
+    this.getData();
+    this.getNotifications();
+    // Suscripción a cambios en system
+
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   // Abrir el dropdown de un menú específico
   openMenuId: string | null = null;
   headerHover = false; // indica si el ratón está sobre el header
-
+notification:any
   openSection(id: string) {
     this.openMenuId = id;
     this.headerHover = true;
@@ -667,19 +800,24 @@ export class HeaderComponent {
   }
 
   async logout() {
-    await this.auth.logout();
+    await this.userService.logout();
   }
 
   applyTheme(theme: string) {
     // remove theme classes
     document.documentElement.classList.remove(
       'dark',
+      'dark2',
       'theme-indigo',
+      'theme-indigo2',
       'theme-emerald',
+      'theme-emerald2',
       'theme-rose',
+      'theme-rose2',
       'theme-sapphire',
+      'theme-sapphire2',
       'theme-teal',
-      'theme-amber',
+      'theme-amber'
     );
     if (theme === 'dark') document.documentElement.classList.add('dark');
     else if (theme !== 'light')
@@ -700,160 +838,246 @@ export class HeaderComponent {
     localStorage.setItem('lm_compact', isCompact ? '1' : '0');
   }
   // Añade estas propiedades a tu componente
-showSearchBar = false;
-searchQuery = '';
-showSearchSuggestions = false;
-searchSuggestions: string[] = ['Configuración', 'Perfil', 'Calendario', 'Notificaciones'];
+  showSearchBar = false;
+  searchQuery = '';
+  showSearchSuggestions = false;
+  searchSuggestions: string[] = [
+    'Configuración',
+    'Perfil',
+    'Calendario',
+    'Notificaciones',
+  ];
 
-showCalendarDropdown = false;
-upcomingEventsCount = 3;
-upcomingEvents = [
-  { id: 1, title: 'Reunión de equipo', date: 'Hoy', time: '15:00', color: '#3b82f6' },
-  { id: 2, title: 'Entrega de proyecto', date: 'Mañana', time: '10:00', color: '#10b981' },
-  { id: 3, title: 'Cita con cliente', date: 'Viernes', time: '11:30', color: '#8b5cf6' }
-];
+  showCalendarDropdown = false;
+  upcomingEventsCount = 3;
+  upcomingEvents = [
+    {
+      id: 1,
+      title: 'Reunión de equipo',
+      date: 'Hoy',
+      time: '15:00',
+      color: '#3b82f6',
+    },
+    {
+      id: 2,
+      title: 'Entrega de proyecto',
+      date: 'Mañana',
+      time: '10:00',
+      color: '#10b981',
+    },
+    {
+      id: 3,
+      title: 'Cita con cliente',
+      date: 'Viernes',
+      time: '11:30',
+      color: '#8b5cf6',
+    },
+  ];
 
-showNotificationsDropdown = false;
-unreadNotifications = 5;
-notifications = [
-  { id: 1, type: 'message', title: 'Nuevo mensaje', message: 'Juan te envió un mensaje', time: 'Hace 5 min', read: false },
-  { id: 2, type: 'event', title: 'Recordatorio', message: 'Reunión en 30 minutos', time: 'Hace 1 hora', read: false },
-  { id: 3, type: 'system', title: 'Actualización', message: 'Nueva versión disponible', time: 'Hace 2 horas', read: true },
-  { id: 4, type: 'achievement', title: 'Logro desbloqueado', message: 'Completaste 10 tareas', time: 'Ayer', read: true }
-];
+  showNotificationsDropdown = false;
+  unreadNotifications = 5;
+  notifications = [
+    {
+      id: 1,
+      type: 'message',
+      title: 'Nuevo mensaje',
+      message: 'Juan te envió un mensaje',
+      time: 'Hace 5 min',
+      read: false,
+    },
+    {
+      id: 2,
+      type: 'event',
+      title: 'Recordatorio',
+      message: 'Reunión en 30 minutos',
+      time: 'Hace 1 hora',
+      read: false,
+    },
+    {
+      id: 3,
+      type: 'system',
+      title: 'Actualización',
+      message: 'Nueva versión disponible',
+      time: 'Hace 2 horas',
+      read: true,
+    },
+    {
+      id: 4,
+      type: 'achievement',
+      title: 'Logro desbloqueado',
+      message: 'Completaste 10 tareas',
+      time: 'Ayer',
+      read: true,
+    },
+  ];
 
-// Métodos para el header
-toggleSearch(): void {
-  this.showSearchBar = !this.showSearchBar;
-  if (this.showSearchBar) {
+  // Métodos para el header
+  toggleSearch(): void {
+    this.showSearchBar = !this.showSearchBar;
+    if (this.showSearchBar) {
+      this.showCalendarDropdown = false;
+      this.showNotificationsDropdown = false;
+    }
+  }
+
+  performSearch(): void {
+    if (this.searchQuery.trim()) {
+      console.log('Buscando:', this.searchQuery);
+      // Implementa la lógica de búsqueda aquí
+      this.showSearchBar = false;
+      this.searchQuery = '';
+    }
+  }
+
+  selectSuggestion(suggestion: string): void {
+    this.searchQuery = suggestion;
+    this.performSearch();
+  }
+
+  toggleCalendar(): void {
+    this.showCalendarDropdown = !this.showCalendarDropdown;
+    if (this.showCalendarDropdown) {
+      this.showSearchBar = false;
+      this.showNotificationsDropdown = false;
+      this.optionsOpen = false;
+    }
+  }
+
+  goToCalendar(): void {
     this.showCalendarDropdown = false;
-    this.showNotificationsDropdown = false;
+    this.router.navigate(['/calendar']);
   }
-}
 
-performSearch(): void {
-  if (this.searchQuery.trim()) {
-    console.log('Buscando:', this.searchQuery);
-    // Implementa la lógica de búsqueda aquí
-    this.showSearchBar = false;
-    this.searchQuery = '';
-  }
-}
-
-selectSuggestion(suggestion: string): void {
-  this.searchQuery = suggestion;
-  this.performSearch();
-}
-
-toggleCalendar(): void {
-  this.showCalendarDropdown = !this.showCalendarDropdown;
-  if (this.showCalendarDropdown) {
-    this.showSearchBar = false;
-    this.showNotificationsDropdown = false;
-    this.optionsOpen = false;
-  }
-}
-
-goToCalendar(): void {
-  this.showCalendarDropdown = false;
-  this.router.navigate(['/calendar']);
-}
-
-viewEvent(event: any): void {
-  console.log('Ver evento:', event);
-  this.showCalendarDropdown = false;
-}
-
-addNewEvent(): void {
-  this.showCalendarDropdown = false;
-  // Implementa lógica para añadir nuevo evento
-  console.log('Añadir nuevo evento');
-}
-
-toggleNotifications(): void {
-  this.showNotificationsDropdown = !this.showNotificationsDropdown;
-  if (this.showNotificationsDropdown) {
-    this.showSearchBar = false;
+  viewEvent(event: any): void {
+    console.log('Ver evento:', event);
     this.showCalendarDropdown = false;
-    this.optionsOpen = false;
   }
-}
 
-markAllAsRead(): void {
-  this.notifications.forEach(n => n.read = true);
-  this.unreadNotifications = 0;
-}
-
-openNotification(notification: any): void {
-  console.log('Abrir notificación:', notification);
-  if (!notification.read) {
-    notification.read = true;
-    this.unreadNotifications--;
-  }
-  this.showNotificationsDropdown = false;
-}
-
-viewAllNotifications(): void {
-  this.showNotificationsDropdown = false;
-  this.router.navigate(['/notifications']);
-}
-
-getNotificationIcon(type: string): string {
-  const icons = {
-    'message': 'chat',
-    'event': 'event',
-    'system': 'info',
-    'achievement': 'emoji_events'
-  };
-  return icons[type as keyof typeof icons] || 'notifications';
-}
-
-getNotificationIconClass(type: string): string {
-  const classes = {
-    'message': 'bg-blue-100 text-blue-600',
-    'event': 'bg-green-100 text-green-600',
-    'system': 'bg-gray-100 text-gray-600',
-    'achievement': 'bg-yellow-100 text-yellow-600'
-  };
-  return classes[type as keyof typeof classes] || 'bg-gray-100 text-gray-600';
-}
-
-getUserInitials(): string {
-  const name = this.userService.user?.persons.name || 'U';
-  return name.split(' ').map((n:any) => n[0]).join('').toUpperCase().substring(0, 2);
-}
-
-getUserRole(): string {
-  // Implementa lógica para obtener el rol del usuario
-  return 'Usuario Premium';
-}
-
-getUserEmail(): string {
-  return this.userService.user?.email || 'usuario@ejemplo.com';
-}
-
-openSettings(): void {
-  this.optionsOpen = false;
-  this.router.navigate(['/settings']);
-}
-
-toggleThemeMenu(): void {
-  // Implementa lógica para abrir menú de temas
-  this.optionsOpen = false;
-  // Puedes abrir un modal o navegar a la página de temas
-  this.router.navigate(['/settings'], { queryParams: { tab: 'theme' } });
-}
-
-// Asegúrate de cerrar todos los dropdowns al hacer clic fuera
-@HostListener('document:click', ['$event'])
-onDocumentClick(event: MouseEvent): void {
-  const target = event.target as HTMLElement;
-
-  if (!target.closest('.relative')) {
-    this.showSearchBar = false;
+  addNewEvent(): void {
     this.showCalendarDropdown = false;
-    this.showNotificationsDropdown = false;
-    this.optionsOpen = false;
+    // Implementa lógica para añadir nuevo evento
+    console.log('Añadir nuevo evento');
   }
-}
+
+  toggleNotifications(): void {
+    this.showNotificationsDropdown = !this.showNotificationsDropdown;
+    if (this.showNotificationsDropdown) {
+      this.showSearchBar = false;
+      this.showCalendarDropdown = false;
+      this.optionsOpen = false;
+    }
+  }
+
+  markAllAsRead(): void {
+    this.notifications.forEach((n) => (n.read = true));
+    this.unreadNotifications = 0;
+  }
+
+  openNotification(notification: any): void {
+    console.log('Abrir notificación:', notification);
+    if (!notification.read) {
+      notification.read = true;
+      this.unreadNotifications--;
+    }
+    this.showNotificationsDropdown = false;
+    this.showModal = true;
+    this.notification = notification;
+  }
+
+  viewAllNotifications(): void {
+    this.showNotificationsDropdown = false;
+    this.router.navigate(['/notifications-admin']);
+  }
+
+  getNotificationIcon(type: string): string {
+    const icons = {
+      message: 'chat',
+      event: 'event',
+      system: 'info',
+      achievement: 'emoji_events',
+    };
+    return icons[type as keyof typeof icons] || 'notifications';
+  }
+
+  getNotificationIconClass(type: string): string {
+    const classes = {
+      message: 'bg-blue-100 text-blue-600',
+      event: 'bg-green-100 text-green-600',
+      system: 'bg-gray-100 text-gray-600',
+      achievement: 'bg-yellow-100 text-yellow-600',
+    };
+    return classes[type as keyof typeof classes] || 'bg-gray-100 text-gray-600';
+  }
+
+  getUserInitials(): string {
+    const name = this.userService.user?.persons.name || 'U';
+    return name
+      .split(' ')
+      .map((n: any) => n[0])
+      .join('')
+      .toUpperCase()
+      .substring(0, 2);
+  }
+
+  getUserRole(): string {
+    // Implementa lógica para obtener el rol del usuario
+    return 'Usuario Premium';
+  }
+
+  getUserEmail(): string {
+    return this.userService.user?.email || 'usuario@ejemplo.com';
+  }
+
+  openSettings(): void {
+    this.optionsOpen = false;
+    this.router.navigate(['/settings']);
+  }
+
+  toggleThemeMenu(): void {
+    // Implementa lógica para abrir menú de temas
+    this.optionsOpen = false;
+    // Puedes abrir un modal o navegar a la página de temas
+    this.router.navigate(['/settings'], { queryParams: { tab: 'theme' } });
+  }
+
+  // Asegúrate de cerrar todos los dropdowns al hacer clic fuera
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (!target.closest('.relative')) {
+      this.showSearchBar = false;
+      this.showCalendarDropdown = false;
+      this.showNotificationsDropdown = false;
+      this.optionsOpen = false;
+    }
+  }
+
+  getData() {
+    const url: string = endpoint + 'systems/uid/' + this.userService.user?.id;
+    this.baseService.getItems(url).subscribe({
+      next: (resp: any) => {
+        this.userService.system = resp;
+        this.today = this.userService.system.actualityAt;
+        this.userService.systemChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((system:any) => {
+        if (system) {
+          this.today = system.actualityAt; // Actualiza today cuando system cambie
+        }
+      });
+      },
+      error: (error) => {},
+    });
+  }
+  getNotifications() {
+    const url: string = endpoint + 'notifications/user/' + this.userService.user?.persons?.id;
+    this.baseService.getItems(url).subscribe({
+      next: (resp: any) => {
+        this.notifications = resp.notifications;
+        this.unreadNotifications = this.notifications.filter((n) => !n.read).length;
+      },
+      error: (error) => {},
+    });
+  }
 }

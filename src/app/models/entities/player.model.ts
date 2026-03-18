@@ -5,6 +5,7 @@ export interface CharacterPreview {
 
   /** Nombre completo del personaje */
   fullName: string;
+  avatar: string;
 
   /** Edad actual del personaje (calculada a partir de la fecha de nacimiento) */
   age: number;

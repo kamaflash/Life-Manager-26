@@ -16,23 +16,27 @@ import { environment } from '../../../../enviroments/environment';
 import { User } from '../../entities/user';
 import { BaseService } from '../base/base-service.service';
 
-
 const endpoint = environment.baseUrlSpring;
 const loginUrl = environment.baseUrlLogin;
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private _userSubject = new BehaviorSubject<User | null>(null);
+  private _paSubject = new BehaviorSubject<number | null>(null);
+  private _systemSubject = new BehaviorSubject<any | null>(null);
 
   constructor(
     private http: HttpClient,
     private router: Router,
     private baseService: BaseService,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     if (this.isBrowser()) {
       const storedUser = this.getStoredUser();
       this._userSubject.next(storedUser);
+
+      const storedPa = this.getStoredPa();
+      this._paSubject.next(storedPa);
     }
   }
 
@@ -43,6 +47,21 @@ export class UserService {
 
   get userChange(): Observable<User | null> {
     return this._userSubject.asObservable();
+  }
+  get pa(): number | null {
+    return this._paSubject.value;
+  }
+
+  get paChange(): Observable<number | null> {
+    return this._paSubject.asObservable();
+  }
+
+  get system(): any | null {
+    return this._systemSubject.value;
+  }
+
+  get systemChange(): Observable<number | null> {
+    return this._systemSubject.asObservable();
   }
 
   get token(): string {
@@ -55,11 +74,25 @@ export class UserService {
     if (this.isBrowser()) {
       if (newUser) {
         sessionStorage.setItem('us', JSON.stringify(newUser));
-        sessionStorage.setItem('pa',"5");
       } else {
         sessionStorage.removeItem('us');
       }
     }
+  }
+
+  set pa(newPa: any | null) {
+    this._paSubject.next(newPa);
+    if (this.isBrowser()) {
+      if (newPa) {
+        sessionStorage.setItem('pa', JSON.stringify(newPa));
+      } else {
+        sessionStorage.removeItem('pa');
+      }
+    }
+  }
+
+  set system(newSystem: any | null) {
+    this._systemSubject.next(newSystem);
   }
 
   // --- Session Storage Utils ---
@@ -69,6 +102,10 @@ export class UserService {
 
   private getStoredUser(): User | null {
     const stored = sessionStorage.getItem('us');
+    return stored ? JSON.parse(stored) : null;
+  }
+  private getStoredPa(): number | null {
+    const stored = sessionStorage.getItem('pa');
     return stored ? JSON.parse(stored) : null;
   }
 
@@ -81,6 +118,7 @@ export class UserService {
   private clearSession() {
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('us');
+    sessionStorage.removeItem('pa');
   }
 
   // --- Auth ---
@@ -89,19 +127,21 @@ export class UserService {
       .set('username', formData.usernamemail)
       .set('password', formData.password);
 
-    return this.http.post(`${loginUrl}login`, null, {
-      headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
-      params,
-      withCredentials: true,
-    }).pipe(
-      tap((resp: any) => {
-        this.setToken(resp.access_token);
-      }),
-      catchError((error) => {
-        console.error('Error en login:', error);
-        return throwError(() => new Error(this.getErrorMessage(error)));
+    return this.http
+      .post(`${loginUrl}login`, null, {
+        headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+        params,
+        withCredentials: true,
       })
-    );
+      .pipe(
+        tap((resp: any) => {
+          this.setToken(resp.access_token);
+        }),
+        catchError((error) => {
+          console.error('Error en login:', error);
+          return throwError(() => new Error(this.getErrorMessage(error)));
+        }),
+      );
   }
 
   logout() {
@@ -112,8 +152,8 @@ export class UserService {
 
   validateToken(): Observable<boolean> {
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${this.token}`,
-      'Content-Type': 'application/json'
+      Authorization: `Bearer ${this.token}`,
+      'Content-Type': 'application/json',
     });
 
     return this.http.get(`${loginUrl}valid`, { headers }).pipe(
@@ -121,7 +161,7 @@ export class UserService {
         this.setToken(resp.access_token);
         return true;
       }),
-      catchError(() => of(false))
+      catchError(() => of(false)),
     );
   }
 
@@ -129,7 +169,7 @@ export class UserService {
     return this.http.post(`${endpoint}/login/google`, { token }).pipe(
       tap((resp: any) => {
         this.setToken(resp.token);
-      })
+      }),
     );
   }
 
@@ -145,46 +185,53 @@ export class UserService {
   }
 
   getUsers(desde: number = 0): Observable<{ Users: User[]; total: number }> {
-    return this.http.get(`${endpoint}/user`, {
-      headers: this.authHeaders(),
-      params: new HttpParams().set('desde', desde),
-    }).pipe(
-      delay(500),
-      map((resp: any) => {
-        const Users = (resp.usuarios as User[]).map((user) =>
-          new User(
-            user.id,
-            user.username,
-            user.email,
-            user.password,
-            user.createdAt,
-          )
-        );
-        return {
-          Users,
-          total: resp.total,
-        };
+    return this.http
+      .get(`${endpoint}/user`, {
+        headers: this.authHeaders(),
+        params: new HttpParams().set('desde', desde),
       })
-    );
+      .pipe(
+        delay(500),
+        map((resp: any) => {
+          const Users = (resp.usuarios as User[]).map(
+            (user) =>
+              new User(
+                user.id,
+                user.username,
+                user.email,
+                user.password,
+                user.createdAt,
+              ),
+          );
+          return {
+            Users,
+            total: resp.total,
+          };
+        }),
+      );
   }
 
-  getUserByUID(uid: string): Observable<{ user: User; favoritesProtected: any }> {
-    return this.http.get(`${endpoint}/user/${uid}`, {
-      headers: this.authHeaders(),
-    }).pipe(
-      delay(500),
-      map((resp: any) => ({
-        user: resp.user as User,
-        favoritesProtected: resp.favoritesProtected,
-      }))
-    );
+  getUserByUID(
+    uid: string,
+  ): Observable<{ user: User; favoritesProtected: any }> {
+    return this.http
+      .get(`${endpoint}/user/${uid}`, {
+        headers: this.authHeaders(),
+      })
+      .pipe(
+        delay(500),
+        map((resp: any) => ({
+          user: resp.user as User,
+          favoritesProtected: resp.favoritesProtected,
+        })),
+      );
   }
 
   // --- Helpers ---
   private authHeaders(): HttpHeaders {
     return new HttpHeaders({
       'x-token': this.token,
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     });
   }
 
@@ -201,12 +248,17 @@ export class UserService {
   }
 
   reloadData() {
-  if (!this.user) return;
+    const currentUser = this.user;
+    if (!currentUser || !currentUser.persons?.id) return; // seguridad
 
-  const url = endpoint + 'characters/id/full/' + this.user.persons.id;
-
-  this.baseService.getItems(url).subscribe((resp: any) => {
-    this.user!.persons = resp;
-  });
-}
+    const url = `${endpoint}characters/uid/full/${currentUser.persons.id}`;
+    this.baseService.getItems(url).subscribe({
+      next: (resp) => {
+        // Creamos un nuevo objeto usuario con los datos actualizados
+        const updatedUser = { ...currentUser, persons: resp };
+        this.user = updatedUser; // ✅ el setter emite el cambio
+      },
+      error: (err) => console.error('Error al recargar persons', err),
+    });
+  }
 }

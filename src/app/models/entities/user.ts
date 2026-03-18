@@ -1,3 +1,4 @@
+import { Character } from "./character.entity";
 
 export class User {
     constructor(

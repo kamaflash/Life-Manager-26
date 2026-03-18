@@ -1,0 +1,27 @@
+<div class="mb-8">
+      <h1 class="text-3xl font-bold theme-text mb-2">Notificaciones</h1>
+      <p class="theme-muted">Personaliza tu experiencia de juego</p>
+    </div>
+
+<div class="mt-5 border-t theme-border pt-5">
+
+    <div *ngIf="!transactions" class="text-center theme-muted py-4 text-sm">
+      No hay transacciones registradas
+    </div>
+    <div *ngIf="transactions" class="space-y-2 overflow-y-auto pr-1">
+      <app-table
+        [columns]="columns"
+        [data]="transactions"
+        [actions]="actions"
+        [config]="config"
+        [totalItems]="totalItems"
+        [pageSelect]="pageSelect"
+        (rowClick)="onRowClick($event)"
+        (actionClick)="onActionClick($event)"
+        (loadMore)="onLoadMore()"
+        (selectionChange)="onSelectionChange($event)"
+        (onBulkAction)="onBulkAction($event)"
+        (onPlusData)="loadCoursesJobs($event)"
+      ></app-table>
+    </div>
+  </div>

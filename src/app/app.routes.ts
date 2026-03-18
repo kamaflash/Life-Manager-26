@@ -1,3 +1,4 @@
+import { Scholarship } from './core/interfaces';
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -14,13 +15,26 @@ export const routes: Routes = [
     children: [
 
       {
+        path: 'notifications-admin',
+        loadComponent: () =>
+          import('./features/notifications-admin/notifications-admin.component').then(
+            (m) => m.NotificationsAdminComponent,
+          ),
+      },
+      {
         path: 'profile',
         loadComponent: () =>
           import('./features/profile/profile.component').then(
             (m) => m.ProfileComponent,
           ),
       },
-
+{
+        path: 'scholarship',
+        loadComponent: () =>
+          import('./shared/sidebar/components/scholarships/scholarships.component').then(
+            (m) => m.ScholarshipsComponent,
+          ),
+      },
       {
         path: 'settings',
         loadComponent: () =>
@@ -49,6 +63,7 @@ export const routes: Routes = [
             (m) => m.AdminComponent,
           ),
       },
+
       {
         path: 'dashboard',
         children: [

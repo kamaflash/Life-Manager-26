@@ -13,18 +13,6 @@ export interface EducationExperience {
   completed?: boolean;
 }
 
-export interface JobExperience {
-  id: string;
-  company: string;
-  role: string;
-  startDate: string;
-  endDate?: string;
-  monthlySalary?: number;
-  performanceScore?: number; // 0-100
-  responsibilities?: string[];
-  skillsGained?: { key: string; xp: number }[];
-}
-
 export interface SocialExperience {
   id: string;
   eventType: string; // e.g. 'party', 'meeting', 'date'

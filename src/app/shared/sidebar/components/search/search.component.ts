@@ -31,6 +31,8 @@ import {
   EDUCATION_LABELS,
   SKILL_LABELS,
 } from '../../../../core/constantes';
+import { ModalComponent } from "../../../modal/modal.component";
+import { CommonModule } from '@angular/common';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -41,7 +43,9 @@ const endpoint = environment.baseUrlSpring;
     CourseCardComponent,
     SnackbarComponent,
     JobOfferCardComponent,
-  ],
+    ModalComponent,
+    CommonModule
+],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
 })
@@ -60,6 +64,9 @@ export class SearchComponent implements OnInit, OnChanges {
 
   totalItems: number = 0;
   pageSelect: number = 0;
+
+  modalAlert:boolean = false
+  eventAler:any
   constructor(
     private userService: UserService,
     private baseService: BaseService,
@@ -71,7 +78,7 @@ export class SearchComponent implements OnInit, OnChanges {
       showFilters: true,
       showSearch: true,
       showActions: true,
-      selectable: true,
+      selectable: false,
       stickyHeader: true,
     };
   }
@@ -165,7 +172,7 @@ export class SearchComponent implements OnInit, OnChanges {
       .map((skill) => `skills=${encodeURIComponent(skill)}`)
       .join('&');
 
-    let url = `${endpoint}jobs/positions/category/${category}/${encodeURIComponent(city)}/${userXpAcademy}/${userXpJobs}?minMatch=${minMatch}&page=${page}&size=10${skillParams ? '&' + skillParams : ''}`;
+    let url = `${endpoint}jobs/positions/category/${category}/${this.userService.user?.persons.id}?minMatch=${minMatch}&page=${page}&size=10${skillParams ? '&' + skillParams : ''}`;
 
     if (this.typeSearch === 'course') {
       url =
@@ -177,7 +184,8 @@ export class SearchComponent implements OnInit, OnChanges {
 
     this.baseService.getItems(url).subscribe({
       next: (resp: any) => {
-        this.totalItems = resp.totalItems ?? 0;
+        if(resp) {
+          this.totalItems = resp.totalItems ?? 0;
 
         const mappedJobs = (resp.jobs || []).map((job: any) => ({
           ...job,
@@ -192,6 +200,7 @@ export class SearchComponent implements OnInit, OnChanges {
             CONTRACT_LABELS[this.normalizeContractType(job.contractType)],
           workModalityLabel:
             WORK_MODALITY_LABELS[this.normalizeWorkModality(job.workModality)],
+            vacancy: job.vacancies?.length > 0 ? job.vacancies[0] : null,
         }));
 
         // Si es primera página → resetea
@@ -215,6 +224,8 @@ export class SearchComponent implements OnInit, OnChanges {
         } else {
           this.columns = this.tableConfig.getCourseColumns();
         }
+        }
+
 
         this.loading = false;
       },
@@ -427,7 +438,6 @@ export class SearchComponent implements OnInit, OnChanges {
         label: 'Dificultad',
         type: 'badge',
         sortable: true,
-        filterable: true,
         align: 'left',
         width: '120px',
         render: (value) => {
@@ -517,6 +527,7 @@ export class SearchComponent implements OnInit, OnChanges {
         type: 'badge',
         width: '120px',
         align: 'center',
+        hideInCardView: true,
         render: (value) => ({
           label: value?.replace('_', ' '),
           type: 'info',
@@ -528,6 +539,7 @@ export class SearchComponent implements OnInit, OnChanges {
         type: 'badge',
         width: '120px',
         align: 'center',
+        hideInCardView: true,
         render: (value) => ({
           label: value?.replace('_', ' '),
           type: 'secondary',
@@ -560,6 +572,7 @@ export class SearchComponent implements OnInit, OnChanges {
         label: 'Visa',
         type: 'boolean',
         width: '100px',
+        hideInCardView: true,
         align: 'center',
       },
       {
@@ -575,6 +588,7 @@ export class SearchComponent implements OnInit, OnChanges {
         label: 'Habilidades',
         type: 'badge',
         width: '250px',
+        hideInCardView: true,
         align: 'left',
         render: (skills: string[]) =>
           skills?.map((s) => s.replace(/_/g, ' ')).join(', '),
@@ -585,6 +599,7 @@ export class SearchComponent implements OnInit, OnChanges {
         type: 'text',
         width: '180px',
         align: 'center',
+        hideInCardView: true,
         render: (vacancies: any[]) => {
           if (!vacancies?.length) return '0';
           return `${vacancies.length} abierta(s)`;
@@ -597,6 +612,7 @@ export class SearchComponent implements OnInit, OnChanges {
         sortable: true,
         width: '100px',
         align: 'center',
+        hideInCardView: true,
       },
     ];
   }
@@ -678,25 +694,40 @@ export class SearchComponent implements OnInit, OnChanges {
   }
 
   // Método para recargar datos
-  refreshData() {
+  refreshDataCourse() {
     this.loadCoursesCourse();
+  }
+  refreshDataJobs() {
+    this.loadCoursesJobs();
   }
 
   subscribe(event: any) {
-    this.isLoading = true;
-    const url = endpoint + 'jobs/applications';
+    const pa:number = this.userService.pa || 5;
 
+    const url = endpoint + 'jobs/applications';
+    if(this.userService.user?.persons?.jobs.length > 0 && !this.modalAlert) {
+      this.modalAlert = true;
+      this.eventAler = event
+      return
+    }
     const entity: CharacterTrainingDto = this.mapToCharacterTraining(
       this.userService.user?.persons?.id,
       event,
     );
+        this.showSaveNotification =false
+
+    this.isLoading = true;
     this.baseService.postItem(url, entity).subscribe((resp: any) => {
-      this.loadCoursesCourse();
+      this.userService.pa = pa - 2;
+      this.refreshDataJobs();
       setTimeout(() => {
+        this.showSaveNotification =true
         this.userService.reloadData();
         this.isLoading = false;
         this.showSaveNotification = true;
         this.showModal = false;
+        this.modalAlert = false;
+
       }, 3000);
     });
   }
@@ -709,6 +740,7 @@ export class SearchComponent implements OnInit, OnChanges {
       id: 0, // se genera luego en backend si hace falta
       characterId: characterId,
       vacancyId: training.vacancies[0].id,
+      positionId: training.id,
       appliedAt: "",
       status: 'AVAILABLE', // estado inicial
       matchedSkills: [],
@@ -740,6 +772,7 @@ export class SearchComponent implements OnInit, OnChanges {
   };
 
   sharedJobs(vacancie: any) {
+    const pa:number = JSON.parse(sessionStorage.getItem("pa")!);
     const url: string = endpoint + '/vacancies/subscribe';
     this.isLoading = true;
     let application: any;
@@ -754,11 +787,15 @@ export class SearchComponent implements OnInit, OnChanges {
       .pipe(finalize(() => (this.isLoading = false)))
       .subscribe({
         next: (resp: any) => {
+
           console.log(resp);
         },
         error: (error) => {
           console.error(error);
         },
       });
+  }
+  closedModal() {
+    this.modalAlert = false;
   }
 }

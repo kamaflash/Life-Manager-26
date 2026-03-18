@@ -1,5 +1,7 @@
 import { SkillState } from "./skill.entity";
-import { EducationExperience, JobExperience, SocialExperience } from "./experience.entity";
+import { EducationExperience, SocialExperience } from "./experience.entity";
+import { JobOffer } from "../../shared/sidebar/components/info-modal/job-offer-card/job-offer-card.component";
+import { Account } from "../../core/interfaces";
 
 export interface Relationship {
   id: string;
@@ -42,7 +44,7 @@ export interface Character {
   stats: Stats;
   skills: Record<string, SkillState>;
   education: EducationExperience[];
-  jobs: JobExperience[];
+  jobs: JobOffer[];
   social: SocialExperience[];
   interests: string[];
   friends: string[];
@@ -54,4 +56,5 @@ export interface Character {
   updatedAt?: string;
   xpAcademy?:number;
   xpJobs?:number;
+  avatar?: string;
 }

@@ -341,38 +341,38 @@ export const LIFE_GOALS_DATA = [
 export const LIFE_GOAL_DATA_2 = [
               {
                 label: 'Terminar mis estudios actuales',
-                value: 'finish_studies',
+                keyValue: 'finish_studies',
                 checked: false,
               },
               {
                 label: 'Aprender una nueva habilidad',
-                value: 'learn_skill',
+                keyValue: 'learn_skill',
                 checked: false,
               },
               {
                 label: 'Conseguir mi primer trabajo',
-                value: 'first_job',
+                keyValue: 'first_job',
                 checked: false,
               },
-              { label: 'Ahorrar dinero', value: 'save_money', checked: false },
+              { label: 'Ahorrar dinero', keyValue: 'save_money', checked: false },
               {
                 label: 'Mejorar mis notas',
-                value: 'improve_grades',
+                keyValue: 'improve_grades',
                 checked: false,
               },
               {
                 label: 'Hacer nuevos amigos',
-                value: 'new_friends',
+                keyValue: 'new_friends',
                 checked: false,
               },
               {
                 label: 'Participar en actividades extraescolares',
-                value: 'extracurricular',
+                keyValue: 'extracurricular',
                 checked: false,
               },
               {
                 label: 'Tomar decisiones sobre mi futuro',
-                value: 'future_decisions',
+                keyValue: 'future_decisions',
                 checked: false,
               },
             ]

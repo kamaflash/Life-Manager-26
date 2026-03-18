@@ -24,7 +24,7 @@ export type SnackbarPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom
       <div class="snackbar-content">
         <!-- Ícono según tipo -->
         <div class="snackbar-icon" [ngClass]="'snackbar-icon-' + type">
-          <span class="material-icons">{{ getIcon() }}</span>
+          <img class="material-icons" [src]="getIcon()">
         </div>
 
         <!-- Mensaje -->
@@ -372,8 +372,8 @@ export class SnackbarComponent implements OnInit, OnDestroy {
 
   getIcon(): string {
     const icons = {
-      'success': 'check_circle',
-      'error': 'error',
+      'success': 'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773176949/cmne3m9kz09nvr3tahzj.png',
+      'error': 'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773176950/bfqhpdfcqz5cg1aydpsw.png',
       'warning': 'warning',
       'info': 'info'
     };

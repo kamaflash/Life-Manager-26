@@ -7,7 +7,7 @@
     <!-- Sidebar Izquierdo (ancho fijo) -->
     <aside class="w-auto flex-shrink-0 border-r theme-border overflow-y-auto" >
       <div class="h-full w-full">
-        <app-sidebar></app-sidebar>
+        <app-sidebar (notifications)="getNotification($event)"></app-sidebar>
       </div>
     </aside>
 
@@ -17,10 +17,26 @@
     </main>
 
     <!-- Sidebar Derecho (ancho fijo) -->
-    <aside class="w-80 xl:w-80 flex-shrink-0 border-l theme-border overflow-y-auto">
-      <div class="h-full w-full">
-        <app-right-sidebar></app-right-sidebar>
-      </div>
-    </aside>
+    <!-- Sidebar Derecho (ancho dinámico según rightPanelOpen) -->
+<aside class="flex-shrink-0 border-l theme-border overflow-y-auto transition-all duration-300"
+       [class.w-80]="rightPanelOpen"
+       [class.w-16]="!rightPanelOpen">
+  <div class="h-full w-full">
+    <app-right-sidebar
+      [rightPanelOpen]="rightPanelOpen"
+      (toggleRightPanel)="toggleRightPanel()">
+    </app-right-sidebar>
+  </div>
+</aside>
   </div>
 </div>
+<app-snackbar
+  *ngIf="showSaveNotification"
+
+  [message]="'Has adquirido el producto: ' + (product?.name || 'Producto desconocido')  "
+  [title]="'Operación completada'"
+  [type]="'success'"
+  [duration]="3000"
+  [position]="'top-right'"
+  [actionText]="'Deshacer'"
+></app-snackbar>

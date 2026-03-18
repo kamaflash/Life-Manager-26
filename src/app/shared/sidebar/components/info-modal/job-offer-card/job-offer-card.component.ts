@@ -64,10 +64,11 @@ export interface JobOffer {
 })
 export class JobOfferCardComponent {
   @Input() jobOffer!: JobOffer;
-  @Output() apply = new EventEmitter<number>();
-  @Output() save = new EventEmitter<void>();
-  @Output() subscribe = new EventEmitter<any>();
+  @Input() isLoading:boolean = false
 
+  @Output() apply = new EventEmitter<number>();
+  @Output() backDetails = new EventEmitter<void>();
+  @Output() subscribe = new EventEmitter<any>();
   // ------------------------------------------------------------
   // MAPEOS PARA CATEGORÍAS, EDUCACIÓN, SKILLS (ya existentes)
   // ------------------------------------------------------------
@@ -191,10 +192,19 @@ export class JobOfferCardComponent {
   }
 
   saveJobOffer() {
-    this.save.emit();
+    this.backDetails.emit();
   }
 
   shareJobOffer() {
     this.subscribe.emit(this.jobOffer);
   }
+  // Cuenta total de plazas disponibles sumando las de cada vacante activa
+getAvailableSlotsCount(): number {
+  return this.jobOffer.vacancies.reduce((acc, v) => acc + (v.active ? (v.availableSlots || 1) : 0), 0);
+}
+
+// Para mostrar las skills obligatorias en tooltip cuando hay muchas
+getRequiredSkillsLabels(skills: any[]): string {
+  return skills.map(s => this.getSkillLabel(s)).join(', ');
+}
 }
