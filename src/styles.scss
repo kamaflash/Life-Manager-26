@@ -29,6 +29,7 @@
   --dropdown-text: #f3f4f6;
   --dropdown-hover: rgba(255, 255, 255, 0.08);
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --border:#d946ef;
 }
 .dark2 {
   --bg: #0f172a; /* azul-negro */
@@ -40,6 +41,8 @@
   --dropdown-text: #e5e7eb;
   --dropdown-hover: rgba(255,255,255,0.06);
   --btn-primary-border: rgba(255,255,255,0.12);
+  --border:#d946ef;
+
 }
 /* Theme Indigo - equilibrado, oscuro pero brillante */
 .theme-indigo {
@@ -54,6 +57,8 @@
   --btn-primary-bg: linear-gradient(135deg, #1877f2, #2d88ff); /* Botón primario azul */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
+  --border:#2d88ff;
+
 
   /* Colores de estado complementarios */
   --success: #42b72a;                /* Verde de Facebook */
@@ -74,6 +79,8 @@
   --btn-primary-bg: linear-gradient(135deg, #2d88ff, #1877f2); /* Botón primario azul */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --border:#1877f2;
+
 
   /* Colores de estado */
   --success: #42b72a;                /* Verde */
@@ -95,6 +102,8 @@
   --btn-primary-bg: linear-gradient(135deg, #8cc63f, #a5d600); /* Botón primario verde */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
+  --border:#a5d600;
+
 
   /* Colores de estado complementarios */
   --success: #8cc63f;                /* Verde Aena para éxito */
@@ -113,6 +122,7 @@
   --dropdown-hover: rgba(255, 255, 255, 0.08); /* Hover con blanco sutil */
   --btn-primary-bg: linear-gradient(135deg, #6a994e, #8cc63f); /* Botón primario verde */
   --btn-primary-text: #ffffff;
+  --border:#8cc63f;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
 
   /* Colores de estado en versión oscura */
@@ -135,6 +145,7 @@
   --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc); /* Botón primario azul Instagram */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
+  --border:#dd2a7b;
 
   /* Colores de estado complementarios */
   --success: #78b159;                /* Verde */
@@ -154,6 +165,7 @@
   --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc); /* Botón primario azul Instagram */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --border:#dd2a7b;
 
   /* Colores de estado */
   --success: #78b159;                /* Verde */
@@ -174,6 +186,7 @@
   --btn-primary-bg: linear-gradient(135deg, #c0392b, #a32620); /* Botón rojo degradado */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
+  --border:#b0302a;
 
   /* Colores de estado complementarios */
   --success: #2e7d32;                 /* Verde oscuro */
@@ -193,6 +206,7 @@
   --btn-primary-bg: linear-gradient(135deg, #e74c3c, #c0392b); /* Botón rojo */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --border:#c0392b;
 
   /* Colores de estado */
   --success: #2ecc71;                 /* Verde claro */
@@ -214,6 +228,7 @@
   --btn-primary-bg: linear-gradient(135deg, #2c974b, #22863a); /* Botón verde GitHub */
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
+  --border:#2b3137;
 
   --success: #2c974b;                 /* Verde */
   --danger: #cb2431;                   /* Rojo */
@@ -235,6 +250,7 @@
   --btn-primary-bg: linear-gradient(135deg, #238636, #2ea043);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --border:#21262d;
 
   --success: #238636;
   --danger: #f85149;
@@ -1625,7 +1641,16 @@ position: relative;
   box-shadow: 2px 0 20px rgba(2, 6, 23, 0.15);
   transition: transform 0.3s ease;
 }
-
+.border-theme-accent {
+  border-color: var(--border);
+  color: var(--border);
+}
+.border-theme-daccent {
+  border-color: var(--bg);
+}
+.border-theme-daccent:hover {
+    color: var(--muted);
+}
 /* Scrollbar personalizado para el sidebar */
 .sidebar .theme-scrollbar::-webkit-scrollbar {
   width: 4px;

@@ -251,7 +251,7 @@ export class UserService {
     const currentUser = this.user;
     if (!currentUser || !currentUser.persons?.id) return; // seguridad
 
-    const url = `${endpoint}characters/uid/full/${currentUser.persons.id}`;
+    const url = `${endpoint}characters/uid/full/${currentUser.id}`;
     this.baseService.getItems(url).subscribe({
       next: (resp) => {
         // Creamos un nuevo objeto usuario con los datos actualizados

@@ -112,10 +112,10 @@
         <span><span class="theme-muted">XP:</span> {{ jobOffer.experienceRequired.minXp }}</span>
       </div>
       <!-- Habilidades obligatorias -->
-      <div *ngIf="jobOffer.experienceRequired.requiredSkills.length">
+      <div *ngIf="jobOffer?.experienceRequired?.requiredSkills?.length">
         <div class="text-xs font-medium theme-muted mb-1.5">Habilidades obligatorias</div>
         <div class="flex flex-wrap gap-1.5">
-          <span *ngFor="let skill of jobOffer.experienceRequired.requiredSkills"
+          <span *ngFor="let skill of jobOffer?.experienceRequired?.requiredSkills"
                 class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-xs">
             {{ getSkillLabel(skill) }}
           </span>

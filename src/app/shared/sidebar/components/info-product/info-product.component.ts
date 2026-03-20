@@ -80,10 +80,18 @@ export class InfoProductComponent implements OnInit {
     switch (category) {
       case 'ENERGY':
         return 'Energía';
-      case 'WATER':
-        return 'Agua';
-      case 'CO2':
-        return 'CO₂';
+      case 'HAPPINESS':
+        return 'Felicidad';
+      case 'HEALTH':
+        return 'Salud';
+      case 'STRESS':
+        return 'Estrés';
+      case 'CHARISMA':
+        return 'Carisma';
+      case 'CREATIVITY':
+        return 'Creatividad';
+      case 'INTELLIGENCE':
+        return 'Inteligencia';
       default:
         return category;
     }

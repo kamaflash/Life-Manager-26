@@ -55,7 +55,7 @@ export class NotificationsAdminComponent {
   ) {
     this.config = {
       viewMode: 'table',
-      itemsPerPage: 50,
+      itemsPerPage: 10,
       showFilters: true,
       showSearch: true,
       showActions: true,
@@ -84,13 +84,16 @@ export class NotificationsAdminComponent {
   }
 
   getTransactions() {
-    const url: string = endpoint + '/user/' + this.character.id;
+    const url: string = endpoint + '/user/' + this.character.id+'?page=' + this.pageSelect + '&size=' + this.config.itemsPerPage;
     this.baseService.getItems(url).subscribe({
       next: (resp: any) => {
-        this.transactions = resp.notifications;
-        this.balance = resp.balance;
-        this.incomes = resp.incomes;
-        this.expenses = resp.expenses;
+        if(this.pageSelect === 0) {
+          this.transactions = resp.notifications;
+        } else {
+          this.transactions = [...this.transactions, ...resp.notifications];
+        }
+
+        this.totalItems = resp.totalItems;
         this.columns = this.generateColumnsFromCourseSearch(this.transactions);
       },
       error: (error) => {},
@@ -124,7 +127,10 @@ export class NotificationsAdminComponent {
   onPlusData(selectedIds: any) {
     console.log('Acción masiva en:', selectedIds);
   }
-  loadCoursesJobs(page: number = 0): void {}
+  loadCoursesJobs(page: number = 0): void {
+    this.pageSelect += 1;
+    this.getTransactions();
+  }
   private generateColumnsFromCourseSearch(course: any): TableColumn[] {
     return [
       {

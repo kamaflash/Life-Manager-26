@@ -532,7 +532,6 @@ export interface TableConfig {
     }
 
     <!-- Vista tarjetas -->
-    <!-- Vista tarjetas -->
 @if (config.viewMode === 'cards') {
   <div class="cards-view" #cardsContainer>
     <div class="cards-grid">
@@ -1804,7 +1803,7 @@ export class TableComponent
   @Input() actions: TableAction[] = [];
   @Input() config: TableConfig = {
     viewMode: 'table',
-    itemsPerPage: 50,
+    itemsPerPage: 10,
     showFilters: true,
     showSearch: true,
     showActions: true,

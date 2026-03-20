@@ -21,8 +21,8 @@
           [class.opacity-50]="tab.disabled"
           [class]="
             activeTab === tab.id
-              ? 'theme-text border-b-2 border-theme-accent font-medium'
-              : 'theme-text-subtle hover:theme-text'
+              ? 'theme-text border-b-2 border-theme-accent'
+              : 'theme-text-subtle border-b-2 border-theme-daccent'
           "
           (click)="!tab.disabled && setActiveTab(tab.id)"
         >

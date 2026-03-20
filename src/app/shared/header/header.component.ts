@@ -982,6 +982,7 @@ notification:any
     this.showNotificationsDropdown = false;
     this.showModal = true;
     this.notification = notification;
+    this.router.navigate([notification.actionUrl])
   }
 
   viewAllNotifications(): void {
