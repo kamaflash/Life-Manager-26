@@ -1,4 +1,3 @@
-module.exports = {
-  preset: "jest-preset-angular",
-  globalSetup: "jest-preset-angular/global-setup",
-};
+// Jest configuration no longer used - switched to Karma + Jasmine
+// See karma.conf.js for test configuration
+

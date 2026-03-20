@@ -165,22 +165,22 @@ export const routes: Routes = [
           {
             path: 'investments',
             loadComponent: () =>
-              import('./features/development/learning-goals/learning-goals.component').then(
-                (m) => m.LearningGoalsComponent,
+              import('./features/finance/budget/budget.component').then(
+                (m) => m.BudgetComponent,
               ),
           },
           {
             path: 'savings',
             loadComponent: () =>
-              import('./features/development/personal-projects/personal-projects.component').then(
-                (m) => m.PersonalProjectsComponent,
+              import('./features/finance/budget/budget.component').then(
+                (m) => m.BudgetComponent,
               ),
           },
           {
             path: 'debts',
             loadComponent: () =>
-              import('./features/development/languages/languages.component').then(
-                (m) => m.LanguagesComponent,
+              import('./features/finance/budget/budget.component').then(
+                (m) => m.BudgetComponent,
               ),
           },
         ],

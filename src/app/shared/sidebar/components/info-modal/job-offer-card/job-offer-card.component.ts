@@ -63,8 +63,8 @@ export interface JobOffer {
   styleUrls: ['./job-offer-card.component.scss']
 })
 export class JobOfferCardComponent {
-  @Input() jobOffer!: JobOffer;
-  @Input() isLoading:boolean = false
+  @Input() jobOffer?: JobOffer;
+  @Input() isLoading: boolean = false;
 
   @Output() apply = new EventEmitter<number>();
   @Output() backDetails = new EventEmitter<void>();
@@ -200,11 +200,18 @@ export class JobOfferCardComponent {
   }
   // Cuenta total de plazas disponibles sumando las de cada vacante activa
 getAvailableSlotsCount(): number {
-  return this.jobOffer.vacancies.reduce((acc, v) => acc + (v.active ? (v.availableSlots || 1) : 0), 0);
+  if (!this.jobOffer?.vacancies?.length) {
+    return 0;
+  }
+  return this.jobOffer.vacancies.reduce(
+    (acc, v) => acc + (v.active ? (v.availableSlots ?? 1) : 0),
+    0,
+  );
 }
 
 // Para mostrar las skills obligatorias en tooltip cuando hay muchas
-getRequiredSkillsLabels(skills: any[]): string {
-  return skills.map(s => this.getSkillLabel(s)).join(', ');
+getRequiredSkillsLabels(skills: string[] = []): string {
+  return skills.map((s) => this.getSkillLabel(s)).join(', ');
 }
 }
+

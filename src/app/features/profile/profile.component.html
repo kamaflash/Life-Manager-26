@@ -135,18 +135,18 @@
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Personaje creado</div>
           <div class="theme-text font-medium">
-            {{ formatDate(character.createdAt) }}
+            {{ formatDate(character?.createdAt) }}
           </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Última actualización</div>
           <div class="theme-text font-medium">
-            {{ formatDate(character.updatedAt) }}
+            {{ formatDate(character?.updatedAt) }}
           </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">ID del personaje</div>
-          <div class="theme-text font-medium text-xs">{{ character.id }}</div>
+          <div class="theme-text font-medium text-xs">{{ character?.id }}</div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Pestaña activa</div>

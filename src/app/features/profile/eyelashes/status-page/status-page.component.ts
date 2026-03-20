@@ -9,33 +9,46 @@ import { Character } from '../../../../core/interfaces';
   styleUrl: './status-page.component.scss'
 })
 export class StatusPageComponent {
-  @Input() character!: Character;
+  @Input() character?: Character;
 
-getSecondaryStats() {
-    const { energy, happiness, stress, health } = this.character.stats;
+  getSecondaryStats() {
+    if (!this.character || !this.character.stats) {
+      return [];
+    }
+
+    const { energy = 0, happiness = 0, stress = 0, health = 0 } = this.character.stats;
     return [
       { label: 'Energía', value: energy },
       { label: 'Felicidad', value: happiness },
       { label: 'Estrés', value: stress },
       { label: 'Salud', value: health },
-
     ];
   }
+
   getStatColorClass(value: number): string {
     if (value >= 70) return 'theme-status-good-text';
     if (value >= 40) return 'theme-status-warning-text';
     return 'theme-status-bad-text';
   }
   getMainStats() {
-    const { intelligence, charisma, creativity, resilience, finances } =
-      this.character.stats;
+    if (!this.character || !this.character.stats) {
+      return [];
+    }
+
+    const {
+      intelligence = 0,
+      charisma = 0,
+      creativity = 0,
+      resilience = 0,
+      finances = 0,
+    } = this.character.stats;
+
     return [
       { label: 'Inteligencia', value: intelligence },
       { label: 'Carisma', value: charisma },
       { label: 'Creatividad', value: creativity },
       { label: 'Resiliencia', value: resilience },
       { label: 'Finanzas', value: finances },
-
     ];
   }
 }

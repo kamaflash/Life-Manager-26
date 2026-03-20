@@ -7,7 +7,8 @@ import {
 import { Router } from '@angular/router';
 import { PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { User } from '../../../../../../../NewPets/Front/buddy-adopt/src/app/core/models/user';
+import { Character } from '../../../core/interfaces';
+import { User } from '../../entities/user';
 
 describe('UserService', () => {
   let service: UserService;
@@ -43,15 +44,14 @@ describe('UserService', () => {
   });
 
   it('should get and set user', () => {
-    const user = new User(
-      'type',
-      'username',
-      'email',
-      'lastname',
-      'name',
-      'id'
-    );
-    service.user = user;
+    const user = {
+      id: '1',
+      type: 'type',
+      username: 'username',
+      email: 'email',
+      lastname: 'lastname',
+    };
+    service.user = user as any;
     expect(service.user).toEqual(user);
     expect(service.user).toEqual(
       jasmine.objectContaining({
@@ -161,8 +161,6 @@ describe('UserService', () => {
       'username',
       'email',
       'lastname',
-      'name',
-      'id'
     );
     service.updateUser(user).subscribe((resp: any) => {
       expect(resp).toEqual(user);

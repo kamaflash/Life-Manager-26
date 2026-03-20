@@ -1,10 +1,14 @@
-<!-- Fondo semitransparente -->
-    <div
-      *ngIf="open"
-      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50"
-      (click)="onBackgroundClick()"
-    >
-      <!-- Contenedor del modal -->
+<ng-template [ngIf]="open">
+  <!-- Fondo semitransparente -->
+  <div
+    role="button"
+    tabindex="0"
+    class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50"
+    (click)="onBackgroundClick()"
+    (keydown.enter)="onBackgroundClick()"
+    (keydown.space)="onBackgroundClick()"
+  >
+    <!-- Contenedor del modal -->
       <div
         class="bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-lg w-full p-6 relative"
         (click)="$event.stopPropagation()"
@@ -26,21 +30,22 @@
         </div>
 
         <!-- Footer con botones -->
-        <div class="flex justify-end gap-2">
+        <ng-template [ngIf]="cancelText">
           <button
-            *ngIf="cancelText"
             class="header-btn"
             (click)="cancel.emit()"
           >
             {{ cancelText }}
           </button>
+        </ng-template>
+        <ng-template [ngIf]="confirmText">
           <button
-            *ngIf="confirmText"
             class="header-btn header-btn-primary"
             (click)="confirm.emit()"
           >
             {{ confirmText }}
           </button>
-        </div>
+        </ng-template>
       </div>
     </div>
+</ng-template>
