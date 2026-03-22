@@ -11,6 +11,7 @@ import { StatusPageComponent } from './eyelashes/status-page/status-page.compone
 import { SkillsPageComponent } from './eyelashes/skills-page/skills-page.component';
 import { EducationPageComponent } from './eyelashes/education-page/education-page.component';
 import { WorkPageComponent } from './eyelashes/work-page/work-page.component';
+import { InventoryPageComponent } from "./eyelashes/inventary-page/inventary-page.component";
 
 const endpoint = environment.baseUrlSpring + 'characters/';
 
@@ -23,8 +24,9 @@ const endpoint = environment.baseUrlSpring + 'characters/';
     StatusPageComponent,
     SkillsPageComponent,
     EducationPageComponent,
-    WorkPageComponent
-  ],
+    WorkPageComponent,
+    InventoryPageComponent
+],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
@@ -38,6 +40,8 @@ export class ProfileComponent implements OnInit, OnChanges {
     { id: 'status', label: 'Estado', icon: 'dashboard' },
     { id: 'skills', label: 'Habilidades', icon: 'psychology' },
     { id: 'finances', label: 'Finanzas', icon: 'account_balance' },
+    { id: 'inventory', label: 'Inventario', icon: 'inventory'},
+
     { id: 'education', label: 'Educación', icon: 'school' },
     { id: 'work', label: 'Trabajo', icon: 'work' },
     {
@@ -47,7 +51,6 @@ export class ProfileComponent implements OnInit, OnChanges {
       disabled: true,
     },
     { id: 'family', label: 'Familia', icon: 'family_restroom', disabled: true },
-    { id: 'inventory', label: 'Inventario', icon: 'inventory', disabled: true },
   ];
 
   private destroy$ = new Subject<void>();

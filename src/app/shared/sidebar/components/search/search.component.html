@@ -29,7 +29,7 @@
           [balance]="this.account.balance"
           [buttons]="typeSearch === 'searchFormations' ? true : false"
           (backDetails)="showModal = false"
-          (subscribe)="subscribe($event)"
+          (subscribe)="subscribeCourse($event)"
         ></app-course-card>
       } @else {
         <app-job-offer-card
@@ -85,7 +85,7 @@
 <app-snackbar
   *ngIf="showSaveNotification"
 
-  [message]="'Tienes un nuevo trabajo'"
+  [message]="text_notification"
   [title]="'Enhorabuena!'"
   [type]="'success'"
   [duration]="3000"

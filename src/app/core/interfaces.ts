@@ -1,7 +1,8 @@
+import { JobOffer } from './../shared/sidebar/components/info-modal/job-offer-card/job-offer-card.component';
 // app/interfaces/all-interfaces.ts
 
-import { Stats } from "../models/entities/character.entity";
-import { JobOffer } from "../shared/sidebar/components/info-modal/job-offer-card/job-offer-card.component";
+import { Stats } from '../models/entities/character.entity';
+import { InventoryEntry } from '../features/profile/eyelashes/inventary-page/inventary-page.component';
 
 // ==================== REGISTRO Y FORMULARIOS ====================
 
@@ -56,15 +57,15 @@ export interface FormField {
 
   // Para selects
   options?: {
-    label?:string;
+    label?: string;
     keyValue?: string;
     xp?: number;
     level?: number;
     lastPracticed?: string;
     decayRate?: string;
     locked?: boolean;
-    icon?:string;
-    description?:string;
+    icon?: string;
+    description?: string;
   }[];
 
   maxSelections?: number; // Para checkbox-group
@@ -159,7 +160,7 @@ export interface CharacterIncome {
 export interface Character {
   id: string;
   name: string;
-  avatar?:string
+  avatar?: string;
   age: number;
   gender: string;
   stats: {
@@ -186,7 +187,8 @@ export interface Character {
   createdAt: string;
   updatedAt: string;
   accounts: Account[];
-  jobs:JobOffer[]
+  jobs: JobOffer[];
+  inventory?: InventoryEntry[];
 }
 
 // Información personal extendida del personaje
@@ -248,15 +250,44 @@ export interface Interaction {
 
 // Inventario del personaje
 export interface InventoryItem {
-  id: string;
+  id: number;
+
+  // 🧾 Info básica
   name: string;
-  type: 'EQUIPMENT' | 'CONSUMABLE' | 'MATERIAL' | 'DOCUMENT' | 'KEY_ITEM';
+  description?: string;
+  img?: string;
+
+  // 📦 Inventario
   quantity: number;
-  value: number;
-  description: string;
-  usable: boolean;
-  equipped?: boolean;
-  effects?: ItemEffect[];
+  stackable?: boolean;
+
+  // 💰 Economía
+  price: number;
+  sellable?: boolean;
+
+  // ⚡ Gameplay
+  paCost?: number;
+  usageType?: 'CONSUMABLE' | 'EQUIPMENT' | 'PASSIVE';
+
+  // 🎯 Estado
+  usable?: boolean;
+  active?: boolean;
+
+  // ⏳ Sistema tiempo
+  cooldownHours?: number;
+  lastUsedAt?: Date | string;
+
+  // 🎨 Game feel
+  rarity?: 'COMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
+
+  // ✨ Efectos
+  effects?: {
+    type: string; // energy, happiness, money, etc
+    value: number;
+  }[];
+
+  // 📅 Meta
+  acquiredDate: Date | string;
 }
 
 export interface ItemEffect {
@@ -303,7 +334,7 @@ export interface DetailedCharacter extends Character {
   personalInfo?: CharacterPersonalInfo;
   goals?: Goal[];
   relationships?: Relationship[];
-  inventory?: InventoryItem[];
+  inventory?: InventoryEntry[];
   achievements?: Achievement[];
   gameState?: GameState;
   settings?: CharacterSettings;
@@ -321,7 +352,7 @@ export interface Education {
   status: TrainingStatus;
   progress: number;
   investedHours: number;
-  startedAt: string;      // ISO string
+  startedAt: string; // ISO string
   finishedAt: string | null;
   academicXpGained: number | null;
   applied: boolean;
@@ -338,16 +369,13 @@ export type TrainingType =
   | 'MASTER'
   | 'CERTIFICATION'
   | 'WORKSHOP'
-  | 'VOCATIONAL_TRAINING'  // FP
+  | 'VOCATIONAL_TRAINING' // FP
   | 'HIGH_SCHOOL';
 export type TrainingDifficulty =
   | 'BASIC'
   | 'INTERMEDIATE'
   | 'ADVANCED'
   | 'EXPERT';
-
-
-
 
 // ==================== FINANZAS ====================
 
@@ -838,12 +866,10 @@ export interface Course {
   decayRate: number | null;
   locked: boolean | null;
   stats: Stats;
-
 }
 
-
 export interface CharacterTrainingDto {
-  id:number,
+  id: number;
   characterId: number;
   vacancyId: number;
   positionId: number;

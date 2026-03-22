@@ -30,6 +30,12 @@ export interface Vacancy {
   visaSponsorship?: boolean;
   positionId: number | null;
   positionTitle?: string | null;
+
+  // Horario y días de trabajo
+  weeklyHours?: number;
+  startTime?: string | null; // formato "HH:mm"
+  endTime?: string | null;   // formato "HH:mm"
+  workingDays?: Array<'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY'>;
 }
 
 export interface JobOffer {

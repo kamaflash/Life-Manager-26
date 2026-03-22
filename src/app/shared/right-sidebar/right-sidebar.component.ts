@@ -201,24 +201,32 @@ character: Character | null = null;
   }
 
   ngOnInit(): void {
-    console.log('Right Sidebar inicializado');
-    this.userService.userChange.pipe(takeUntil(this.destroy$)).subscribe((user) => {
-      this.character = user?.persons || null;
-    } );
-    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
-          this.pa = pa ?? 5; // Si es null, asignamos valor por defecto
-        });
-    this.playerStats = [
+   this.userService.userChange
+  .pipe(takeUntil(this.destroy$))
+  .subscribe((user) => {
+    this.character = user?.persons || null;
+    this.updateStats(); // 👈 clave
+  });
+
+this.userService.paChange
+  .pipe(takeUntil(this.destroy$))
+  .subscribe((pa) => {
+    this.pa = pa ?? 5;
+    this.updateStats(); // 👈 también aquí
+  });
+  }
+  private updateStats(): void {
+  this.playerStats = [
     {
       title: 'PA',
-      value: [this.pa ],
+      value: [this.pa],
       icon: 'trending_up',
       color: 'blue',
       change: '+2 este mes',
     },
     {
       title: 'Balance',
-      value: [this.character?.accounts[0]?.balance+' €' || '€0'],
+      value: [this.character?.accounts[0]?.balance + ' €' || '€0'],
       icon: 'account_balance',
       color: 'emerald',
       change: '+€1,200',
@@ -231,13 +239,12 @@ character: Character | null = null;
       change: '-15 hoy',
     },
     {
-      title: 'Reputación',
-            value: [this.character?.stats.energy || '100/100'],
-
+      title: 'Estrés',
+      value: [this.character?.stats.stress || '100/100'],
       icon: 'star',
       color: 'purple',
       change: '+5%',
     },
   ];
-  }
+}
 }

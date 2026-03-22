@@ -14,7 +14,7 @@ const endpoint = environment.baseUrlSpring;
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, ModalComponent, FechaEsPipe],
+  imports: [CommonModule, RouterModule, FechaEsPipe],
   template: `
     <header
       class="site-header shadow-md"
@@ -23,6 +23,7 @@ const endpoint = environment.baseUrlSpring;
     >
       <div class="mx-auto px-4 py-4 flex items-center justify-between relative">
         <!-- LOGO + NAV -->
+
         <div class="flex items-center gap-4 flex-1  text-color-button">
           <div class="text-2xl font-bold tracking-tight">Life Manager</div>
 
@@ -474,46 +475,7 @@ const endpoint = environment.baseUrlSpring;
       </div>
     </header>
 
-    <app-modal
-      [open]="showModal"
-      title="Notificación"
-  size="xl"
-      [footerActionsTemplate]="true"
-      (closeModal)="showModal = false"
-    >
-       <!-- Contenido del modal -->
-  <div class="p-4" *ngIf="notification">
-    <div class="flex gap-4">
-      <!-- Ícono grande del tipo -->
-      <div
-        class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center"
-        [ngClass]="getNotificationIconClass(notification.type)"
-      >
-        <span class="material-icons text-xl">{{
-          getNotificationIcon(notification.type)
-        }}</span>
-      </div>
 
-      <!-- Información detallada -->
-      <div class="flex-1">
-        <!-- Título y fecha -->
-        <div class="flex justify-between items-start">
-          <h3 class="font-semibold text-lg">{{ notification.title }}</h3>
-          <span class="text-xs text-gray-500">
-            {{ notification.createdAt | date:'dd/MM/yyyy HH:mm' }}
-          </span>
-        </div>
-
-        <!-- Mensaje completo (sin truncar) -->
-        <div class="mt-3 bg-gray-50 p-3 rounded-lg border border-gray-200">
-          <p class="text-sm text-gray-700 whitespace-pre-wrap">
-            {{ notification.message }}
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-    </app-modal>
   `,
 })
 export class HeaderComponent implements OnInit {
@@ -980,7 +942,6 @@ notification:any
       this.unreadNotifications--;
     }
     this.showNotificationsDropdown = false;
-    this.showModal = true;
     this.notification = notification;
     this.router.navigate([notification.actionUrl])
   }

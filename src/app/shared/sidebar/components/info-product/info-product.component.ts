@@ -44,6 +44,7 @@ export class InfoProductComponent implements OnInit {
     this.baseService.postItem(url, product).subscribe({
       next: (response) => {
         console.log('Producto solicitado:', response);
+        this.userService.pa! -= product.pa | 0;
         this.userService.reloadData();
         setTimeout(() => {
           this.isLoading = false;

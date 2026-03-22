@@ -1,102 +1,121 @@
-<!-- Si hay trabajos -->
-        <div
-          class="theme-card rounded-2xl p-6"
-          *ngIf="getJobs().length > 0; else noJobs"
-        >
-          <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
-            <span class="material-icons">work</span>
-            Experiencia Laboral
-          </h3>
-          <div class="space-y-4">
-            <div
-              *ngFor="let job of getJobs()"
-              class="theme-panel rounded-xl p-4"
-            >
-              <div class="flex items-start gap-3">
-                <!-- Icono -->
-                <div class="flex-shrink-0">
-                  <div
-                    class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center"
-                  >
-                    <span class="material-icons">business_center</span>
-                  </div>
-                </div>
-                <!-- Contenido -->
-                <div class="flex-1">
-                  <div class="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <h4 class="font-bold theme-text">{{ job.title }}</h4>
-                      <p class="theme-muted text-sm">{{ job.companyName }}</p>
-                    </div>
-                    <span class="theme-tag-info rounded-full px-3 py-1 text-xs">
-                      {{ formatContractType(job.contractType) }}
-                    </span>
-                  </div>
-                  <!-- Detalles en grid -->
-                  <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
-                    <div class="flex items-center gap-1">
-                      <span class="material-icons text-xs theme-muted"
-                        >payments</span
-                      >
-                      <span class="theme-text"
-                        >{{ formatCurrency(job.salaryMin) }} -
-                        {{ formatCurrency(job.salaryMax) }}</span
-                      >
-                    </div>
-                    <div class="flex items-center gap-1">
-                      <span class="material-icons text-xs theme-muted"
-                        >location_on</span
-                      >
-                      <span class="theme-text">{{ job.location }}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                      <span class="material-icons text-xs theme-muted"
-                        >work_outline</span
-                      >
-                      <span class="theme-text">{{
-                        formatWorkModality(job.workModality)
-                      }}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                      <span class="material-icons text-xs theme-muted"
-                        >school</span
-                      >
-                      <span class="theme-text">{{
-                        formatEducationLevel(job.requiredEducationLevel)
-                      }}</span>
-                    </div>
-                  </div>
-                  <!-- Descripción -->
-                  <div class="mt-2">
-                    <p class="theme-muted text-xs">{{ job.description }}</p>
-                  </div>
-                  <!-- Habilidades requeridas -->
-                  <div class="flex flex-wrap gap-1 mt-2">
-                    <span
-                      *ngFor="let skill of job.requiredSkills"
-                      class="theme-tag-default rounded-full px-2 py-0.5 text-xs"
-                    >
-                      {{ skill }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<!-- Tarjeta principal del trabajo -->
+<div class="max-w-4xl mx-auto" *ngIf="job.title; else noVacancies">
+  <div class="theme-card rounded-2xl p-6">
+    <!-- Cabecera con avatar/icono y título -->
+    <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+      <div class="text-center md:text-left">
+        <div class="inline-flex items-center justify-center w-20 h-20 theme-gradient rounded-2xl mb-4">
+          <span class="material-icons text-4xl text-white">business_center</span>
+        </div>
+      </div>
+      <div class="md:flex-1">
+        <h2 class="text-2xl font-bold theme-text mb-1">{{ job.title }}</h2>
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-3">
+          <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
+            <span class="material-icons text-sm mr-1">business</span> {{ job.companyName }}
+          </span>
+          <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
+            <span class="material-icons text-sm mr-1">location_on</span> {{ job.location }}
+          </span>
+          <!-- <span *ngIf="job.active" class="theme-status-good rounded-full px-3 py-1 text-sm">
+            <span class="material-icons text-sm mr-1">check_circle</span> Activa
+          </span> -->
         </div>
 
-        <!-- Estado vacío -->
-        <ng-template #noJobs>
-          <div class="theme-card rounded-2xl p-6 text-center py-12">
-            <span class="material-icons text-5xl theme-text-subtle mb-4"
-              >work_off</span
-            >
-            <h3 class="text-xl font-bold theme-text mb-2">
-              Sin experiencia laboral
-            </h3>
-            <p class="theme-muted mb-6">
-              Aún no has comenzado tu carrera profesional
-            </p>
-          </div>
-        </ng-template>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="theme-status-excellent rounded-xl px-4 py-2 text-center">
+          <div class="text-lg font-bold">{{ formatCurrency(job.vacancies[0].salary) }} </div>
+          <div class="text-xs theme-muted">Salario</div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Descripción -->
+    <div class="mt-6 pt-4 border-t border-theme-border">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="material-icons theme-muted">description</span>
+        <h3 class="text-lg font-bold theme-text">Descripción del puesto</h3>
+      </div>
+      <p class="theme-text leading-relaxed">{{ job.description }}</p>
+    </div>
+  </div>
+
+  <!-- Grid de detalles (2 columnas) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+    <!-- Detalles del empleo -->
+    <div class="theme-card rounded-2xl p-6">
+      <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+        <span class="material-icons">analytics</span>
+        Detalles del empleo
+      </h3>
+      <dl class="space-y-3 text-sm">
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">school</span> Nivel educativo</dt>
+          <dd class="theme-text">{{ formatEducationLevel(job.requiredEducationLevel) }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">timeline</span> Experiencia mínima</dt>
+          <dd class="theme-text">{{ job.minXp }} años</dd>
+        </div>
+        <div class="mb-4">
+  <dt class="theme-muted flex items-center gap-1 mb-2">
+    <span class="material-icons text-sm">calendar_view_week</span> Días laborables
+  </dt>
+  <dd class="flex flex-wrap gap-2">
+    <span *ngFor="let day of job.vacancies[0].workingDays"
+          class="theme-tag-info rounded-full px-3 py-1 text-xs font-medium">
+      {{ getDayInitial(day) }}
+    </span>
+  </dd>
+</div>
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">attach_money</span> Horario</dt>
+          <dd class="theme-text">{{ job.vacancies[0].startTime }} – {{ job.vacancies[0].endTime }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">flight_takeoff</span> Patrocinio de visa</dt>
+          <dd class="theme-text">{{ job.visaSponsorship ? 'Sí' : 'No' }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">work</span> Tipo de contrato</dt>
+          <dd class="theme-text">{{ formatContractType(job.contractType) }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="theme-muted flex items-center gap-1"><span class="material-icons text-sm">laptop</span> Modalidad</dt>
+          <dd class="theme-text">{{ formatWorkModality(job.workModality) }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Habilidades requeridas -->
+    <div class="theme-card rounded-2xl p-6">
+      <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+        <span class="material-icons">code</span>
+        Habilidades requeridas
+      </h3>
+      <div class="flex flex-wrap gap-2">
+        <span *ngFor="let skill of job.requiredSkills" class="theme-tag-info rounded-full px-3 py-1 text-sm">
+          {{ skill | titlecase }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beneficios -->
+  <div class="theme-card rounded-2xl p-6 mt-6" *ngIf="job.perks">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">card_giftcard</span>
+      Beneficios
+    </h3>
+    <p class="theme-text">{{ job.perks }}</p>
+  </div>
+
+</div>
+<ng-template #noVacancies>
+  <div class="theme-card rounded-2xl p-6 text-center py-12">
+    <span class="material-icons text-5xl theme-text-subtle mb-4">work_off</span>
+    <h3 class="text-xl font-bold theme-text mb-2">Sin trabajo asignado</h3>
+    <p class="theme-muted mb-6">Actualmente no hay un trabajo activo</p>
+  </div>
+</ng-template>

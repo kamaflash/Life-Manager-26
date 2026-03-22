@@ -110,21 +110,9 @@
       </div>
 
       <div *ngSwitchCase="'inventory'" class="space-y-6">
-        <div class="theme-card rounded-2xl p-6 text-center py-12">
-          <span class="material-icons text-5xl theme-text-subtle mb-4"
-            >inventory</span
-          >
-          <h3 class="text-xl font-bold theme-text mb-2">Inventario</h3>
-          <p class="theme-muted mb-6">
-            Esta sección estará disponible próximamente
-          </p>
-          <div class="theme-gradient-light rounded-xl p-4 max-w-md mx-auto">
-            <p class="theme-text text-sm">
-              Próximamente podrás gestionar tus posesiones, objetos y
-              equipamiento.
-            </p>
-          </div>
-        </div>
+        <app-inventory-page
+          [items]="this.character.inventory || []"
+        ></app-inventory-page>
       </div>
     </div>
     <!-- Fin [ngSwitch]="activeTab" -->
@@ -135,18 +123,18 @@
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Personaje creado</div>
           <div class="theme-text font-medium">
-            {{ formatDate(character?.createdAt) }}
+            {{ formatDate(character.createdAt) }}
           </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Última actualización</div>
           <div class="theme-text font-medium">
-            {{ formatDate(character?.updatedAt) }}
+            {{ formatDate(character.updatedAt) }}
           </div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">ID del personaje</div>
-          <div class="theme-text font-medium text-xs">{{ character?.id }}</div>
+          <div class="theme-text font-medium text-xs">{{ character.id }}</div>
         </div>
         <div class="text-center">
           <div class="theme-muted text-xs mb-2">Pestaña activa</div>
@@ -158,4 +146,3 @@
   <!-- Fin max-w-7xl -->
 </div>
 <!-- Fin min-h-screen -->
-

@@ -67,6 +67,7 @@ export class SearchComponent implements OnInit, OnChanges {
 
   modalAlert:boolean = false
   eventAler:any
+  text_notification:string = "";
   constructor(
     private userService: UserService,
     private baseService: BaseService,
@@ -727,11 +728,59 @@ export class SearchComponent implements OnInit, OnChanges {
         this.showSaveNotification = true;
         this.showModal = false;
         this.modalAlert = false;
-
+this.text_notification = "¡Inscripción exitosa! Has aplicado a la oferta de trabajo.";
       }, 3000);
     });
   }
 
+  subscribeCourse(event: any) {
+    const pa:number = this.userService.pa || 5;
+
+    const url = endpoint + 'trainer/subscribe/' + this.userService.user?.persons?.id;
+
+        this.showSaveNotification =false
+
+    this.isLoading = true;
+    const payload = this.mapEventToTrainingProgress(event, this.userService.user?.persons?.id);
+    this.baseService.postItem(url, payload).subscribe((resp: any) => {
+      this.userService.pa = pa - 2;
+      this.refreshDataCourse();
+      setTimeout(() => {
+        this.showSaveNotification =true
+        this.userService.reloadData();
+        this.isLoading = false;
+        this.showSaveNotification = true;
+        this.showModal = false;
+        this.modalAlert = false;
+        this.text_notification = "¡Inscripción exitosa! Te has subscrito a la formación.";
+      }, 3000);
+    });
+  }
+  mapEventToTrainingProgress(event: any, characterId: number) {
+  return {
+    // IDS
+    characterId: characterId,
+    trainingId: event.id,
+
+    // INFO FRONT
+    trainingName: event.name,
+    trainingType: event.type,
+    trainingDifficulty: event.difficulty,
+
+    // PROGRESO (estado inicial)
+    status: 'AVAILABLE',
+    progress: 0,
+    investedHours: 0,
+
+    // FECHAS
+    startedAt: null,
+    finishedAt: null,
+
+    // RESULTADO
+    academicXpGained: 0,
+    applied: false
+  };
+}
   mapToCharacterTraining(
     characterId: number,
     training: any,
