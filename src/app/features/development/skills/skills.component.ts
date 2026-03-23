@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 import { Skill, SkillCategory, SkillTab, SkillTabType } from '../../../core/interfaces';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
 
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <!-- Header -->
     <div class="skills-header">

@@ -5,6 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { SpinnerService } from '../../models/services/spinner/spinner.service';
 import { SpinnerComponent } from "../../shared/spinner/spinner.component";
 import { SnackbarComponent } from "../../shared/snackbar/snackbar.component";
+import { I18nService } from '../../core/services/i18n.service';
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 // Interface para temas
 interface ThemeOption {
@@ -31,7 +33,7 @@ interface UserSettings {
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, SpinnerComponent, SnackbarComponent],
+  imports: [CommonModule, FormsModule, SpinnerComponent, SnackbarComponent, TranslatePipe],
   templateUrl: './setting.component.html',
   styleUrl: './setting.component.scss'
 })
@@ -187,7 +189,11 @@ export class SettingsComponent implements OnInit {
   showSaveNotification = false;
   isLoading = false;
 
-  constructor(@Inject(DOCUMENT) private document: Document, private spinner: SpinnerService) {
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private spinner: SpinnerService,
+    private i18nService: I18nService
+  ) {
 
   }
 
@@ -315,6 +321,13 @@ export class SettingsComponent implements OnInit {
   changeFontSize(size: 'small' | 'medium' | 'large'): void {
     this.settings.fontSize = size;
     this.applyFontSize(size);
+    this.saveSettings();
+  }
+
+  // Cambiar idioma
+  changeLanguage(languageCode: string): void {
+    this.settings.language = languageCode;
+    this.i18nService.setLanguage(languageCode);
     this.saveSettings();
   }
 

@@ -16,6 +16,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { InfoProductComponent } from './components/info-product/info-product.component';
+import { I18nService } from '../../core/services/i18n.service';
 const endpoint = environment.baseUrlSpring + 'products';
 
 @Component({
@@ -42,13 +43,13 @@ export class SidebarComponent implements OnInit, OnChanges {
   actionCategories = [
     {
       id: 'empleo',
-      name: 'Empleo',
+      name: 'sidebar.categories.employment',
       icon: 'work',
       color: 'blue',
       actions: [
         {
-          name: 'Buscar Trabajo',
-          description: '',
+          name: 'sidebar.actions.searchJob',
+          description: 'sidebar.descriptions.jobSearch',
           icon: 'search',
           cost: 2,
           costType: 'search',
@@ -56,8 +57,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Solicitar Ascenso',
-          description: '',
+          name: 'sidebar.actions.requestPromotion',
+          description: 'sidebar.descriptions.promotionRequest',
           icon: 'trending_up',
           cost: 2,
           costType: 'search',
@@ -68,13 +69,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'formacion',
-      name: 'Formación',
+      name: 'sidebar.categories.education',
       icon: 'school',
       color: 'purple',
       actions: [
         {
-          name: 'Buscar curso',
-          description: '',
+          name: 'sidebar.actions.searchCourse',
+          description: 'sidebar.descriptions.courseSearch',
           icon: 'search',
           cost: 2,
           costType: 'search',
@@ -82,63 +83,45 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Becas',
-          description: '',
+          name: 'sidebar.actions.scholarships',
+          description: 'sidebar.descriptions.scholarships',
           icon: 'payments',
           cost: 2,
           costType: 'search',
           academicXpReward: '',
           showArrow: false,
         },
-        // {
-        //   name: 'Biblioteca',
-        //   description: 'Preparación examen',
-        //   icon: 'local_library',
-        //   cost: 2,
-        //   costType: 'subscribe',
-        //   academicXpReward: '+100 XP',
-        //   showArrow: false,
-        // },
-        // {
-        //   name: 'Examen',
-        //   description: 'Prueba final',
-        //   icon: 'assignment_turned_in',
-        //   cost: 6,
-        //   costType: 'subscribe',
-        //   academicXpReward: '+500 XP',
-        //   showArrow: true,
-        // },
       ],
     },
     {
       id: 'finanzas',
-      name: 'Finanzas',
+      name: 'sidebar.categories.finance',
       icon: 'account_balance_wallet',
       color: 'emerald',
       actions: [
         {
-          name: 'Invertir en Bolsa',
-          description: 'Mínimo €500',
+          name: 'sidebar.actions.investStocks',
+          description: 'sidebar.descriptions.stockInvestment',
           icon: 'show_chart',
-          cost: 'Riesgo: Medio',
+          cost: 'sidebar.descriptions.risk',
           costType: 'requirement',
           academicXpReward: undefined,
           showArrow: true,
         },
         {
-          name: 'Abrir Cuenta Ahorro',
-          description: '2.5% interés anual',
+          name: 'sidebar.actions.openSavingsAccount',
+          description: 'sidebar.descriptions.savingsAccount',
           icon: 'account_balance',
           cost: undefined,
           costType: 'none',
-          academicXpReward: 'Sin AP',
+          academicXpReward: 'sidebar.costTypes.none',
           showArrow: true,
         },
         {
-          name: 'Solicitar Crédito',
-          description: 'Hasta €20,000',
+          name: 'sidebar.actions.requestLoan',
+          description: 'sidebar.descriptions.loanRequest',
           icon: 'credit_card',
-          cost: 'Deuda: -15%',
+          cost: 'sidebar.descriptions.debt',
           costType: 'requirement',
           academicXpReward: undefined,
           showArrow: false,
@@ -147,13 +130,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'social',
-      name: 'Vida Social',
+      name: 'sidebar.categories.social',
       icon: 'groups',
       color: 'amber',
       actions: [
         {
-          name: 'Salir con Amigos',
-          description: 'Reunión social casual',
+          name: 'sidebar.actions.hangOutFriends',
+          description: 'sidebar.descriptions.friendsHangout',
           icon: 'celebration',
           cost: 2,
           costType: 'subscribe',
@@ -161,8 +144,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Cita',
-          description: 'Encuentro romántico',
+          name: 'sidebar.actions.date',
+          description: 'sidebar.descriptions.romanticDate',
           icon: 'favorite_border',
           cost: 3,
           costType: 'subscribe',
@@ -170,8 +153,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Llamar a un amigo',
-          description: 'Conectarse por teléfono',
+          name: 'sidebar.actions.callFriend',
+          description: 'sidebar.descriptions.phoneCall',
           icon: 'call',
           cost: 1,
           costType: 'subscribe',
@@ -179,8 +162,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Videollamada',
-          description: 'Hablar por videollamada',
+          name: 'sidebar.actions.videoCall',
+          description: 'sidebar.descriptions.videoCall',
           icon: 'videocam',
           cost: 1,
           costType: 'subscribe',
@@ -188,8 +171,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Reunión familiar',
-          description: 'Compartir con familia',
+          name: 'sidebar.actions.familyMeeting',
+          description: 'sidebar.descriptions.familyGathering',
           icon: 'family_restroom',
           cost: 0,
           costType: 'none',
@@ -200,13 +183,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'vivienda',
-      name: 'Hogar',
+      name: 'sidebar.categories.housing',
       icon: 'home',
       color: 'yellow',
       actions: [
         {
-          name: 'Buscar Apartamento',
-          description: 'Mejorar vivienda',
+          name: 'sidebar.actions.searchApartment',
+          description: 'sidebar.descriptions.apartmentSearch',
           icon: 'apartment',
           cost: 1,
           costType: 'subscribe',
@@ -214,8 +197,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Amueblar Casa',
-          description: 'Muebles nuevos',
+          name: 'sidebar.actions.furnishHouse',
+          description: 'sidebar.descriptions.furnishHouse',
           icon: 'weekend',
           cost: 2000,
           costType: 'search',
@@ -223,8 +206,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Comprar Casa',
-          description: 'Propiedad propia',
+          name: 'sidebar.actions.buyHouse',
+          description: 'sidebar.descriptions.housePurchase',
           icon: 'home_work',
           cost: '€150,000',
           costType: 'requirement',
@@ -236,13 +219,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     // Categorías adicionales para completar
     {
       id: 'salud',
-      name: 'Salud',
+      name: 'sidebar.categories.health',
       icon: 'health_and_safety',
       color: 'red',
       actions: [
         {
-          name: 'Visita Médica',
-          description: 'Chequeo general',
+          name: 'sidebar.actions.medicalVisit',
+          description: 'sidebar.descriptions.medicalCheckup',
           icon: 'medical_services',
           cost: 1,
           costType: 'subscribe',
@@ -250,8 +233,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Gimnasio',
-          description: 'Entrenamiento físico',
+          name: 'sidebar.actions.gym',
+          description: 'sidebar.descriptions.gymTraining',
           icon: 'fitness_center',
           cost: 2,
           costType: 'subscribe',
@@ -259,8 +242,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Meditación',
-          description: 'Reducción de estrés',
+          name: 'sidebar.actions.meditation',
+          description: 'sidebar.descriptions.stressReduction',
           icon: 'self_improvement',
           cost: 1,
           costType: 'subscribe',
@@ -271,13 +254,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'transporte',
-      name: 'Transporte',
+      name: 'sidebar.categories.transport',
       icon: 'directions_car',
       color: 'indigo',
       actions: [
         {
-          name: 'Comprar Vehículo',
-          description: 'Nuevo transporte',
+          name: 'sidebar.actions.buyVehicle',
+          description: 'sidebar.descriptions.vehiclePurchase',
           icon: 'directions_car',
           cost: '€25,000',
           costType: 'requirement',
@@ -285,8 +268,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Transporte Público',
-          description: 'Billete mensual',
+          name: 'sidebar.actions.publicTransport',
+          description: 'sidebar.descriptions.monthlyTicket',
           icon: 'directions_bus',
           cost: 50,
           costType: 'search',
@@ -294,8 +277,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Aprender a Conducir',
-          description: 'Carnet de conducir',
+          name: 'sidebar.actions.learnDriving',
+          description: 'sidebar.descriptions.drivingLicense',
           icon: 'school',
           cost: 800,
           costType: 'subscribe',
@@ -306,13 +289,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'entretenimiento',
-      name: 'Entretenimiento',
+      name: 'sidebar.categories.entertainment',
       icon: 'sports_esports',
       color: 'pink',
       actions: [
         {
-          name: 'Cine',
-          description: 'Película en estreno',
+          name: 'sidebar.actions.cinema',
+          description: 'sidebar.descriptions.moviePremiere',
           icon: 'movie',
           cost: 12,
           costType: 'search',
@@ -320,8 +303,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Concierto',
-          description: 'Evento musical',
+          name: 'sidebar.actions.concert',
+          description: 'sidebar.descriptions.musicEvent',
           icon: 'music_note',
           cost: 35,
           costType: 'search',
@@ -329,8 +312,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Videojuegos',
-          description: 'Juego nuevo',
+          name: 'sidebar.actions.videogames',
+          description: 'sidebar.descriptions.newGame',
           icon: 'sports_esports',
           cost: 60,
           costType: 'search',
@@ -341,13 +324,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'tecnologia',
-      name: 'Tecnología',
+      name: 'sidebar.categories.technology',
       icon: 'computer',
       color: 'cyan',
       actions: [
         {
-          name: 'Comprar Ordenador',
-          description: 'Equipo nuevo',
+          name: 'sidebar.actions.buyComputer',
+          description: 'sidebar.descriptions.newEquipment',
           icon: 'computer',
           cost: 1200,
           costType: 'search',
@@ -355,8 +338,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Curso Programación',
-          description: 'Aprender a programar',
+          name: 'sidebar.actions.programmingCourse',
+          description: 'sidebar.descriptions.learnProgramming',
           icon: 'code',
           cost: 300,
           costType: 'subscribe',
@@ -364,8 +347,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: true,
         },
         {
-          name: 'Internet Fibra',
-          description: 'Alta velocidad',
+          name: 'sidebar.actions.fiberInternet',
+          description: 'sidebar.descriptions.highSpeed',
           icon: 'wifi',
           cost: 40,
           costType: 'subscribe',
@@ -376,13 +359,13 @@ export class SidebarComponent implements OnInit, OnChanges {
     },
     {
       id: 'alimentacion',
-      name: 'Alimentación',
+      name: 'sidebar.categories.food',
       icon: 'restaurant',
       color: 'green',
       actions: [
         {
-          name: 'Supermercado',
-          description: 'Compra semanal',
+          name: 'sidebar.actions.supermarket',
+          description: 'sidebar.descriptions.weeklyShopping',
           icon: 'shopping_cart',
           cost: 80,
           costType: 'search',
@@ -390,8 +373,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Restaurante',
-          description: 'Cena especial',
+          name: 'sidebar.actions.restaurant',
+          description: 'sidebar.descriptions.specialDinner',
           icon: 'restaurant',
           cost: 25,
           costType: 'search',
@@ -399,8 +382,8 @@ export class SidebarComponent implements OnInit, OnChanges {
           showArrow: false,
         },
         {
-          name: 'Cocinar en Casa',
-          description: 'Comida casera',
+          name: 'sidebar.actions.cookAtHome',
+          description: 'sidebar.descriptions.homeCooking',
           icon: 'kitchen',
           cost: 0,
           costType: 'none',
@@ -421,6 +404,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     private userService: UserService,
     private router: Router,
     private baseService: BaseService,
+    private i18nService: I18nService,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     throw new Error('Method not implemented.');
@@ -440,6 +424,7 @@ export class SidebarComponent implements OnInit, OnChanges {
       .subscribe((pa) => {
         this.character = this.userService.user?.persons; // Si es null, asignamos valor por defecto
       });
+    this.loadTranslations();
     this.getAllProducts();
   }
   ngOnDestroy() {
@@ -563,5 +548,18 @@ const balance = this.character?.accounts?.[0]?.balance ?? 0;
     return this.pa >= 2 && action.price <= balance;
     }
 
+  }
+
+  // Método para cargar traducciones
+  private loadTranslations(): void {
+    // Cargar traducciones para categorías
+    this.actionCategories.forEach(category => {
+      category.name = this.i18nService.translate(category.name);
+      // Cargar traducciones para acciones
+      category.actions.forEach(action => {
+        action.name = this.i18nService.translate(action.name);
+        action.description = this.i18nService.translate(action.description);
+      });
+    });
   }
 }

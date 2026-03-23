@@ -12,6 +12,7 @@ import { SkillsPageComponent } from './eyelashes/skills-page/skills-page.compone
 import { EducationPageComponent } from './eyelashes/education-page/education-page.component';
 import { WorkPageComponent } from './eyelashes/work-page/work-page.component';
 import { InventoryPageComponent } from "./eyelashes/inventary-page/inventary-page.component";
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 const endpoint = environment.baseUrlSpring + 'characters/';
 
@@ -25,8 +26,9 @@ const endpoint = environment.baseUrlSpring + 'characters/';
     SkillsPageComponent,
     EducationPageComponent,
     WorkPageComponent,
-    InventoryPageComponent
-],
+    InventoryPageComponent,
+    TranslatePipe
+  ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })

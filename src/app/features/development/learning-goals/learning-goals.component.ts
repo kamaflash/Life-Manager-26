@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
 interface LearningGoal {
   id: string;
@@ -21,26 +22,26 @@ interface LearningGoal {
 @Component({
   selector: 'app-learning-goals',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <!-- Header -->
     <div class="goals-header">
       <div class="header-main">
         <div class="header-left">
-          <h1>Metas de Aprendizaje</h1>
-          <p>Planifica y haz seguimiento a tus objetivos profesionales</p>
+          <h1>{{ 'learningGoals.title' | translate }}</h1>
+          <p>{{ 'learningGoals.subtitle' | translate }}</p>
         </div>
         <div class="header-right">
           <div class="search-box">
             <input
               type="text"
               [(ngModel)]="searchQuery"
-              placeholder="Buscar metas..."
+              placeholder="{{ 'learningGoals.searchPlaceholder' | translate }}"
             >
             <span class="search-icon">🔍</span>
           </div>
           <button class="btn-primary" (click)="addNewGoal()">
-            <span>+ Nueva Meta</span>
+            <span>{{ 'learningGoals.addNewGoal' | translate }}</span>
           </button>
         </div>
       </div>
@@ -49,19 +50,19 @@ interface LearningGoal {
       <div class="stats-bar">
         <div class="stat-item">
           <div class="stat-value">{{ totalGoals }}</div>
-          <div class="stat-label">Total</div>
+          <div class="stat-label">{{ 'learningGoals.stats.total' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ completedGoals }}</div>
-          <div class="stat-label">Completadas</div>
+          <div class="stat-label">{{ 'learningGoals.stats.completed' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ inProgressGoals }}</div>
-          <div class="stat-label">En Progreso</div>
+          <div class="stat-label">{{ 'learningGoals.stats.inProgress' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ overdueGoals }}</div>
-          <div class="stat-label">Vencidas</div>
+          <div class="stat-label">{{ 'learningGoals.stats.overdue' | translate }}</div>
         </div>
       </div>
     </div>
@@ -71,10 +72,10 @@ interface LearningGoal {
       <!-- Sidebar -->
       <div class="goals-sidebar">
         <div class="sidebar-section">
-          <h3>Filtros</h3>
+          <h3>{{ 'learningGoals.filters.title' | translate }}</h3>
 
           <div class="filter-group">
-            <label>Estado</label>
+            <label>{{ 'learningGoals.filters.status' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let status of statuses"
@@ -87,7 +88,7 @@ interface LearningGoal {
           </div>
 
           <div class="filter-group">
-            <label>Prioridad</label>
+            <label>{{ 'learningGoals.filters.priority' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let priority of priorities"
@@ -100,7 +101,7 @@ interface LearningGoal {
           </div>
 
           <div class="filter-group">
-            <label>Categoría</label>
+            <label>{{ 'learningGoals.filters.category' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let category of categories"
@@ -113,13 +114,13 @@ interface LearningGoal {
           </div>
 
           <button class="btn-small clear-btn" (click)="clearFilters()">
-            Limpiar Filtros
+            {{ 'learningGoals.filters.clear' | translate }}
           </button>
         </div>
 
         <!-- Upcoming Deadlines -->
         <div class="sidebar-section">
-          <h3>Próximos Vencimientos</h3>
+          <h3>{{ 'learningGoals.upcoming.title' | translate }}</h3>
           <div class="deadline-list">
             <div *ngFor="let goal of upcomingDeadlines" class="deadline-item">
               <div class="deadline-date">
@@ -147,10 +148,10 @@ interface LearningGoal {
         <!-- Goals List -->
         <div class="goals-list">
           <div class="list-header">
-            <h2>Mis Metas ({{ filteredGoals.length }})</h2>
+            <h2>{{ 'learningGoals.list.title' | translate }} ({{ filteredGoals.length }})</h2>
             <div class="view-controls">
-              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">◼</button>
-              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
+              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">{{ 'learningGoals.view.grid' | translate }}</button>
+              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">{{ 'learningGoals.view.list' | translate }}</button>
             </div>
           </div>
 
@@ -204,12 +205,12 @@ interface LearningGoal {
               </div>
 
               <div class="card-footer">
-                <button class="btn-small" (click)="updateProgress(goal, 10); $event.stopPropagation()">
-                  +10%
-                </button>
-                <button class="btn-small" (click)="markAsCompleted(goal); $event.stopPropagation()">
-                  Completar
-                </button>
+                  <button class="btn-small" (click)="updateProgress(goal, 10); $event.stopPropagation()">
+                    +10%
+                  </button>
+                  <button class="btn-small" (click)="markAsCompleted(goal); $event.stopPropagation()">
+                    {{ 'learningGoals.actions.complete' | translate }}
+                  </button>
               </div>
             </div>
           </div>
@@ -219,21 +220,21 @@ interface LearningGoal {
             <table>
               <thead>
                 <tr>
-                  <th>Meta</th>
-                  <th>Categoría</th>
-                  <th>Prioridad</th>
-                  <th>Progreso</th>
-                  <th>Vencimiento</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
+                  <th>{{ 'learningGoals.table.goal' | translate }}</th>
+                  <th>{{ 'learningGoals.table.category' | translate }}</th>
+                  <th>{{ 'learningGoals.table.priority' | translate }}</th>
+                  <th>{{ 'learningGoals.table.progress' | translate }}</th>
+                  <th>{{ 'learningGoals.table.dueDate' | translate }}</th>
+                  <th>{{ 'learningGoals.table.status' | translate }}</th>
+                  <th>{{ 'learningGoals.table.actions' | translate }}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr *ngFor="let goal of filteredGoals" [class.overdue]="isOverdue(goal)">
                   <td>
                     <div class="goal-title">
-                      <strong>{{ goal.title }}</strong>
-                      <small>{{ goal.description }}</small>
+                    <strong>{{ goal.title }}</strong>
+                    <small>{{ goal.description }}</small>
                     </div>
                   </td>
                   <td>
@@ -263,13 +264,13 @@ interface LearningGoal {
                   </td>
                   <td>
                     <div class="action-buttons">
-                      <button class="icon-btn-small" (click)="updateProgress(goal, 10)" title="+10%">
+                      <button class="icon-btn-small" (click)="updateProgress(goal, 10)" title="{{ 'learningGoals.actions.increment' | translate }}">
                         ⬆
                       </button>
-                      <button class="icon-btn-small" (click)="selectGoal(goal)" title="Ver">
+                      <button class="icon-btn-small" (click)="selectGoal(goal)" title="{{ 'learningGoals.actions.view' | translate }}">
                         👁️
                       </button>
-                      <button class="icon-btn-small" (click)="deleteGoal(goal)" title="Eliminar">
+                      <button class="icon-btn-small" (click)="deleteGoal(goal)" title="{{ 'learningGoals.actions.delete' | translate }}">
                         🗑️
                       </button>
                     </div>
@@ -288,47 +289,47 @@ interface LearningGoal {
         <button class="close-btn" (click)="closeDetailPanel()">×</button>
 
         <div class="goal-detail">
-          <div class="detail-header">
-            <div>
-              <h2>{{ selectedGoal.title }}</h2>
-              <p class="detail-subtitle">{{ getCategoryLabel(selectedGoal.category) }}</p>
-            </div>
-            <div class="detail-actions-top">
-              <span class="priority-badge" [class]="selectedGoal.priority">
-                {{ getPriorityLabel(selectedGoal.priority) }}
-              </span>
-              <span class="status-badge" [class]="selectedGoal.status">
-                {{ getStatusLabel(selectedGoal.status) }}
-              </span>
-            </div>
-          </div>
-
-          <div class="detail-content">
-            <div class="detail-section">
-              <h3>Descripción</h3>
-              <p>{{ selectedGoal.description }}</p>
+            <div class="detail-header">
+              <div>
+                <h2>{{ selectedGoal.title }}</h2>
+                <p class="detail-subtitle">{{ getCategoryLabel(selectedGoal.category) }}</p>
+              </div>
+              <div class="detail-actions-top">
+                <span class="priority-badge" [class]="selectedGoal.priority">
+                  {{ getPriorityLabel(selectedGoal.priority) }}
+                </span>
+                <span class="status-badge" [class]="selectedGoal.status">
+                  {{ getStatusLabel(selectedGoal.status) }}
+                </span>
+              </div>
             </div>
 
-            <div class="detail-stats">
-              <div class="stat">
-                <div class="stat-label">Progreso</div>
-                <div class="stat-value">{{ selectedGoal.progress }}%</div>
+            <div class="detail-content">
+              <div class="detail-section">
+                <h3>{{ 'learningGoals.detail.description' | translate }}</h3>
+                <p>{{ selectedGoal.description }}</p>
               </div>
-              <div class="stat">
-                <div class="stat-label">Tiempo Estimado</div>
-                <div class="stat-value">{{ selectedGoal.estimatedHours }}h</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Tiempo Completado</div>
-                <div class="stat-value">{{ selectedGoal.completedHours || 0 }}h</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Fecha Límite</div>
-                <div class="stat-value" [class.overdue]="isOverdue(selectedGoal)">
-                  {{ formatDate(selectedGoal.dueDate) }}
+
+              <div class="detail-stats">
+                <div class="stat">
+                  <div class="stat-label">{{ 'learningGoals.detail.progress' | translate }}</div>
+                  <div class="stat-value">{{ selectedGoal.progress }}%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'learningGoals.detail.estimatedTime' | translate }}</div>
+                  <div class="stat-value">{{ selectedGoal.estimatedHours }}h</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'learningGoals.detail.completedTime' | translate }}</div>
+                  <div class="stat-value">{{ selectedGoal.completedHours || 0 }}h</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'learningGoals.detail.dueDate' | translate }}</div>
+                  <div class="stat-value" [class.overdue]="isOverdue(selectedGoal)">
+                    {{ formatDate(selectedGoal.dueDate) }}
+                  </div>
                 </div>
               </div>
-            </div>
 
             <div class="progress-container-large">
               <div class="progress-bar-large">
@@ -345,7 +346,7 @@ interface LearningGoal {
             </div>
 
             <div class="detail-section">
-              <h3>Habilidades Relacionadas</h3>
+              <h3>{{ 'learningGoals.detail.relatedSkills' | translate }}</h3>
               <div class="skills-list">
                 <span *ngFor="let skill of selectedGoal.relatedSkills" class="skill-tag">
                   {{ skill }}
@@ -354,7 +355,7 @@ interface LearningGoal {
             </div>
 
             <div class="detail-section">
-              <h3>Etiquetas</h3>
+              <h3>{{ 'learningGoals.detail.tags' | translate }}</h3>
               <div class="tags-list">
                 <span *ngFor="let tag of selectedGoal.tags" class="tag">
                   {{ tag }}
@@ -364,13 +365,13 @@ interface LearningGoal {
 
             <div class="detail-actions">
               <button class="btn-primary" (click)="updateProgress(selectedGoal, 10)">
-                +10% Progreso
+                +10% {{ 'learningGoals.actions.progress' | translate }}
               </button>
               <button class="btn" (click)="markAsCompleted(selectedGoal)">
-                Marcar como Completada
+                {{ 'learningGoals.actions.markCompleted' | translate }}
               </button>
               <button class="btn-danger" (click)="deleteGoal(selectedGoal)">
-                Eliminar Meta
+                {{ 'learningGoals.actions.deleteGoal' | translate }}
               </button>
             </div>
           </div>
@@ -380,13 +381,13 @@ interface LearningGoal {
 
     <!-- Quick Actions -->
     <div class="quick-actions-panel">
-      <button class="action-btn" (click)="addNewGoal()" title="Nueva Meta">
+      <button class="action-btn" (click)="addNewGoal()" title="{{ 'learningGoals.quickActions.newGoal' | translate }}">
         <span>+</span>
       </button>
-      <button class="action-btn" (click)="markAllToday()" title="Ver Hoy">
+      <button class="action-btn" (click)="markAllToday()" title="{{ 'learningGoals.quickActions.viewToday' | translate }}">
         <span>📅</span>
       </button>
-      <button class="action-btn" (click)="exportGoals()" title="Exportar">
+      <button class="action-btn" (click)="exportGoals()" title="{{ 'learningGoals.quickActions.export' | translate }}">
         <span>📤</span>
       </button>
     </div>

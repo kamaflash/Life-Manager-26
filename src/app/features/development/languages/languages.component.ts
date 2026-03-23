@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
 interface Language {
   id: string;
@@ -36,14 +37,14 @@ interface LanguageSkill {
 @Component({
   selector: 'app-languages',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <!-- Header -->
     <div class="languages-header">
       <div class="header-main">
         <div class="header-left">
-          <h1>Idiomas</h1>
-          <p>Gestión de competencias lingüísticas y seguimiento de aprendizaje</p>
+          <h1>{{ 'languages.title' | translate }}</h1>
+          <p>{{ 'languages.subtitle' | translate }}</p>
         </div>
         <div class="header-right">
           <div class="search-box">
@@ -51,12 +52,12 @@ interface LanguageSkill {
               type="text"
               [(ngModel)]="searchQuery"
               (ngModelChange)="onSearchChange()"
-              placeholder="Buscar idiomas..."
+              placeholder="{{ 'languages.searchPlaceholder' | translate }}"
             >
             <span class="search-icon">🔍</span>
           </div>
           <button class="btn-primary" (click)="addNewLanguage()">
-            <span>+ Nuevo Idioma</span>
+            <span>{{ 'languages.addNewLanguage' | translate }}</span>
           </button>
         </div>
       </div>
@@ -65,23 +66,23 @@ interface LanguageSkill {
       <div class="stats-bar">
         <div class="stat-item">
           <div class="stat-value">{{ totalLanguages }}</div>
-          <div class="stat-label">Idiomas</div>
+          <div class="stat-label">{{ 'languages.stats.languages' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ averageProficiency }}</div>
-          <div class="stat-label">Nivel Promedio</div>
+          <div class="stat-label">{{ 'languages.stats.averageProficiency' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ certifiedLanguages }}</div>
-          <div class="stat-label">Certificados</div>
+          <div class="stat-label">{{ 'languages.stats.certified' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ activeLanguages }}</div>
-          <div class="stat-label">Activos</div>
+          <div class="stat-label">{{ 'languages.stats.active' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ totalCountries }}</div>
-          <div class="stat-label">Países</div>
+          <div class="stat-label">{{ 'languages.stats.countries' | translate }}</div>
         </div>
       </div>
     </div>
@@ -91,10 +92,10 @@ interface LanguageSkill {
       <!-- Sidebar -->
       <div class="languages-sidebar">
         <div class="sidebar-section">
-          <h3>Filtros</h3>
+          <h3>{{ 'languages.filters.title' | translate }}</h3>
 
           <div class="filter-group">
-            <label>Nivel de Dominio</label>
+            <label>{{ 'languages.filters.proficiency' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let proficiency of proficiencies"
@@ -107,7 +108,7 @@ interface LanguageSkill {
           </div>
 
           <div class="filter-group">
-            <label>Estado de Aprendizaje</label>
+            <label>{{ 'languages.filters.learningStatus' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let status of learningStatuses"
@@ -120,7 +121,7 @@ interface LanguageSkill {
           </div>
 
           <div class="filter-group">
-            <label>Certificación</label>
+            <label>{{ 'languages.filters.certification' | translate }}</label>
             <div class="filter-options">
               <button
                 [class.active]="certificationFilter === 'all'"
@@ -144,7 +145,7 @@ interface LanguageSkill {
           </div>
 
           <div class="filter-group">
-            <label>Países</label>
+            <label>{{ 'languages.filters.countries' | translate }}</label>
             <div class="countries-cloud">
               <span
                 *ngFor="let country of topCountries"
@@ -158,7 +159,7 @@ interface LanguageSkill {
           </div>
 
           <div class="filter-group">
-            <label>Opciones</label>
+            <label>{{ 'languages.filters.options' | translate }}</label>
             <div class="toggle-group">
               <label class="toggle-label">
                 <input
@@ -167,7 +168,7 @@ interface LanguageSkill {
                   (change)="applyFilters()"
                 >
                 <span class="toggle-slider"></span>
-                Solo Favoritos
+                {{ 'languages.filters.favoritesOnly' | translate }}
               </label>
               <label class="toggle-label">
                 <input
@@ -176,19 +177,19 @@ interface LanguageSkill {
                   (change)="applyFilters()"
                 >
                 <span class="toggle-slider"></span>
-                Solo Activos
+                {{ 'languages.filters.activeOnly' | translate }}
               </label>
             </div>
           </div>
 
           <button class="btn-small clear-btn" (click)="clearAllFilters()">
-            Limpiar Filtros
+            {{ 'languages.filters.clear' | translate }}
           </button>
         </div>
 
         <!-- Quick Progress -->
         <div class="sidebar-section">
-          <h3>Progreso General</h3>
+          <h3>{{ 'languages.progress.title' | translate }}</h3>
           <div class="overall-progress">
             <div class="progress-circle">
               <svg width="100" height="100" viewBox="0 0 100 100">
@@ -212,25 +213,25 @@ interface LanguageSkill {
             </div>
             <div class="progress-stats">
               <div class="progress-stat">
-                <span>Hablado: {{ averageSpeaking }}%</span>
+                <span>{{ 'languages.progress.speaking' | translate }}: {{ averageSpeaking }}%</span>
                 <div class="mini-bar">
                   <div class="mini-fill" [style.width.%]="averageSpeaking"></div>
                 </div>
               </div>
               <div class="progress-stat">
-                <span>Comprensión: {{ averageListening }}%</span>
+                <span>{{ 'languages.progress.listening' | translate }}: {{ averageListening }}%</span>
                 <div class="mini-bar">
                   <div class="mini-fill" [style.width.%]="averageListening"></div>
                 </div>
               </div>
               <div class="progress-stat">
-                <span>Lectura: {{ averageReading }}%</span>
+                <span>{{ 'languages.progress.reading' | translate }}: {{ averageReading }}%</span>
                 <div class="mini-bar">
                   <div class="mini-fill" [style.width.%]="averageReading"></div>
                 </div>
               </div>
               <div class="progress-stat">
-                <span>Escritura: {{ averageWriting }}%</span>
+                <span>{{ 'languages.progress.writing' | translate }}: {{ averageWriting }}%</span>
                 <div class="mini-bar">
                   <div class="mini-fill" [style.width.%]="averageWriting"></div>
                 </div>
@@ -245,11 +246,11 @@ interface LanguageSkill {
         <!-- Languages List -->
         <div class="languages-list">
           <div class="list-header">
-            <h2>Mis Idiomas ({{ filteredLanguages.length }})</h2>
+            <h2>{{ 'languages.list.title' | translate }} ({{ filteredLanguages.length }})</h2>
             <div class="view-controls">
-              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">◼</button>
-              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
-              <button [class.active]="viewMode === 'radar'" (click)="viewMode = 'radar'">📊</button>
+              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">{{ 'languages.view.grid' | translate }}</button>
+              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">{{ 'languages.view.list' | translate }}</button>
+              <button [class.active]="viewMode === 'radar'" (click)="viewMode = 'radar'">{{ 'languages.view.radar' | translate }}</button>
             </div>
           </div>
 
@@ -270,7 +271,7 @@ interface LanguageSkill {
                   >
                     {{ language.favorite ? '★' : '☆' }}
                   </button>
-                  <span class="certified-badge" *ngIf="language.certified">🏆</span>
+                <span class="certified-badge" *ngIf="language.certified">{{ 'languages.certified' | translate }}</span>
                 </div>
               </div>
 
@@ -284,7 +285,7 @@ interface LanguageSkill {
 
                 <div class="skill-bars">
                   <div class="skill-bar">
-                    <span class="skill-label">Hablado</span>
+                    <span class="skill-label">{{ 'languages.skills.speaking' | translate }}</span>
                     <div class="bar-container">
                       <div class="bar">
                         <div class="fill" [style.width.%]="language.speaking"></div>
@@ -293,7 +294,7 @@ interface LanguageSkill {
                     </div>
                   </div>
                   <div class="skill-bar">
-                    <span class="skill-label">Comprensión</span>
+                    <span class="skill-label">{{ 'languages.skills.listening' | translate }}</span>
                     <div class="bar-container">
                       <div class="bar">
                         <div class="fill" [style.width.%]="language.listening"></div>
@@ -302,7 +303,7 @@ interface LanguageSkill {
                     </div>
                   </div>
                   <div class="skill-bar">
-                    <span class="skill-label">Lectura</span>
+                    <span class="skill-label">{{ 'languages.skills.reading' | translate }}</span>
                     <div class="bar-container">
                       <div class="bar">
                         <div class="fill" [style.width.%]="language.reading"></div>
@@ -331,12 +332,12 @@ interface LanguageSkill {
               </div>
 
               <div class="card-footer">
-                <button class="btn-small" (click)="practiceLanguage(language); $event.stopPropagation()">
-                  Practicar
-                </button>
-                <button class="btn-small" (click)="updateProgress(language, 'speaking', 5); $event.stopPropagation()">
-                  +5%
-                </button>
+                  <button class="btn-small" (click)="practiceLanguage(language); $event.stopPropagation()">
+                    {{ 'languages.actions.practice' | translate }}
+                  </button>
+                  <button class="btn-small" (click)="updateProgress(language, 'speaking', 5); $event.stopPropagation()">
+                    +5%
+                  </button>
               </div>
             </div>
           </div>
@@ -346,15 +347,15 @@ interface LanguageSkill {
             <table>
               <thead>
                 <tr>
-                  <th>Idioma</th>
-                  <th>Nivel</th>
-                  <th>Hablado</th>
-                  <th>Comprensión</th>
-                  <th>Lectura</th>
-                  <th>Escritura</th>
-                  <th>Experiencia</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
+                  <th>{{ 'languages.table.language' | translate }}</th>
+                  <th>{{ 'languages.table.level' | translate }}</th>
+                  <th>{{ 'languages.table.speaking' | translate }}</th>
+                  <th>{{ 'languages.table.listening' | translate }}</th>
+                  <th>{{ 'languages.table.reading' | translate }}</th>
+                  <th>{{ 'languages.table.writing' | translate }}</th>
+                  <th>{{ 'languages.table.experience' | translate }}</th>
+                  <th>{{ 'languages.table.status' | translate }}</th>
+                  <th>{{ 'languages.table.actions' | translate }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -363,8 +364,8 @@ interface LanguageSkill {
                     <div class="language-title">
                       <span class="language-flag-small">{{ getFlag(language.countries[0]) }}</span>
                       <div>
-                        <strong>{{ language.name }}</strong>
-                        <small>{{ language.nativeName }}</small>
+                    <strong>{{ language.name }}</strong>
+                    <small>{{ language.nativeName }}</small>
                       </div>
                     </div>
                   </td>
@@ -413,15 +414,15 @@ interface LanguageSkill {
                   </td>
                   <td>
                     <div class="action-buttons">
-                      <button class="icon-btn-small" (click)="toggleFavorite(language.id)" title="Favorito">
-                        {{ language.favorite ? '★' : '☆' }}
-                      </button>
-                      <button class="icon-btn-small" (click)="selectLanguage(language)" title="Ver">
-                        👁️
-                      </button>
-                      <button class="icon-btn-small" (click)="practiceLanguage(language)" title="Practicar">
-                        🗣️
-                      </button>
+                    <button class="icon-btn-small" (click)="toggleFavorite(language.id)" title="{{ 'languages.actions.favorite' | translate }}">
+                      {{ language.favorite ? '★' : '☆' }}
+                    </button>
+                    <button class="icon-btn-small" (click)="selectLanguage(language)" title="{{ 'languages.actions.view' | translate }}">
+                      👁️
+                    </button>
+                    <button class="icon-btn-small" (click)="practiceLanguage(language)" title="{{ 'languages.actions.practice' | translate }}">
+                      🗣️
+                    </button>
                     </div>
                   </td>
                 </tr>
@@ -432,7 +433,7 @@ interface LanguageSkill {
           <!-- Radar View -->
           <div *ngIf="viewMode === 'radar'" class="languages-radar">
             <div class="radar-header">
-              <h3>Comparativa de Habilidades</h3>
+            <h3>{{ 'languages.radar.title' | translate }}</h3>
               <div class="radar-legend">
                 <div *ngFor="let language of filteredLanguages.slice(0, 5)" class="legend-item">
                   <span class="legend-color" [style.background]="getLanguageColor(language)"></span>
@@ -466,14 +467,14 @@ interface LanguageSkill {
             <div class="radar-table">
               <table>
                 <thead>
-                  <tr>
-                    <th>Idioma</th>
-                    <th>Hablado</th>
-                    <th>Comprensión</th>
-                    <th>Lectura</th>
-                    <th>Escritura</th>
-                    <th>Promedio</th>
-                  </tr>
+              <tr>
+                <th>{{ 'languages.table.language' | translate }}</th>
+                <th>{{ 'languages.table.speaking' | translate }}</th>
+                <th>{{ 'languages.table.listening' | translate }}</th>
+                <th>{{ 'languages.table.reading' | translate }}</th>
+                <th>{{ 'languages.table.writing' | translate }}</th>
+                <th>{{ 'languages.table.average' | translate }}</th>
+              </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let language of filteredLanguages.slice(0, 5)">
@@ -505,49 +506,49 @@ interface LanguageSkill {
         <button class="close-btn" (click)="closeDetailPanel()">×</button>
 
         <div class="language-detail">
-          <div class="detail-header">
-            <div class="detail-flag">{{ getFlag(selectedLanguage.countries[0]) }}</div>
-            <div>
-              <h2>{{ selectedLanguage.name }}</h2>
-              <p class="detail-subtitle">{{ selectedLanguage.nativeName }}</p>
+            <div class="detail-header">
+              <div class="detail-flag">{{ getFlag(selectedLanguage.countries[0]) }}</div>
+              <div>
+                <h2>{{ selectedLanguage.name }}</h2>
+                <p class="detail-subtitle">{{ selectedLanguage.nativeName }}</p>
+              </div>
+              <div class="detail-actions-top">
+                <button class="btn" (click)="toggleFavorite(selectedLanguage.id)">
+                  {{ selectedLanguage.favorite ? '★' : '☆' }}
+                </button>
+                <span class="proficiency-badge" [class]="selectedLanguage.proficiency">
+                  {{ getProficiencyLabel(selectedLanguage.proficiency) }} ({{ selectedLanguage.level }})
+                </span>
+              </div>
             </div>
-            <div class="detail-actions-top">
-              <button class="btn" (click)="toggleFavorite(selectedLanguage.id)">
-                {{ selectedLanguage.favorite ? '★' : '☆' }}
-              </button>
-              <span class="proficiency-badge" [class]="selectedLanguage.proficiency">
-                {{ getProficiencyLabel(selectedLanguage.proficiency) }} ({{ selectedLanguage.level }})
-              </span>
-            </div>
-          </div>
 
-          <div class="detail-content">
-            <div class="detail-stats">
-              <div class="stat">
-                <div class="stat-label">Experiencia</div>
-                <div class="stat-value">{{ selectedLanguage.yearsOfExperience }} años</div>
+            <div class="detail-content">
+              <div class="detail-stats">
+                <div class="stat">
+                  <div class="stat-label">{{ 'languages.detail.experience' | translate }}</div>
+                  <div class="stat-value">{{ selectedLanguage.yearsOfExperience }} {{ 'languages.detail.years' | translate }}</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'languages.detail.lastUsed' | translate }}</div>
+                  <div class="stat-value">{{ formatDate(selectedLanguage.lastUsed) }}</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'languages.detail.status' | translate }}</div>
+                  <div class="stat-value">{{ getLearningStatusLabel(selectedLanguage.learningStatus) }}</div>
+                </div>
+                <div class="stat" *ngIf="selectedLanguage.certified">
+                  <div class="stat-label">{{ 'languages.detail.certification' | translate }}</div>
+                  <div class="stat-value">{{ selectedLanguage.certificateName }}</div>
+                </div>
               </div>
-              <div class="stat">
-                <div class="stat-label">Último Uso</div>
-                <div class="stat-value">{{ formatDate(selectedLanguage.lastUsed) }}</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Estado</div>
-                <div class="stat-value">{{ getLearningStatusLabel(selectedLanguage.learningStatus) }}</div>
-              </div>
-              <div class="stat" *ngIf="selectedLanguage.certified">
-                <div class="stat-label">Certificación</div>
-                <div class="stat-value">{{ selectedLanguage.certificateName }}</div>
-              </div>
-            </div>
 
             <!-- Skills Chart -->
             <div class="skills-chart">
-              <h3>Habilidades</h3>
+              <h3>{{ 'languages.detail.skills' | translate }}</h3>
               <div class="skills-bars">
                 <div class="skill-detail-bar">
                   <div class="skill-info">
-                    <span class="skill-name">Hablado</span>
+                    <span class="skill-name">{{ 'languages.skills.speaking' | translate }}</span>
                     <span class="skill-value">{{ selectedLanguage.speaking }}%</span>
                   </div>
                   <div class="skill-bar-large">
@@ -556,7 +557,7 @@ interface LanguageSkill {
                 </div>
                 <div class="skill-detail-bar">
                   <div class="skill-info">
-                    <span class="skill-name">Comprensión Auditiva</span>
+                    <span class="skill-name">{{ 'languages.skills.listening' | translate }}</span>
                     <span class="skill-value">{{ selectedLanguage.listening }}%</span>
                   </div>
                   <div class="skill-bar-large">
@@ -565,7 +566,7 @@ interface LanguageSkill {
                 </div>
                 <div class="skill-detail-bar">
                   <div class="skill-info">
-                    <span class="skill-name">Lectura</span>
+                    <span class="skill-name">{{ 'languages.skills.reading' | translate }}</span>
                     <span class="skill-value">{{ selectedLanguage.reading }}%</span>
                   </div>
                   <div class="skill-bar-large">
@@ -574,7 +575,7 @@ interface LanguageSkill {
                 </div>
                 <div class="skill-detail-bar">
                   <div class="skill-info">
-                    <span class="skill-name">Escritura</span>
+                    <span class="skill-name">{{ 'languages.skills.writing' | translate }}</span>
                     <span class="skill-value">{{ selectedLanguage.writing }}%</span>
                   </div>
                   <div class="skill-bar-large">
@@ -585,7 +586,7 @@ interface LanguageSkill {
             </div>
 
             <div class="detail-section">
-              <h3>Países Relacionados</h3>
+              <h3>{{ 'languages.detail.countries' | translate }}</h3>
               <div class="countries-list">
                 <span *ngFor="let country of selectedLanguage.countries" class="country-tag-large">
                   {{ getFlag(country) }} {{ country }}
@@ -594,7 +595,7 @@ interface LanguageSkill {
             </div>
 
             <div class="detail-section">
-              <h3>Etiquetas</h3>
+              <h3>{{ 'languages.detail.tags' | translate }}</h3>
               <div class="tags-list">
                 <span *ngFor="let tag of selectedLanguage.tags" class="tag">
                   {{ tag }}
@@ -603,27 +604,27 @@ interface LanguageSkill {
             </div>
 
             <div class="detail-section" *ngIf="selectedLanguage.learningGoal">
-              <h3>Meta de Aprendizaje</h3>
+              <h3>{{ 'languages.detail.learningGoal' | translate }}</h3>
               <div class="learning-goal">
                 <p>{{ selectedLanguage.learningGoal }}</p>
                 <div class="goal-date" *ngIf="selectedLanguage.nextGoalDate">
-                  <strong>Fecha objetivo:</strong> {{ formatDate(selectedLanguage.nextGoalDate) }}
+                  <strong>{{ 'languages.detail.targetDate' | translate }}:</strong> {{ formatDate(selectedLanguage.nextGoalDate) }}
                 </div>
               </div>
             </div>
 
             <div class="detail-actions">
               <button class="btn-primary" (click)="practiceLanguage(selectedLanguage)">
-                🗣️ Practicar Ahora
+                🗣️ {{ 'languages.actions.practiceNow' | translate }}
               </button>
               <button class="btn" (click)="updateAllSkills(selectedLanguage, 5)">
-                +5% Todas las Habilidades
+                +5% {{ 'languages.actions.allSkills' | translate }}
               </button>
               <button class="btn" (click)="editLanguage(selectedLanguage)">
-                ✏️ Editar Idioma
+                ✏️ {{ 'languages.actions.editLanguage' | translate }}
               </button>
               <button class="btn-danger" (click)="deleteLanguage(selectedLanguage)">
-                🗑️ Eliminar
+                🗑️ {{ 'languages.actions.delete' | translate }}
               </button>
             </div>
           </div>
@@ -633,13 +634,13 @@ interface LanguageSkill {
 
     <!-- Quick Actions -->
     <div class="quick-actions-panel">
-      <button class="action-btn" (click)="addNewLanguage()" title="Nuevo Idioma">
+      <button class="action-btn" (click)="addNewLanguage()" title="{{ 'languages.quickActions.newLanguage' | translate }}">
         <span>+</span>
       </button>
-      <button class="action-btn" (click)="practiceRandom()" title="Practicar Aleatorio">
+      <button class="action-btn" (click)="practiceRandom()" title="{{ 'languages.quickActions.randomPractice' | translate }}">
         <span>🎲</span>
       </button>
-      <button class="action-btn" (click)="exportLanguages()" title="Exportar">
+      <button class="action-btn" (click)="exportLanguages()" title="{{ 'languages.quickActions.export' | translate }}">
         <span>📤</span>
       </button>
     </div>

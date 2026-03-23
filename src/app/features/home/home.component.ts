@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HeaderComponent } from "../../shared/header/header.component";
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, HeaderComponent],
+  imports: [CommonModule, RouterModule, HeaderComponent, TranslatePipe],
   template: `
   <app-header></app-header>
     <div class="home-container">
@@ -14,18 +15,17 @@ import { HeaderComponent } from "../../shared/header/header.component";
       <section class="hero-section">
         <div class="hero-content">
           <div class="hero-badge">
-            <span class="badge-text">¡BIENVENIDO!</span>
-            <span class="badge-sub">Aprende • Juega • Crece</span>
+            <span class="badge-text">{{ 'home.welcome' | translate }}</span>
+            <span class="badge-sub">{{ 'home.subtitle' | translate }}</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="gradient-text">Transforma tu</span>
-            <span class="hero-highlight">aprendizaje en una aventura</span>
+            <span class="gradient-text">{{ 'home.heroTitle' | translate }}</span>
+            <span class="hero-highlight">{{ 'home.heroDescription' | translate }}</span>
           </h1>
 
           <p class="hero-description">
-            Domina habilidades, completa cursos desafiantes y construye tu carrera ideal.
-            Un mundo de conocimiento te espera. ¿Estás listo para el desafío?
+            {{ 'home.heroDescription' | translate }}
           </p>
 
           <div class="hero-cta">
@@ -43,15 +43,15 @@ import { HeaderComponent } from "../../shared/header/header.component";
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-number">5K+</span>
-              <span class="stat-label">Jugadores Activos</span>
+              <span class="stat-label">{{ 'home.activePlayers' | translate }}</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">120+</span>
-              <span class="stat-label">Cursos</span>
+              <span class="stat-label">{{ 'home.courses' | translate }}</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">98%</span>
-              <span class="stat-label">Satisfacción</span>
+              <span class="stat-label">{{ 'home.satisfaction' | translate }}</span>
             </div>
           </div>
         </div>
@@ -64,30 +64,29 @@ import { HeaderComponent } from "../../shared/header/header.component";
 
       <!-- Features Section -->
       <section class="features-section">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="material-icons">auto_awesome</span>
-            Tu viaje educativo comienza aquí
-          </h2>
-          <p class="section-subtitle">
-            Un sistema gamificado que hace del aprendizaje una experiencia inmersiva y divertida
-          </p>
-        </div>
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-icons">auto_awesome</span>
+              {{ 'home.startJourney' | translate }}
+            </h2>
+            <p class="section-subtitle">
+              {{ 'home.journeyDescription' | translate }}
+            </p>
+          </div>
 
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">
               <span class="material-icons">psychology</span>
             </div>
-            <h3 class="feature-title">Desarrolla Habilidades</h3>
+            <h3 class="feature-title">{{ 'home.developSkills' | translate }}</h3>
             <p class="feature-description">
-              Adquiere conocimientos prácticos a través de cursos interactivos.
-              Cada habilidad aprendida te acerca a tu carrera ideal.
+              {{ 'home.skillsDescription' | translate }}
             </p>
             <div class="feature-badges">
-              <span class="badge">Programación</span>
-              <span class="badge">Diseño</span>
-              <span class="badge">Negocios</span>
+              <span class="badge">{{ 'home.programming' | translate }}</span>
+              <span class="badge">{{ 'home.design' | translate }}</span>
+              <span class="badge">{{ 'home.business' | translate }}</span>
             </div>
           </div>
 
@@ -95,10 +94,9 @@ import { HeaderComponent } from "../../shared/header/header.component";
             <div class="feature-icon">
               <span class="material-icons">trending_up</span>
             </div>
-            <h3 class="feature-title">Sistema de Progresión</h3>
+            <h3 class="feature-title">{{ 'home.progression' | translate }}</h3>
             <p class="feature-description">
-              Gana XP, sube de nivel y desbloquea nuevas oportunidades.
-              Tu progreso se refleja en estadísticas que mejoran con cada logro.
+              {{ 'home.progressionDescription' | translate }}
             </p>
             <div class="progress-display">
               <div class="progress-label">
@@ -115,15 +113,14 @@ import { HeaderComponent } from "../../shared/header/header.component";
             <div class="feature-icon">
               <span class="material-icons">work</span>
             </div>
-            <h3 class="feature-title">Oportunidades Laborales</h3>
+            <h3 class="feature-title">{{ 'home.opportunities' | translate }}</h3>
             <p class="feature-description">
-              Accede a trabajos virtuales que simulan experiencias reales.
-              Construye tu portafolio y prepárate para el mercado laboral.
+              {{ 'home.opportunitiesDescription' | translate }}
             </p>
             <div class="job-tags">
-              <span class="job-tag">Tecnología</span>
-              <span class="job-tag">Ciencia</span>
-              <span class="job-tag">Artes</span>
+              <span class="job-tag">{{ 'home.technology' | translate }}</span>
+              <span class="job-tag">{{ 'home.science' | translate }}</span>
+              <span class="job-tag">{{ 'home.arts' | translate }}</span>
             </div>
           </div>
         </div>
@@ -131,24 +128,23 @@ import { HeaderComponent } from "../../shared/header/header.component";
 
       <!-- How It Works Section -->
       <section class="how-it-works">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="material-icons">play_circle</span>
-            ¿Cómo funciona?
-          </h2>
-          <p class="section-subtitle">
-            Sigue estos simples pasos para comenzar tu aventura
-          </p>
-        </div>
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-icons">play_circle</span>
+              {{ 'home.howItWorks' | translate }}
+            </h2>
+            <p class="section-subtitle">
+              {{ 'home.howItWorksDescription' | translate }}
+            </p>
+          </div>
 
         <div class="steps-container">
           <div class="step">
             <div class="step-number">1</div>
             <div class="step-content">
-              <h3 class="step-title">Crea tu personaje</h3>
+              <h3 class="step-title">{{ 'home.step1' | translate }}</h3>
               <p class="step-description">
-                Personaliza tu avatar y elige tus habilidades iniciales.
-                Define tu camino académico.
+                {{ 'home.step1Description' | translate }}
               </p>
             </div>
           </div>
@@ -156,10 +152,9 @@ import { HeaderComponent } from "../../shared/header/header.component";
           <div class="step">
             <div class="step-number">2</div>
             <div class="step-content">
-              <h3 class="step-title">Explora cursos</h3>
+              <h3 class="step-title">{{ 'home.step2' | translate }}</h3>
               <p class="step-description">
-                Selecciona entre cientos de cursos en diferentes categorías.
-                Aprende a tu propio ritmo.
+                {{ 'home.step2Description' | translate }}
               </p>
             </div>
           </div>
@@ -167,10 +162,9 @@ import { HeaderComponent } from "../../shared/header/header.component";
           <div class="step">
             <div class="step-number">3</div>
             <div class="step-content">
-              <h3 class="step-title">Gana experiencia</h3>
+              <h3 class="step-title">{{ 'home.step3' | translate }}</h3>
               <p class="step-description">
-                Completa desafíos, pasa exámenes y gana XP.
-                Mejora tus estadísticas y desbloquea nuevas habilidades.
+                {{ 'home.step3Description' | translate }}
               </p>
             </div>
           </div>
@@ -178,10 +172,9 @@ import { HeaderComponent } from "../../shared/header/header.component";
           <div class="step">
             <div class="step-number">4</div>
             <div class="step-content">
-              <h3 class="step-title">Consigue trabajos</h3>
+              <h3 class="step-title">{{ 'home.step4' | translate }}</h3>
               <p class="step-description">
-                Aplica a puestos de trabajo virtuales, construye tu carrera
-                y alcanza el éxito profesional.
+                {{ 'home.step4Description' | translate }}
               </p>
             </div>
           </div>
@@ -192,10 +185,9 @@ import { HeaderComponent } from "../../shared/header/header.component";
       <section class="cta-section">
         <div class="cta-card">
           <div class="cta-content">
-            <h2 class="cta-title">¡Comienza tu aventura hoy!</h2>
+            <h2 class="cta-title">{{ 'home.startAdventure' | translate }}</h2>
             <p class="cta-description">
-              Únete a miles de estudiantes que ya están transformando su aprendizaje
-              en una experiencia emocionante. Totalmente gratis.
+              {{ 'home.startAdventureDescription' | translate }}
             </p>
 
             <div class="cta-buttons">
@@ -213,15 +205,15 @@ import { HeaderComponent } from "../../shared/header/header.component";
             <div class="cta-benefits">
               <div class="benefit">
                 <span class="material-icons">check</span>
-                <span>Sin tarjetas de crédito</span>
+                <span>{{ 'home.noCreditCard' | translate }}</span>
               </div>
               <div class="benefit">
                 <span class="material-icons">check</span>
-                <span>Acceso completo inmediato</span>
+                <span>{{ 'home.immediateAccess' | translate }}</span>
               </div>
               <div class="benefit">
                 <span class="material-icons">check</span>
-                <span>Soporte personalizado</span>
+                <span>{{ 'home.personalizedSupport' | translate }}</span>
               </div>
             </div>
           </div>
@@ -261,34 +253,34 @@ import { HeaderComponent } from "../../shared/header/header.component";
 
       <!-- Footer -->
       <footer class="home-footer">
-        <div class="footer-content">
-          <div class="footer-brand">
-            <div class="brand-logo">EduQuest</div>
-            <p class="brand-tagline">Donde el aprendizaje se convierte en aventura</p>
-          </div>
-
-          <div class="footer-links">
-            <div class="link-group">
-              <h4 class="link-title">Juego</h4>
-              <a routerLink="/courses" class="footer-link">Cursos</a>
-              <a routerLink="/jobs" class="footer-link">Trabajos</a>
-              <a routerLink="/leaderboard" class="footer-link">Clasificación</a>
+          <div class="footer-content">
+            <div class="footer-brand">
+              <div class="brand-logo">{{ 'home.footer.brand' | translate }}</div>
+              <p class="brand-tagline">{{ 'home.footer.tagline' | translate }}</p>
             </div>
 
-            <div class="link-group">
-              <h4 class="link-title">Comunidad</h4>
-              <a routerLink="/forum" class="footer-link">Foro</a>
-              <a routerLink="/groups" class="footer-link">Grupos</a>
-              <a routerLink="/events" class="footer-link">Eventos</a>
-            </div>
+            <div class="footer-links">
+              <div class="link-group">
+                <h4 class="link-title">{{ 'home.footer.game' | translate }}</h4>
+                <a routerLink="/courses" class="footer-link">{{ 'home.footer.courses' | translate }}</a>
+                <a routerLink="/jobs" class="footer-link">{{ 'home.footer.jobs' | translate }}</a>
+                <a routerLink="/leaderboard" class="footer-link">{{ 'home.footer.leaderboard' | translate }}</a>
+              </div>
 
-            <div class="link-group">
-              <h4 class="link-title">Soporte</h4>
-              <a routerLink="/help" class="footer-link">Ayuda</a>
-              <a routerLink="/faq" class="footer-link">FAQ</a>
-              <a routerLink="/contact" class="footer-link">Contacto</a>
+              <div class="link-group">
+                <h4 class="link-title">{{ 'home.footer.community' | translate }}</h4>
+                <a routerLink="/forum" class="footer-link">{{ 'home.footer.forum' | translate }}</a>
+                <a routerLink="/groups" class="footer-link">{{ 'home.footer.groups' | translate }}</a>
+                <a routerLink="/events" class="footer-link">{{ 'home.footer.events' | translate }}</a>
+              </div>
+
+              <div class="link-group">
+                <h4 class="link-title">{{ 'home.footer.support' | translate }}</h4>
+                <a routerLink="/help" class="footer-link">{{ 'home.footer.help' | translate }}</a>
+                <a routerLink="/faq" class="footer-link">{{ 'home.footer.faq' | translate }}</a>
+                <a routerLink="/contact" class="footer-link">{{ 'home.footer.contact' | translate }}</a>
+              </div>
             </div>
-          </div>
 
           <div class="footer-social">
             <h4 class="social-title">Síguenos</h4>
@@ -309,18 +301,18 @@ import { HeaderComponent } from "../../shared/header/header.component";
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <div class="footer-copyright">
-            © 2024 EduQuest. Todos los derechos reservados.
+          <div class="footer-bottom">
+            <div class="footer-copyright">
+              {{ 'home.footer.copyright' | translate }}
+            </div>
+            <div class="footer-legal">
+              <a routerLink="/privacy" class="legal-link">{{ 'home.footer.privacy' | translate }}</a>
+              <span class="separator">•</span>
+              <a routerLink="/terms" class="legal-link">{{ 'home.footer.terms' | translate }}</a>
+              <span class="separator">•</span>
+              <a routerLink="/cookies" class="legal-link">{{ 'home.footer.cookies' | translate }}</a>
+            </div>
           </div>
-          <div class="footer-legal">
-            <a routerLink="/privacy" class="legal-link">Privacidad</a>
-            <span class="separator">•</span>
-            <a routerLink="/terms" class="legal-link">Términos</a>
-            <span class="separator">•</span>
-            <a routerLink="/cookies" class="legal-link">Cookies</a>
-          </div>
-        </div>
       </footer>
     </div>
   `,

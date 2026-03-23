@@ -8,6 +8,7 @@ import { UserService } from '../../../models/services/users/users.service';
 import { BaseService } from '../../../models/services/base/base-service.service';
 import { TECHNICAL_SKILLS_DATA } from '../../../core/constantes';
 import { SearchComponent } from "../../../shared/sidebar/components/search/search.component";
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 const endpoint = environment.baseUrlSpring + 'trainer';
 
 export interface Course {
@@ -48,14 +49,14 @@ export interface Certification {
 @Component({
   selector: 'app-courses-certifications',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchComponent],
+  imports: [CommonModule, FormsModule, SearchComponent, TranslatePipe],
   template: `
     <!-- Header -->
     <div class="courses-header">
       <div class="header-main">
         <div class="header-left">
-          <h1>Cursos y Certificaciones</h1>
-          <p>Mi aprendizaje continuo y desarrollo profesional</p>
+          <h1>{{ 'courses.title' | translate }}</h1>
+          <p>{{ 'courses.subtitle' | translate }}</p>
         </div>
       </div>
     </div>

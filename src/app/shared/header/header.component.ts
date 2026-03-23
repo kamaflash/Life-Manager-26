@@ -8,13 +8,15 @@ import { UserService } from '../../models/services/users/users.service';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { I18nService } from '../../core/services/i18n.service';
 import { Subject, takeUntil } from 'rxjs';
 const endpoint = environment.baseUrlSpring;
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, FechaEsPipe],
+  imports: [CommonModule, RouterModule, FechaEsPipe, TranslatePipe],
   template: `
     <header
       class="site-header shadow-md"
@@ -25,7 +27,7 @@ const endpoint = environment.baseUrlSpring;
         <!-- LOGO + NAV -->
 
         <div class="flex items-center gap-4 flex-1  text-color-button">
-          <div class="text-2xl font-bold tracking-tight">Life Manager</div>
+          <div class="text-2xl font-bold tracking-tight">{{ 'header.title' | translate }}</div>
 
           <!-- NAV CENTRADO -->
           <div class="flex-1 flex justify-center" *ngIf="this.userService.user">
@@ -38,7 +40,7 @@ const endpoint = environment.baseUrlSpring;
                     aria-label="Opciones"
                   >
                     <span class="material-icons mr-2">{{ item.icon }}</span
-                    >{{ item.name }}
+                    >{{ item.name | translate }}
                   </button>
 
                   <!-- DROPDOWN -->
@@ -56,7 +58,7 @@ const endpoint = environment.baseUrlSpring;
                           <span class="material-icons mr-2">{{
                             subItem.icon
                           }}</span>
-                          {{ subItem.name }}
+                          {{ subItem.name | translate }}
                         </button>
                       }
                     </div>
@@ -88,7 +90,7 @@ const endpoint = environment.baseUrlSpring;
                         <input
                           type="text"
                           (keyup.enter)="performSearch()"
-                          placeholder="Buscar en Life Manager..."
+                          placeholder="{{ 'header.searchPlaceholder' | translate }}"
                           class="w-full bg-transparent border-b border-gray-600 focus:outline-none focus:border-blue-500 text-sm py-1"
                           autofocus
                         />
@@ -149,7 +151,7 @@ const endpoint = environment.baseUrlSpring;
                     class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4 z-50"
                   >
                     <div class="flex items-center justify-between mb-3">
-                      <h3 class="font-semibold text-sm">Calendario</h3>
+                      <h3 class="font-semibold text-sm">{{ 'header.calendar' | translate }}</h3>
                       <h3 class="font-semibold text-sm">
                         {{ today | fechaEs }}
                       </h3>
@@ -177,7 +179,7 @@ const endpoint = environment.baseUrlSpring;
                         </div>
                       } @empty {
                         <div class="text-center py-4 text-gray-500 text-sm">
-                          No hay eventos próximos
+                          {{ 'header.noEvents' | translate }}
                         </div>
                       }
                     </div>
@@ -191,7 +193,7 @@ const endpoint = environment.baseUrlSpring;
                         (click)="addNewEvent()"
                       >
                         <span class="material-icons text-sm mr-1">add</span>
-                        Ver calendario completo
+                        {{ 'header.viewFullCalendar' | translate }}
                       </button>
                     </div>
                   </div>
@@ -225,12 +227,12 @@ const endpoint = environment.baseUrlSpring;
                       class="p-4 border-b border-gray-200 dark:border-gray-700"
                     >
                       <div class="flex items-center justify-between">
-                        <h3 class="font-semibold text-sm">Notificaciones</h3>
+                        <h3 class="font-semibold text-sm">{{ 'header.notifications' | translate }}</h3>
                         <button
                           class="text-xs header-btn p-1"
                           (click)="markAllAsRead()"
                         >
-                          Marcar todas como leídas
+                          {{ 'header.markAllRead' | translate }}
                         </button>
                       </div>
                     </div>
@@ -278,7 +280,7 @@ const endpoint = environment.baseUrlSpring;
                         </div>
                       } @empty {
                         <div class="text-center py-8 text-gray-500 text-sm">
-                          No hay notificaciones
+                          {{ 'header.noNotifications' | translate }}
                         </div>
                       }
                     </div>
@@ -291,7 +293,7 @@ const endpoint = environment.baseUrlSpring;
                         class="w-full text-center text-sm header-btn py-2"
                         (click)="viewAllNotifications()"
                       >
-                        Ver todas las notificaciones
+                        {{ 'header.viewAllNotifications' | translate }}
                       </button>
                     </div>
                   </div>
@@ -360,14 +362,7 @@ const endpoint = environment.baseUrlSpring;
                           <span class="material-icons text-base">{{
                             navItem.icon
                           }}</span>
-                          <span class="flex-1">{{ navItem.name }}</span>
-                          @if (navItem.badge) {
-                            <span
-                              class="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200"
-                            >
-                              {{ navItem.badge }}
-                            </span>
-                          }
+                          <span class="flex-1">{{ navItem.name | translate }}</span>
                         </button>
                       }
                     </div>
@@ -381,14 +376,14 @@ const endpoint = environment.baseUrlSpring;
                         routerLink="/settings"
                       >
                         <span class="material-icons text-base">settings</span>
-                        Configuración
+                        {{ 'header.settings' | translate }}
                       </button>
                       <button
                         class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
                         (click)="toggleThemeMenu()"
                       >
                         <span class="material-icons text-base">palette</span>
-                        Temas
+                        {{ 'header.themes' | translate }}
                         <span class="ml-auto material-icons text-xs"
                           >chevron_right</span
                         >
@@ -404,7 +399,7 @@ const endpoint = environment.baseUrlSpring;
                         (click)="logout()"
                       >
                         <span class="material-icons text-base">logout</span>
-                        Cerrar sesión
+                        {{ 'header.logout' | translate }}
                       </button>
                     </div>
                   </div>
@@ -416,13 +411,13 @@ const endpoint = environment.baseUrlSpring;
           <!-- USUARIO NO LOGUEADO -->
           <ng-template #loggedOut>
             <button class="header-btn" routerLink="/login">
-              Iniciar sesión
+              {{ 'header.login' | translate }}
             </button>
             <button
               class="header-btn header-btn-primary"
               (click)="onCreateAccount()"
             >
-              Crear cuenta
+              {{ 'header.createAccount' | translate }}
             </button>
             <!-- opciones modo oscuro/tema -->
             <div class="relative">
@@ -439,34 +434,34 @@ const endpoint = environment.baseUrlSpring;
                 class="absolute right-0 mt-2 w-56 dropdown-menu rounded shadow-lg z-50"
               >
                 <button class="dropdown-item" (click)="setLight()">
-                  <span class="swatch swatch--amber"></span>Tema claro
+                  <span class="swatch swatch--amber"></span>{{ 'header.lightTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="toggleDark()">
-                  <span class="swatch swatch--indigo"></span>Tema oscuro
+                  <span class="swatch swatch--indigo"></span>{{ 'header.darkTheme' | translate }}
                 </button>
                 <div
                   class="border-t border-gray-200 dark:border-gray-700 my-2"
                 ></div>
                 <div class="px-4 py-2 text-xs text-gray-500">
-                  Temas personalizados
+                  {{ 'header.customThemes' | translate }}
                 </div>
                 <button class="dropdown-item" (click)="applyTheme('indigo')">
-                  <span class="swatch swatch--indigo"></span>Índigo
+                  <span class="swatch swatch--indigo"></span>{{ 'header.indigoTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('emerald')">
-                  <span class="swatch swatch--emerald"></span>Esmeralda
+                  <span class="swatch swatch--emerald"></span>{{ 'header.emeraldTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('rose')">
-                  <span class="swatch swatch--rose"></span>Rosa
+                  <span class="swatch swatch--rose"></span>{{ 'header.roseTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('sapphire')">
-                  <span class="swatch swatch--sapphire"></span>Zafiro
+                  <span class="swatch swatch--sapphire"></span>{{ 'header.sapphireTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('teal')">
-                  <span class="swatch swatch--teal"></span>Verde azulado
+                  <span class="swatch swatch--teal"></span>{{ 'header.tealTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('amber')">
-                  <span class="swatch swatch--amber"></span>Ámbar
+                  <span class="swatch swatch--amber"></span>{{ 'header.amberTheme' | translate }}
                 </button>
               </div>
             </div>
@@ -486,36 +481,36 @@ export class HeaderComponent implements OnInit {
   mainNav = [
     {
       id: 'dashboard',
-      name: 'Dashboard',
+      name: 'header.nav.dashboardnav',
       icon: 'dashboard', // 📊 → dashboard
       color: 'blue',
       dropdown: [
         {
-          name: 'Análisis General',
+          name: 'header.nav.dashboard.analytics',
           icon: 'analytics',
           color: 'blue',
           link: '/dashboard/analytics',
         }, // 📈 → analytics
         {
-          name: 'Objetivos',
+          name: 'header.nav.dashboard.goals',
           icon: 'flag',
           color: 'blue',
           link: '/dashboard/goals',
         }, // 🎯 → target
         {
-          name: 'Reportes',
+          name: 'header.nav.dashboard.reports',
           icon: 'assessment',
           color: 'blue',
           link: '/dashboard/reports',
         }, // 📋 → assessment
         // {
-        //   name: 'Métricas',
+        //   name: 'header.nav.dashboard.metrics',
         //   icon: 'bar_chart',
         //   color: 'blue',
         //   link: '/dashboard/metrics',
         // }, // 📊 → bar_chart
         // {
-        //   name: 'Panel Principal',
+        //   name: 'header.nav.dashboard.main',
         //   icon: 'home',
         //   color: 'blue',
         //   link: '/dashboard/main',
@@ -524,36 +519,36 @@ export class HeaderComponent implements OnInit {
     },
     {
       id: 'desarrollo',
-      name: 'Desarrollo',
+      name: 'header.nav.developmentnav',
       icon: 'rocket_launch', // 🚀 → rocket_launch
       color: 'emerald',
       dropdown: [
         {
-          name: 'Cursos & Certificaciones',
+          name: 'header.nav.development.courses',
           icon: 'school',
           color: 'emerald',
           link: '/development/courses',
         }, // 🎓 → school
         {
-          name: 'Habilidades',
+          name: 'header.nav.development.skills',
           icon: 'library_books',
           color: 'emerald',
           link: '/development/skills',
         }, // 📚 → library_books
         {
-          name: 'Metas de Aprendizaje',
+          name: 'header.nav.development.learningGoals',
           icon: 'school',
           color: 'emerald',
           link: '/development/learning-goals',
         }, // 🎯 → target
         {
-          name: 'Proyectos Personales',
+          name: 'header.nav.development.projects',
           icon: 'code',
           color: 'emerald',
           link: '/development/projects',
         }, // 💻 → code
         {
-          name: 'Idiomas',
+          name: 'header.nav.development.languages',
           icon: 'language',
           color: 'emerald',
           link: '/development/languages',
@@ -562,42 +557,42 @@ export class HeaderComponent implements OnInit {
     },
     {
       id: 'carrera',
-      name: 'Carrera',
+      name: 'header.nav.careernav',
       icon: 'work', // 💼 → work
       color: 'amber',
       dropdown: [
         {
-          name: 'Experiencia Laboral',
+          name: 'header.nav.career.experience',
           icon: 'business',
           color: 'amber',
           link: '/career/experience',
         }, // 🏢 → business
         {
-          name: 'CV & Portafolio',
+          name: 'header.nav.career.portfolio',
           icon: 'description',
           color: 'amber',
           link: '/career/portfolio',
         }, // 📄 → description
         {
-          name: 'Networking',
+          name: 'header.nav.career.networking',
           icon: 'handshake',
           color: 'amber',
           link: '/career/networking',
         }, // 🤝 → handshake (necesita Material Icons Extended)
         {
-          name: 'Plan de Carrera',
+          name: 'header.nav.career.plan',
           icon: 'timeline',
           color: 'amber',
           link: '/career/plan',
         }, // 🎯 → timeline
         {
-          name: 'Entrevistas',
+          name: 'header.nav.career.interviews',
           icon: 'forum',
           color: 'amber',
           link: '/career/interviews',
         }, // 💬 → forum
         {
-          name: 'Recomendaciones',
+          name: 'header.nav.career.recommendations',
           icon: 'star',
           color: 'amber',
           link: '/career/recommendations',
@@ -606,42 +601,42 @@ export class HeaderComponent implements OnInit {
     },
     {
       id: 'finanzas',
-      name: 'Finanzas',
+      name: 'header.nav.financenav',
       icon: 'attach_money', // 💰 → attach_money
       color: 'green',
       dropdown: [
         {
-          name: 'Presupuesto',
+          name: 'header.nav.finance.budget',
           icon: 'pie_chart',
           color: 'green',
           link: '/finance/budget',
         }, // 📊 → pie_chart
         {
-          name: 'Ingresos',
+          name: 'header.nav.finance.income',
           icon: 'payments',
           color: 'green',
           link: '/finance/income',
         }, // 💵 → payments
         {
-          name: 'Inversiones',
+          name: 'header.nav.finance.investments',
           icon: 'account_balance',
           color: 'green',
           link: '/finance/investments',
         }, // 🏦 → account_balance
         {
-          name: 'Metas Financieras',
+          name: 'header.nav.finance.goals',
           icon: 'savings',
           color: 'green',
           link: '/finance/goals',
         }, // 🎯 → savings
         {
-          name: 'Ahorros',
+          name: 'header.nav.finance.savings',
           icon: 'account_balance_wallet',
           color: 'green',
           link: '/finance/savings',
         }, // 💰 → account_balance_wallet
         {
-          name: 'Deudas',
+          name: 'header.nav.finance.debts',
           icon: 'credit_card',
           color: 'green',
           link: '/finance/debts',
@@ -650,37 +645,37 @@ export class HeaderComponent implements OnInit {
     },
     {
       id: 'salud',
-      name: 'Salud',
+      name: 'header.nav.healthnav',
       icon: 'favorite', // ❤️ → favorite
       color: 'red',
       dropdown: [
         {
-          name: 'Ejercicio',
+          name: 'header.nav.health.exercise',
           icon: 'fitness_center',
           color: 'red',
           link: '/health/exercise',
         }, // 💪 → fitness_center
         {
-          name: 'Nutrición',
+          name: 'header.nav.health.nutrition',
           icon: 'restaurant',
           color: 'red',
           link: '/health/nutrition',
         }, // 🥗 → restaurant
-        { name: 'Descanso', icon: 'hotel', color: 'red', link: '/health/rest' }, // 😴 → hotel (o bed)
+        { name: 'header.nav.health.rest', icon: 'hotel', color: 'red', link: '/health/rest' }, // 😴 → hotel (o bed)
         {
-          name: 'Salud Mental',
+          name: 'header.nav.health.mental',
           icon: 'psychology',
           color: 'red',
           link: '/health/mental',
         }, // 🧠 → psychology
         {
-          name: 'Chequeos Médicos',
+          name: 'header.nav.health.checkups',
           icon: 'medical_services',
           color: 'red',
           link: '/health/checkups',
         }, // 🏥 → medical_services
         {
-          name: 'Hábitos',
+          name: 'header.nav.health.habits',
           icon: 'checklist',
           color: 'red',
           link: '/health/habits',
@@ -690,8 +685,8 @@ export class HeaderComponent implements OnInit {
   ];
 
   userNav = [
-    { name: 'Perfil', icon: 'person', link: '/profile', badge: false },
-    { name: 'Cuenta', icon: 'person', link: '/profile', badge: false },
+    { name: 'userNav.profile', icon: 'person', link: '/profile' },
+    { name: 'userNav.account', icon: 'settings', link: '/settings' }
   ];
   today: any;
 
@@ -702,6 +697,7 @@ export class HeaderComponent implements OnInit {
     public userService: UserService,
     private router: Router,
     private baseService: BaseService,
+    public i18nService: I18nService,
   ) {
     // initialize theme based on saved preference
     const saved = localStorage.getItem('lm_theme') || 'light';

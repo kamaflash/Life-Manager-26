@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
 interface Project {
   id: string;
@@ -27,14 +28,14 @@ interface Project {
 @Component({
   selector: 'app-personal-projects',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <!-- Header -->
     <div class="projects-header">
       <div class="header-main">
         <div class="header-left">
-          <h1>Proyectos Personales</h1>
-          <p>Desarrolla tu portfolio y mejora tus habilidades</p>
+          <h1>{{ 'personalProjects.title' | translate }}</h1>
+          <p>{{ 'personalProjects.subtitle' | translate }}</p>
         </div>
         <div class="header-right">
           <div class="search-box">
@@ -42,12 +43,12 @@ interface Project {
               type="text"
               [(ngModel)]="searchQuery"
               (ngModelChange)="onSearchChange()"
-              placeholder="Buscar proyectos..."
+              placeholder="{{ 'personalProjects.searchPlaceholder' | translate }}"
             >
             <span class="search-icon">🔍</span>
           </div>
           <button class="btn-primary" (click)="createNewProject()">
-            <span>+ Nuevo Proyecto</span>
+            <span>{{ 'personalProjects.createNewProject' | translate }}</span>
           </button>
         </div>
       </div>
@@ -56,23 +57,23 @@ interface Project {
       <div class="stats-bar">
         <div class="stat-item">
           <div class="stat-value">{{ totalProjects }}</div>
-          <div class="stat-label">Total</div>
+          <div class="stat-label">{{ 'personalProjects.stats.total' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ inProgressProjects }}</div>
-          <div class="stat-label">En Progreso</div>
+          <div class="stat-label">{{ 'personalProjects.stats.inProgress' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ completedProjects }}</div>
-          <div class="stat-label">Completados</div>
+          <div class="stat-label">{{ 'personalProjects.stats.completed' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ averageProgress }}%</div>
-          <div class="stat-label">Progreso Promedio</div>
+          <div class="stat-label">{{ 'personalProjects.stats.averageProgress' | translate }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ totalHours }}h</div>
-          <div class="stat-label">Horas Invertidas</div>
+          <div class="stat-label">{{ 'personalProjects.stats.hoursSpent' | translate }}</div>
         </div>
       </div>
     </div>
@@ -82,10 +83,10 @@ interface Project {
       <!-- Sidebar -->
       <div class="projects-sidebar">
         <div class="sidebar-section">
-          <h3>Filtros</h3>
+          <h3>{{ 'personalProjects.filters.title' | translate }}</h3>
 
           <div class="filter-group">
-            <label>Estado</label>
+            <label>{{ 'personalProjects.filters.status' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let status of statuses"
@@ -98,7 +99,7 @@ interface Project {
           </div>
 
           <div class="filter-group">
-            <label>Categoría</label>
+            <label>{{ 'personalProjects.filters.category' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let category of categories"
@@ -111,7 +112,7 @@ interface Project {
           </div>
 
           <div class="filter-group">
-            <label>Prioridad</label>
+            <label>{{ 'personalProjects.filters.priority' | translate }}</label>
             <div class="filter-options">
               <button
                 *ngFor="let priority of priorities"
@@ -124,7 +125,7 @@ interface Project {
           </div>
 
           <div class="filter-group">
-            <label>Tecnologías</label>
+            <label>{{ 'personalProjects.filters.technologies' | translate }}</label>
             <div class="tech-cloud">
               <span
                 *ngFor="let tech of topTechnologies"
@@ -138,7 +139,7 @@ interface Project {
           </div>
 
           <div class="filter-group">
-            <label>Opciones</label>
+            <label>{{ 'personalProjects.filters.options' | translate }}</label>
             <div class="toggle-group">
               <label class="toggle-label">
                 <input
@@ -147,7 +148,7 @@ interface Project {
                   (change)="applyFilters()"
                 >
                 <span class="toggle-slider"></span>
-                Solo Favoritos
+                {{ 'personalProjects.filters.favoritesOnly' | translate }}
               </label>
               <label class="toggle-label">
                 <input
@@ -156,19 +157,19 @@ interface Project {
                   (change)="applyFilters()"
                 >
                 <span class="toggle-slider"></span>
-                Con Repositorio
+                {{ 'personalProjects.filters.withRepository' | translate }}
               </label>
             </div>
           </div>
 
           <button class="btn-small clear-btn" (click)="clearAllFilters()">
-            Limpiar Filtros
+            {{ 'personalProjects.filters.clear' | translate }}
           </button>
         </div>
 
         <!-- Quick Stats -->
         <div class="sidebar-section">
-          <h3>Resumen por Estado</h3>
+          <h3>{{ 'personalProjects.summary.title' | translate }}</h3>
           <div class="status-summary">
             <div *ngFor="let summary of statusSummary" class="summary-item">
               <div class="summary-info">
@@ -186,11 +187,11 @@ interface Project {
         <!-- Projects List -->
         <div class="projects-list">
           <div class="list-header">
-            <h2>Mis Proyectos ({{ filteredProjects.length }})</h2>
+            <h2>{{ 'personalProjects.list.title' | translate }} ({{ filteredProjects.length }})</h2>
             <div class="view-controls">
-              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">◼</button>
-              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
-              <button [class.active]="viewMode === 'timeline'" (click)="viewMode = 'timeline'">📅</button>
+              <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">{{ 'personalProjects.view.grid' | translate }}</button>
+              <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">{{ 'personalProjects.view.list' | translate }}</button>
+              <button [class.active]="viewMode === 'timeline'" (click)="viewMode = 'timeline'">{{ 'personalProjects.view.timeline' | translate }}</button>
             </div>
           </div>
 
@@ -276,13 +277,13 @@ interface Project {
             <table>
               <thead>
                 <tr>
-                  <th>Proyecto</th>
-                  <th>Categoría</th>
-                  <th>Estado</th>
-                  <th>Progreso</th>
-                  <th>Tecnologías</th>
-                  <th>Inicio</th>
-                  <th>Acciones</th>
+                  <th>{{ 'personalProjects.table.project' | translate }}</th>
+                  <th>{{ 'personalProjects.table.category' | translate }}</th>
+                  <th>{{ 'personalProjects.table.status' | translate }}</th>
+                  <th>{{ 'personalProjects.table.progress' | translate }}</th>
+                  <th>{{ 'personalProjects.table.technologies' | translate }}</th>
+                  <th>{{ 'personalProjects.table.startDate' | translate }}</th>
+                  <th>{{ 'personalProjects.table.actions' | translate }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -324,7 +325,7 @@ interface Project {
                       <span *ngFor="let tech of project.technologies.slice(0, 2)" class="tech-tag-tiny">
                         {{ tech }}
                       </span>
-                      <span *ngIf="project.technologies.length > 2" class="tech-tag-tiny">
+                    <span *ngIf="project.technologies.length > 2" class="tech-tag-tiny">
                         +{{ project.technologies.length - 2 }}
                       </span>
                     </div>
@@ -332,13 +333,13 @@ interface Project {
                   <td>{{ formatDate(project.startDate) }}</td>
                   <td>
                     <div class="action-buttons">
-                      <button class="icon-btn-small" (click)="toggleFavorite(project.id)" title="Favorito">
+                      <button class="icon-btn-small" (click)="toggleFavorite(project.id)" title="{{ 'personalProjects.actions.favorite' | translate }}">
                         {{ project.favorite ? '★' : '☆' }}
                       </button>
-                      <button class="icon-btn-small" (click)="selectProject(project)" title="Ver">
+                      <button class="icon-btn-small" (click)="selectProject(project)" title="{{ 'personalProjects.actions.view' | translate }}">
                         👁️
                       </button>
-                      <button class="icon-btn-small" (click)="openRepository(project)" title="Repositorio" *ngIf="project.repositoryUrl">
+                      <button class="icon-btn-small" (click)="openRepository(project)" title="{{ 'personalProjects.actions.repository' | translate }}" *ngIf="project.repositoryUrl">
                         📁
                       </button>
                     </div>
@@ -358,10 +359,10 @@ interface Project {
                 <div class="timeline-content">
                   <div class="timeline-card">
                     <div class="timeline-header">
-                      <h4>{{ project.name }}</h4>
-                      <span class="status-badge" [class]="project.status">
-                        {{ getStatusLabel(project.status) }}
-                      </span>
+                    <h4>{{ project.name }}</h4>
+                    <span class="status-badge" [class]="project.status">
+                      {{ getStatusLabel(project.status) }}
+                    </span>
                     </div>
                     <p class="timeline-description">{{ truncateText(project.description, 80) }}</p>
                     <div class="timeline-tech">
@@ -379,7 +380,7 @@ interface Project {
                         </div>
                         <span>{{ project.progress }}%</span>
                       </div>
-                      <button class="btn-small" (click)="selectProject(project)">Ver Detalles</button>
+                    <button class="btn-small" (click)="selectProject(project)">{{ 'personalProjects.actions.viewDetails' | translate }}</button>
                     </div>
                   </div>
                 </div>
@@ -396,43 +397,43 @@ interface Project {
         <button class="close-btn" (click)="closeDetailPanel()">×</button>
 
         <div class="project-detail">
-          <div class="detail-header">
-            <div class="detail-icon" [class]="selectedProject.category">
-              {{ getCategoryIcon(selectedProject.category) }}
+            <div class="detail-header">
+              <div class="detail-icon" [class]="selectedProject.category">
+                {{ getCategoryIcon(selectedProject.category) }}
+              </div>
+              <div>
+                <h2>{{ selectedProject.name }}</h2>
+                <p class="detail-subtitle">{{ getCategoryLabel(selectedProject.category) }}</p>
+              </div>
+              <div class="detail-actions-top">
+                <button class="btn" (click)="toggleFavorite(selectedProject.id)">
+                  {{ selectedProject.favorite ? '★' : '☆' }}
+                </button>
+                <span class="status-badge" [class]="selectedProject.status">
+                  {{ getStatusLabel(selectedProject.status) }}
+                </span>
+              </div>
             </div>
-            <div>
-              <h2>{{ selectedProject.name }}</h2>
-              <p class="detail-subtitle">{{ getCategoryLabel(selectedProject.category) }}</p>
-            </div>
-            <div class="detail-actions-top">
-              <button class="btn" (click)="toggleFavorite(selectedProject.id)">
-                {{ selectedProject.favorite ? '★' : '☆' }}
-              </button>
-              <span class="status-badge" [class]="selectedProject.status">
-                {{ getStatusLabel(selectedProject.status) }}
-              </span>
-            </div>
-          </div>
 
-          <div class="detail-content">
-            <div class="detail-stats">
-              <div class="stat">
-                <div class="stat-label">Progreso</div>
-                <div class="stat-value">{{ selectedProject.progress }}%</div>
+            <div class="detail-content">
+              <div class="detail-stats">
+                <div class="stat">
+                  <div class="stat-label">{{ 'personalProjects.detail.progress' | translate }}</div>
+                  <div class="stat-value">{{ selectedProject.progress }}%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'personalProjects.detail.timeSpent' | translate }}</div>
+                  <div class="stat-value">{{ selectedProject.timeSpent }}h</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'personalProjects.detail.estimatedTime' | translate }}</div>
+                  <div class="stat-value">{{ selectedProject.estimatedTime }}h</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">{{ 'personalProjects.detail.status' | translate }}</div>
+                  <div class="stat-value">{{ getStatusLabel(selectedProject.status) }}</div>
+                </div>
               </div>
-              <div class="stat">
-                <div class="stat-label">Tiempo Invertido</div>
-                <div class="stat-value">{{ selectedProject.timeSpent }}h</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Tiempo Estimado</div>
-                <div class="stat-value">{{ selectedProject.estimatedTime }}h</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Estado</div>
-                <div class="stat-value">{{ getStatusLabel(selectedProject.status) }}</div>
-              </div>
-            </div>
 
             <div class="progress-container-large">
               <div class="progress-bar-large">
@@ -449,12 +450,12 @@ interface Project {
             </div>
 
             <div class="detail-section">
-              <h3>Descripción</h3>
+              <h3>{{ 'personalProjects.detail.description' | translate }}</h3>
               <p>{{ selectedProject.description }}</p>
             </div>
 
             <div class="detail-section">
-              <h3>Tecnologías</h3>
+              <h3>{{ 'personalProjects.detail.technologies' | translate }}</h3>
               <div class="tech-list">
                 <span *ngFor="let tech of selectedProject.technologies" class="tech-tag">
                   {{ tech }}
@@ -463,21 +464,21 @@ interface Project {
             </div>
 
             <div class="detail-section">
-              <h3>Fechas</h3>
+              <h3>{{ 'personalProjects.detail.dates' | translate }}</h3>
               <div class="date-info">
                 <div class="date-item">
-                  <strong>Inicio:</strong>
+                  <strong>{{ 'personalProjects.detail.startDate' | translate }}:</strong>
                   <span>{{ formatDate(selectedProject.startDate) }}</span>
                 </div>
                 <div class="date-item" *ngIf="selectedProject.endDate">
-                  <strong>Fin:</strong>
+                  <strong>{{ 'personalProjects.detail.endDate' | translate }}:</strong>
                   <span>{{ formatDate(selectedProject.endDate) }}</span>
                 </div>
               </div>
             </div>
 
             <div class="detail-section" *ngIf="selectedProject.collaborators && selectedProject.collaborators.length > 0">
-              <h3>Colaboradores</h3>
+              <h3>{{ 'personalProjects.detail.collaborators' | translate }}</h3>
               <div class="collaborators">
                 <span *ngFor="let collaborator of selectedProject.collaborators" class="collaborator">
                   👤 {{ collaborator }}
@@ -486,29 +487,29 @@ interface Project {
             </div>
 
             <div class="detail-section">
-              <h3>Enlaces</h3>
+              <h3>{{ 'personalProjects.detail.links' | translate }}</h3>
               <div class="links">
                 <a *ngIf="selectedProject.repositoryUrl" [href]="selectedProject.repositoryUrl" target="_blank" class="link-item">
-                  <span>📁</span> Repositorio
+                  <span>📁</span> {{ 'personalProjects.detail.repository' | translate }}
                 </a>
                 <a *ngIf="selectedProject.liveUrl" [href]="selectedProject.liveUrl" target="_blank" class="link-item">
-                  <span>🌐</span> Sitio en Vivo
+                  <span>🌐</span> {{ 'personalProjects.detail.liveSite' | translate }}
                 </a>
                 <span *ngIf="!selectedProject.repositoryUrl && !selectedProject.liveUrl" class="no-links">
-                  No hay enlaces disponibles
+                  {{ 'personalProjects.detail.noLinks' | translate }}
                 </span>
               </div>
             </div>
 
             <div class="detail-actions">
               <button class="btn-primary" (click)="updateProgress(selectedProject, 10)">
-                +10% Progreso
+                +10% {{ 'personalProjects.actions.progress' | translate }}
               </button>
               <button class="btn" (click)="editProject(selectedProject)">
-                Editar Proyecto
+                {{ 'personalProjects.actions.editProject' | translate }}
               </button>
               <button class="btn-danger" (click)="deleteProject(selectedProject)">
-                Eliminar
+                {{ 'personalProjects.actions.delete' | translate }}
               </button>
             </div>
           </div>
@@ -518,13 +519,13 @@ interface Project {
 
     <!-- Quick Actions -->
     <div class="quick-actions-panel">
-      <button class="action-btn" (click)="createNewProject()" title="Nuevo Proyecto">
+      <button class="action-btn" (click)="createNewProject()" title="{{ 'personalProjects.quickActions.newProject' | translate }}">
         <span>+</span>
       </button>
-      <button class="action-btn" (click)="exportProjects()" title="Exportar">
+      <button class="action-btn" (click)="exportProjects()" title="{{ 'personalProjects.quickActions.export' | translate }}">
         <span>📤</span>
       </button>
-      <button class="action-btn" (click)="generatePortfolio()" title="Generar Portfolio">
+      <button class="action-btn" (click)="generatePortfolio()" title="{{ 'personalProjects.quickActions.generatePortfolio' | translate }}">
         <span>📊</span>
       </button>
     </div>

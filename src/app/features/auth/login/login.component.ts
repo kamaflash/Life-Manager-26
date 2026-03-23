@@ -9,18 +9,19 @@ import { Router } from '@angular/router';
 import { environment } from '../../../../enviroments/environment';
 import { User } from '../../../core/auth.service';
 import { SnackbarComponent } from '../../../shared/snackbar/snackbar.component';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 const endpoint = environment.baseUrlSpring + 'users';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, FormDynamicComponent, SnackbarComponent],
+  imports: [CommonModule, FormsModule, FormDynamicComponent, SnackbarComponent, TranslatePipe],
   template: `
     <div class="fixed inset-0 flex items-center justify-center">
       <div class="auth-card">
         <!-- Header -->
-        <h2 class="auth-title">Bienvenido de nuevo</h2>
-        <p class="auth-subtitle">Inicia tu Life Manager</p>
+        <h2 class="auth-title">{{ 'auth.login.title' | translate }}</h2>
+        <p class="auth-subtitle">{{ 'auth.login.subtitle' | translate }}</p>
 
         <!-- Form -->
         <app-form-dynamic
@@ -36,8 +37,8 @@ const endpoint = environment.baseUrlSpring + 'users';
     </div>
     <app-snackbar
       *ngIf="error"
-      [message]="'Las credenciales no coinciden con ningun usuario'"
-      [title]="'Usuario no localizado'"
+      [message]="'auth.login.error.message' | translate"
+      [title]="'auth.login.error.title' | translate"
       [type]="'error'"
       [duration]="3000"
       [position]="'top-right'"
@@ -59,25 +60,25 @@ export class LoginComponent {
         fields: [
           {
             name: 'email',
-            label: 'Correo electrónico',
+            label: '',
             type: 'email',
             icon: 'email',
-            placeholder: 'ejemplo@email.com',
+            placeholder: '',
             required: true,
             fullWidth: true,
           },
           {
             name: 'password',
-            label: 'Contraseña',
+            label: '',
             type: 'password',
             icon: 'lock',
-            placeholder: '••••••••',
+            placeholder: '',
             required: true,
             fullWidth: true,
           },
           {
             name: 'submit',
-            label: 'Iniciar Sesión',
+            label: '',
             type: 'submit-button',
             fullWidth: true,
           },
@@ -107,6 +108,17 @@ export class LoginComponent {
     this.applyTheme(saved);
     if (localStorage.getItem('lm_compact') === '1')
       document.body.classList.add('compact');
+
+    // Configurar las traducciones para el formulario
+    this.setupFormTranslations();
+  }
+
+  private setupFormTranslations(): void {
+    this.registrationConfig.sections[0].fields[0].label = 'Correo electrónico';
+    this.registrationConfig.sections[0].fields[0].placeholder = 'ejemplo@email.com';
+    this.registrationConfig.sections[0].fields[1].label = 'Contraseña';
+    this.registrationConfig.sections[0].fields[1].placeholder = '••••••••';
+    this.registrationConfig.sections[0].fields[2].label = 'Iniciar Sesión';
   }
 
   /**
