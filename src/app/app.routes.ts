@@ -1,4 +1,3 @@
-import { Scholarship } from './core/interfaces';
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -19,6 +18,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/notifications-admin/notifications-admin.component').then(
             (m) => m.NotificationsAdminComponent,
+          ),
+      },
+      {
+        path: 'calendar',
+        loadComponent: () =>
+          import('./features/calendarpage/calendarpage.component').then(
+            (m) => m.CalendarpageComponent,
           ),
       },
       {

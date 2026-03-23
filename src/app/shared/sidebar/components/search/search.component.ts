@@ -118,7 +118,7 @@ export class SearchComponent implements OnInit, OnChanges {
         endpoint +
         'trainer/character/' +
         this.userService.user?.persons.id +
-        '/trainings';
+        '/full/trainings';
     }
 
     this.baseService.getItems(url).subscribe({
@@ -283,72 +283,6 @@ export class SearchComponent implements OnInit, OnChanges {
         align: 'left',
       },
       {
-        key: 'trainingType',
-        label: 'Tipo',
-        type: 'badge',
-        sortable: true,
-        filterable: true,
-        width: '120px',
-        align: 'left',
-        render: (value) => {
-          const types: { [key: string]: string } = {
-            COURSE: 'Curso',
-            DEGREE: 'Grado',
-            MASTER: 'Máster',
-            CERTIFICATION: 'Certificación',
-            WORKSHOP: 'Taller',
-          };
-          return {
-            label: types[value] || value,
-            type: 'primary',
-          };
-        },
-      },
-      {
-        key: 'trainingDifficulty',
-        label: 'Dificultad',
-        type: 'badge',
-        sortable: true,
-        filterable: true,
-        width: '120px',
-        align: 'left',
-        render: (value) => {
-          const colors: { [key: string]: string } = {
-            BASIC: 'success',
-            INTERMEDIATE: 'warning',
-            ADVANCED: 'danger',
-            EXPERT: 'danger',
-          };
-          return {
-            label: value
-              ? value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
-              : 'N/A',
-            type: colors[value] || 'default',
-          };
-        },
-      },
-      {
-        key: 'status',
-        label: 'Estado',
-        type: 'badge',
-        sortable: true,
-        filterable: true,
-        width: '120px',
-        align: 'left',
-        render: (value) => {
-          const statusColors: { [key: string]: string } = {
-            AVAILABLE: 'info',
-            IN_PROGRESS: 'warning',
-            COMPLETED: 'success',
-            FAILED: 'danger',
-          };
-          return {
-            label: value.replace('_', ' '),
-            type: statusColors[value] || 'default',
-          };
-        },
-      },
-      {
         key: 'progress',
         label: 'Progreso (%)',
         type: 'number',
@@ -384,24 +318,6 @@ export class SearchComponent implements OnInit, OnChanges {
         align: 'center',
         render: (value) =>
           value ? new Date(value).toLocaleString() : 'No finalizado',
-      },
-      {
-        key: 'applied',
-        label: 'Aplicado',
-        type: 'boolean',
-        sortable: true,
-        width: '100px',
-        align: 'center',
-      },
-      {
-        key: 'cost',
-        label: 'Costo (€)',
-        type: 'number',
-        sortable: true,
-        width: '100px',
-        align: 'center',
-        render: (value) =>
-          value ? `$${parseFloat(value).toFixed(2)}` : 'Gratis',
       },
     ];
   }

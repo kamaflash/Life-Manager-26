@@ -191,7 +191,7 @@ const endpoint = environment.baseUrlSpring;
                         (click)="addNewEvent()"
                       >
                         <span class="material-icons text-sm mr-1">add</span>
-                        Nuevo evento
+                        Ver calendario completo
                       </button>
                     </div>
                   </div>
@@ -918,7 +918,7 @@ notification:any
   addNewEvent(): void {
     this.showCalendarDropdown = false;
     // Implementa lógica para añadir nuevo evento
-    console.log('Añadir nuevo evento');
+    this.router.navigate(['/calendar']);
   }
 
   toggleNotifications(): void {

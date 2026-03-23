@@ -559,7 +559,7 @@ export interface CalendarEvent {
   id: number;
   title: string;
   description?: string;
-  date: string;
+  date: Date;
   time: string;
   duration: number; // en minutos
   type: 'MEETING' | 'TASK' | 'REMINDER' | 'EVENT' | 'DEADLINE';

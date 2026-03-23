@@ -5,8 +5,9 @@ import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { UserService } from '../../models/services/users/users.service';
 import { sumarUnDia } from '../../core/utils';
-import { SpinnerComponent } from "../spinner/spinner.component";
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { Subject, takeUntil } from 'rxjs';
+import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
 const endpoint = environment.baseUrlSpring;
 
 interface Quest {
@@ -29,15 +30,16 @@ interface StatCard {
 @Component({
   selector: 'app-right-sidebar',
   standalone: true,
-  imports: [CommonModule, SpinnerComponent],
+  imports: [CommonModule, SpinnerComponent, FechaEsPipe],
   templateUrl: './right-sidebar.component.html',
   styleUrls: ['./right-sidebar.component.scss'],
 })
 export class RightSidebarComponent implements OnInit {
-   @Input() rightPanelOpen: boolean = true;   // Estado recibido del padre
+  @Input() rightPanelOpen: boolean = true; // Estado recibido del padre
   @Output() toggleRightPanel = new EventEmitter<void>(); // Evento para cambiar estado
-    private destroy$ = new Subject<void>();
-  pa  :number = 5;
+  private destroy$ = new Subject<void>();
+  pa: number = 5;
+  toDay: Date = new Date();
   // Estadísticas del jugador
   playerStats: StatCard[] = [
     {
@@ -56,7 +58,7 @@ export class RightSidebarComponent implements OnInit {
     },
     {
       title: 'Energía',
-      value: ['85/100'] ,
+      value: ['85/100'],
       icon: 'bolt',
       color: 'amber',
       change: '-15 hoy',
@@ -120,18 +122,39 @@ export class RightSidebarComponent implements OnInit {
     dailyActions: 2,
     weeklyGoals: 4,
   };
-isLoading:boolean = false
-character: Character | null = null;
+  isLoading: boolean = false;
+  character: Character | null = null;
   constructor(
     private baseService: BaseService,
     private userService: UserService,
   ) {}
+
+  ngOnInit(): void {
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user) => {
+        this.character = user?.persons || null;
+        this.updateStats(); // 👈 clave
+      });
+
+    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
+      this.pa = pa ?? 5;
+      this.updateStats(); // 👈 también aquí
+    });
+    this.userService.systemChange.subscribe(() => {
+      if(this.userService.system.actualityAt) this.toDay = new Date(this.userService.system.actualityAt);
+    }
+    );
+  }
   // Método para comenzar juego
   advance(): void {
-    this.isLoading = true
-    const uid = this.userService.user?.id
+    this.isLoading = true;
+    const uid = this.userService.user?.id;
     const url: string = endpoint + 'systems/' + uid;
-    const system: any = { uid, actualityAt:sumarUnDia(this.userService.system.actualityAt) };
+    const system: any = {
+      uid,
+      actualityAt: sumarUnDia(this.userService.system.actualityAt),
+    };
     this.baseService.putItem(url, system).subscribe({
       next: (resp: any) => {
         this.userService.system = resp;
@@ -200,51 +223,37 @@ character: Character | null = null;
     return iconMap[type] || 'event';
   }
 
-  ngOnInit(): void {
-   this.userService.userChange
-  .pipe(takeUntil(this.destroy$))
-  .subscribe((user) => {
-    this.character = user?.persons || null;
-    this.updateStats(); // 👈 clave
-  });
 
-this.userService.paChange
-  .pipe(takeUntil(this.destroy$))
-  .subscribe((pa) => {
-    this.pa = pa ?? 5;
-    this.updateStats(); // 👈 también aquí
-  });
-  }
   private updateStats(): void {
-  this.playerStats = [
-    {
-      title: 'PA',
-      value: [this.pa],
-      icon: 'trending_up',
-      color: 'blue',
-      change: '+2 este mes',
-    },
-    {
-      title: 'Balance',
-      value: [this.character?.accounts[0]?.balance + ' €' || '€0'],
-      icon: 'account_balance',
-      color: 'emerald',
-      change: '+€1,200',
-    },
-    {
-      title: 'Energía',
-      value: [this.character?.stats.energy || '100/100'],
-      icon: 'bolt',
-      color: 'amber',
-      change: '-15 hoy',
-    },
-    {
-      title: 'Estrés',
-      value: [this.character?.stats.stress || '100/100'],
-      icon: 'star',
-      color: 'purple',
-      change: '+5%',
-    },
-  ];
-}
+    this.playerStats = [
+      {
+        title: 'PA',
+        value: [this.pa],
+        icon: 'trending_up',
+        color: 'blue',
+        change: '+2 este mes',
+      },
+      {
+        title: 'Balance',
+        value: [this.character?.accounts[0]?.balance + ' €' || '€0'],
+        icon: 'account_balance',
+        color: 'emerald',
+        change: '+€1,200',
+      },
+      {
+        title: 'Energía',
+        value: [this.character?.stats.energy || '100/100'],
+        icon: 'bolt',
+        color: 'amber',
+        change: '-15 hoy',
+      },
+      {
+        title: 'Estrés',
+        value: [this.character?.stats.stress || '100/100'],
+        icon: 'star',
+        color: 'purple',
+        change: '+5%',
+      },
+    ];
+  }
 }

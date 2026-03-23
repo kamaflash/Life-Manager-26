@@ -57,45 +57,14 @@ export interface Certification {
           <h1>Cursos y Certificaciones</h1>
           <p>Mi aprendizaje continuo y desarrollo profesional</p>
         </div>
-        <div class="header-right">
-          <div class="search-box">
-            <input
-              type="text"
-              [(ngModel)]="searchQuery"
-              (ngModelChange)="onSearchChange()"
-              placeholder="Buscar cursos o certificaciones..."
-            >
-            <span class="search-icon">🔍</span>
-          </div>
-          <button class="btn-primary" (click)="addNewItem()">
-            <span>+ Agregar</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-value">{{ totalCourses }}</div>
-          <div class="stat-label">Cursos</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">{{ totalCertifications }}</div>
-          <div class="stat-label">Certificaciones</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">{{ completedCourses }}</div>
-          <div class="stat-label">Completados</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">{{ inProgressCourses }}</div>
-          <div class="stat-label">En Progreso</div>
-        </div>
       </div>
     </div>
 
     <!-- Main Content -->
+     <div class="p-5">
 <app-search typeSearch="course"></app-search>
+
+     </div>
 
     <!-- Detail Panel -->
     <!-- <div *ngIf="selectedCourse || selectedCertification" class="detail-panel-overlay" (click)="closeDetailPanel()">

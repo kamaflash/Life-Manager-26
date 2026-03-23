@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+.selected-day {
+  background: var(--header-grad) !important;
+  border-color: transparent !important;
+  .theme-text {
+    color: white !important;
+  }
+}

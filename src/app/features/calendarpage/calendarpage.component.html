@@ -1,0 +1,74 @@
+<!-- Tarjeta principal de calendario (similar a la tarjeta de perfil) -->
+<div class="p-6 pb-0  border-b theme-border">
+  <!-- Header -->
+    <div class="mb-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
+        <div>
+          <h1 class="text-3xl font-bold theme-text mb-2">Mi Calendario</h1>
+          <p class="theme-muted">Eventos fijados</p>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- Vista principal: calendario a la izquierda, eventos a la derecha -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+  <!-- Columna del calendario (ocupa 2/3) -->
+  <div class="lg:col-span-2">
+    <div class="theme-card rounded-2xl p-6">
+      <app-calendar
+  [events]="calendarEvents"
+  (daySelected)="onDaySelected($event)"
+  (eventClicked)="onEventClick($event)"
+></app-calendar>
+    </div>
+  </div>
+
+  <!-- Columna de eventos (ocupa 1/3) -->
+  <div class="lg:col-span-1">
+    <div class="theme-card rounded-2xl p-6">
+      <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+        <span class="material-icons">event</span>
+        Eventos del día
+        <span class="text-sm theme-muted ml-auto">{{ selectedDate | date:'dd/MM/yyyy' }}</span>
+      </h3>
+
+      <div *ngIf="eventsForSelectedDay.length === 0" class="text-center py-8">
+        <span class="material-icons text-4xl theme-muted">event_busy</span>
+        <p class="theme-muted mt-2">No hay eventos para este día</p>
+      </div>
+
+      <div *ngIf="eventsForSelectedDay.length > 0" class="space-y-3">
+        <div
+          *ngFor="let event of eventsForSelectedDay"
+          class="theme-panel rounded-xl p-3 cursor-pointer hover:bg-theme-hover transition-all"
+          (click)="onEventClick(event)"
+        >
+          <div class="flex items-start gap-2">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" [ngClass]="event.color">
+              <span class="material-icons text-sm">{{ getEventIcon(event.type) }}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium theme-text truncate">{{ event.title }}</p>
+              <p class="theme-muted text-xs flex items-center gap-1 mt-1">
+                <span class="material-icons text-xs">schedule</span>
+                {{ event.time }} ({{ event.duration }} min)
+                <span *ngIf="event.location" class="flex items-center gap-1 ml-2">
+                  <span class="material-icons text-xs">location_on</span>
+                  {{ event.location }}
+                </span>
+              </p>
+              <p *ngIf="event.description" class="theme-muted text-xs mt-1 line-clamp-2">
+                {{ event.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

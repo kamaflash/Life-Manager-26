@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { ModalComponent } from '../modal/modal.component';
 import { SearchComponent } from './components/search/search.component';
 import { UserService } from '../../models/services/users/users.service';
@@ -8,7 +15,7 @@ import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
-import { InfoProductComponent } from "./components/info-product/info-product.component";
+import { InfoProductComponent } from './components/info-product/info-product.component';
 const endpoint = environment.baseUrlSpring + 'products';
 
 @Component({
@@ -17,8 +24,8 @@ const endpoint = environment.baseUrlSpring + 'products';
     CommonModule,
     ModalComponent,
     SearchComponent,
-    InfoProductComponent
-],
+    InfoProductComponent,
+  ],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -428,6 +435,11 @@ export class SidebarComponent implements OnInit, OnChanges {
     this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       this.pa = pa ?? 5; // Si es null, asignamos valor por defecto
     });
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((pa) => {
+        this.character = this.userService.user?.persons; // Si es null, asignamos valor por defecto
+      });
     this.getAllProducts();
   }
   ngOnDestroy() {
@@ -449,7 +461,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     // Aquí implementarías la lógica de la acción
     // Por ejemplo: navegar, abrir modal, etc.
     this.actionTitle = action.name;
-    this.selectedProduct = action
+    this.selectedProduct = action;
     // Ejemplo de implementación:
     switch (action.name) {
       case 'Buscar Trabajo':
@@ -488,11 +500,9 @@ export class SidebarComponent implements OnInit, OnChanges {
   private showActionModal(action: any, category: any): void {
     console.log(`Mostrando modal para ${action.name}`);
     this.actionTitle = action.name;
-    this.selectedProduct = this.products.find(
-  p => p.name === action.name
-);
+    this.selectedProduct = this.products.find((p) => p.name === action.name);
     this.tipeModal = 'product';
-        this.showModal = true;
+    this.showModal = true;
   }
 
   openModal(category: any): void {
@@ -511,7 +521,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     this.tipeModal = 'null';
   }
   setNotification() {
-    this.closedModal()
+    this.closedModal();
     this.userService.reloadData();
     this.notifications.emit(this.selectedProduct);
   }
@@ -520,7 +530,7 @@ export class SidebarComponent implements OnInit, OnChanges {
       next: (resp: any) => {
         console.log('Productos obtenidos:', resp);
         this.actionCategories.slice(2).forEach((category: any) => {
-          this.products =resp;
+          this.products = resp;
           category.actions = resp
             .filter(
               (product: any) =>
@@ -534,6 +544,7 @@ export class SidebarComponent implements OnInit, OnChanges {
               costType: 'product',
               academicXpReward: '',
               showArrow: false,
+              price:product.price
             }));
         });
       },
@@ -541,5 +552,16 @@ export class SidebarComponent implements OnInit, OnChanges {
         console.error('Error al obtener productos:', error);
       },
     });
+  }
+
+  canOpen(action: any): boolean {
+    if (action.icon === 'search') {
+      return this.pa >= 2;
+    } else {
+const balance = this.character?.accounts?.[0]?.balance ?? 0;
+
+    return this.pa >= 2 && action.price <= balance;
+    }
+
   }
 }
