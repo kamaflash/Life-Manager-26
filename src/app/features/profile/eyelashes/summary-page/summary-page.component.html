@@ -23,7 +23,7 @@
               </h2>
             <div class="flex flex-wrap justify-center md:justify-start gap-2">
                 <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
-                  {{ character.age }} {{ 'profile.years' | translate }}
+                  {{ character.age }} {{ 'createPerson.years' | translate }}
                 </span>
                 <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
                   {{ getGenderLabel(character.gender) }}
@@ -70,7 +70,7 @@
                     {{ training.trainingName }}
                   </p>
                   <p class="theme-muted text-xs">
-                    {{ training.trainingType }} · {{ training.progress }}{{ 'profile.years' | translate }}
+                    {{ training.trainingType }} · {{ training.progress }}{{ 'createPerson.years' | translate }}
                   </p>
                 </div>
               </div>

@@ -3,6 +3,8 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../../../models/services/users/users.service';
+import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 // Interfaz que coincide con el objeto recibido
 export interface InventoryEntry {
@@ -32,19 +34,19 @@ export interface InventoryEntry {
 @Component({
   selector: 'app-inventory-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <div class="theme-card inventory-container">
       <!-- ========== CABECERA ========== -->
       <div class="header-section p-5 border-b theme-border">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl font-bold theme-text">Inventario</h2>
+            <h2 class="text-xl font-bold theme-text">{{ 'inventory.title' | translate }}</h2>
             <div class="flex gap-3 mt-1 text-sm theme-muted">
-              <span>{{ items.length }} objetos</span>
+              <span>{{ items.length }} {{ 'inventory.items' | translate }}</span>
               <span>•</span>
               <span
-                >Valor total:
+                >{{ 'inventory.totalValue' | translate }}:
                 {{
                   getTotalValue() | currency: 'USD' : 'symbol' : '1.0-0'
                 }}</span
@@ -62,7 +64,7 @@ export interface InventoryEntry {
                 type="text"
                 [(ngModel)]="searchTerm"
                 (ngModelChange)="onSearch()"
-                placeholder="Buscar..."
+                [placeholder]="'inventory.searchPlaceholder' | translate"
                 class="pl-9 pr-3 py-1.5 rounded-lg border theme-border bg-transparent theme-text text-sm focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
@@ -71,9 +73,9 @@ export interface InventoryEntry {
               (ngModelChange)="onFilterRarity()"
               class="px-3 py-1.5 rounded-lg border theme-border bg-transparent theme-text text-sm focus:outline-none"
             >
-              <option value="">Todas las rarezas</option>
+              <option value="">{{ 'inventory.allRarities' | translate }}</option>
               <option *ngFor="let rarity of availableRarities" [value]="rarity">
-                {{ rarity | titlecase }}
+                {{ getRarityLabel(rarity) }}
               </option>
             </select>
           </div>
@@ -93,7 +95,7 @@ export interface InventoryEntry {
             <div class="flex justify-between items-start gap-2">
               <h3 class="font-semibold theme-text">{{ item.product.name }}</h3>
               <span class="badge" *ngIf="item.product.rarity">{{
-                item.product.rarity | titlecase
+                getRarityLabel(item.product.rarity)
               }}</span>
             </div>
             <p
@@ -123,7 +125,7 @@ export interface InventoryEntry {
               (click)="useItem.emit(item)"
             >
               <span class="material-icons text-sm">play_arrow</span>
-              Usar
+              {{ 'inventory.use' | translate }}
             </button>
             <button
               *ngIf="item.product.sellable"
@@ -131,10 +133,11 @@ export interface InventoryEntry {
               (click)="sellItem.emit(item)"
             >
               <span class="material-icons text-sm">sell</span>
-              Vender
+              {{ 'inventory.sell' | translate }}
             </button>
             <button class="btn-sm btn-danger" (click)="removeItem.emit(item)">
               <span class="material-icons text-sm">delete</span>
+              {{ 'inventory.delete' | translate }}
             </button>
           </div>
         </div>
@@ -153,7 +156,8 @@ export interface InventoryEntry {
           <span class="material-icons">chevron_left</span>
         </button>
         <span class="theme-muted text-sm"
-          >Página {{ currentPage }} de {{ totalPages }}</span
+          >{{ 'inventory.page' | translate }} {{ currentPage }}
+          {{ 'inventory.of' | translate }} {{ totalPages }}</span
         >
         <button
           class="page-btn"
@@ -169,7 +173,7 @@ export interface InventoryEntry {
           <span class="material-icons text-5xl theme-muted mb-2"
             >inventory</span
           >
-          <p class="theme-muted">No tienes objetos en tu inventario.</p>
+          <p class="theme-muted">{{ 'inventory.empty' | translate }}</p>
         </div>
       </ng-template>
     </div>
@@ -306,7 +310,7 @@ export class InventoryPageComponent implements OnInit {
   currentPage = 1;
   pageSize = 12;
   totalPages = 1;
-  constructor(private userService: UserService) {}
+  constructor(private userService: UserService, private translateService: I18nService) {}
   ngOnInit(): void {
     this.updateFilteredItems();
     this.extractRarities();
@@ -315,6 +319,27 @@ export class InventoryPageComponent implements OnInit {
       this.updateFilteredItems();
       this.extractRarities();
     });
+  }
+
+  getRarityLabel(rarity: string): string {
+    const labels: { [key: string]: string } = {
+      'COMMON': this.translateService.translate('inventory.common'),
+      'UNCOMMON': this.translateService.translate('inventory.uncommon'),
+      'RARE': this.translateService.translate('inventory.rare'),
+      'EPIC': this.translateService.translate('inventory.epic'),
+      'LEGENDARY': this.translateService.translate('inventory.legendary'),
+      'MYTHIC': this.translateService.translate('inventory.mythic')
+    };
+    return labels[rarity] || rarity;
+  }
+
+  getButtonLabel(action: string): string {
+    const labels: { [key: string]: string } = {
+      'use': this.translateService.translate('inventory.use'),
+      'sell': this.translateService.translate('inventory.sell'),
+      'delete': this.translateService.translate('inventory.delete')
+    };
+    return labels[action] || action;
   }
 
   get paginatedItems(): InventoryEntry[] {

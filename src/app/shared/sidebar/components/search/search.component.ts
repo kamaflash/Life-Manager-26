@@ -33,6 +33,7 @@ import {
 } from '../../../../core/constantes';
 import { ModalComponent } from "../../../modal/modal.component";
 import { CommonModule } from '@angular/common';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -72,6 +73,7 @@ export class SearchComponent implements OnInit, OnChanges {
     private userService: UserService,
     private baseService: BaseService,
     private tableConfig: TableConfigService,
+    private i18nService: I18nService,
   ) {
     this.config = {
       viewMode: 'table',
@@ -275,7 +277,7 @@ export class SearchComponent implements OnInit, OnChanges {
     return [
       {
         key: 'trainingName',
-        label: 'Nombre',
+        label: this.i18nService.translate('search.columns.trainingName'),
         type: 'text',
         sortable: true,
         filterable: true,
@@ -284,7 +286,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'progress',
-        label: 'Progreso (%)',
+        label: this.i18nService.translate('search.columns.progress'),
         type: 'number',
         sortable: true,
         width: '100px',
@@ -293,7 +295,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'investedHours',
-        label: 'Horas Invertidas',
+        label: this.i18nService.translate('search.columns.investedHours'),
         type: 'number',
         sortable: true,
         width: '120px',
@@ -301,23 +303,23 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'startedAt',
-        label: 'Inicio',
+        label: this.i18nService.translate('search.columns.startedAt'),
         type: 'date',
         sortable: true,
         width: '160px',
         align: 'center',
         render: (value) =>
-          value ? new Date(value).toLocaleString() : 'Sin iniciar',
+          value ? new Date(value).toLocaleString() : this.i18nService.translate('search.labels.notStarted'),
       },
       {
         key: 'finishedAt',
-        label: 'Fin',
+        label: this.i18nService.translate('search.columns.finishedAt'),
         type: 'date',
         sortable: true,
         width: '160px',
         align: 'center',
         render: (value) =>
-          value ? new Date(value).toLocaleString() : 'No finalizado',
+          value ? new Date(value).toLocaleString() : this.i18nService.translate('search.labels.notFinished'),
       },
     ];
   }
@@ -326,7 +328,7 @@ export class SearchComponent implements OnInit, OnChanges {
     return [
       {
         key: 'name',
-        label: 'Nombre',
+        label: this.i18nService.translate('search.columns.name'),
         type: 'text',
         sortable: true,
         filterable: true,
@@ -335,7 +337,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'description',
-        label: 'Descripción',
+        label: this.i18nService.translate('search.columns.description'),
         type: 'text',
         width: '300px',
         hideInCardView: true,
@@ -343,7 +345,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'category',
-        label: 'Categoría',
+        label: this.i18nService.translate('search.columns.category'),
         type: 'badge',
         sortable: true,
         filterable: true,
@@ -352,7 +354,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'difficulty',
-        label: 'Dificultad',
+        label: this.i18nService.translate('search.columns.difficulty'),
         type: 'badge',
         sortable: true,
         align: 'left',
@@ -366,14 +368,14 @@ export class SearchComponent implements OnInit, OnChanges {
           return {
             label: value
               ? value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
-              : 'N/A',
+              : this.i18nService.translate('search.labels.notAvailable'),
             type: colors[value] || 'default',
           };
         },
       },
       {
         key: 'durationHours',
-        label: 'Duración (h)',
+        label: this.i18nService.translate('search.columns.durationHours'),
         type: 'number',
         sortable: true,
         width: '100px',
@@ -381,17 +383,17 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'cost',
-        label: 'Costo (€)',
+        label: this.i18nService.translate('search.columns.cost'),
         type: 'number',
         sortable: true,
         width: '100px',
         align: 'center',
         render: (value) =>
-          value ? `$${parseFloat(value).toFixed(2)}` : 'Gratis',
+          value ? `$${parseFloat(value).toFixed(2)}` : this.i18nService.translate('search.labels.free'),
       },
       {
         key: 'active',
-        label: 'Activo',
+        label: this.i18nService.translate('search.columns.active'),
         type: 'boolean',
         sortable: true,
         filterable: true,
@@ -405,7 +407,7 @@ export class SearchComponent implements OnInit, OnChanges {
     return [
       {
         key: 'title',
-        label: 'Título',
+        label: this.i18nService.translate('search.columns.title'),
         type: 'text',
         sortable: true,
         filterable: true,
@@ -414,7 +416,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'description',
-        label: 'Descripción',
+        label: this.i18nService.translate('search.columns.description'),
         type: 'text',
         width: '300px',
         hideInCardView: true,
@@ -422,7 +424,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'categoryLabel',
-        label: 'Categoría',
+        label: this.i18nService.translate('search.columns.category'),
         type: 'badge',
         sortable: true,
         filterable: true,
@@ -431,7 +433,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'educationLabel',
-        label: 'Educación',
+        label: this.i18nService.translate('search.columns.education'),
         type: 'text',
         sortable: true,
         width: '150px',
@@ -440,7 +442,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'contractLabel',
-        label: 'Contrato',
+        label: this.i18nService.translate('search.columns.contract'),
         type: 'badge',
         width: '120px',
         align: 'center',
@@ -452,7 +454,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'workModalityLabel',
-        label: 'Modalidad',
+        label: this.i18nService.translate('search.columns.workModality'),
         type: 'badge',
         width: '120px',
         align: 'center',
@@ -464,7 +466,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'salaryRange',
-        label: 'Salario',
+        label: this.i18nService.translate('search.columns.salary'),
         type: 'text',
         width: '150px',
         align: 'center',
@@ -472,21 +474,21 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'location',
-        label: 'Ubicación',
+        label: this.i18nService.translate('search.columns.location'),
         type: 'text',
         width: '180px',
         align: 'left',
       },
       {
         key: 'remoteFriendly',
-        label: 'Remoto',
+        label: this.i18nService.translate('search.columns.remote'),
         type: 'boolean',
         width: '100px',
         align: 'center',
       },
       {
         key: 'visaSponsorship',
-        label: 'Visa',
+        label: this.i18nService.translate('search.columns.visa'),
         type: 'boolean',
         width: '100px',
         hideInCardView: true,
@@ -494,7 +496,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'perks',
-        label: 'Beneficios',
+        label: this.i18nService.translate('search.columns.benefits'),
         type: 'text',
         width: '250px',
         hideInCardView: true,
@@ -502,7 +504,7 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'skillsLabels',
-        label: 'Habilidades',
+        label: this.i18nService.translate('search.columns.skills'),
         type: 'badge',
         width: '250px',
         hideInCardView: true,
@@ -512,19 +514,19 @@ export class SearchComponent implements OnInit, OnChanges {
       },
       {
         key: 'vacancies',
-        label: 'Vacantes',
+        label: this.i18nService.translate('search.columns.vacancies'),
         type: 'text',
         width: '180px',
         align: 'center',
         hideInCardView: true,
         render: (vacancies: any[]) => {
           if (!vacancies?.length) return '0';
-          return `${vacancies.length} abierta(s)`;
+          return `${vacancies.length} ${this.i18nService.translate('search.labels.open')}`;
         },
       },
       {
         key: 'active',
-        label: 'Activo',
+        label: this.i18nService.translate('search.columns.active'),
         type: 'boolean',
         sortable: true,
         width: '100px',
@@ -644,7 +646,7 @@ export class SearchComponent implements OnInit, OnChanges {
         this.showSaveNotification = true;
         this.showModal = false;
         this.modalAlert = false;
-this.text_notification = "¡Inscripción exitosa! Has aplicado a la oferta de trabajo.";
+        this.text_notification = this.i18nService.translate('search.notifications.jobApplicationSuccess');
       }, 3000);
     });
   }
@@ -668,7 +670,7 @@ this.text_notification = "¡Inscripción exitosa! Has aplicado a la oferta de tr
         this.showSaveNotification = true;
         this.showModal = false;
         this.modalAlert = false;
-        this.text_notification = "¡Inscripción exitosa! Te has subscrito a la formación.";
+        this.text_notification = this.i18nService.translate('search.notifications.courseSubscriptionSuccess');
       }, 3000);
     });
   }

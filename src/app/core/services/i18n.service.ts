@@ -148,6 +148,58 @@ export class I18nService {
   }
 
   /**
+   * Traduce una clave de texto a un idioma específico (síncrono)
+   */
+  translateToLanguage(key: string, targetLang: string, ...params: any[]): string {
+    // Validar que la clave no sea undefined o null
+    if (!key || typeof key !== 'string') {
+      return key || '';
+    }
+
+    // Cargar temporalmente las traducciones del idioma objetivo
+    let targetTranslations: Translation = {};
+
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', `assets/i18n/${targetLang}.json`, false); // false = synchronous
+      xhr.send();
+
+      if (xhr.status === 200) {
+        targetTranslations = JSON.parse(xhr.responseText);
+      } else {
+        throw new Error(`Failed to load translations for ${targetLang}`);
+      }
+    } catch (error) {
+      console.error('Error cargando traducciones para', targetLang, ':', error);
+      return key;
+    }
+
+    // Realizar la traducción usando las traducciones del idioma objetivo
+    const keys = key.split('.');
+    let translation: any = targetTranslations;
+
+    for (const k of keys) {
+      if (translation && typeof translation === 'object' && k in translation) {
+        translation = translation[k];
+      } else {
+        return key; // Si no se encuentra la traducción, devuelve la clave original
+      }
+    }
+
+    if (typeof translation !== 'string') {
+      return key;
+    }
+
+    // Reemplaza parámetros en la cadena de traducción
+    let result = translation;
+    params.forEach((param, index) => {
+      result = result.replace(new RegExp(`\\{${index}\\}`, 'g'), param);
+    });
+
+    return result;
+  }
+
+  /**
    * Verifica si el servicio está inicializado
    */
   isReady(): boolean {

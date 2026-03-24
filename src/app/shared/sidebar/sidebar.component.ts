@@ -530,16 +530,17 @@ export class SidebarComponent implements OnInit, OnChanges {
     // Ejemplo de implementación:
     switch (action.name) {
       case 'Buscar Trabajo':
+      case 'Search Job':
         this.tipeModal = 'searchJobs';
         this.showModal = true;
-
         break;
       case 'Buscar curso':
+      case 'Search Course':
         this.tipeModal = 'searchFormations';
         this.showModal = true;
-
         break;
       case 'Becas':
+      case 'Scholarships':
         this.router.navigate(['/scholarship']);
         break;
       default:
@@ -565,7 +566,11 @@ export class SidebarComponent implements OnInit, OnChanges {
   private showActionModal(action: any, category: any): void {
     console.log(`Mostrando modal para ${action.name}`);
     this.actionTitle = action.name;
-    this.selectedProduct = this.products.find((p) => p.name === action.name);
+    // Buscar el producto usando el nombre original (clave de traducción)
+    // y comparar con el nombre del producto en la base de datos
+    // Forzar la traducción a español usando el nuevo método
+    const translatedActionName = this.i18nService.translateToLanguage(action.name, 'es');
+    this.selectedProduct = this.products.find((p) => p.name === translatedActionName);
     this.tipeModal = 'product';
     this.showModal = true;
   }

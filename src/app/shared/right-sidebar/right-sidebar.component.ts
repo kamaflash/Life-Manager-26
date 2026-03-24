@@ -8,6 +8,8 @@ import { sumarUnDia } from '../../core/utils';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { Subject, takeUntil } from 'rxjs';
 import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { I18nService } from '../../core/services/i18n.service';
 const endpoint = environment.baseUrlSpring;
 
 interface Quest {
@@ -30,7 +32,7 @@ interface StatCard {
 @Component({
   selector: 'app-right-sidebar',
   standalone: true,
-  imports: [CommonModule, SpinnerComponent, FechaEsPipe],
+  imports: [CommonModule, SpinnerComponent, FechaEsPipe, TranslatePipe],
   templateUrl: './right-sidebar.component.html',
   styleUrls: ['./right-sidebar.component.scss'],
 })
@@ -41,79 +43,13 @@ export class RightSidebarComponent implements OnInit {
   pa: number = 5;
   toDay: Date = new Date();
   // Estadísticas del jugador
-  playerStats: StatCard[] = [
-    {
-      title: 'PA',
-      value: ['5'],
-      icon: 'trending_up',
-      color: 'blue',
-      change: '+2 este mes',
-    },
-    {
-      title: 'Balance',
-      value: ['€12,500'],
-      icon: 'account_balance',
-      color: 'emerald',
-      change: '+€1,200',
-    },
-    {
-      title: 'Energía',
-      value: ['85/100'],
-      icon: 'bolt',
-      color: 'amber',
-      change: '-15 hoy',
-    },
-    {
-      title: 'Reputación',
-      value: ['78%'],
-      icon: 'star',
-      color: 'purple',
-      change: '+5%',
-    },
-  ];
+  playerStats: StatCard[] = [];
 
   // Misiones activas
-  activeQuests: Quest[] = [
-    {
-      id: 'q1',
-      title: 'Primer Empleo',
-      description: 'Consigue tu primer trabajo',
-      progress: 60,
-      reward: '€1,000',
-      status: 'active',
-    },
-    {
-      id: 'q2',
-      title: 'Educación Básica',
-      description: 'Completa la educación secundaria',
-      progress: 40,
-      reward: 'XP +500',
-      status: 'active',
-    },
-    {
-      id: 'q3',
-      title: 'Ahorro Inicial',
-      description: 'Ahorra €5,000',
-      progress: 25,
-      reward: 'Bono +10%',
-      status: 'active',
-    },
-    {
-      id: 'q4',
-      title: 'Red Social',
-      description: 'Conecta con 20 personas',
-      progress: 80,
-      reward: 'Habilidad +1',
-      status: 'active',
-    },
-  ];
+  activeQuests: Quest[] = [];
 
   // Próximos eventos
-  upcomingEvents = [
-    { time: 'En 2 horas', title: 'Entrevista de trabajo', type: 'empleo' },
-    { time: 'Mañana', title: 'Examen final', type: 'educacion' },
-    { time: 'En 3 días', title: 'Reunión familiar', type: 'social' },
-  ];
+  upcomingEvents: Array<{time: string, title: string, type: string}> = [];
 
   // Recursos disponibles
   resources = {
@@ -127,6 +63,7 @@ export class RightSidebarComponent implements OnInit {
   constructor(
     private baseService: BaseService,
     private userService: UserService,
+    private translateService: I18nService
   ) {}
 
   ngOnInit(): void {
@@ -145,6 +82,98 @@ export class RightSidebarComponent implements OnInit {
       if(this.userService.system.actualityAt) this.toDay = new Date(this.userService.system.actualityAt);
     }
     );
+    this.initializeTranslations();
+
+    // Suscribirse a cambios de idioma para actualizar traducciones
+    this.translateService.getCurrentLanguage$().subscribe(() => {
+      this.initializeTranslations();
+    });
+  }
+
+  private initializeTranslations(): void {
+    this.playerStats = [
+      {
+        title: this.translateService.translate('rightSidebar.pa'),
+        value: ['5'],
+        icon: 'trending_up',
+        color: 'blue',
+        change: this.translateService.translate('rightSidebar.paChange'),
+      },
+      {
+        title: this.translateService.translate('rightSidebar.balance'),
+        value: ['€12,500'],
+        icon: 'account_balance',
+        color: 'emerald',
+        change: this.translateService.translate('rightSidebar.balanceChange'),
+      },
+      {
+        title: this.translateService.translate('rightSidebar.energy'),
+        value: ['85/100'],
+        icon: 'bolt',
+        color: 'amber',
+        change: this.translateService.translate('rightSidebar.energyChange'),
+      },
+      {
+        title: this.translateService.translate('rightSidebar.stress'),
+        value: ['78%'],
+        icon: 'star',
+        color: 'purple',
+        change: this.translateService.translate('rightSidebar.stressChange'),
+      },
+    ];
+
+    this.activeQuests = [
+      {
+        id: 'q1',
+        title: this.translateService.translate('rightSidebar.firstJob'),
+        description: this.translateService.translate('rightSidebar.firstJobDesc'),
+        progress: 60,
+        reward: '€1,000',
+        status: 'active',
+      },
+      {
+        id: 'q2',
+        title: this.translateService.translate('rightSidebar.basicEducation'),
+        description: this.translateService.translate('rightSidebar.basicEducationDesc'),
+        progress: 40,
+        reward: 'XP +500',
+        status: 'active',
+      },
+      {
+        id: 'q3',
+        title: this.translateService.translate('rightSidebar.initialSavings'),
+        description: this.translateService.translate('rightSidebar.initialSavingsDesc'),
+        progress: 25,
+        reward: 'Bono +10%',
+        status: 'active',
+      },
+      {
+        id: 'q4',
+        title: this.translateService.translate('rightSidebar.socialNetwork'),
+        description: this.translateService.translate('rightSidebar.socialNetworkDesc'),
+        progress: 80,
+        reward: 'Habilidad +1',
+        status: 'active',
+      },
+    ];
+
+    this.upcomingEvents = [
+      {
+        time: this.translateService.translate('rightSidebar.in2Hours'),
+        title: this.translateService.translate('rightSidebar.jobInterview'),
+        type: 'empleo'
+      },
+      {
+        time: this.translateService.translate('rightSidebar.tomorrow'),
+        title: this.translateService.translate('rightSidebar.finalExam'),
+        type: 'educacion'
+      },
+      {
+        time: this.translateService.translate('rightSidebar.in3Days'),
+        title: this.translateService.translate('rightSidebar.familyMeeting'),
+        type: 'social'
+      },
+    ];
   }
   // Método para comenzar juego
   advance(): void {
