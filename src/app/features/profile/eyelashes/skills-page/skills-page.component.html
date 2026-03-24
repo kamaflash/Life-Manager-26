@@ -1,7 +1,7 @@
 <div class="theme-card rounded-2xl p-6 m-6">
           <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
             <span class="material-icons">psychology</span>
-            Habilidades Adquiridas
+            {{ 'skills.acquiredSkills' | translate }}
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
@@ -21,7 +21,7 @@
                     <h4 class="font-bold theme-text">
                       {{ getSkillLabel(skill.keyValue) }}
                     </h4>
-                    <p class="theme-muted text-xs">Nivel {{ skill.level }}</p>
+                    <p class="theme-muted text-xs">{{ 'profile.level' | translate }} {{ skill.level }}</p>
                   </div>
                 </div>
                 <span
@@ -32,12 +32,12 @@
                       : 'theme-status-good-text'
                   "
                 >
-                  {{ skill.locked ? "Bloqueada" : "Disponible" }}
+                  {{ skill.locked ? ('profile.locked' | translate) : ('profile.available' | translate) }}
                 </span>
               </div>
               <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="theme-muted">Experiencia</span>
+                  <span class="theme-muted">{{ 'profile.experience' | translate }}</span>
                   <span class="theme-text">{{ skill.xp }}/100 XP</span>
                 </div>
                 <div class="w-full theme-progress-bg rounded-full h-1.5">

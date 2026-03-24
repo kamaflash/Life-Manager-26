@@ -11,11 +11,13 @@ import {
 } from '../../../../shared/table/table.component';
 import { UserService } from '../../../../models/services/users/users.service';
 import { TableConfigService } from '../../../../models/services/table-config.service';
+import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
+import { I18nService } from '../../../../core/services/i18n.service';
 const endpoint = environment.baseUrlSpring + 'transactions/';
 
 @Component({
   selector: 'app-finances-page',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, TranslatePipe],
   templateUrl: './finances-page.component.html',
   styleUrl: './finances-page.component.scss',
 })
@@ -52,6 +54,7 @@ export class FinancesPageComponent implements OnInit {
     private userService: UserService,
     private baseService: BaseService,
     private tableConfig: TableConfigService,
+    private translateService: I18nService,
   ) {
     this.config = {
       viewMode: 'table',
@@ -127,7 +130,7 @@ export class FinancesPageComponent implements OnInit {
 
       {
   key: 'description',
-  label: 'Asunto',
+  label: this.translateService.translate('profile.description'),
   type: 'text',
   sortable: true,
   filterable: true,
@@ -218,7 +221,7 @@ export class FinancesPageComponent implements OnInit {
 },
       {
         key: 'amount',
-        label: 'Cantidad',
+        label: this.translateService.translate('profile.amount'),
         type: 'number',
         sortable: true,
         filterable: true,
@@ -231,7 +234,7 @@ export class FinancesPageComponent implements OnInit {
       },
       {
   key: 'type',
-  label: 'Tipo',
+  label: this.translateService.translate('profile.type'),
   type: 'badge',
   sortable: true,
   filterable: true,
@@ -242,17 +245,17 @@ export class FinancesPageComponent implements OnInit {
     let badgeText = row?.type || value;
     if (row?.type === 'INCOME') {
       badgeClass = 'income';
-      badgeText = 'Ingreso';
+      badgeText = this.translateService.translate('profile.income');
     } else if (row?.type === 'EXPENSE') {
       badgeClass = 'expense';
-      badgeText = 'Gasto';
+      badgeText = this.translateService.translate('profile.expense');
     }
     return { text: badgeText, class: badgeClass };
   }
 },
       {
         key: 'executedAt',
-        label: 'Fecha',
+        label: this.translateService.translate('profile.date'),
         type: 'date',
         sortable: true,
         filterable: true,

@@ -27,7 +27,7 @@
           (click)="!tab.disabled && setActiveTab(tab.id)"
         >
           <span class="material-icons text-sm">{{ tab.icon }}</span>
-          <span class="text-sm">{{ tab.label }}</span>
+          <span class="text-sm">{{ tab.label | translate }}</span>
           <span
             *ngIf="tab.disabled"
             class="material-icons text-xs ml-1 opacity-70"

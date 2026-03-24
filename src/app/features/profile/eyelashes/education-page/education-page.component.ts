@@ -5,11 +5,13 @@ import { DIFFICULTY_LABEL, TRAINING_STATUS_LABEL, TRAINING_TYPE_LABEL } from '..
 import { ModalComponent } from "../../../../shared/modal/modal.component";
 import { environment } from '../../../../../enviroments/environment';
 import { BaseService } from '../../../../models/services/base/base-service.service';
+import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
+import { I18nService } from '../../../../core/services/i18n.service';
 const endpoint = environment.baseUrlSpring ;
 
 @Component({
   selector: 'app-education-page',
-  imports: [CommonModule, ModalComponent],
+  imports: [CommonModule, ModalComponent, TranslatePipe],
   templateUrl: './education-page.component.html',
   styleUrl: './education-page.component.scss'
 })
@@ -23,8 +25,8 @@ export class EducationPageComponent {
     selectedTraining: any = null;
     selectedFormation: any = null;
 
-    constructor(private baseService: BaseService) {}
-getInterestGroups() {
+    constructor(private baseService: BaseService, private translateService: I18nService) {}
+  getInterestGroups() {
     const careerInterests = this.character.interests.filter((interest) =>
       [
         'technology',
@@ -68,21 +70,21 @@ getInterestGroups() {
 
     if (careerInterests.length > 0) {
       groups.push({
-        category: 'Intereses Profesionales',
+        category: this.translateService.translate('education.careerInterests'),
         items: careerInterests,
       });
     }
 
     if (longTermGoals.length > 0) {
       groups.push({
-        category: 'Metas a Largo Plazo',
+        category: this.translateService.translate('education.longTermGoals'),
         items: longTermGoals,
       });
     }
 
     if (shortTermGoals.length > 0) {
       groups.push({
-        category: 'Metas Inmediatas',
+        category: this.translateService.translate('education.shortTermGoals'),
         items: shortTermGoals,
       });
     }
@@ -92,34 +94,34 @@ getInterestGroups() {
   getInterestLabel(interestKey: string): string {
     const labels: { [key: string]: string } = {
       // Intereses profesionales
-      technology: 'Tecnología',
-      health: 'Salud',
-      construction: 'Construcción',
-      business: 'Negocios',
-      creative: 'Creativo',
-      social: 'Social',
-      science: 'Ciencia',
-      hospitality: 'Hostelería',
+      technology: this.translateService.translate('education.technology'),
+      health: this.translateService.translate('education.health'),
+      construction: this.translateService.translate('education.construction'),
+      business: this.translateService.translate('education.business'),
+      creative: this.translateService.translate('education.creative'),
+      social: this.translateService.translate('education.social'),
+      science: this.translateService.translate('education.science'),
+      hospitality: this.translateService.translate('education.hospitality'),
 
       // Metas a largo plazo
-      stable_career: 'Carrera estable',
-      own_business: 'Negocio propio',
-      travel: 'Viajar',
-      family: 'Formar familia',
-      contribute: 'Contribuir a sociedad',
-      recognition: 'Reconocimiento profesional',
-      work_life_balance: 'Equilibrio vida-trabajo',
-      financial_independence: 'Independencia financiera',
+      stable_career: this.translateService.translate('education.stableCareer'),
+      own_business: this.translateService.translate('education.ownBusiness'),
+      travel: this.translateService.translate('education.travel'),
+      family: this.translateService.translate('education.family'),
+      contribute: this.translateService.translate('education.contribute'),
+      recognition: this.translateService.translate('education.recognition'),
+      work_life_balance: this.translateService.translate('education.workLifeBalance'),
+      financial_independence: this.translateService.translate('education.financialIndependence'),
 
       // Metas inmediatas
-      finish_studies: 'Terminar estudios',
-      learn_skill: 'Aprender habilidad',
-      first_job: 'Primer trabajo',
-      save_money: 'Ahorrar dinero',
-      improve_grades: 'Mejorar notas',
-      new_friends: 'Nuevos amigos',
-      extracurricular: 'Actividades extra',
-      future_decisions: 'Decisiones futuras',
+      finish_studies: this.translateService.translate('education.finishStudies'),
+      learn_skill: this.translateService.translate('education.learnSkill'),
+      first_job: this.translateService.translate('education.firstJob'),
+      save_money: this.translateService.translate('education.saveMoney'),
+      improve_grades: this.translateService.translate('education.improveGrades'),
+      new_friends: this.translateService.translate('education.newFriends'),
+      extracurricular: this.translateService.translate('education.extracurricular'),
+      future_decisions: this.translateService.translate('education.futureDecisions'),
     };
     return labels[interestKey] || interestKey.replace('_', ' ');
   }
@@ -164,45 +166,45 @@ getTrainingTypeIcon(type: string): string {
 }
 getTrainingTypeLabel(type: string): string {
   const map: { [key: string]: string } = {
-    'COURSE': 'Curso',
-    'DEGREE': 'Grado',
-    'MASTER': 'Máster',
-    'CERTIFICATION': 'Certificación',
-    'WORKSHOP': 'Taller',
-    'VOCATIONAL_TRAINING': 'Formación Profesional',
-    'HIGH_SCHOOL': 'Bachillerato'
+    'COURSE': this.translateService.translate('education.course'),
+    'DEGREE': this.translateService.translate('education.degree'),
+    'MASTER': this.translateService.translate('education.master'),
+    'CERTIFICATION': this.translateService.translate('education.certification'),
+    'WORKSHOP': this.translateService.translate('education.workshop'),
+    'VOCATIONAL_TRAINING': this.translateService.translate('education.vocationalTraining'),
+    'HIGH_SCHOOL': this.translateService.translate('education.highSchool')
   };
   return map[type] || type; // Si no está mapeado, devuelve el valor original
 }
 
 getFormationTypeLabel(type: string): string {
   const map: Record<string, string> = {
-    'VOCATIONAL_TRAINING': 'Formación Profesional',
-    'UNIVERSITY_DEGREE': 'Grado Universitario',
-    'BOOTCAMP': 'Bootcamp',
-    'COURSE': 'Curso',
-    'WORKSHOP': 'Taller',
-    'CERTIFICATION': 'Certificación'
+    'VOCATIONAL_TRAINING': this.translateService.translate('education.vocationalTraining'),
+    'UNIVERSITY_DEGREE': this.translateService.translate('education.universityDegree'),
+    'BOOTCAMP': this.translateService.translate('education.bootcamp'),
+    'COURSE': this.translateService.translate('education.course'),
+    'WORKSHOP': this.translateService.translate('education.workshop'),
+    'CERTIFICATION': this.translateService.translate('education.certification')
   };
   return map[type] || type;
 }
 
 getDifficultyLabel(difficulty: string): string {
   const map: Record<string, string> = {
-    'BASIC': 'Básico',
-    'INTERMEDIATE': 'Intermedio',
-    'ADVANCED': 'Avanzado',
-    'EXPERT': 'Experto'
+    'BASIC': this.translateService.translate('education.basic'),
+    'INTERMEDIATE': this.translateService.translate('education.intermediate'),
+    'ADVANCED': this.translateService.translate('education.advanced'),
+    'EXPERT': this.translateService.translate('education.expert')
   };
   return map[difficulty] || difficulty;
 }
 
 getStatusLabel(status: string): string {
   const map: Record<string, string> = {
-    'AVAILABLE': 'Disponible',
-    'IN_PROGRESS': 'En progreso',
-    'COMPLETED': 'Completado',
-    'FAILED': 'Fallido'
+    'AVAILABLE': this.translateService.translate('education.available'),
+    'IN_PROGRESS': this.translateService.translate('education.inProgress'),
+    'COMPLETED': this.translateService.translate('education.completed'),
+    'FAILED': this.translateService.translate('education.failed')
   };
   return map[status] || status;
 }
@@ -221,13 +223,13 @@ getFormationIcon(type: string): string {
 
 formatWorkingDays(days: string[]): string {
   const map: Record<string, string> = {
-    'MONDAY': 'L',
-    'TUESDAY': 'M',
-    'WEDNESDAY': 'X',
-    'THURSDAY': 'J',
-    'FRIDAY': 'V',
-    'SATURDAY': 'S',
-    'SUNDAY': 'D'
+    'MONDAY': this.translateService.translate('education.monday'),
+    'TUESDAY': this.translateService.translate('education.tuesday'),
+    'WEDNESDAY': this.translateService.translate('education.wednesday'),
+    'THURSDAY': this.translateService.translate('education.thursday'),
+    'FRIDAY': this.translateService.translate('education.friday'),
+    'SATURDAY': this.translateService.translate('education.saturday'),
+    'SUNDAY': this.translateService.translate('education.sunday')
   };
   return days.map(day => map[day] || day).join(', ');
 }

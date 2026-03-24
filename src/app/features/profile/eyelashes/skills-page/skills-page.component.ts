@@ -1,15 +1,19 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Character } from '../../../../core/interfaces';
+import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 @Component({
   selector: 'app-skills-page',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './skills-page.component.html',
   styleUrl: './skills-page.component.scss'
 })
 export class SkillsPageComponent {
   @Input() character!: Character;
+
+  constructor(private translateService: I18nService) {}
 
   getSkillsArray() {
     return Object.values(this.character.skills);
@@ -41,22 +45,22 @@ export class SkillsPageComponent {
     }
 
     const labels: { [key: string]: string } = {
-      math_logic: 'Matemáticas y Lógica',
-      creativity: 'Creatividad',
-      responsibility: 'Responsibilidad',
-      basic_computer: 'Informática Básica',
-      basic_programming: 'Programación Básica',
-      verbal_communication: 'Comunicación Verbal',
-      teamwork: 'Trabajo en Equipo',
-      adaptability: 'Adaptabilidad',
-      leadership: 'Liderazgo',
-      problem_solving: 'Resolución de Problemas',
-      office: 'Ofimática',
-      graphic_design: 'Diseño Gráfico',
-      mechanics: 'Mecánica',
-      electricity: 'Electricidad',
-      cooking: 'Cocina',
-      languages: 'Idiomas',
+      math_logic: this.translateService.translate('profile.mathLogic'),
+      creativity: this.translateService.translate('profile.creativity'),
+      responsibility: this.translateService.translate('profile.responsibility'),
+      basic_computer: this.translateService.translate('profile.basicComputer'),
+      basic_programming: this.translateService.translate('profile.basicProgramming'),
+      verbal_communication: this.translateService.translate('profile.verbalCommunication'),
+      teamwork: this.translateService.translate('profile.teamwork'),
+      adaptability: this.translateService.translate('profile.adaptability'),
+      leadership: this.translateService.translate('profile.leadership'),
+      problem_solving: this.translateService.translate('profile.problemSolving'),
+      office: this.translateService.translate('profile.office'),
+      graphic_design: this.translateService.translate('profile.graphicDesign'),
+      mechanics: this.translateService.translate('profile.mechanics'),
+      electricity: this.translateService.translate('profile.electricity'),
+      cooking: this.translateService.translate('profile.cooking'),
+      languages: this.translateService.translate('profile.languages'),
     };
 
     return labels[skillKey] || skillKey.replace(/_/g, ' ').toUpperCase();

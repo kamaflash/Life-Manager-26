@@ -29,7 +29,7 @@ interface UserSettings {
   language: string;
   fontSize: 'small' | 'medium' | 'large';
 }
-
+type ActiveTab = 'theme' | 'general' | 'appearance' | 'account';
 @Component({
   selector: 'app-settings',
   standalone: true,
@@ -38,6 +38,19 @@ interface UserSettings {
   styleUrl: './setting.component.scss'
 })
 export class SettingsComponent implements OnInit {
+  settingsTabs: { id: ActiveTab; label: string; icon: string }[] = [
+    { id: 'theme', label: 'settings.theme', icon: 'palette' },
+    { id: 'general', label: 'settings.general', icon: 'settings' },
+    { id: 'appearance', label: 'settings.appearance', icon: 'visibility' },
+    { id: 'account', label: 'settings.account', icon: 'person' }
+  ];
+
+  // Asegurar que activeTab y setActiveTab usen el mismo tipo
+  activeTab: ActiveTab = 'theme';
+
+  setActiveTab(tab: ActiveTab): void {
+    this.activeTab = tab;
+  }
   // Temas disponibles - actualizados para coincidir con tu CSS
   themes: ThemeOption[] = [
     {
@@ -71,7 +84,7 @@ export class SettingsComponent implements OnInit {
       id: 'indigo',
       name: 'Índigo',
       description: 'Oscuro pero brillante',
-      icon: 'palette',
+      icon: 'light_mode',
       swatchClass: 'swatch--indigo',
       gradient: 'linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5)',
       cssClass: 'theme-indigo'
@@ -80,7 +93,7 @@ export class SettingsComponent implements OnInit {
       id: 'indigo2',
       name: 'Índigo 2',
       description: 'Variante más oscura',
-      icon: 'palette',
+      icon: 'dark_mode',
       swatchClass: 'swatch--indigo2',
       gradient: 'linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5)',
       cssClass: 'theme-indigo2'
@@ -89,7 +102,7 @@ export class SettingsComponent implements OnInit {
       id: 'emerald',
       name: 'Esmeralda',
       description: 'Fresco y claro',
-      icon: 'park',
+      icon: 'light_mode',
       swatchClass: 'swatch--emerald',
       gradient: 'linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b)',
       cssClass: 'theme-emerald'
@@ -98,7 +111,7 @@ export class SettingsComponent implements OnInit {
       id: 'emerald2',
       name: 'Esmeralda 2',
       description: 'Variante más suave',
-      icon: 'park',
+      icon: 'dark_mode',
       swatchClass: 'swatch--emerald2',
       gradient: 'linear-gradient(90deg, #6a994e, #8cc63f, #a5d600)',
       cssClass: 'theme-emerald2'
@@ -107,7 +120,7 @@ export class SettingsComponent implements OnInit {
       id: 'rose',
       name: 'Rosa',
       description: 'Elegante y vibrante',
-      icon: 'favorite',
+      icon: 'light_mode',
       swatchClass: 'swatch--rose',
       gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
       cssClass: 'theme-rose'
@@ -116,7 +129,7 @@ export class SettingsComponent implements OnInit {
       id: 'rose2',
       name: 'Rosa 2',
       description: 'Variante más intensa',
-      icon: 'favorite',
+      icon: 'dark_mode',
       swatchClass: 'swatch--rose2',
       gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
       cssClass: 'theme-rose2'
@@ -125,7 +138,7 @@ export class SettingsComponent implements OnInit {
       id: 'sapphire',
       name: 'Zafiro',
       description: 'Luminoso y limpio',
-      icon: 'water_drop',
+      icon: 'light_mode',
       swatchClass: 'swatch--sapphire',
       gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9',
       cssClass: 'theme-sapphire'
@@ -134,7 +147,7 @@ export class SettingsComponent implements OnInit {
       id: 'sapphire2',
       name: 'Zafiro 2',
       description: 'Variante más oscura',
-      icon: 'water_drop',
+      icon: 'dark_mode',
       swatchClass: 'swatch--sapphire2',
       gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9)',
       cssClass: 'theme-sapphire2'
@@ -143,7 +156,7 @@ export class SettingsComponent implements OnInit {
       id: 'teal',
       name: 'Verde Azulado',
       description: 'Oscuro y moderno',
-      icon: 'waves',
+      icon: 'light_mode',
       swatchClass: 'swatch--teal',
       gradient: 'linear-gradient(90deg, #24292e, #2b3137, #333b41)',
       cssClass: 'theme-teal'
@@ -152,7 +165,7 @@ export class SettingsComponent implements OnInit {
       id: 'amber',
       name: 'Ámbar',
       description: 'Cálido y suave',
-      icon: 'wb_sunny',
+      icon: 'dark_mode',
       swatchClass: 'swatch--amber',
       gradient: 'linear-gradient(90deg, #161b22, #21262d, #30363d)',
       cssClass: 'theme-amber'
@@ -185,7 +198,6 @@ export class SettingsComponent implements OnInit {
     { id: 'large', name: 'Grande', description: 'Mejor legibilidad' }
   ];
 
-  activeTab: 'theme' | 'general' | 'appearance' | 'account' = 'theme';
   showSaveNotification = false;
   isLoading = false;
 
@@ -379,11 +391,6 @@ export class SettingsComponent implements OnInit {
         this.showSaveNotification = false;
       }, 2000);
     }
-  }
-
-  // Cambiar pestaña
-  setActiveTab(tab: 'theme' | 'general' | 'appearance' | 'account'): void {
-    this.activeTab = tab;
   }
 
   // Exportar configuración

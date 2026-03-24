@@ -38,21 +38,21 @@ export class ProfileComponent implements OnInit, OnChanges {
   // Sistema de pestañas
   activeTab: string = 'summary';
   tabs = [
-    { id: 'summary', label: 'Resumen', icon: 'dashboard' },
-    { id: 'status', label: 'Estado', icon: 'dashboard' },
-    { id: 'skills', label: 'Habilidades', icon: 'psychology' },
-    { id: 'finances', label: 'Finanzas', icon: 'account_balance' },
-    { id: 'inventory', label: 'Inventario', icon: 'inventory'},
+    { id: 'summary', label: 'profile.tabs.summary', icon: 'dashboard' },
+    { id: 'status', label: 'profile.tabs.status', icon: 'dashboard' },
+    { id: 'skills', label: 'profile.tabs.skills', icon: 'psychology' },
+    { id: 'finances', label: 'profile.tabs.finances', icon: 'account_balance' },
+    { id: 'inventory', label: 'profile.tabs.inventory', icon: 'inventory'},
 
-    { id: 'education', label: 'Educación', icon: 'school' },
-    { id: 'work', label: 'Trabajo', icon: 'work' },
+    { id: 'education', label: 'profile.tabs.education', icon: 'school' },
+    { id: 'work', label: 'profile.tabs.work', icon: 'work' },
     {
       id: 'relationships',
-      label: 'Relaciones',
+      label: 'profile.tabs.relationships',
       icon: 'people',
       disabled: true,
     },
-    { id: 'family', label: 'Familia', icon: 'family_restroom', disabled: true },
+    { id: 'family', label: 'profile.tabs.family', icon: 'family_restroom', disabled: true },
   ];
 
   private destroy$ = new Subject<void>();

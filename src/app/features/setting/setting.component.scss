@@ -160,9 +160,9 @@ input:checked + .theme-toggle {
 }
 
 .language-option-active {
-  background: var(--gradient-primary);
-  color: white;
-  border-color: transparent;
+  background: var(--dropdown-hover);
+  color: var(--text);
+  border-color: var(--text);
 }
 
 // Opciones de tamaño de fuente

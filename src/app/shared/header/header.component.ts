@@ -23,7 +23,7 @@ const endpoint = environment.baseUrlSpring;
       (mouseenter)="headerHover = true"
       (mouseleave)="headerHover = false; closeSection()"
     >
-      <div class="mx-auto px-4 py-4 flex items-center justify-between relative">
+      <div class="mx-auto px-4 py-1 flex items-center justify-between relative">
         <!-- LOGO + NAV -->
 
         <div class="flex items-center gap-4 flex-1  text-color-button">

@@ -21,9 +21,9 @@
               <h2 class="text-2xl font-bold theme-text mb-2">
                 {{ character.name }}
               </h2>
-              <div class="flex flex-wrap justify-center md:justify-start gap-2">
+            <div class="flex flex-wrap justify-center md:justify-start gap-2">
                 <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
-                  {{ character.age }} años
+                  {{ character.age }} {{ 'profile.years' | translate }}
                 </span>
                 <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
                   {{ getGenderLabel(character.gender) }}
@@ -36,7 +36,7 @@
                 (click)="editCharacter()"
               >
                 <span class="material-icons text-sm mr-1">edit</span>
-                Editar
+                {{ 'profile.edit' | translate }}
               </button>
             </div>
           </div>
@@ -53,7 +53,7 @@
               class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
             >
               <span class="material-icons">school</span>
-              Formación
+              {{ 'profile.education' | translate }}
             </h3>
             <div class="space-y-3">
               <div
@@ -70,7 +70,7 @@
                     {{ training.trainingName }}
                   </p>
                   <p class="theme-muted text-xs">
-                    {{ training.trainingType }} · {{ training.progress }}%
+                    {{ training.trainingType }} · {{ training.progress }}{{ 'profile.years' | translate }}
                   </p>
                 </div>
               </div>
@@ -79,7 +79,7 @@
                 class="text-sm theme-accent-text flex items-center gap-1 mt-1"
                 (click)="setActiveTab('education')"
               >
-                Ver todas ({{ character.education.length }})
+                {{ 'profile.created' | translate }} ({{ character.education.length }})
                 <span class="material-icons text-sm">arrow_forward</span>
               </button>
             </div>
@@ -91,7 +91,7 @@
               class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
             >
               <span class="material-icons">interests</span>
-              Intereses
+              {{ 'profile.skills' | translate }}
             </h3>
             <div class="space-y-3">
               <ng-container *ngFor="let group of getInterestGroups()">
@@ -112,7 +112,7 @@
                       *ngIf="group.items.length > 3"
                       class="theme-muted text-xs flex items-center"
                     >
-                      +{{ group.items.length - 3 }} más
+                      +{{ group.items.length - 3 }} {{ 'profile.created' | translate }}
                     </span>
                   </div>
                 </div>
@@ -121,7 +121,7 @@
                 *ngIf="getInterestGroups().length === 0"
                 class="theme-muted text-sm"
               >
-                Sin intereses registrados.
+                {{ 'profile.created' | translate }}
               </div>
             </div>
           </div>
@@ -132,7 +132,7 @@
               class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
             >
               <span class="material-icons">psychology</span>
-              Habilidades destacadas
+              {{ 'profile.skills' | translate }}
             </h3>
             <div class="space-y-2">
               <div
@@ -156,7 +156,7 @@
                 class="text-sm theme-accent-text flex items-center gap-1 mt-2"
                 (click)="setActiveTab('skills')"
               >
-                Ver todas las habilidades
+                {{ 'profile.created' | translate }}
                 <span class="material-icons text-sm">arrow_forward</span>
               </button>
             </div>
@@ -168,21 +168,21 @@
               class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
             >
               <span class="material-icons">info</span>
-              Detalles del personaje
+              {{ 'profile.personalInfo' | translate }}
             </h3>
             <dl class="space-y-2 text-sm">
               <div class="flex justify-between">
-                <dt class="theme-muted">ID</dt>
+                <dt class="theme-muted">{{ 'profile.characterId' | translate }}</dt>
                 <dd class="theme-text font-mono text-xs">{{ character.id }}</dd>
               </div>
               <div class="flex justify-between">
-                <dt class="theme-muted">Creado</dt>
+                <dt class="theme-muted">{{ 'profile.created' | translate }}</dt>
                 <dd class="theme-text">
                   {{ character.createdAt | date: "dd/MM/yyyy" }}
                 </dd>
               </div>
               <div class="flex justify-between">
-                <dt class="theme-muted">Actualizado</dt>
+                <dt class="theme-muted">{{ 'profile.lastUpdate' | translate }}</dt>
                 <dd class="theme-text">
                   {{ character.updatedAt | date: "dd/MM/yyyy" }}
                 </dd>
@@ -192,24 +192,24 @@
         </div>
 
         <!-- Acciones rápidas (se mantienen) -->
-        <div class="theme-card rounded-2xl p-6">
-          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-            <span class="material-icons">rocket_launch</span>
-            Comenzar Aventura
-          </h3>
+          <div class="theme-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+              <span class="material-icons">rocket_launch</span>
+              {{ 'profile.created' | translate }}
+            </h3>
           <div class="flex flex-col sm:flex-row gap-3">
             <button
               class="flex-1 theme-btn justify-center"
 
             >
               <span class="material-icons mr-2">play_arrow</span>
-              Comenzar Juego
+              {{ 'profile.created' | translate }}
             </button>
             <button
               class="flex-1 header-btn justify-center"
             >
               <span class="material-icons mr-2">flag</span>
-              Ver Desafíos
+              {{ 'profile.created' | translate }}
             </button>
           </div>
         </div>

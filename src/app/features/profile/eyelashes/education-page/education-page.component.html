@@ -4,7 +4,7 @@
 >
   <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
     <span class="material-icons">school</span>
-    Formación
+    {{ 'education.training' | translate }}
   </h3>
   <div class="space-y-4">
     <div
@@ -53,7 +53,7 @@
 <div class="theme-card rounded-2xl p-6 mt-6">
   <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
     <span class="material-icons">interests</span>
-    Intereses y Metas
+    {{ 'education.interestsAndGoals' | translate }}
   </h3>
   <div class="space-y-3">
     <div *ngFor="let interest of getInterestGroups()" class="space-y-2">
@@ -97,20 +97,20 @@
               <span class="material-icons text-sm mr-1">bar_chart</span> {{ getDifficultyLabel(training.trainingDifficulty) }}
             </span>
             <span class="theme-tag-success rounded-full px-3 py-1 text-sm" *ngIf="training.status === 'AVAILABLE'">
-              <span class="material-icons text-sm mr-1">check_circle</span> Disponible
+              <span class="material-icons text-sm mr-1">check_circle</span> {{ 'education.available' | translate }}
             </span>
             <span class="theme-status-warning rounded-full px-3 py-1 text-sm" *ngIf="training.status === 'IN_PROGRESS'">
-              <span class="material-icons text-sm mr-1">play_circle</span> En progreso
+              <span class="material-icons text-sm mr-1">play_circle</span> {{ 'education.inProgress' | translate }}
             </span>
             <span class="theme-status-good rounded-full px-3 py-1 text-sm" *ngIf="training.status === 'COMPLETED'">
-              <span class="material-icons text-sm mr-1">done_all</span> Completado
+              <span class="material-icons text-sm mr-1">done_all</span> {{ 'education.completed' | translate }}
             </span>
           </div>
         </div>
         <div class="flex items-center gap-3">
           <div class="theme-status-excellent rounded-xl px-4 py-2 text-center">
             <div class="text-lg font-bold">{{ training.progress }}%</div>
-            <div class="text-xs theme-muted">Progreso</div>
+            <div class="text-xs theme-muted">{{ 'education.progress' | translate }}</div>
           </div>
         </div>
       </div>
@@ -119,15 +119,15 @@
       <div class="mt-4 pt-2">
         <div class="flex items-center gap-2 mb-1">
           <span class="material-icons text-sm theme-muted">trending_up</span>
-          <span class="text-sm theme-muted">Avance del curso</span>
+          <span class="text-sm theme-muted">{{ 'education.courseProgress' | translate }}</span>
         </div>
         <div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
           <div class="h-full bg-green-500 rounded-full transition-all duration-300"
                [style.width.%]="training.progress"></div>
         </div>
         <div class="flex justify-between mt-1 text-xs theme-muted">
-          <span>Horas invertidas: {{ training.investedHours }}h</span>
-          <span>Meta: {{ training.academicXpGained }}/{{ 100 }} XP</span>
+          <span>{{ 'education.investedHours' | translate }}: {{ training.investedHours }}h</span>
+          <span>{{ 'education.goal' | translate }}: {{ training.academicXpGained }}/{{ 100 }} XP</span>
         </div>
       </div>
 
@@ -136,21 +136,21 @@
         <div class="flex items-center gap-2">
           <span class="material-icons text-sm theme-muted">schedule</span>
           <div>
-            <div class="text-xs theme-muted">Horas invertidas</div>
+            <div class="text-xs theme-muted">{{ 'education.investedHours' | translate }}</div>
             <div class="text-sm theme-text font-medium">{{ training.investedHours }}h</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <span class="material-icons text-sm theme-muted">stars</span>
           <div>
-            <div class="text-xs theme-muted">XP ganado</div>
+            <div class="text-xs theme-muted">{{ 'education.xpGained' | translate }}</div>
             <div class="text-sm theme-text font-medium text-green-600 dark:text-green-400">+{{ training.academicXpGained }}</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <span class="material-icons text-sm theme-muted">event</span>
           <div>
-            <div class="text-xs theme-muted">Iniciado</div>
+            <div class="text-xs theme-muted">{{ 'education.started' | translate }}</div>
             <div class="text-sm theme-text">{{ training.startedAt | date:'dd/MM/yyyy' }}</div>
           </div>
         </div>
@@ -162,15 +162,15 @@
 <ng-template #noEducation>
   <div class="theme-card rounded-2xl p-6 text-center py-12">
     <span class="material-icons text-5xl theme-text-subtle mb-4">school_off</span>
-    <h3 class="text-xl font-bold theme-text mb-2">Sin formación registrada</h3>
-    <p class="theme-muted mb-6">Aún no has comenzado ningún entrenamiento</p>
+    <h3 class="text-xl font-bold theme-text mb-2">{{ 'education.noEducationRegistered' | translate }}</h3>
+    <p class="theme-muted mb-6">{{ 'education.noTrainingStarted' | translate }}</p>
   </div>
 </ng-template>
 
 <!-- Modal de detalles (ya existente, pero lo dejamos igual) -->
 <app-modal
   [open]="showModal"
-  [title]="selectedTraining?.trainingName || selectedFormation?.name || 'Detalles del entrenamiento'"
+  [title]="selectedTraining?.trainingName || selectedFormation?.name || ('education.trainingDetails' | translate)"
   size="auto"
   [showCloseButton]="true"
   [footerActionsTemplate]="true"
@@ -202,15 +202,15 @@
     <!-- Sección de progreso (debajo del header) -->
     <div class="theme-card theme-border rounded-2xl p-6">
       <h5 class="text-md font-semibold theme-text mb-3 flex items-center gap-2">
-        <span class="material-icons text-sm">trending_up</span> Tu progreso
+        <span class="material-icons text-sm">trending_up</span> {{ 'education.yourProgress' | translate }}
       </h5>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Estado</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.status' | translate }}</dt>
           <dd class="theme-text">{{ getStatusLabel(selectedTraining.status) }}</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Progreso</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.progress' | translate }}</dt>
           <dd class="theme-text">
             <div class="flex items-center gap-2">
               <div class="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -221,21 +221,21 @@
           </dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Horas invertidas</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.investedHours' | translate }}</dt>
           <dd class="theme-text">{{ selectedTraining.investedHours }} h</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">XP académico ganado</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.academicXpGained' | translate }}</dt>
           <dd class="theme-text font-medium text-green-600 dark:text-green-400">
             +{{ selectedTraining.academicXpGained }} XP
           </dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Iniciado</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.started' | translate }}</dt>
           <dd class="theme-text">{{ selectedTraining.startedAt | date:'dd/MM/yyyy HH:mm' }}</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Finalizado</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.finished' | translate }}</dt>
           <dd class="theme-text">{{ selectedTraining.finishedAt | date:'dd/MM/yyyy HH:mm' }}</dd>
         </div>
       </div>
@@ -244,15 +244,15 @@
     <!-- Fila 1: Información básica -->
     <div class="theme-card theme-border rounded-2xl p-6">
       <h5 class="text-md font-semibold theme-text mb-3 flex items-center gap-2">
-        <span class="material-icons text-sm">info</span> Información básica
+        <span class="material-icons text-sm">info</span> {{ 'education.basicInformation' | translate }}
       </h5>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Código</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.code' | translate }}</dt>
           <dd class="theme-text">{{ selectedFormation.code }}</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Descripción</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.description' | translate }}</dt>
           <dd class="theme-text">{{ selectedFormation.description }}</dd>
         </div>
       </div>
@@ -261,25 +261,25 @@
     <!-- Fila 2: Requisitos y recompensa -->
     <div class="theme-card theme-border rounded-2xl p-6">
       <h5 class="text-md font-semibold theme-text mb-3 flex items-center gap-2">
-        <span class="material-icons text-sm">analytics</span> Requisitos y recompensa
+        <span class="material-icons text-sm">analytics</span> {{ 'education.requirementsAndReward' | translate }}
       </h5>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Duración</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.duration' | translate }}</dt>
           <dd class="theme-text">{{ selectedFormation.durationHours }} horas</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Esfuerzo</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.effort' | translate }}</dt>
           <dd class="theme-text">{{ selectedFormation.effort }} puntos</dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Recompensa XP académico</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.academicXpReward' | translate }}</dt>
           <dd class="theme-text font-medium text-green-600 dark:text-green-400">
             +{{ selectedFormation.academicXpReward }} XP
           </dd>
         </div>
         <div>
-          <dt class="theme-muted text-xs uppercase tracking-wide">Nivel mínimo</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.minAcademicLevel' | translate }}</dt>
           <dd class="theme-text">{{ selectedFormation.minAcademicLevel }}</dd>
         </div>
       </div>
@@ -288,11 +288,11 @@
     <!-- Fila 3: Habilidades desbloqueables y horario -->
     <div class="theme-card theme-border rounded-2xl p-6">
       <h5 class="text-md font-semibold theme-text mb-3 flex items-center gap-2">
-        <span class="material-icons text-sm">psychology</span> Habilidades y horario
+        <span class="material-icons text-sm">psychology</span> {{ 'education.skillsAndSchedule' | translate }}
       </h5>
       <div class="space-y-4 text-sm">
         <div *ngIf="selectedFormation.skillsUnlocked?.length">
-          <dt class="theme-muted text-xs uppercase tracking-wide">Habilidades desbloqueables</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.unlockableSkills' | translate }}</dt>
           <dd class="flex flex-wrap gap-1 mt-1">
             <span *ngFor="let skill of selectedFormation.skillsUnlocked"
                   class="theme-tag-info text-xs px-2 py-0.5 rounded-full">
@@ -301,7 +301,7 @@
           </dd>
         </div>
         <div *ngIf="selectedFormation.workingDays?.length">
-          <dt class="theme-muted text-xs uppercase tracking-wide">Horario recomendado</dt>
+          <dt class="theme-muted text-xs uppercase tracking-wide">{{ 'education.recommendedSchedule' | translate }}</dt>
           <dd class="theme-text">
             {{ selectedFormation.startTime }} – {{ selectedFormation.endTime }} ·
             {{ formatWorkingDays(selectedFormation.workingDays) }}
@@ -314,21 +314,21 @@
   <ng-template #footerActions>
     <div class="flex justify-end gap-3">
       <button class="header-btn" (click)="showModal = false">
-        <span class="material-icons text-sm mr-1">close</span> Cerrar
+        <span class="material-icons text-sm mr-1">close</span> {{ 'education.close' | translate }}
       </button>
       <button
         *ngIf="selectedTraining && selectedTraining.status === 'AVAILABLE'"
         class="header-btn header-btn-primary"
         (click)="startTraining(selectedTraining)"
       >
-        <span class="material-icons text-sm mr-1">play_arrow</span> Comenzar entrenamiento
+        <span class="material-icons text-sm mr-1">play_arrow</span> {{ 'education.startTraining' | translate }}
       </button>
       <button
         *ngIf="selectedTraining && selectedTraining.status === 'IN_PROGRESS'"
         class="header-btn header-btn-primary"
         (click)="continueTraining(selectedTraining)"
       >
-        <span class="material-icons text-sm mr-1">trending_up</span> Continuar
+        <span class="material-icons text-sm mr-1">trending_up</span> {{ 'education.continue' | translate }}
       </button>
     </div>
   </ng-template>

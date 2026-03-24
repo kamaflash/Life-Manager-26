@@ -7,11 +7,13 @@ import { environment } from '../../../../../enviroments/environment';
 import { Router } from '@angular/router';
 import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
+import { I18nService } from '../../../../core/services/i18n.service';
+import { TranslatePipe } from '../../../../core/pipes';
 const endpoint = environment.baseUrlSpring + 'characters/';
 
 @Component({
   selector: 'app-summary-page',
-  imports: [CommonModule, ModalComponent, FormDynamicComponent],
+  imports: [CommonModule, ModalComponent, FormDynamicComponent,TranslatePipe],
   templateUrl: './summary-page.component.html',
   styleUrl: './summary-page.component.scss'
 })
@@ -57,6 +59,7 @@ characterConfig: FormConfig = {
     private router: Router,
     private userService: UserService,
     private baseService: BaseService,
+    private translateService: I18nService,
   ) {}
 
   ngOnInit(): void {
@@ -130,21 +133,21 @@ getGenderLabel(gender: string): string {
 
     if (careerInterests.length > 0) {
       groups.push({
-        category: 'Intereses Profesionales',
+        category: this.translateService.translate('profile.careerInterests'),
         items: careerInterests,
       });
     }
 
     if (longTermGoals.length > 0) {
       groups.push({
-        category: 'Metas a Largo Plazo',
+        category: this.translateService.translate('profile.longTermGoals'),
         items: longTermGoals,
       });
     }
 
     if (shortTermGoals.length > 0) {
       groups.push({
-        category: 'Metas Inmediatas',
+        category: this.translateService.translate('profile.shortTermGoals'),
         items: shortTermGoals,
       });
     }
