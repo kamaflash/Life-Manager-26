@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import {
   CharacterExpenses,
   Education,
@@ -27,9 +27,11 @@ import { BaseService } from '../../../models/services/base/base-service.service'
 import { UserService } from '../../../models/services/users/users.service';
 import { Character, Stats } from '../../../models/entities/character.entity';
 import { SkillState } from '../../../models/entities/skill.entity';
-import { EducationExperience } from '../../../models/entities/experience.entity';
 import { ProfileComponent } from '../../profile/profile.component';
 import { ModalComponent } from '../../../shared/modal/modal.component';
+import { TranslatePipe } from '../../../core/pipes/translate.pipe';
+import { I18nService } from '../../../core/services/i18n.service';
+import { Subscription } from 'rxjs';
 
 const endpoint = environment.baseUrlSpring + 'characters';
 
@@ -40,6 +42,9 @@ const endpoint = environment.baseUrlSpring + 'characters';
     CommonModule,
     ProfileComponent,
     ModalComponent,
+  ],
+  providers: [
+    TranslatePipe,
   ],
   templateUrl: './create-person.component.html',
   styleUrl: './create-person.component.css',
@@ -57,6 +62,7 @@ export class CreatePersonComponent implements OnInit {
   created: boolean = false;
   isLoading: boolean = false;
   character: any;
+  private typingInterval: any;
   characterPreview: CharacterPreview = {
     fullName: 'Nuevo Personaje',
     avatar:'',
@@ -112,358 +118,7 @@ export class CreatePersonComponent implements OnInit {
 
   // Configuración del formulario de creación de personaje
   characterConfig: FormConfig = {
-    sections: [
-      // Sección 1: Información Básica
-      {
-        title: 'Información Personal',
-        icon: 'person',
-        description: 'Datos básicos de tu personaje',
-        fields: [
-          {
-            name: 'avatar',
-            label: 'Elige tu avatar',
-            type: 'image-selector',
-            required: true,
-            buttons: [
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
-                label: 'Avatar 1',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
-              },
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
-                label: 'Avatar 2',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
-              },
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
-                label: 'Avatar 3',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
-              },
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
-                label: 'Avatar 4',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
-              },
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
-                label: 'Avatar 2',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
-              },
-              {
-                value:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
-                label: 'Avatar 2',
-                image:
-                  'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
-              },
-            ],
-            fullWidth: true,
-
-          },
-          {
-            name: 'fullName',
-            label: 'Nombre completo',
-            type: 'text',
-            icon: 'badge',
-            placeholder: 'Ej: Carlos Rodríguez Pérez',
-            required: true,
-            fullWidth: true,
-            max: 50,
-          },
-          {
-            name: 'birthDate',
-            label: 'Fecha de nacimiento',
-            type: 'date',
-            icon: 'cake',
-            placeholder: 'DD/MM/AAAA',
-            required: true,
-            fullWidth: false,
-            minDate: this.getDateYearsAgo(17),
-            maxDate: this.getDateYearsAgo(16),
-          },
-          {
-            name: 'gender',
-            label: 'Género',
-            type: 'select',
-            icon: 'wc',
-            required: true,
-            fullWidth: false,
-            options: GENDER_OPTIONS_DATA,
-          },
-          {
-            name: 'city',
-            label: 'Ciudad de residencia',
-            type: 'select',
-            icon: 'location_city',
-            required: true,
-            fullWidth: false,
-            options: PROVINCIAS_ESPAÑA,
-          },
-          {
-            name: 'residentialCity',
-            label: 'Residencia familiar',
-            type: 'select',
-            icon: 'home',
-            required: true,
-            fullWidth: false,
-            options: [
-              { label: 'SI, vivo con mi familia', keyValue: 'si' },
-              { label: 'No, alquilo habitación', keyValue: 'no' },
-            ],
-          },
-        ],
-      },
-
-      // Sección 2: Situación Educativa/Profesional
-      {
-        title: 'Situación Educativa',
-        icon: 'school',
-        description: '¿Qué estás haciendo actualmente?',
-        fields: [
-          {
-            name: 'currentSituation',
-            label: 'Situación actual a los 16 años',
-            type: 'difficulty-selector',
-            icon: 'calendar_month',
-            required: true,
-            fullWidth: true,
-            buttons: [
-              {
-                label: 'Estudios Secundaria',
-                value: 'high_school',
-                icon: 'menu_book',
-                description: 'Estudiando ESO/Bachillerato',
-              },
-              {
-                label: 'Formación Profesional',
-                value: 'vocational_training',
-                icon: 'settings',
-                description: 'Cursando FP Básica/Grado Medio',
-              },
-              {
-                label: 'Sin Estudiar',
-                value: 'not_studying',
-                icon: 'home',
-                description: 'Sin estudios ni trabajo actual',
-              },
-            ],
-          },
-          {
-            name: 'educationLevel',
-            label: 'E.S.O / Formación secundaria alcanzada',
-            type: 'select',
-            icon: 'menu_book',
-            required: true,
-            fullWidth: true,
-            options: [
-              { label: 'Si', keyValue: 'basic' },
-              { label: 'No', keyValue: 'none' },
-            ],
-          },
-          {
-            name: 'academicPerformance',
-            label: 'Rendimiento académico',
-            type: 'select',
-            icon: 'trending_up',
-            required: false,
-            fullWidth: false,
-            options: [
-              { label: 'Bajo', keyValue: 'low' },
-              { label: 'Promedio', keyValue: 'average' },
-              { label: 'Alto', keyValue: 'high' },
-              { label: 'Excelente', keyValue: 'excellent' },
-            ],
-          },
-        ],
-      },
-
-      // Sección 3: Intereses Profesionales
-      {
-        title: 'Intereses y Aspiraciones',
-        icon: 'track_changes',
-        description: '¿Qué te gustaría hacer en el futuro?',
-        fields: [
-          {
-            name: 'careerInterest',
-            label: 'Área de interés principal',
-            type: 'difficulty-selector',
-            icon: 'work',
-            required: true,
-            fullWidth: true,
-            buttons: [
-              {
-                label: 'Tecnología',
-                value: 'technology',
-                icon: 'computer',
-                description: 'Informática, programación, IA',
-              },
-              {
-                label: 'Salud',
-                value: 'health',
-                icon: 'medical_services',
-                description: 'Medicina, enfermería, farmacia',
-              },
-              {
-                label: 'Construcción',
-                value: 'construction',
-                icon: 'construction',
-                description: 'Arquitectura, ingeniería, obras',
-              },
-              {
-                label: 'Negocios',
-                value: 'business',
-                icon: 'trending_up',
-                description: 'Administración, finanzas, marketing',
-              },
-              {
-                label: 'Creativo',
-                value: 'creative',
-                icon: 'palette',
-                description: 'Diseño, arte, música, comunicación',
-              },
-              {
-                label: 'Social',
-                value: 'social',
-                icon: 'groups',
-                description: 'Educación, psicología, trabajo social',
-              },
-              {
-                label: 'Ciencia',
-                value: 'science',
-                icon: 'science',
-                description: 'Investigación, biología, química',
-              },
-              {
-                label: 'Hostelería',
-                value: 'hospitality',
-                icon: 'restaurant',
-                description: 'Cocina, turismo, restauración',
-              },
-            ],
-          },
-        ],
-      },
-
-      // Sección 4: Habilidades y Competencias
-      {
-        title: 'Habilidades Personales',
-        icon: 'psychology',
-        description: '¿En qué destacas?',
-        fields: [
-          {
-            name: 'strengths',
-            label: 'Fortalezas principales',
-            type: 'checkbox-group',
-            icon: 'star',
-            required: false,
-            fullWidth: true,
-            maxSelections: 3,
-            options: SOFT_SKILLS_DATA,
-          },
-          {
-            name: 'technicalSkills',
-            label: 'Habilidades técnicas',
-            type: 'checkbox-group',
-            icon: 'build',
-            required: false,
-            fullWidth: true,
-            maxSelections: 2,
-            options: TECHNICAL_SKILLS_DATA,
-          },
-        ],
-      },
-
-      // Sección 5: Contexto Familiar y Económico
-      {
-        title: 'Contexto Familiar y Económico',
-        icon: 'family_restroom',
-        description: 'Tu entorno influye en tus oportunidades',
-        fields: [
-          {
-            name: 'familySituation',
-            label: 'Situación familiar',
-            type: 'select',
-            icon: 'home',
-            required: true,
-            fullWidth: true,
-            options: [
-              {
-                label: 'Familia con recursos estables',
-                keyValue: 'stable_family',
-                description: 'Apoyo económico para estudios',
-              },
-              {
-                label: 'Familia acomodada',
-                keyValue: 'working_family',
-                description: 'Recursos abundantes, economía fluida',
-              },
-              {
-                label: 'Situación complicada',
-                keyValue: 'difficult_situation',
-                description: 'Barreras económicas/sociales importantes',
-              },
-            ],
-          },
-          {
-            name: 'familyExpectations',
-            label: 'Expectativas familiares',
-            type: 'checkbox-group',
-            icon: 'theater_comedy',
-            required: false,
-            fullWidth: true,
-            options: EXPECTATIONS_DATA,
-          },
-        ],
-      },
-
-      // Sección 9: Confirmación y Metas
-      {
-        title: 'Metas Finales',
-        icon: 'flag',
-        description: 'Define tus objetivos a largo plazo',
-        fields: [
-          {
-            name: 'longTermGoals',
-            label: 'Metas a 10 años',
-            type: 'checkbox-group',
-            icon: 'target',
-            required: false,
-            fullWidth: true,
-            maxSelections: 2,
-            options: LIFE_GOALS_DATA,
-          },
-          {
-            name: 'shortTermGoals',
-            label: 'Metas inmediatas (1-2 años)',
-            type: 'checkbox-group',
-            icon: 'calendar_month',
-            required: false,
-            fullWidth: true,
-            maxSelections: 3,
-            options: LIFE_GOAL_DATA_2,
-          },
-          {
-            name: 'submit',
-            label: '¡Comenzar mi Viaje Profesional!',
-            type: 'submit-button',
-            icon: 'rocket_launch',
-            fullWidth: true,
-          },
-        ],
-      },
-    ],
-
+    sections: [],
     columns: 2,
     showProgress: false,
     currentStep: 1,
@@ -600,21 +255,432 @@ export class CreatePersonComponent implements OnInit {
   };
 
   showModal: boolean = true;
+  private i18nSubscription?: Subscription;
+
   constructor(
     public baseService: BaseService,
     private router: Router,
     private userService: UserService,
-    @Inject(DOCUMENT) private document: Document,
+    public translatePipe: TranslatePipe,
+    private i18nService: I18nService,
   ) {
     if (localStorage.getItem('lm_compact') === '1')
       document.body.classList.add('compact');
   }
+
   ngOnInit(): void {
     const saved = localStorage.getItem('lm_theme') || 'light';
 
     this.applyTheme(saved);
+    this.initializeFullLines();
     this.typeLine();
     this.selectedAvatar = this.avatars[0];
+    this.initializeCharacterConfig();
+
+    // Suscribirse a cambios de idioma para reactivar el fullLines
+    this.i18nSubscription = this.i18nService.getCurrentLanguage$().subscribe(() => {
+  // 🔴 limpiar estado completo
+  if (this.typingInterval) {
+    clearInterval(this.typingInterval);
+  }
+
+  this.initializeFullLines();
+  this.displayedLines = [];
+  this.currentLineText = null;
+  this.isTypingComplete = false;
+  this.currentLineIndex = 0;
+
+  this.typeLine();
+});
+  }
+
+  private initializeFullLines(): void {
+    // Limpiar el array antes de llenarlo para evitar duplicados
+    this.fullLines = [];
+
+    this.fullLines = [
+      {
+        plain: this.translatePipe.transform('createPerson.welcomeMessage1'),
+      },
+      {
+        plain: this.translatePipe.transform('createPerson.welcomeMessage2'),
+      },
+      {
+        plain: this.translatePipe.transform('createPerson.welcomeMessage3'),
+      },
+      {
+        plain: this.translatePipe.transform('createPerson.welcomeMessage4'),
+      },
+      {
+        plain: this.translatePipe.transform('createPerson.welcomeMessage5'),
+      },
+    ];
+  }
+
+  private initializeCharacterConfig(): void {
+    this.characterConfig = this.getCharacterConfig();
+  }
+
+  private getCharacterConfig(): FormConfig {
+    return {
+      sections: [
+        // Sección 1: Información Básica
+        {
+          title: this.translatePipe.transform('createPerson.personalInfoTitle'),
+          icon: 'person',
+          description: this.translatePipe.transform('createPerson.personalInfoDescription'),
+          fields: [
+            {
+              name: 'avatar',
+              label: this.translatePipe.transform('createPerson.avatarLabel'),
+              type: 'image-selector',
+              required: true,
+              buttons: [
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
+                  label: this.translatePipe.transform('createPerson.avatar1Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
+                },
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
+                  label: this.translatePipe.transform('createPerson.avatar2Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
+                },
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
+                  label: this.translatePipe.transform('createPerson.avatar3Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
+                },
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
+                  label: this.translatePipe.transform('createPerson.avatar4Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
+                },
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+                  label: this.translatePipe.transform('createPerson.avatar5Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
+                },
+                {
+                  value:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
+                  label: this.translatePipe.transform('createPerson.avatar6Label'),
+                  image:
+                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
+                },
+              ],
+              fullWidth: true,
+
+            },
+            {
+              name: 'fullName',
+              label: this.translatePipe.transform('createPerson.fullNameLabel'),
+              type: 'text',
+              icon: 'badge',
+              placeholder: this.translatePipe.transform('createPerson.fullNamePlaceholder'),
+              required: true,
+              fullWidth: true,
+              max: 50,
+            },
+            {
+              name: 'birthDate',
+              label: this.translatePipe.transform('createPerson.birthDateLabel'),
+              type: 'date',
+              icon: 'cake',
+              placeholder: this.translatePipe.transform('createPerson.birthDatePlaceholder'),
+              required: true,
+              fullWidth: false,
+              minDate: this.getDateYearsAgo(17),
+              maxDate: this.getDateYearsAgo(16),
+            },
+            {
+              name: 'gender',
+              label: this.translatePipe.transform('createPerson.genderLabel'),
+              type: 'select',
+              icon: 'wc',
+              required: true,
+              fullWidth: false,
+              options: GENDER_OPTIONS_DATA,
+            },
+            {
+              name: 'city',
+              label: this.translatePipe.transform('createPerson.cityLabel'),
+              type: 'select',
+              icon: 'location_city',
+              required: true,
+              fullWidth: false,
+              options: PROVINCIAS_ESPAÑA,
+            },
+            {
+              name: 'residentialCity',
+              label: this.translatePipe.transform('createPerson.residentialCityLabel'),
+              type: 'select',
+              icon: 'home',
+              required: true,
+              fullWidth: false,
+              options: [
+                { label: this.translatePipe.transform('createPerson.withFamilyLabel'), keyValue: 'si' },
+                { label: this.translatePipe.transform('createPerson.rentRoomLabel'), keyValue: 'no' },
+              ],
+            },
+          ],
+        },
+
+        // Sección 2: Situación Educativa/Profesional
+        {
+          title: this.translatePipe.transform('createPerson.educationalSituationTitle'),
+          icon: 'school',
+          description: this.translatePipe.transform('createPerson.educationalSituationDescription'),
+          fields: [
+            {
+              name: 'currentSituation',
+              label: this.translatePipe.transform('createPerson.currentSituationLabel'),
+              type: 'difficulty-selector',
+              icon: 'calendar_month',
+              required: true,
+              fullWidth: true,
+              buttons: [
+                {
+                  label: this.translatePipe.transform('createPerson.highSchoolLabel'),
+                  value: 'high_school',
+                  icon: 'menu_book',
+                  description: this.translatePipe.transform('createPerson.highSchoolDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.vocationalTrainingLabel'),
+                  value: 'vocational_training',
+                  icon: 'settings',
+                  description: this.translatePipe.transform('createPerson.vocationalTrainingDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.notStudyingLabel'),
+                  value: 'not_studying',
+                  icon: 'home',
+                  description: this.translatePipe.transform('createPerson.notStudyingDescription'),
+                },
+              ],
+            },
+            {
+              name: 'educationLevel',
+              label: this.translatePipe.transform('createPerson.educationLevelLabel'),
+              type: 'select',
+              icon: 'menu_book',
+              required: true,
+              fullWidth: true,
+              options: [
+                { label: this.translatePipe.transform('createPerson.yesLabel'), keyValue: 'basic' },
+                { label: this.translatePipe.transform('createPerson.noLabel'), keyValue: 'none' },
+              ],
+            },
+            {
+              name: 'academicPerformance',
+              label: this.translatePipe.transform('createPerson.academicPerformanceLabel'),
+              type: 'select',
+              icon: 'trending_up',
+              required: false,
+              fullWidth: false,
+              options: [
+                { label: this.translatePipe.transform('createPerson.lowLabel'), keyValue: 'low' },
+                { label: this.translatePipe.transform('createPerson.averageLabel'), keyValue: 'average' },
+                { label: this.translatePipe.transform('createPerson.highLabel'), keyValue: 'high' },
+                { label: this.translatePipe.transform('createPerson.excellentLabel'), keyValue: 'excellent' },
+              ],
+            },
+          ],
+        },
+
+        // Sección 3: Intereses Profesionales
+        {
+          title: this.translatePipe.transform('createPerson.interestsAspirationsTitle'),
+          icon: 'track_changes',
+          description: this.translatePipe.transform('createPerson.interestsAspirationsDescription'),
+          fields: [
+            {
+              name: 'careerInterest',
+              label: this.translatePipe.transform('createPerson.careerInterestLabel'),
+              type: 'difficulty-selector',
+              icon: 'work',
+              required: true,
+              fullWidth: true,
+              buttons: [
+                {
+                  label: this.translatePipe.transform('createPerson.technologyLabel'),
+                  value: 'technology',
+                  icon: 'computer',
+                  description: this.translatePipe.transform('createPerson.technologyDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.healthLabel'),
+                  value: 'health',
+                  icon: 'medical_services',
+                  description: this.translatePipe.transform('createPerson.healthDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.constructionLabel'),
+                  value: 'construction',
+                  icon: 'construction',
+                  description: this.translatePipe.transform('createPerson.constructionDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.businessLabel'),
+                  value: 'business',
+                  icon: 'trending_up',
+                  description: this.translatePipe.transform('createPerson.businessDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.creativeLabel'),
+                  value: 'creative',
+                  icon: 'palette',
+                  description: this.translatePipe.transform('createPerson.creativeDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.socialLabel'),
+                  value: 'social',
+                  icon: 'groups',
+                  description: this.translatePipe.transform('createPerson.socialDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.scienceLabel'),
+                  value: 'science',
+                  icon: 'science',
+                  description: this.translatePipe.transform('createPerson.scienceDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.hospitalityLabel'),
+                  value: 'hospitality',
+                  icon: 'restaurant',
+                  description: this.translatePipe.transform('createPerson.hospitalityDescription'),
+                },
+              ],
+            },
+          ],
+        },
+
+        // Sección 4: Habilidades y Competencias
+        {
+          title: this.translatePipe.transform('createPerson.personalSkillsTitle'),
+          icon: 'psychology',
+          description: this.translatePipe.transform('createPerson.personalSkillsDescription'),
+          fields: [
+            {
+              name: 'strengths',
+              label: this.translatePipe.transform('createPerson.strengthsLabel'),
+              type: 'checkbox-group',
+              icon: 'star',
+              required: false,
+              fullWidth: true,
+              maxSelections: 3,
+              options: SOFT_SKILLS_DATA,
+            },
+            {
+              name: 'technicalSkills',
+              label: this.translatePipe.transform('createPerson.technicalSkillsLabel'),
+              type: 'checkbox-group',
+              icon: 'build',
+              required: false,
+              fullWidth: true,
+              maxSelections: 2,
+              options: TECHNICAL_SKILLS_DATA,
+            },
+          ],
+        },
+
+        // Sección 5: Contexto Familiar y Económico
+        {
+          title: this.translatePipe.transform('createPerson.familyEconomicContextTitle'),
+          icon: 'family_restroom',
+          description: this.translatePipe.transform('createPerson.familyEconomicContextDescription'),
+          fields: [
+            {
+              name: 'familySituation',
+              label: this.translatePipe.transform('createPerson.familySituationLabel'),
+              type: 'select',
+              icon: 'home',
+              required: true,
+              fullWidth: true,
+              options: [
+                {
+                  label: this.translatePipe.transform('createPerson.stableFamilyLabel'),
+                  keyValue: 'stable_family',
+                  description: this.translatePipe.transform('createPerson.stableFamilyDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.workingFamilyLabel'),
+                  keyValue: 'working_family',
+                  description: this.translatePipe.transform('createPerson.workingFamilyDescription'),
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.difficultSituationLabel'),
+                  keyValue: 'difficult_situation',
+                  description: this.translatePipe.transform('createPerson.difficultSituationDescription'),
+                },
+              ],
+            },
+            {
+              name: 'familyExpectations',
+              label: this.translatePipe.transform('createPerson.familyExpectationsLabel'),
+              type: 'checkbox-group',
+              icon: 'theater_comedy',
+              required: false,
+              fullWidth: true,
+              options: EXPECTATIONS_DATA,
+            },
+          ],
+        },
+
+        // Sección 9: Confirmación y Metas
+        {
+          title: this.translatePipe.transform('createPerson.finalGoalsTitle'),
+          icon: 'flag',
+          description: this.translatePipe.transform('createPerson.finalGoalsDescription'),
+          fields: [
+            {
+              name: 'longTermGoals',
+              label: this.translatePipe.transform('createPerson.longTermGoalsLabel'),
+              type: 'checkbox-group',
+              icon: 'target',
+              required: false,
+              fullWidth: true,
+              maxSelections: 2,
+              options: LIFE_GOALS_DATA,
+            },
+            {
+              name: 'shortTermGoals',
+              label: this.translatePipe.transform('createPerson.shortTermGoalsLabel'),
+              type: 'checkbox-group',
+              icon: 'calendar_month',
+              required: false,
+              fullWidth: true,
+              maxSelections: 3,
+              options: LIFE_GOAL_DATA_2,
+            },
+            {
+              name: 'submit',
+              label: this.translatePipe.transform('createPerson.submitLabel'),
+              type: 'submit-button',
+              icon: 'rocket_launch',
+              fullWidth: true,
+            },
+          ],
+        },
+      ],
+
+      columns: 2,
+      showProgress: false,
+      currentStep: 1,
+      totalSteps: 9,
+      showSocialLogin: false,
+    };
   }
   loadSettings(): void {
     const saved = localStorage.getItem('userSettings');
@@ -630,12 +696,12 @@ export class CreatePersonComponent implements OnInit {
     // Aplicar tema actual
     this.applyTheme(this.settings.theme);
 
-    // Aplicar modo compacto
-    if (this.settings.compactMode) {
-      this.document.body.classList.add('compact');
-    } else {
-      this.document.body.classList.remove('compact');
-    }
+    // // Aplicar modo compacto
+    // if (this.settings.compactMode) {
+    //   this.document.body.classList.add('compact');
+    // } else {
+    //   this.document.body.classList.remove('compact');
+    // }
 
     // Aplicar tamaño de fuente
     // this.applyFontSize(this.settings.fontSize);
@@ -1906,27 +1972,7 @@ this.selectedAvatar = data.avatar;
   //     return totalXp + baseXp * performanceFactor * completionFactor;
   //   }, 0);
   // }
-  fullLines: { plain: string; html: string }[] = [
-    { plain: '¡Hola! 👋', html: '¡Hola! 👋' },
-    {
-      plain:
-        'Soy Valentina, tu asesora en Ciudad Vida. Me alegra tenerte aquí.',
-      html: 'Soy <span class="font-semibold text-blue-600 dark:text-blue-400">Valentina</span>, tu asesora en <span class="font-semibold">Ciudad Vida</span>. Me alegra tenerte aquí.',
-    },
-    {
-      plain: 'Para comenzar, crea tu personaje. Será tu identidad en el juego.',
-      html: 'Para comenzar, <span class="font-semibold">crea tu personaje</span>. Será tu identidad en el juego.',
-    },
-    {
-      plain:
-        'Con él te relacionarás, trabajarás y vivirás experiencias únicas.',
-      html: 'Con él te relacionarás, trabajarás y vivirás experiencias únicas.',
-    },
-    {
-      plain: 'Solo te tomará un minuto. ¡Las puertas de la ciudad te esperan!',
-      html: 'Solo te tomará un minuto. ¡Las puertas de la ciudad te esperan!',
-    },
-  ];
+  fullLines: { plain: string; }[] = [];
   bubbleMinHeight = '120px';
   displayedLines: string[] = [];
   currentLineText: string | null = null;
@@ -1936,31 +1982,37 @@ this.selectedAvatar = data.avatar;
   private linePause = 800; // pausa entre líneas
 
   typeLine() {
-    if (this.currentLineIndex >= this.fullLines.length) {
-      this.isTypingComplete = true;
-      this.currentLineText = null;
-      return;
-    }
-
-    const line = this.fullLines[this.currentLineIndex];
-    const plainText = line.plain;
-    let charIndex = 0;
-    this.currentLineText = '';
-
-    const interval = setInterval(() => {
-      if (charIndex < plainText.length) {
-        this.currentLineText = plainText.substring(0, charIndex + 1);
-        charIndex++;
-      } else {
-        clearInterval(interval);
-        // Terminó la línea: guardamos la versión con HTML y pasamos a la siguiente
-        this.displayedLines.push(line.html);
-        this.currentLineText = null;
-        this.currentLineIndex++;
-        setTimeout(() => this.typeLine(), this.linePause);
-      }
-    }, this.typingSpeed);
+  if (this.currentLineIndex >= this.fullLines.length) {
+    this.isTypingComplete = true;
+    this.currentLineText = null;
+    return;
   }
+
+  const line = this.fullLines[this.currentLineIndex];
+  const plainText = line.plain;
+  let charIndex = 0;
+  this.currentLineText = '';
+
+  // 🔴 IMPORTANTE: limpiar intervalo previo
+  if (this.typingInterval) {
+    clearInterval(this.typingInterval);
+  }
+
+  this.typingInterval = setInterval(() => {
+    if (charIndex < plainText.length) {
+      this.currentLineText = plainText.substring(0, charIndex + 1);
+      charIndex++;
+    } else {
+      clearInterval(this.typingInterval);
+
+      this.displayedLines.push(line.plain);
+      this.currentLineText = null;
+      this.currentLineIndex++;
+
+      setTimeout(() => this.typeLine(), this.linePause);
+    }
+  }, this.typingSpeed);
+}
   changeAvatar(): void {
     const currentIndex = this.avatars.indexOf(this.selectedAvatar!);
     const nextIndex = (currentIndex + 1) % this.avatars.length;

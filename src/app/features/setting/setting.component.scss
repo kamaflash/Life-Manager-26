@@ -1,0 +1,233 @@
+// Tabs laterales
+.settings-tab {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+
+  .material-icons {
+    font-size: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background: var(--dropdown-hover);
+    transform: translateX(4px);
+    .material-icons {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.settings-tab-active {
+  background: var(--gradient-primary);
+  background-size: 200% auto;
+  color: white;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  &:hover::before {
+    transform: translateX(100%);
+  }
+
+  .material-icons {
+    color: white;
+  }
+}
+
+// Opciones de tema
+.theme-option {
+  background: var(--dropdown-bg);
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+    border-color: var(--accent-primary);
+  }
+}
+
+.theme-option-active {
+  border-color: var(--accent-primary);
+  background: var(--gradient-primary);
+  background-size: 200% auto;
+  background-position: 0% 50%;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.2);
+  color: white;
+
+  .theme-option-preview {
+    filter: brightness(1.1);
+  }
+
+  .theme-text,
+  .theme-muted,
+  h3,
+  p {
+    color: white;
+  }
+
+  .swatch {
+    box-shadow: 0 0 0 2px white;
+  }
+}
+
+.theme-option-preview {
+  background: var(--header-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease;
+
+  .material-icons {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+}
+
+// Switch moderno
+.theme-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  background: var(--btn-bg);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  border: 1px solid var(--btn-primary-border);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+}
+
+input:checked + .theme-toggle {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  &::after {
+    transform: translateX(20px);
+  }
+}
+
+// Opciones de idioma
+.language-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-primary-border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--dropdown-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.language-option-active {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: transparent;
+}
+
+// Opciones de tamaño de fuente
+.font-size-option {
+  background: var(--dropdown-bg);
+  border: 1px solid var(--btn-primary-border);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+  }
+}
+
+.font-size-option-active {
+  border: 2px solid var(--accent-primary);
+  background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(139,92,246,0.05));
+}
+
+// Botones
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-primary-border);
+  color: var(--text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--dropdown-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.header-btn-primary {
+  background: var(--gradient-primary);
+  background-size: 200% auto;
+  color: white;
+  border: none;
+  &:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 14px -6px rgba(99,102,241,0.4);
+  }
+}
+
+// Animaciones
+.animate-fade-in {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

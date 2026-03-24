@@ -114,11 +114,11 @@ export class LoginComponent {
   }
 
   private setupFormTranslations(): void {
-    this.registrationConfig.sections[0].fields[0].label = 'Correo electrónico';
-    this.registrationConfig.sections[0].fields[0].placeholder = 'ejemplo@email.com';
-    this.registrationConfig.sections[0].fields[1].label = 'Contraseña';
-    this.registrationConfig.sections[0].fields[1].placeholder = '••••••••';
-    this.registrationConfig.sections[0].fields[2].label = 'Iniciar Sesión';
+    this.registrationConfig.sections[0].fields[0].label = 'auth.login.form.email.label';
+    this.registrationConfig.sections[0].fields[0].placeholder = 'auth.login.form.email.placeholder';
+    this.registrationConfig.sections[0].fields[1].label = 'auth.login.form.password.label';
+    this.registrationConfig.sections[0].fields[1].placeholder = 'auth.login.form.password.placeholder';
+    this.registrationConfig.sections[0].fields[2].label = 'auth.login.form.submit.label';
   }
 
   /**

@@ -22,7 +22,7 @@
               </div>
             </div>
             <h2 class="text-2xl font-bold mb-2 theme-text">
-              {{ characterPreview.fullName || "Nuevo Personaje" }}
+              {{ characterPreview.fullName || translatePipe.transform('createPerson.newCharacter') }}
             </h2>
             <p class="theme-muted">
               {{ getSituationLabel(characterPreview.currentSituation) }}
@@ -42,12 +42,12 @@
                 <h3
                   class="font-bold text-lg mb-3 theme-text flex items-center gap-2"
                 >
-                  <span>📚</span> Nivel Educativo Inicial
+                  <span>📚</span> {{ translatePipe.transform('createPerson.educationalLevel') }}
                 </h3>
                 <div class="space-y-4">
                   <div>
                     <div class="flex items-center justify-between mb-2">
-                      <span class="theme-muted text-sm">Nivel alcanzado:</span>
+                      <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.educationLevelAchieved') }}:</span>
                       <span
                         class="font-medium px-2 py-1 rounded text-xs"
                         [ngClass]="{
@@ -73,7 +73,7 @@
 
                     <div *ngIf="characterPreview.educationField" class="mb-3">
                       <div class="theme-muted text-sm mb-1">
-                        Área de estudio:
+                        {{ translatePipe.transform('createPerson.studyArea') }}:
                       </div>
                       <div class="flex flex-wrap gap-1">
                         <span
@@ -97,7 +97,7 @@
                     <div class="mb-3">
                       <div class="flex items-center justify-between mb-1">
                         <span class="theme-muted text-sm"
-                          >Rendimiento académico:</span
+                          >{{ translatePipe.transform('createPerson.academicPerformance') }}:</span
                         >
                         <span
                           class="text-sm font-medium theme-status-text"
@@ -147,7 +147,7 @@
                       "
                     >
                       <div class="theme-muted text-sm mb-1">
-                        Brechas a superar:
+                        {{ translatePipe.transform('createPerson.gapsToOvercome') }}:
                       </div>
                       <div class="flex flex-wrap gap-1">
                         <span
@@ -173,7 +173,7 @@
                     <div class="mt-3 pt-3 theme-border border-t">
                       <div class="flex items-center justify-between">
                         <span class="theme-muted text-sm"
-                          >Potencial educativo:</span
+                          >{{ translatePipe.transform('createPerson.educationalPotential') }}:</span
                         >
                         <div class="flex items-center gap-1">
                           <span
@@ -199,14 +199,14 @@
                 <h3
                   class="font-bold text-lg mb-3 theme-text flex items-center gap-2"
                 >
-                  <span>💰</span> Situación Económica Inicial
+                  <span>💰</span> {{ translatePipe.transform('createPerson.economicSituation') }}
                 </h3>
                 <div class="space-y-4">
                   <div class="space-y-3">
                     <div>
                       <div class="flex items-center justify-between mb-1">
                         <span class="theme-muted text-sm"
-                          >Aportación mensual:</span
+                          >{{ translatePipe.transform('createPerson.monthlyContribution') }}:</span
                         >
                         <span
                           class="font-medium text-sm theme-status-text"
@@ -238,7 +238,7 @@
                       "
                     >
                       <div class="theme-muted text-sm mb-1">
-                        Fuentes de ingreso:
+                        {{ translatePipe.transform('createPerson.incomeSources') }}:
                       </div>
                       <div class="flex flex-wrap gap-1">
                         <span
@@ -253,7 +253,7 @@
 
                   <div class="space-y-2">
                     <div class="theme-muted text-sm mb-1">
-                      Gastos mensuales:
+                      {{ translatePipe.transform('createPerson.monthlyExpenses') }}:
                     </div>
                     <div class="space-y-1">
                       <div
@@ -272,7 +272,7 @@
                     <div class="mt-3 pt-3 theme-border border-t">
                       <div class="flex items-center justify-between">
                         <span class="theme-muted text-sm"
-                          >Balance mensual:</span
+                          >{{ translatePipe.transform('createPerson.monthlyBalance') }}:</span
                         >
                         <span
                           class="font-medium theme-status-text"
@@ -305,8 +305,8 @@
 
                   <div class="mt-3 pt-3 theme-border border-t">
                     <div class="flex items-center justify-between mb-1">
-                      <span class="theme-muted text-sm"
-                        >Capacidad inversión educativa:</span
+                        <span class="theme-muted text-sm"
+                          >{{ translatePipe.transform('createPerson.educationalInvestmentCapacity') }}:</span
                       >
                       <span
                         class="font-medium text-sm theme-status-text"
@@ -352,11 +352,11 @@
                 <h3
                   class="font-bold text-lg mb-3 theme-text flex items-center gap-2"
                 >
-                  <span>📅</span> Situación Actual
+                  <span>📅</span> {{ translatePipe.transform('createPerson.currentSituation') }}
                 </h3>
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <span class="theme-muted text-sm">Estado:</span>
+                    <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.status') }}:</span>
                     <span class="theme-text font-medium">
                       {{
                         getCurrentSituationLabel(
@@ -366,7 +366,7 @@
                     </span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="theme-muted text-sm">Ciudad:</span>
+                    <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.city') }}:</span>
                     <span class="theme-text font-medium">
                       {{
                         characterPreview.city?.label ||
@@ -376,7 +376,7 @@
                     </span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="theme-muted text-sm">Interés:</span>
+                    <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.interest') }}:</span>
                     <span class="theme-text font-medium">
                       {{
                         getCareerInterestLabel(characterPreview.careerInterest)
@@ -384,13 +384,13 @@
                     </span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="theme-muted text-sm">Aspiración:</span>
+                    <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.aspiration') }}:</span>
                     <span class="theme-text font-medium">
                       {{ getAspirationLabel(characterPreview.aspiration) }}
                     </span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="theme-muted text-sm">Compatibilidad:</span>
+                    <span class="theme-muted text-sm">{{ translatePipe.transform('createPerson.compatibility') }}:</span>
                     <span
                       class="font-medium text-sm theme-status-text"
                       [ngClass]="{
@@ -414,7 +414,7 @@
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="theme-text-subtle text-sm"
-                      >Potencial educativo:</span
+                      >{{ translatePipe.transform('createPerson.educationalPotential') }}:</span
                     >
                     <div class="flex items-center gap-1">
                       <span
@@ -432,7 +432,7 @@
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="theme-text-subtle text-sm"
-                      >Capacidad financiera:</span
+                      >{{ translatePipe.transform('createPerson.financialCapacity') }}:</span
                     >
                     <div class="flex items-center gap-1">
                       <span
@@ -450,7 +450,7 @@
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="theme-text-subtle text-sm"
-                      >Potencial general:</span
+                      >{{ translatePipe.transform('createPerson.generalPotential') }}:</span
                     >
                     <div class="flex items-center gap-1">
                       <span
@@ -468,8 +468,7 @@
                   </div>
                 </div>
                 <div class="mt-3 text-xs theme-muted">
-                  Basado en educación, recursos económicos, habilidades y apoyo
-                  disponible
+                  {{ translatePipe.transform('createPerson.basedOnEducation') }}
                 </div>
               </div>
             </div>
@@ -486,11 +485,10 @@
             <!-- Encabezado -->
             <div class="text-center mb-8">
               <h1 class="text-3xl font-bold mb-2 theme-text">
-                Creación de Personaje
+                {{ translatePipe.transform('createPerson.characterCreation') }}
               </h1>
               <p class="theme-muted">
-                Diseña tu alter ego profesional. Cada elección afectará tu
-                experiencia de juego.
+                {{ translatePipe.transform('createPerson.designCharacter') }}
               </p>
             </div>
 
@@ -511,20 +509,20 @@
                 <span class="text-xl mt-1 theme-icon">💡</span>
                 <div>
                   <h4 class="font-bold theme-text mb-2">
-                    Consejos para crear tu personaje
+                    {{ translatePipe.transform('createPerson.tipsTitle') }}
                   </h4>
                   <ul class="text-sm theme-text-secondary space-y-1">
                     <li>
-                      • Tu formación académica determina tus habilidades
-                      iniciales
+                      • {{ translatePipe.transform('createPerson.tip1') }}
                     </li>
                     <li>
-                      • La ciudad elegida afecta las oportunidades disponibles
+                      • {{ translatePipe.transform('createPerson.tip2') }}
                     </li>
-                    <li>• Puedes seleccionar hasta 3 rasgos de personalidad</li>
                     <li>
-                      • ¡No te preocupes! Siempre podrás mejorar tus habilidades
-                      más tarde
+                      • {{ translatePipe.transform('createPerson.tip3') }}
+                    </li>
+                    <li>
+                      • {{ translatePipe.transform('createPerson.tip4') }}
                     </li>
                   </ul>
                 </div>
@@ -594,14 +592,14 @@
           *ngIf="isTypingComplete"
           class="text-right text-sm italic theme-muted mt-4"
         >
-          — Valentina
+          — {{ translatePipe.transform('createPerson.welcome') }}
         </div>
       </div>
 
       <!-- Botón (debajo del bocadillo, en la misma columna) -->
       <div *ngIf="isTypingComplete" class="flex justify-end mt-4">
         <button class="theme-btn text-lg px-6 py-2" (click)="showModal = false">
-          Aceptar
+          {{ translatePipe.transform('createPerson.accept') }}
         </button>
       </div>
     </div>

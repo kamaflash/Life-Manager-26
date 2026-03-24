@@ -20,10 +20,11 @@ import {
   PasswordStrength,
 } from '../../core/interfaces';
 import { RouterLink } from "@angular/router";
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'app-form-dynamic',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './form-dynamic.component.html',
   styleUrl: './form-dynamic.component.css',
 })
