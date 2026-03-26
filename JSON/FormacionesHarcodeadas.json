@@ -618,14 +618,14 @@
     "description": "Introducción a la salud pública, epidemiología y promoción de la salud.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -661,14 +661,14 @@
     "description": "Principios de nutrición, planificación de dietas y hábitos saludables.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -704,14 +704,14 @@
     "description": "Aprende técnicas de primeros auxilios y manejo de situaciones de emergencia.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -747,14 +747,14 @@
     "description": "Estudio del cuerpo humano, sistemas y funciones principales.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -790,14 +790,14 @@
     "description": "Conceptos básicos de fisioterapia y técnicas de rehabilitación.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -833,14 +833,14 @@
     "description": "Aprende técnicas para promover el bienestar mental y emocional.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -877,14 +877,14 @@
     "description": "Principios básicos de farmacología y administración de medicamentos.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -920,14 +920,14 @@
     "description": "Aprende sobre pruebas médicas, diagnóstico y procedimientos clínicos básicos.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -963,14 +963,14 @@
     "description": "Aprende los principios básicos de enfermería y cuidado del paciente.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -1006,14 +1006,14 @@
     "description": "Curso sobre fundamentos de biomedicina y tecnología aplicada a la salud.",
     "category": "health",
     "stats": {
-        "intelligence": 8,      // habilidades de observación y conocimiento
-        "charisma": 2,          // comunicación en emergencias
-        "creativity": 3,        // soluciones rápidas
-        "resilience": 10,       // resistencia al estrés
-        "health": 60,           // conciencia sobre bienestar físico
-        "energy": 70,           // capacidad de mantener actividad
-        "happiness": 50,        // satisfacción personal
-        "stress": 15,           // leve estrés por situaciones de emergencia
+        "intelligence": 8,
+        "charisma": 2,
+        "creativity": 3,
+        "resilience": 10,
+        "health": 60,
+        "energy": 70,
+        "happiness": 50,
+        "stress": 15,
         "finances": 0
     },
     "type": "COURSE",
@@ -1051,11 +1051,11 @@
     "description": "Conceptos básicos de construcción, materiales y técnicas iniciales.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1094,11 +1094,11 @@
     "description": "Aprende técnicas de albañilería, construcción de muros y estructuras básicas.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1136,11 +1136,11 @@
     "description": "Instalación, mantenimiento y reparación de sistemas de fontanería.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1179,11 +1179,11 @@
     "description": "Principios y técnicas para la instalación y mantenimiento eléctrico.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1222,11 +1222,11 @@
     "description": "Aprende técnicas de carpintería, herramientas y construcción de estructuras de madera.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1265,11 +1265,11 @@
     "description": "Normas y procedimientos para garantizar la seguridad en obras y proyectos.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1308,11 +1308,11 @@
     "description": "Interpretación de planos arquitectónicos y diagramas de construcción.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1351,11 +1351,11 @@
     "description": "Estudio de materiales, mezclas y técnicas de construcción con hormigón.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1393,11 +1393,11 @@
     "description": "Aprende a instalar y mantener sistemas de calefacción, ventilación y aire acondicionado.",
     "category": "construction",
     "stats": {
-        "intelligence": 8,   // conocimiento sobre normas y riesgos
+        "intelligence": 8,
         "charisma": 0,
-        "creativity": 2,     // aplicar soluciones básicas
-        "resilience": 12,    // resistencia física y mental
-        "health": 80,        // seguridad personal
+        "creativity": 2,
+        "resilience": 12,
+        "health": 80,
         "energy": 70,
         "happiness": 55,
         "stress": 15,
@@ -1468,10 +1468,10 @@
     "description": "Fundamentos de administración y gestión de empresas.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1510,10 +1510,10 @@
     "description": "Conceptos y herramientas de marketing online y redes sociales.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1551,10 +1551,10 @@
     "description": "Aprende a gestionar tus ingresos, gastos y ahorros.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1593,10 +1593,10 @@
     "description": "Desarrolla habilidades de liderazgo y gestión efectiva de equipos.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1635,10 +1635,10 @@
     "description": "Cómo crear y gestionar tu propio negocio desde cero.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1678,10 +1678,10 @@
     "description": "Principios básicos de economía y su aplicación en los negocios.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1720,10 +1720,10 @@
     "description": "Técnicas y herramientas para planificar y ejecutar proyectos con éxito.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1762,10 +1762,10 @@
     "description": "Aprende a vender productos y servicios de manera efectiva.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1804,10 +1804,10 @@
     "description": "Desarrolla habilidades de negociación y manejo de conflictos.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -1847,10 +1847,10 @@
     "description": "Aprende a formular estrategias efectivas para tu empresa.",
     "category": "business",
     "stats": {
-        "intelligence": 10,  // conocimientos administrativos
-        "charisma": 5,       // comunicación básica
-        "creativity": 5,     // resolución de problemas
-        "resilience": 8,     // soportar presión laboral
+        "intelligence": 10,
+        "charisma": 5,
+        "creativity": 5,
+        "resilience": 8,
         "health": 60,
         "energy": 70,
         "happiness": 55,
@@ -4217,7 +4217,7 @@
     "science",
     "other"
   ],
-  "durationHours": 300,
+  "durationHours": 2000,
   "cost": 0,
   "effort": 50,
   "academicXpReward": 180,
@@ -4232,7 +4232,10 @@
   "level": 1,
   "lastPracticed": "2026-02-07T23:25:08.819Z",
   "decayRate": 0.05,
-  "locked": false
+  "locked": false,
+    "workingDays": ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"],
+    "startTime": "08:00:00",
+    "endTime": "14:00:00"
 
 },
 {
@@ -4250,7 +4253,7 @@
   "allowedCareers": [
     "other"
   ],
-  "durationHours": 300,
+  "durationHours": 2000,
   "cost": 0,
   "effort": 30,
   "academicXpReward": 180,
@@ -4265,7 +4268,10 @@
   "level": 1,
   "lastPracticed": "2026-02-07T23:25:08.819Z",
   "decayRate": 0.03,
-  "locked": false
+  "locked": false,
+    "workingDays": ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"],
+    "startTime": "08:00:00",
+    "endTime": "14:00:00"
 }
 
 

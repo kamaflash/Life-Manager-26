@@ -1,0 +1,540 @@
+[
+  {
+    "id": 1,
+    "name": "Alquiler Estudio",
+    "description": "Pequeño estudio en el centro de la ciudad.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180267/xjwmah4igfv6ebdi3pca.png",
+    "icon":"",
+    "price": 800.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "VIVIENDA",
+    "effects": [
+      { "category": "ENERGY", "value": -5 },
+      { "category": "STRESS", "value": -10 },
+      { "category": "HAPPINESS", "value": 10 }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Suscripción Gimnasio",
+    "description": "Entrenamiento regular para mejorar la condición física.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180264/mmyx9fgqp5lwvp5dluux.png",
+    "icon":"",
+    "price": 50.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "SALUD",
+    "effects": [
+      { "category": "ENERGY", "value": -10 },
+      { "category": "STRESS", "value": -10 },
+      { "category": "HAPPINESS", "value": 10 },
+      { "category": "HEALTH", "value": 2 }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Clases de Yoga",
+    "description": "Mejora la flexibilidad y reduce el estrés.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180262/ov3d6ondk2mvdwgcm9bz.png",
+    "icon":"",
+    "price": 35.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 12,
+    "category": "SALUD",
+    "effects": [
+      { "category": "ENERGY", "value": -10 },
+      { "category": "STRESS", "value": -10 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "HEALTH", "value": 1 }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Terapia de Masajes",
+    "description": "Alivio muscular y relajación profunda.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180260/g8mb9vscskiu0kcdfckl.png",
+    "icon":"",
+    "price": 70.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "SALUD",
+    "effects": [
+      { "category": "ENERGY", "value": -3 },
+      { "category": "STRESS", "value": -15 },
+      { "category": "HAPPINESS", "value": 10 },
+      { "category": "HEALTH", "value": 1 }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Spa Relax",
+    "description": "Sesión de spa para relajación total.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180260/nl5yvxqdz2drc8amlc1i.png",
+    "icon":"",
+    "price": 120.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "EPIC",
+    "stackable": false,
+    "cooldownHours": 48,
+    "category": "SALUD",
+    "effects": [
+      { "category": "ENERGY", "value": -1 },
+      { "category": "STRESS", "value": -15 },
+      { "category": "HAPPINESS", "value": 15 },
+      { "category": "HEALTH", "value": 2 }
+    ]
+  },
+
+  {
+    "id": 6,
+    "name": "Bicicleta Urbana",
+    "description": "Bicicleta para desplazamientos cortos en la ciudad.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180253/adlplo1cudastgisjwcj.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/ynoclo3bhzkxufzzmor1.png",
+    "price": 300.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TRANSPORTE",
+    "effects": [
+      { "category": "ENERGY", "value": -10 },
+      { "category": "STRESS", "value": 2 }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Abono Transporte Público",
+    "description": "Billete mensual para metro, bus o tranvía.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180252/bs5mr64duuiuakh8doss.png",
+    "icon":"",
+    "price": 50.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "TRANSPORTE",
+    "effects": [
+      { "category": "ENERGY", "value": -10 },
+      { "category": "STRESS", "value": 2 }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Scooter Motorizado",
+    "description": "Scooter para moverse rápido por la ciudad.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180251/iqy1fwahjfettqjmtp89.png",
+    "icon":"",
+    "price": 1500.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TRANSPORTE",
+    "effects": [
+      { "category": "ENERGY", "value": -10 },
+      { "category": "STRESS", "value": 2 }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Coche Compacto",
+    "description": "Vehículo personal para desplazamientos cómodos.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180249/gdw3pagtiqr5q7z2qboh.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/fxwbgz7vg4qri7wwgyam.png",
+    "price": 12000.0,
+    "sellable": true,
+    "pa": 3,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TRANSPORTE",
+    "effects": [
+      { "category": "ENERGY", "value": -5 },
+      { "category": "STRESS", "value": 2 }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Coche de Lujo",
+    "description": "Vehículo avanzado que mejora el estatus social.",
+    "img": "",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/wbeod7lpapzetowfwx22.png",
+    "price": 50000.0,
+    "sellable": true,
+    "pa": 4,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "LEGENDARY",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TRANSPORTE",
+    "effects": [
+      { "category": "ENERGY", "value": -1 }
+    ]
+  },
+
+  {
+    "id": 11,
+    "name": "Cine VIP",
+    "description": "Entrada para ver películas en salas premium.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180247/xyxdxngacqq4ryqb8tdd.png",
+    "icon":"",
+    "price": 15.0,
+    "sellable": false,
+    "pa": 3,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": true,
+    "cooldownHours": 6,
+    "category": "ENTRETENIMIENTO",
+    "effects": [
+      { "category": "CHARISMA", "value": 2 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "CREATIVITY", "value": 2 }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Concierto en Vivo",
+    "description": "Asistencia a evento musical en directo.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180246/qutgdraqh4hgqrphfa7a.png",
+    "icon":"",
+    "price": 40.0,
+    "sellable": false,
+    "pa": 3,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 12,
+    "category": "ENTRETENIMIENTO",
+    "effects": [
+      { "category": "CHARISMA", "value": 3 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "CREATIVITY", "value": 3 }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Videojuego Nuevo",
+    "description": "Último lanzamiento de videojuego para consola o PC.",
+    "img": "",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/sqto4funerprquwdjj7l.png",
+    "price": 60.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "ENTRETENIMIENTO",
+    "effects": [
+      { "category": "INTELLIGENCE", "value": 5 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "CREATIVITY", "value": 3 },
+      { "category": "STRESS", "value": -5 }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Teatro",
+    "description": "Asistencia a obras de teatro y representaciones culturales.",
+    "img": "",
+    "icon":"",
+    "price": 25.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 12,
+    "category": "ENTRETENIMIENTO",
+    "effects": [
+      { "category": "CHARISMA", "value": 5 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "CREATIVITY", "value": 3 },
+      { "category": "STRESS", "value": -5 }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Parque de Atracciones",
+    "description": "Entrada a parque temático para diversión y aventura.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180243/bbtaukshi4okco3q5ah6.png",
+    "icon":"",
+    "price": 50.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "ENTRETENIMIENTO",
+    "effects": [
+      { "category": "CHARISMA", "value": 1 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "STRESS", "value": -5 }
+    ]
+  },
+
+  {
+    "id": 16,
+    "name": "Ordenador Portátil",
+    "description": "Equipo personal para trabajo y estudio con buen rendimiento.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180244/exx1cawdh0aa4vdzvpzw.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/scrpgdoikzvyatzfrvqo.png",
+    "price": 1200.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TECNOLOGIA",
+    "effects": [
+      { "category": "INTELLIGENCE", "value": 5 },
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "CREATIVITY", "value": 3 },
+      { "category": "STRESS", "value": -5 }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Tablet",
+    "description": "Dispositivo ligero para tareas rápidas y lectura.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180242/vki4pa0kxlnfuwjsxhfs.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/scrpgdoikzvyatzfrvqo.png",
+    "price": 500.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TECNOLOGIA",
+    "effects": [
+      { "category": "INTELLIGENCE", "value": 1 },
+      { "category": "HAPPINESS", "value": 2 },
+      { "category": "CREATIVITY", "value": 1 },
+      { "category": "STRESS", "value": -1 }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Smartphone Avanzado",
+    "description": "Teléfono inteligente para comunicación y productividad.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180241/ewj5eh5caul5mevjf6b1.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127074/m3rinl7thqnfqwna8a5m.png",
+    "price": 1000.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TECNOLOGIA",
+    "effects": [
+      { "category": "INTELLIGENCE", "value": 1 },
+      { "category": "HAPPINESS", "value": 1 },
+      { "category": "CREATIVITY", "value": 1 },
+      { "category": "STRESS", "value": -1 },
+      { "category": "CHARISMA", "value": 5 }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Cámara Profesional",
+    "description": "Equipo para fotografía y vídeo de alta calidad.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180240/efaylntlteh0akpa2qo1.png",
+    "icon":"https://res.cloudinary.com/dxjcjee8f/image/upload/v1774127075/wxetsckkt6przekldzmf.png",
+    "price": 1500.0,
+    "sellable": true,
+    "pa": 2,
+    "usageType": "REUSABLE",
+    "active": true,
+    "rarity": "EPIC",
+    "stackable": false,
+    "cooldownHours": 0,
+    "category": "TECNOLOGIA",
+    "effects": [
+      { "category": "INTELLIGENCE", "value": 1 },
+      { "category": "HAPPINESS", "value": 1 },
+      { "category": "CREATIVITY", "value": 1 },
+      { "category": "STRESS", "value": -1 }
+    ]
+  },
+
+  {
+    "id": 20,
+    "name": "Cena Restaurante",
+    "description": "Comida preparada para disfrutar fuera de casa.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180237/fchzqhkx0e8wlsnbgtsw.png",
+    "icon":"",
+    "price": 25.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": true,
+    "cooldownHours": 6,
+    "category": "ALIMENTACION",
+    "effects": [
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "HEALTH", "value": 5 },
+      { "category": "STRESS", "value": -5 },
+      { "category": "CHARISMA", "value": 5 }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Comida Casera",
+    "description": "Preparación de platos saludables en casa.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180237/e18pdhfdpul0sonpqav4.png",
+    "icon":"",
+    "price": 0.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": true,
+    "cooldownHours": 3,
+    "category": "ALIMENTACION",
+    "effects": [
+      { "category": "HAPPINESS", "value": 2 },
+      { "category": "HEALTH", "value": 2 },
+      { "category": "STRESS", "value": -2 },
+      { "category": "CHARISMA", "value": 2 }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Salir con Amigos",
+    "description": "Reunión social casual para divertirse.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180268/bwtgaik3qn4yzeojpq3u.png",
+    "icon":"",
+    "price": 10.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": false,
+    "cooldownHours": 12,
+    "category": "SOCIAL",
+    "effects": [
+      { "category": "HAPPINESS", "value": 5 },
+      { "category": "HEALTH", "value": -3 },
+      { "category": "STRESS", "value": -5 },
+      { "category": "CHARISMA", "value": 5 },
+      { "category": "ENERGY", "value": -3 }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Cita Romántica",
+    "description": "Encuentro especial para fortalecer la relación.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180236/hsskx59nc5rt1g2hhd7s.png",
+    "icon":"",
+    "price": 30.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "SOCIAL",
+    "effects": [
+      { "category": "HAPPINESS", "value": 8 },
+      { "category": "STRESS", "value": -5 },
+      { "category": "CHARISMA", "value": 5 },
+      { "category": "ENERGY", "value": -3 }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Llamar a un amigo",
+    "description": "Conectarse por teléfono y mantener el vínculo.",
+    "img": "https://res.cloudinary.com/dxjcjee8f/image/upload/v1773180236/xvb6dzzjyu9rlb1fu7q1.png",
+    "icon":"",
+    "price": 0.0,
+    "sellable": false,
+    "pa": 1,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "COMMON",
+    "stackable": true,
+    "cooldownHours": 1,
+    "category": "SOCIAL",
+    "effects": [
+      { "category": "HAPPINESS", "value": 1 },
+      { "category": "STRESS", "value": -1 },
+      { "category": "CHARISMA", "value": 1 }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Voluntariado",
+    "description": "Participar en actividades sociales y ayudar a otros.",
+    "img": "",
+    "icon":"",
+    "price": 0.0,
+    "sellable": false,
+    "pa": 4,
+    "usageType": "CONSUMABLE",
+    "active": true,
+    "rarity": "RARE",
+    "stackable": false,
+    "cooldownHours": 24,
+    "category": "SOCIAL",
+    "effects": [
+      { "category": "CHARISMA", "value": 7 },
+      { "category": "ENERGY", "value": 3 }
+    ]
+  }
+]
