@@ -20,8 +20,8 @@ export interface Vacancy {
   salary: number;
   payNumber: number;
   active: boolean;
-  openingDate?: string;       // ISO date
-  closingDate?: string;       // ISO date
+  openingDate?: string; // ISO date
+  closingDate?: string; // ISO date
   availableSlots?: number;
   location?: string;
   contractType?: string;
@@ -34,8 +34,16 @@ export interface Vacancy {
   // Horario y días de trabajo
   weeklyHours?: number;
   startTime?: string | null; // formato "HH:mm"
-  endTime?: string | null;   // formato "HH:mm"
-  workingDays?: Array<'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY'>;
+  endTime?: string | null; // formato "HH:mm"
+  workingDays?: Array<
+    | 'MONDAY'
+    | 'TUESDAY'
+    | 'WEDNESDAY'
+    | 'THURSDAY'
+    | 'FRIDAY'
+    | 'SATURDAY'
+    | 'SUNDAY'
+  >;
 }
 
 export interface JobOffer {
@@ -46,18 +54,18 @@ export interface JobOffer {
   requiredEducationLevel: string;
   minXp: number;
   active: boolean;
-  contractType: string;          // NUEVO
-  workModality: string;          // NUEVO
-  salaryMin: number;            // NUEVO
-  salaryMax: number;            // NUEVO
-  location: string;            // NUEVO
-  remoteFriendly: boolean;     // NUEVO
-  visaSponsorship: boolean;    // NUEVO
-  perks: string;              // NUEVO
+  contractType: string; // NUEVO
+  workModality: string; // NUEVO
+  salaryMin: number; // NUEVO
+  salaryMax: number; // NUEVO
+  location: string; // NUEVO
+  remoteFriendly: boolean; // NUEVO
+  visaSponsorship: boolean; // NUEVO
+  perks: string; // NUEVO
   requiredSkills: string[];
   companyId: number;
   companyName: string | null;
-  experienceRequired: ExperienceRequired | null;  // Ahora puede ser null
+  experienceRequired: ExperienceRequired | null; // Ahora puede ser null
   vacancies: Vacancy[];
 }
 
@@ -66,7 +74,7 @@ export interface JobOffer {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './job-offer-card.component.html',
-  styleUrls: ['./job-offer-card.component.scss']
+  styleUrls: ['./job-offer-card.component.scss'],
 })
 export class JobOfferCardComponent {
   @Input() jobOffer?: JobOffer;
@@ -86,7 +94,7 @@ export class JobOfferCardComponent {
     RETAIL: 'Comercio',
     HOSPITALITY: 'Hostelería',
     MANUFACTURING: 'Manufactura',
-    OTHER: 'Otros'
+    OTHER: 'Otros',
   };
 
   educationLevelLabels: Record<string, string> = {
@@ -95,7 +103,7 @@ export class JobOfferCardComponent {
     ASSOCIATE: 'Técnico / FP',
     BACHELOR: 'Grado',
     MASTER: 'Máster',
-    DOCTORATE: 'Doctorado'
+    DOCTORATE: 'Doctorado',
   };
 
   skillLabels: Record<string, string> = {
@@ -105,7 +113,7 @@ export class JobOfferCardComponent {
     teamwork: 'Equipo',
     communication: 'Comunicación',
     typing: 'Mecanografía',
-    customer_service: 'Atención al cliente'
+    customer_service: 'Atención al cliente',
     // puedes agregar más según tu catálogo
   };
 
@@ -117,13 +125,13 @@ export class JobOfferCardComponent {
     PART_TIME: 'Media jornada',
     TEMPORARY: 'Temporal',
     INTERNSHIP: 'Prácticas',
-    FREELANCE: 'Freelance'
+    FREELANCE: 'Freelance',
   };
 
   workModalityLabels: Record<string, string> = {
     REMOTE: 'Remoto',
     ONSITE: 'Presencial',
-    HYBRID: 'Híbrido'
+    HYBRID: 'Híbrido',
   };
 
   // ------------------------------------------------------------
@@ -161,7 +169,7 @@ export class JobOfferCardComponent {
     return new Intl.DateTimeFormat('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: '2-digit'
+      year: '2-digit',
     }).format(date);
   }
 
@@ -170,9 +178,7 @@ export class JobOfferCardComponent {
   // ------------------------------------------------------------
   getOptionalSkillsLabels(optionalSkills: string[] | undefined): string {
     if (!optionalSkills || optionalSkills.length === 0) return '';
-    return optionalSkills
-      .map(skill => this.getSkillLabel(skill))
-      .join(', ');
+    return optionalSkills.map((skill) => this.getSkillLabel(skill)).join(', ');
   }
 
   // ------------------------------------------------------------
@@ -182,7 +188,7 @@ export class JobOfferCardComponent {
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
       currency: 'EUR',
-      minimumFractionDigits: 0
+      minimumFractionDigits: 0,
     }).format(amount);
   }
 
@@ -205,19 +211,18 @@ export class JobOfferCardComponent {
     this.subscribe.emit(this.jobOffer);
   }
   // Cuenta total de plazas disponibles sumando las de cada vacante activa
-getAvailableSlotsCount(): number {
-  if (!this.jobOffer?.vacancies?.length) {
-    return 0;
+  getAvailableSlotsCount(): number {
+    if (!this.jobOffer?.vacancies?.length) {
+      return 0;
+    }
+    return this.jobOffer.vacancies.reduce(
+      (acc, v) => acc + (v.active ? (v.availableSlots ?? 1) : 0),
+      0,
+    );
   }
-  return this.jobOffer.vacancies.reduce(
-    (acc, v) => acc + (v.active ? (v.availableSlots ?? 1) : 0),
-    0,
-  );
-}
 
-// Para mostrar las skills obligatorias en tooltip cuando hay muchas
-getRequiredSkillsLabels(skills: string[] = []): string {
-  return skills.map((s) => this.getSkillLabel(s)).join(', ');
+  // Para mostrar las skills obligatorias en tooltip cuando hay muchas
+  getRequiredSkillsLabels(skills: string[] = []): string {
+    return skills.map((s) => this.getSkillLabel(s)).join(', ');
+  }
 }
-}
-

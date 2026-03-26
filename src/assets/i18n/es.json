@@ -803,6 +803,7 @@
     "actionsToday": "acciones hoy",
     "goals": "objetivos",
     "pa": "PA",
+    "hour": "Hora",
     "paChange": "+2 este mes",
     "balance": "Balance",
     "balanceChange": "+€1,200",
@@ -862,7 +863,16 @@
       "jobApplicationSuccess": "¡Inscripción exitosa! Has aplicado a la oferta de trabajo.",
       "courseSubscriptionSuccess": "¡Inscripción exitosa! Te has subscrito a la formación."
     }
-  }
+  },
+  "days": {
+      "monday": "Lunes",
+      "tuesday": "Martes",
+      "wednesday": "Miércoles",
+      "thursday": "Jueves",
+      "friday": "Viernes",
+      "saturday": "Sábado",
+      "sunday": "Domingo"
+    }
 }
 
 

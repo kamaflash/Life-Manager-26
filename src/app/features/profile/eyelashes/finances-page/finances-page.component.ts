@@ -54,7 +54,7 @@ export class FinancesPageComponent implements OnInit {
     private userService: UserService,
     private baseService: BaseService,
     private tableConfig: TableConfigService,
-    private translateService: I18nService,
+    private i18nService: I18nService,
   ) {
     this.config = {
       viewMode: 'table',
@@ -130,7 +130,7 @@ export class FinancesPageComponent implements OnInit {
 
       {
   key: 'description',
-  label: this.translateService.translate('profile.description'),
+  label: this.i18nService.translate('profile.description'),
   type: 'text',
   sortable: true,
   filterable: true,
@@ -221,7 +221,7 @@ export class FinancesPageComponent implements OnInit {
 },
       {
         key: 'amount',
-        label: this.translateService.translate('profile.amount'),
+        label: this.i18nService.translate('profile.amount'),
         type: 'number',
         sortable: true,
         filterable: true,
@@ -234,7 +234,7 @@ export class FinancesPageComponent implements OnInit {
       },
       {
   key: 'type',
-  label: this.translateService.translate('profile.type'),
+  label: this.i18nService.translate('profile.type'),
   type: 'badge',
   sortable: true,
   filterable: true,
@@ -245,17 +245,17 @@ export class FinancesPageComponent implements OnInit {
     let badgeText = row?.type || value;
     if (row?.type === 'INCOME') {
       badgeClass = 'income';
-      badgeText = this.translateService.translate('profile.income');
+      badgeText = this.i18nService.translate('profile.income');
     } else if (row?.type === 'EXPENSE') {
       badgeClass = 'expense';
-      badgeText = this.translateService.translate('profile.expense');
+      badgeText = this.i18nService.translate('profile.expense');
     }
     return { text: badgeText, class: badgeClass };
   }
 },
       {
         key: 'executedAt',
-        label: this.translateService.translate('profile.date'),
+        label: this.i18nService.translate('profile.date'),
         type: 'date',
         sortable: true,
         filterable: true,

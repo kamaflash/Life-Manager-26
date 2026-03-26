@@ -59,6 +59,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: undefined,
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.requestPromotion',
@@ -70,6 +71,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: undefined,
         showArrow: true,
+        price:0
       },
     ],
   },
@@ -90,6 +92,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.scholarships',
@@ -101,6 +104,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -121,6 +125,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'requirement',
         academicXpReward: undefined,
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.openSavingsAccount',
@@ -132,6 +137,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'none',
         academicXpReward: 'sidebar.costTypes.none',
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.requestLoan',
@@ -143,6 +149,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'requirement',
         academicXpReward: undefined,
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -163,6 +170,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.date',
@@ -174,6 +182,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.callFriend',
@@ -185,6 +194,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.videoCall',
@@ -196,6 +206,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.familyMeeting',
@@ -207,6 +218,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'none',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -227,6 +239,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: undefined,
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.furnishHouse',
@@ -238,6 +251,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '+10% comodidad',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.buyHouse',
@@ -249,6 +263,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'requirement',
         academicXpReward: 'Requisito: Capital €30k',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -269,6 +284,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.gym',
@@ -280,6 +296,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '+5% energía',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.meditation',
@@ -291,6 +308,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '+10% concentración',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -311,6 +329,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'requirement',
         academicXpReward: undefined,
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.publicTransport',
@@ -322,6 +341,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.learnDriving',
@@ -333,6 +353,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: 'Permiso obtenido',
         showArrow: true,
+        price:0
       },
     ],
   },
@@ -353,6 +374,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.concert',
@@ -364,6 +386,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.videogames',
@@ -375,6 +398,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -395,6 +419,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '+25% productividad',
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.programmingCourse',
@@ -406,6 +431,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '+150 XP',
         showArrow: true,
+        price:0
       },
       {
         name: 'sidebar.actions.fiberInternet',
@@ -417,6 +443,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'subscribe',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -437,6 +464,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.restaurant',
@@ -448,6 +476,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'search',
         academicXpReward: '',
         showArrow: false,
+        price:0
       },
       {
         name: 'sidebar.actions.cookAtHome',
@@ -459,6 +488,7 @@ export class SidebarComponent implements OnInit, OnChanges {
         costType: 'none',
         academicXpReward: '+5% salud',
         showArrow: false,
+        price:0
       },
     ],
   },
@@ -625,14 +655,15 @@ export class SidebarComponent implements OnInit, OnChanges {
   }
 
   canOpen(action: any): boolean {
-    if (action.icon === 'search') {
-      return this.pa >= 2;
-    } else {
-      const balance = this.character?.accounts?.[0]?.balance ?? 0;
+  const balance = this.character?.accounts?.[0]?.balance ?? 0;
+  const energy = this.character?.stats?.energy ?? 0;
 
-      return this.pa >= 2 && action.price <= balance;
-    }
+  if (action.icon === 'search') {
+    return this.pa >= action.cost && energy > 10;
+  } else {
+    return this.pa >= action.cost && action.price <= balance && energy > 10;
   }
+}
 
   // Método para cargar traducciones
   private loadTranslations(): void {

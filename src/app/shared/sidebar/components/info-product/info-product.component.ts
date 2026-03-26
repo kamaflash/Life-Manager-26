@@ -38,7 +38,7 @@ export class InfoProductComponent implements OnInit {
     /* editar */
   }
   solicitarProducto(product: any) {
-    const url: string = `${endpoint}/buy/${this.userService.user?.persons?.id}/${product.id}`;
+    const url: string = `${endpoint}/buy/${this.userService.user?.persons?.id}/${product.id}/${product.pa}`;
 
     this.isLoading = true;
     this.baseService.postItem(url, product).subscribe({

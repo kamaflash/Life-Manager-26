@@ -1,6 +1,6 @@
 import { Character } from './../../core/interfaces';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { UserService } from '../../models/services/users/users.service';
@@ -10,6 +10,9 @@ import { Subject, takeUntil } from 'rxjs';
 import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { I18nService } from '../../core/services/i18n.service';
+import { ProgressModalComponent } from "../progress-modal/progress-modal.component";
+import { Router } from '@angular/router';
+import { DaysweekPipe } from '../../core/pipe/dayweek.pipe';
 const endpoint = environment.baseUrlSpring;
 
 interface Quest {
@@ -32,7 +35,8 @@ interface StatCard {
 @Component({
   selector: 'app-right-sidebar',
   standalone: true,
-  imports: [CommonModule, SpinnerComponent, FechaEsPipe, TranslatePipe],
+  imports: [CommonModule, SpinnerComponent, FechaEsPipe, DaysweekPipe, TranslatePipe, ProgressModalComponent],
+  providers: [DatePipe],
   templateUrl: './right-sidebar.component.html',
   styleUrls: ['./right-sidebar.component.scss'],
 })
@@ -60,13 +64,19 @@ export class RightSidebarComponent implements OnInit {
   };
   isLoading: boolean = false;
   character: Character | null = null;
+  progress: boolean = false;
   constructor(
     private baseService: BaseService,
     private userService: UserService,
-    private translateService: I18nService
+    private translateService: I18nService,
+    private datePipe: DatePipe,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
+    if (this.userService.system?.actualityAt) {
+    this.toDay = new Date(this.userService.system.actualityAt);
+  }
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user) => {
@@ -78,10 +88,14 @@ export class RightSidebarComponent implements OnInit {
       this.pa = pa ?? 5;
       this.updateStats(); // 👈 también aquí
     });
-    this.userService.systemChange.subscribe(() => {
-      if(this.userService.system.actualityAt) this.toDay = new Date(this.userService.system.actualityAt);
+    this.userService.systemChange
+  .pipe(takeUntil(this.destroy$))
+  .subscribe(() => {
+    if (this.userService.system?.actualityAt) {
+      this.toDay = new Date(this.userService.system.actualityAt);
+      this.updateStats(); // 👈 importante para refrescar UI
     }
-    );
+  });
     this.initializeTranslations();
 
     // Suscribirse a cambios de idioma para actualizar traducciones
@@ -93,8 +107,8 @@ export class RightSidebarComponent implements OnInit {
   private initializeTranslations(): void {
     this.playerStats = [
       {
-        title: this.translateService.translate('rightSidebar.pa'),
-        value: ['5'],
+        title: this.translateService.translate('rightSidebar.hour'),
+        value: [this.datePipe.transform(this.toDay, 'HH:mm')],
         icon: 'trending_up',
         color: 'blue',
         change: this.translateService.translate('rightSidebar.paChange'),
@@ -178,22 +192,23 @@ export class RightSidebarComponent implements OnInit {
   // Método para comenzar juego
   advance(): void {
     this.isLoading = true;
-    const uid = this.userService.user?.id;
-    const url: string = endpoint + 'systems/' + uid;
-    const system: any = {
-      uid,
-      actualityAt: sumarUnDia(this.userService.system.actualityAt),
-    };
-    this.baseService.putItem(url, system).subscribe({
-      next: (resp: any) => {
-        this.userService.system = resp;
-        setTimeout(() => {
-          this.userService.pa = 5;
-          this.isLoading = false;
-        }, 5000);
-      },
-      error: (error) => {},
-    });
+    this.progress=true;
+    // const uid = this.userService.user?.id;
+    // const url: string = endpoint + 'systems/' + uid;
+    // const system: any = {
+    //   uid,
+    //   actualityAt: sumarUnDia(this.userService.system.actualityAt),
+    // };
+    // this.baseService.putItem(url, system).subscribe({
+    //   next: (resp: any) => {
+    //     this.userService.system = resp;
+    //     setTimeout(() => {
+    //       this.userService.pa = 5;
+    //       this.isLoading = false;
+    //     }, 5000);
+    //   },
+    //   error: (error) => {},
+    // });
   }
 
   // Método para completar misión
@@ -257,7 +272,7 @@ export class RightSidebarComponent implements OnInit {
     this.playerStats = [
       {
         title: 'PA',
-        value: [this.pa],
+        value: [this.datePipe.transform(this.toDay, 'HH:mm')],
         icon: 'trending_up',
         color: 'blue',
         change: '+2 este mes',
@@ -271,7 +286,7 @@ export class RightSidebarComponent implements OnInit {
       },
       {
         title: 'Energía',
-        value: [this.character?.stats.energy || '100/100'],
+        value: [`${this.character?.stats.energy}/100`],
         icon: 'bolt',
         color: 'amber',
         change: '-15 hoy',
@@ -284,5 +299,19 @@ export class RightSidebarComponent implements OnInit {
         change: '+5%',
       },
     ];
+  }
+
+  closeProgress(): void {
+
+    this.userService.reloadData();
+    setTimeout(() => {
+      this.progress = false;
+      this.router.navigate(['/profile']);
+    }, 1000);
+
+  }
+
+  getPa(): number {
+    return this.userService.system.pa ?? 0;
   }
 }

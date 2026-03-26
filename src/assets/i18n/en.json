@@ -802,6 +802,7 @@
     "advanceTurn": "Advance Turn",
     "actionsToday": "actions today",
     "goals": "goals",
+    "hour": "Hour",
     "pa": "PA",
     "paChange": "+2 this month",
     "balance": "Balance",
@@ -862,7 +863,16 @@
       "jobApplicationSuccess": "Application successful! You have applied for the job offer.",
       "courseSubscriptionSuccess": "Subscription successful! You have subscribed to the training."
     }
-  }
+  },
+  "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
 }
 
 

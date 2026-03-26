@@ -13,7 +13,7 @@ import { I18nService } from '../../../../core/services/i18n.service';
 export class SkillsPageComponent {
   @Input() character!: Character;
 
-  constructor(private translateService: I18nService) {}
+  constructor(private i18nService: I18nService) {}
 
   getSkillsArray() {
     return Object.values(this.character.skills);
@@ -45,22 +45,22 @@ export class SkillsPageComponent {
     }
 
     const labels: { [key: string]: string } = {
-      math_logic: this.translateService.translate('profile.mathLogic'),
-      creativity: this.translateService.translate('profile.creativity'),
-      responsibility: this.translateService.translate('profile.responsibility'),
-      basic_computer: this.translateService.translate('profile.basicComputer'),
-      basic_programming: this.translateService.translate('profile.basicProgramming'),
-      verbal_communication: this.translateService.translate('profile.verbalCommunication'),
-      teamwork: this.translateService.translate('profile.teamwork'),
-      adaptability: this.translateService.translate('profile.adaptability'),
-      leadership: this.translateService.translate('profile.leadership'),
-      problem_solving: this.translateService.translate('profile.problemSolving'),
-      office: this.translateService.translate('profile.office'),
-      graphic_design: this.translateService.translate('profile.graphicDesign'),
-      mechanics: this.translateService.translate('profile.mechanics'),
-      electricity: this.translateService.translate('profile.electricity'),
-      cooking: this.translateService.translate('profile.cooking'),
-      languages: this.translateService.translate('profile.languages'),
+      math_logic: this.i18nService.translate('profile.mathLogic'),
+      creativity: this.i18nService.translate('profile.creativity'),
+      responsibility: this.i18nService.translate('profile.responsibility'),
+      basic_computer: this.i18nService.translate('profile.basicComputer'),
+      basic_programming: this.i18nService.translate('profile.basicProgramming'),
+      verbal_communication: this.i18nService.translate('profile.verbalCommunication'),
+      teamwork: this.i18nService.translate('profile.teamwork'),
+      adaptability: this.i18nService.translate('profile.adaptability'),
+      leadership: this.i18nService.translate('profile.leadership'),
+      problem_solving: this.i18nService.translate('profile.problemSolving'),
+      office: this.i18nService.translate('profile.office'),
+      graphic_design: this.i18nService.translate('profile.graphicDesign'),
+      mechanics: this.i18nService.translate('profile.mechanics'),
+      electricity: this.i18nService.translate('profile.electricity'),
+      cooking: this.i18nService.translate('profile.cooking'),
+      languages: this.i18nService.translate('profile.languages'),
     };
 
     return labels[skillKey] || skillKey.replace(/_/g, ' ').toUpperCase();

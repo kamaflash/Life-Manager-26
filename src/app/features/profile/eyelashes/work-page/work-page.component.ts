@@ -66,7 +66,7 @@ export class WorkPageComponent implements OnInit {
   // Entrada: array de vacantes
   job: any =  {};
 
-   constructor(
+  constructor(
       private userService: UserService,
       private baseService: BaseService,
       private translateService: I18nService

@@ -25,7 +25,7 @@ export class EducationPageComponent {
     selectedTraining: any = null;
     selectedFormation: any = null;
 
-    constructor(private baseService: BaseService, private translateService: I18nService) {}
+    constructor(private baseService: BaseService, private i18nService: I18nService) {}
   getInterestGroups() {
     const careerInterests = this.character.interests.filter((interest) =>
       [
@@ -70,21 +70,21 @@ export class EducationPageComponent {
 
     if (careerInterests.length > 0) {
       groups.push({
-        category: this.translateService.translate('profile.careerInterests'),
+        category: this.i18nService.translate('profile.careerInterests'),
         items: careerInterests,
       });
     }
 
     if (longTermGoals.length > 0) {
       groups.push({
-        category: this.translateService.translate('profile.longTermGoals'),
+        category: this.i18nService.translate('profile.longTermGoals'),
         items: longTermGoals,
       });
     }
 
     if (shortTermGoals.length > 0) {
       groups.push({
-        category: this.translateService.translate('profile.shortTermGoals'),
+        category: this.i18nService.translate('profile.shortTermGoals'),
         items: shortTermGoals,
       });
     }
@@ -94,34 +94,34 @@ export class EducationPageComponent {
   getInterestLabel(interestKey: string): string {
     const labels: { [key: string]: string } = {
       // Intereses profesionales
-      technology: this.translateService.translate('profile.technology'),
-      health: this.translateService.translate('profile.health'),
-      construction: this.translateService.translate('profile.construction'),
-      business: this.translateService.translate('profile.business'),
-      creative: this.translateService.translate('profile.creative'),
-      social: this.translateService.translate('profile.social'),
-      science: this.translateService.translate('profile.science'),
-      hospitality: this.translateService.translate('profile.hospitality'),
+      technology: this.i18nService.translate('education.technology'),
+      health: this.i18nService.translate('education.health'),
+      construction: this.i18nService.translate('education.construction'),
+      business: this.i18nService.translate('education.business'),
+      creative: this.i18nService.translate('education.creative'),
+      social: this.i18nService.translate('education.social'),
+      science: this.i18nService.translate('education.science'),
+      hospitality: this.i18nService.translate('education.hospitality'),
 
       // Metas a largo plazo
-      stable_career: this.translateService.translate('profile.stableCareer'),
-      own_business: this.translateService.translate('profile.ownBusiness'),
-      travel: this.translateService.translate('profile.travel'),
-      family: this.translateService.translate('profile.family'),
-      contribute: this.translateService.translate('profile.contribute'),
-      recognition: this.translateService.translate('profile.recognition'),
-      work_life_balance: this.translateService.translate('profile.workLifeBalance'),
-      financial_independence: this.translateService.translate('profile.financialIndependence'),
+      stable_career: this.i18nService.translate('education.stableCareer'),
+      own_business: this.i18nService.translate('education.ownBusiness'),
+      travel: this.i18nService.translate('education.travel'),
+      family: this.i18nService.translate('education.family'),
+      contribute: this.i18nService.translate('education.contribute'),
+      recognition: this.i18nService.translate('education.recognition'),
+      work_life_balance: this.i18nService.translate('education.workLifeBalance'),
+      financial_independence: this.i18nService.translate('education.financialIndependence'),
 
       // Metas inmediatas
-      finish_studies: this.translateService.translate('profile.finishStudies'),
-      learn_skill: this.translateService.translate('profile.learnSkill'),
-      first_job: this.translateService.translate('profile.firstJob'),
-      save_money: this.translateService.translate('profile.saveMoney'),
-      improve_grades: this.translateService.translate('profile.improveGrades'),
-      new_friends: this.translateService.translate('profile.newFriends'),
-      extracurricular: this.translateService.translate('profile.extracurricular'),
-      future_decisions: this.translateService.translate('profile.futureDecisions'),
+      finish_studies: this.i18nService.translate('education.finishStudies'),
+      learn_skill: this.i18nService.translate('education.learnSkill'),
+      first_job: this.i18nService.translate('education.firstJob'),
+      save_money: this.i18nService.translate('education.saveMoney'),
+      improve_grades: this.i18nService.translate('education.improveGrades'),
+      new_friends: this.i18nService.translate('education.newFriends'),
+      extracurricular: this.i18nService.translate('education.extracurricular'),
+      future_decisions: this.i18nService.translate('education.futureDecisions'),
     };
     return labels[interestKey] || interestKey.replace('_', ' ');
   }
@@ -166,45 +166,45 @@ getTrainingTypeIcon(type: string): string {
 }
 getTrainingTypeLabel(type: string): string {
   const map: { [key: string]: string } = {
-    'COURSE': this.translateService.translate('profile.course'),
-    'DEGREE': this.translateService.translate('profile.degree'),
-    'MASTER': this.translateService.translate('profile.master'),
-    'CERTIFICATION': this.translateService.translate('profile.certification'),
-    'WORKSHOP': this.translateService.translate('profile.workshop'),
-    'VOCATIONAL_TRAINING': this.translateService.translate('profile.vocationalTraining'),
-    'HIGH_SCHOOL': this.translateService.translate('profile.highSchool')
+    'COURSE': this.i18nService.translate('profile.course'),
+    'DEGREE': this.i18nService.translate('profile.degree'),
+    'MASTER': this.i18nService.translate('profile.master'),
+    'CERTIFICATION': this.i18nService.translate('profile.certification'),
+    'WORKSHOP': this.i18nService.translate('profile.workshop'),
+    'VOCATIONAL_TRAINING': this.i18nService.translate('profile.vocationalTraining'),
+    'HIGH_SCHOOL': this.i18nService.translate('profile.highSchool')
   };
   return map[type] || type; // Si no está mapeado, devuelve el valor original
 }
 
 getFormationTypeLabel(type: string): string {
   const map: Record<string, string> = {
-    'VOCATIONAL_TRAINING': this.translateService.translate('profile.vocationalTraining'),
-    'UNIVERSITY_DEGREE': this.translateService.translate('profile.universityDegree'),
-    'BOOTCAMP': this.translateService.translate('profile.bootcamp'),
-    'COURSE': this.translateService.translate('profile.course'),
-    'WORKSHOP': this.translateService.translate('profile.workshop'),
-    'CERTIFICATION': this.translateService.translate('profile.certification')
+    'VOCATIONAL_TRAINING': this.i18nService.translate('profile.vocationalTraining'),
+    'UNIVERSITY_DEGREE': this.i18nService.translate('profile.universityDegree'),
+    'BOOTCAMP': this.i18nService.translate('profile.bootcamp'),
+    'COURSE': this.i18nService.translate('profile.course'),
+    'WORKSHOP': this.i18nService.translate('profile.workshop'),
+    'CERTIFICATION': this.i18nService.translate('profile.certification')
   };
   return map[type] || type;
 }
 
 getDifficultyLabel(difficulty: string): string {
   const map: Record<string, string> = {
-    'BASIC': this.translateService.translate('profile.basic'),
-    'INTERMEDIATE': this.translateService.translate('profile.intermediate'),
-    'ADVANCED': this.translateService.translate('profile.advanced'),
-    'EXPERT': this.translateService.translate('profile.expert')
+    'BASIC': this.i18nService.translate('profile.basic'),
+    'INTERMEDIATE': this.i18nService.translate('profile.intermediate'),
+    'ADVANCED': this.i18nService.translate('profile.advanced'),
+    'EXPERT': this.i18nService.translate('profile.expert')
   };
   return map[difficulty] || difficulty;
 }
 
 getStatusLabel(status: string): string {
   const map: Record<string, string> = {
-    'AVAILABLE': this.translateService.translate('profile.available'),
-    'IN_PROGRESS': this.translateService.translate('profile.inProgress'),
-    'COMPLETED': this.translateService.translate('profile.completed'),
-    'FAILED': this.translateService.translate('profile.failed')
+    'AVAILABLE': this.i18nService.translate('profile.available'),
+    'IN_PROGRESS': this.i18nService.translate('profile.inProgress'),
+    'COMPLETED': this.i18nService.translate('profile.completed'),
+    'FAILED': this.i18nService.translate('profile.failed')
   };
   return map[status] || status;
 }
@@ -223,13 +223,13 @@ getFormationIcon(type: string): string {
 
 formatWorkingDays(days: string[]): string {
   const map: Record<string, string> = {
-    'MONDAY': this.translateService.translate('profile.monday'),
-    'TUESDAY': this.translateService.translate('profile.tuesday'),
-    'WEDNESDAY': this.translateService.translate('profile.wednesday'),
-    'THURSDAY': this.translateService.translate('profile.thursday'),
-    'FRIDAY': this.translateService.translate('profile.friday'),
-    'SATURDAY': this.translateService.translate('profile.saturday'),
-    'SUNDAY': this.translateService.translate('profile.sunday')
+    'MONDAY': this.i18nService.translate('profile.monday'),
+    'TUESDAY': this.i18nService.translate('profile.tuesday'),
+    'WEDNESDAY': this.i18nService.translate('profile.wednesday'),
+    'THURSDAY': this.i18nService.translate('profile.thursday'),
+    'FRIDAY': this.i18nService.translate('profile.friday'),
+    'SATURDAY': this.i18nService.translate('profile.saturday'),
+    'SUNDAY': this.i18nService.translate('profile.sunday')
   };
   return days.map(day => map[day] || day).join(', ');
 }

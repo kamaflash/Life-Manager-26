@@ -5,7 +5,7 @@
       <div class="flex-1">
         <h2 class="text-xl font-bold theme-text flex items-center gap-2">
           <span class="material-icons">dashboard</span>
-          {{ 'rightSidebar.controlPanel' | translate }}
+          {{ toDay | daysweek | translate }}
         </h2>
         <p class="text-sm theme-muted mt-1">{{ toDay | fechaEs }}</p>
       </div>
@@ -196,11 +196,13 @@
 </div>
 
 <!-- Spinner de carga (se mantiene igual) -->
-<app-spinner
+<!-- <app-spinner
   *ngIf="isLoading"
   [fullScreen]="true"
   [text]="'Avanzando a mañana...'"
   [type]="'circle'"
   [size]="'xl'"
   [color]="'theme'">
-</app-spinner>
+</app-spinner> -->
+
+<app-progress-modal *ngIf="progress" (close)="closeProgress()"></app-progress-modal>

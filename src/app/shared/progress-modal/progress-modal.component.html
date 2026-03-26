@@ -1,0 +1,22 @@
+<div class="modal-overlay">
+  <div class="modal-container modal-theme">
+    <div class="progress-bar-container">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" [style.width.%]="animatedPercentage"></div>
+      </div>
+      <span class="progress-text">{{ completedCount }} / {{ totalCount }}</span>
+    </div>
+
+    <!-- Referencia para scroll automático -->
+    <div class="log-container theme-scrollbar" #logContainer>
+      <div *ngFor="let log of logs" class="log-entry">
+        <span class="log-time">{{ log.timestamp }}</span>
+        <span class="log-message">{{ log.message }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="!isProcessing && totalCount === completedCount" class="completion-message">
+      Proceso completado exitosamente.
+    </div>
+  </div>
+</div>

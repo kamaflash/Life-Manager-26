@@ -257,8 +257,20 @@ export class UserService {
         // Creamos un nuevo objeto usuario con los datos actualizados
         const updatedUser = { ...currentUser, persons: resp };
         this.user = updatedUser; // ✅ el setter emite el cambio
+
       },
       error: (err) => console.error('Error al recargar persons', err),
     });
+    const urlS = `${endpoint}systems?id=${currentUser.id}`;
+    this.baseService.getItems(urlS).subscribe({
+      next: (resp:any) => {
+        // Creamos un nuevo objeto usuario con los datos actualizados
+        const updatedSystem = {  systems: resp.systems[0] };
+        this.system = updatedSystem.systems; // ✅ el setter emite el cambio
+        this.pa = updatedSystem.systems.pa; // ✅ el setter emite el cambio
+      },
+      error: (err) => console.error('Error al recargar systems', err),
+    });
+
   }
 }

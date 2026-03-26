@@ -13,7 +13,7 @@ import { I18nService } from '../../../../core/services/i18n.service';
 export class StatusPageComponent {
   @Input() character?: Character;
 
-  constructor(private translateService: I18nService) {}
+  constructor(private i18nService: I18nService) {}
 
   getSecondaryStats() {
     if (!this.character || !this.character.stats) {
@@ -22,10 +22,10 @@ export class StatusPageComponent {
 
     const { energy = 0, happiness = 0, stress = 0, health = 0 } = this.character.stats;
     return [
-      { label: this.translateService.translate('profile.energy'), value: energy },
-      { label: this.translateService.translate('profile.happiness'), value: happiness },
-      { label: this.translateService.translate('profile.stress'), value: stress },
-      { label: this.translateService.translate('profile.health'), value: health },
+      { label: this.i18nService.translate('profile.energy'), value: energy },
+      { label: this.i18nService.translate('profile.happiness'), value: happiness },
+      { label: this.i18nService.translate('profile.stress'), value: stress },
+      { label: this.i18nService.translate('profile.health'), value: health },
     ];
   }
 
@@ -49,11 +49,11 @@ export class StatusPageComponent {
     } = this.character.stats;
 
     return [
-      { label: this.translateService.translate('profile.intelligence'), value: intelligence },
-      { label: this.translateService.translate('profile.charisma'), value: charisma },
-      { label: this.translateService.translate('profile.creativity'), value: creativity },
-      { label: this.translateService.translate('profile.resilience'), value: resilience },
-      { label: this.translateService.translate('profile.finances'), value: finances },
+      { label: this.i18nService.translate('profile.intelligence'), value: intelligence },
+      { label: this.i18nService.translate('profile.charisma'), value: charisma },
+      { label: this.i18nService.translate('profile.creativity'), value: creativity },
+      { label: this.i18nService.translate('profile.resilience'), value: resilience },
+      { label: this.i18nService.translate('profile.finances'), value: finances },
     ];
   }
 }

@@ -621,7 +621,7 @@ export class SearchComponent implements OnInit, OnChanges {
   }
 
   subscribe(event: any) {
-    const pa:number = this.userService.pa || 5;
+    const pa:number = this.userService.pa || 0;
 
     const url = endpoint + 'jobs/applications';
     if(this.userService.user?.persons?.jobs.length > 0 && !this.modalAlert) {
@@ -652,7 +652,7 @@ export class SearchComponent implements OnInit, OnChanges {
   }
 
   subscribeCourse(event: any) {
-    const pa:number = this.userService.pa || 5;
+    const pa:number = this.userService.pa || 0;
 
     const url = endpoint + 'trainer/subscribe/' + this.userService.user?.persons?.id;
 

@@ -310,7 +310,7 @@ export class InventoryPageComponent implements OnInit {
   currentPage = 1;
   pageSize = 12;
   totalPages = 1;
-  constructor(private userService: UserService, private translateService: I18nService) {}
+  constructor(private userService: UserService, private i18nService: I18nService) {}
   ngOnInit(): void {
     this.updateFilteredItems();
     this.extractRarities();
@@ -323,21 +323,21 @@ export class InventoryPageComponent implements OnInit {
 
   getRarityLabel(rarity: string): string {
     const labels: { [key: string]: string } = {
-      'COMMON': this.translateService.translate('inventory.common'),
-      'UNCOMMON': this.translateService.translate('inventory.uncommon'),
-      'RARE': this.translateService.translate('inventory.rare'),
-      'EPIC': this.translateService.translate('inventory.epic'),
-      'LEGENDARY': this.translateService.translate('inventory.legendary'),
-      'MYTHIC': this.translateService.translate('inventory.mythic')
+      'COMMON': this.i18nService.translate('inventory.common'),
+      'UNCOMMON': this.i18nService.translate('inventory.uncommon'),
+      'RARE': this.i18nService.translate('inventory.rare'),
+      'EPIC': this.i18nService.translate('inventory.epic'),
+      'LEGENDARY': this.i18nService.translate('inventory.legendary'),
+      'MYTHIC': this.i18nService.translate('inventory.mythic')
     };
     return labels[rarity] || rarity;
   }
 
   getButtonLabel(action: string): string {
     const labels: { [key: string]: string } = {
-      'use': this.translateService.translate('inventory.use'),
-      'sell': this.translateService.translate('inventory.sell'),
-      'delete': this.translateService.translate('inventory.delete')
+      'use': this.i18nService.translate('inventory.use'),
+      'sell': this.i18nService.translate('inventory.sell'),
+      'delete': this.i18nService.translate('inventory.delete')
     };
     return labels[action] || action;
   }
