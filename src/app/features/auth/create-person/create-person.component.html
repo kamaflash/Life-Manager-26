@@ -1,7 +1,7 @@
 <div class="min-h-screen theme-bg p-4" *ngIf="!created">
   <div class="max-w-7xl mx-auto h-[calc(100vh-2rem)]">
     <div class="flex flex-col md:flex-row gap-6 h-full">
-      <!-- Panel Izquierdo: Vista Previa del Personaje -->
+      <!-- Panel Izquierdo: Vista Previa del Personaje (sin cambios) -->
       <div class="md:w-2/5 lg:w-1/3 flex flex-col">
         <div
           class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col"
@@ -34,7 +34,7 @@
             </div>
           </div>
 
-          <!-- Contenido desplazable -->
+          <!-- Contenido desplazable (sin cambios) -->
           <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
             <div class="space-y-6 pb-4">
               <!-- NIVEL EDUCATIVO INICIAL -->
@@ -476,32 +476,49 @@
         </div>
       </div>
 
-      <!-- Panel Derecho: Formulario de Creación -->
+      <!-- Panel Derecho: Wizard de Creación -->
       <div class="md:w-3/5 lg:w-2/3 flex flex-col">
         <div
           class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col"
         >
           <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
-            <!-- Encabezado -->
+            <!-- Cabecera del paso -->
             <div class="text-center mb-8">
               <h1 class="text-3xl font-bold mb-2 theme-text">
-                {{ translatePipe.transform('createPerson.characterCreation') }}
+                {{ steps[currentStepIndex].title }}
               </h1>
               <p class="theme-muted">
-                {{ translatePipe.transform('createPerson.designCharacter') }}
+                Paso {{ currentStepIndex + 1 }} de {{ steps.length }}
               </p>
             </div>
 
-            <!-- Formulario dinámico -->
+            <!-- Formulario dinámico del paso actual -->
             <app-form-dynamic
-              [config]="characterConfig"
+              [config]="steps[currentStepIndex].config"
               [isLoading]="isLoading"
-              (formSubmit)="onFormSubmit($event)"
-              (formChange)="onFormChange($event)"
+              (formSubmit)="onStepSubmit($event)"
+              (formChange)="onStepChange($event)"
             >
             </app-form-dynamic>
 
-            <!-- Notas importantes -->
+            <!-- Botones de navegación -->
+            <div class="flex justify-between mt-6">
+              <button
+                *ngIf="currentStepIndex > 0"
+                class="theme-btn-secondary px-6 py-2"
+                (click)="previousStep()"
+              >
+                Anterior
+              </button>
+              <button
+                class="theme-btn px-6 py-2"
+                (click)="nextStep()"
+              >
+                {{ isLastStep ? 'Crear Personaje' : 'Siguiente' }}
+              </button>
+            </div>
+
+            <!-- Notas importantes (se muestran solo en el último paso, o en todos) -->
             <div
               class="mt-8 p-4 theme-gradient-light theme-border-accent rounded-xl border"
             >
@@ -538,6 +555,7 @@
 <div class="min-h-screen theme-bg p-4" *ngIf="created">
   <app-profile [character]="character"></app-profile>
 </div>
+
 <app-modal
   [open]="showModal"
   [title]="'Bienvenido '"

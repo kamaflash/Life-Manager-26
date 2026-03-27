@@ -17,6 +17,7 @@
    --income-bg: #22c55e;      /* o var(--success) si ya existe */
   --expense-bg: #ef4444;     /* o var(--danger) */
   --badge-default-bg: #64748b;
+  --text-alert:#e9d5ff;
 }
 
 .dark {
@@ -30,6 +31,8 @@
   --dropdown-hover: rgba(255, 255, 255, 0.08);
   --btn-primary-border: rgba(255, 255, 255, 0.15);
   --border:#d946ef;
+  --text-alert:#e9d5ff;
+  --text-alert:#e9d5ff;
 }
 .dark2 {
   --bg: #0f172a; /* azul-negro */
@@ -42,6 +45,7 @@
   --dropdown-hover: rgba(255,255,255,0.06);
   --btn-primary-border: rgba(255,255,255,0.12);
   --border:#d946ef;
+  --text-alert:#e9d5ff;
 
 }
 /* Theme Indigo - equilibrado, oscuro pero brillante */
@@ -58,6 +62,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
   --border:#2d88ff;
+  --text-alert:#e9d5ff;
 
 
   /* Colores de estado complementarios */
@@ -80,6 +85,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
   --border:#1877f2;
+  --text-alert:#e9d5ff;
 
 
   /* Colores de estado */
@@ -103,6 +109,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
   --border:#a5d600;
+  --text-alert:#e9d5ff;
 
 
   /* Colores de estado complementarios */
@@ -124,6 +131,7 @@
   --btn-primary-text: #ffffff;
   --border:#8cc63f;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --text-alert:#e9d5ff;
 
   /* Colores de estado en versión oscura */
   --success: #8cc63f;                /* Mantenemos verde */
@@ -146,6 +154,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
   --border:#dd2a7b;
+  --text-alert:#e9d5ff;
 
   /* Colores de estado complementarios */
   --success: #78b159;                /* Verde */
@@ -166,6 +175,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
   --border:#dd2a7b;
+  --text-alert:#e9d5ff;
 
   /* Colores de estado */
   --success: #78b159;                /* Verde */
@@ -187,6 +197,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
   --border:#b0302a;
+  --text-alert:#e9d5ff;
 
   /* Colores de estado complementarios */
   --success: #2e7d32;                 /* Verde oscuro */
@@ -207,6 +218,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
   --border:#c0392b;
+  --text-alert:#e9d5ff;
 
   /* Colores de estado */
   --success: #2ecc71;                 /* Verde claro */
@@ -229,6 +241,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
   --border:#2b3137;
+  --text-alert:#e9d5ff;
 
   --success: #2c974b;                 /* Verde */
   --danger: #cb2431;                   /* Rojo */
@@ -251,6 +264,7 @@
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
   --border:#21262d;
+  --text-alert:#e9d5ff;
 
   --success: #238636;
   --danger: #f85149;
@@ -306,7 +320,11 @@ header.site-header {
   transition: background .2s ease;
   color: var(--text);
 }
+.notification-menu {
+  background: var(--dropdown-bg);
+  color: var(--dropdown-text);
 
+}
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 0.25rem);
@@ -549,6 +567,41 @@ position: relative;
 }
 /* Colored top strip (theme-aware) */
 .auth-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 6px;
+  background: var(--header-grad);
+}
+
+.auth-card-full {
+  background: var(--dropdown-bg);
+  color: var(--text);
+  border: 1px solid var(--btn-primary-border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  transition: background .2s ease, color .2s ease;
+position: relative;
+  overflow: hidden;
+
+}
+/* Optional soft glow */
+.auth-card-full::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--header-grad);
+  opacity: 0.15;
+  filter: blur(18px);
+  pointer-events: none;
+}
+/* Colored top strip (theme-aware) */
+.auth-card-full::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2126,4 +2179,8 @@ app-sidebar, app-right-sidebar {
 /* Asegúrate de que el z-index sea alto */
 .z-\[9999\] {
   z-index: 9999;
+}
+
+.text-color {
+  color: var(--border)
 }

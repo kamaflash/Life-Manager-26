@@ -1,33 +1,36 @@
-import { Component, Input } from '@angular/core';
-import {
-  TableAction,
-  TableColumn,
-  TableComponent,
-  TableConfig,
-} from '../../shared/table/table.component';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Character } from '../../core/interfaces';
 import { UserService } from '../../models/services/users/users.service';
 import { BaseService } from '../../models/services/base/base-service.service';
-import { TableConfigService } from '../../models/services/table-config.service';
 import { environment } from '../../../enviroments/environment';
+import { Router } from '@angular/router';
+
 const endpoint = environment.baseUrlSpring + 'notifications/';
 
 @Component({
   selector: 'app-notifications-admin',
-  imports: [TableComponent, CommonModule],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './notifications-admin.component.html',
-  styleUrl: './notifications-admin.component.scss',
+  styleUrls: ['./notifications-admin.component.scss'],
 })
-export class NotificationsAdminComponent {
+export class NotificationsAdminComponent implements OnInit {
   @Input() character!: Character;
-  columns: TableColumn[] = [];
-  actions: TableAction[] = [];
-  config: TableConfig;
-  transactions: any[] = [];
 
-  totalItems: number = 0;
-  pageSelect: number = 0;
+  // Datos de notificaciones
+  notifications: any[] = [];
+  totalItems = 0;
+  pageSelect = 0;
+  itemsPerPage = 10;
+  loading = false;
+
+  // Notificación seleccionada y su recurso asociado
+  selectedNotification: any = null;
+  selectedResourceData: any = null;
+  loadingDetails = false;
+
+  // Otras propiedades originales (se mantienen por si se usan en otros lugares)
   financialSummary = {
     totalBalance: 0,
     totalMonthlyIncome: 0,
@@ -38,37 +41,180 @@ export class NotificationsAdminComponent {
     accountsCount: 0,
   };
   Math = Math;
-  incomes: number = 0;
-  expenses: number = 0;
-  balance: number = 0;
-  isTransactionsExpanded: boolean = false;
-  loading = false;
+  incomes = 0;
+  expenses = 0;
+  balance = 0;
+  isTransactionsExpanded = false;
   isLoading = false;
-  showModal = false;
   showSaveNotification = false;
   row: any = {};
 
   constructor(
     private userService: UserService,
     private baseService: BaseService,
-    private tableConfig: TableConfigService,
-  ) {
-    this.config = {
-      viewMode: 'table',
-      itemsPerPage: 10,
-      showFilters: true,
-      showSearch: true,
-      showActions: true,
-      selectable: false,
-      stickyHeader: true,
-    };
-  }
+    private router: Router,
+  ) {}
+
   ngOnInit(): void {
     this.userService.userChange.subscribe((user) => {
       this.character = user?.persons;
-      this.getTransactions();
+      if (this.character) {
+        this.getNotifications();
+      }
     });
   }
+
+  // ==================== CARGA DE NOTIFICACIONES ====================
+  getNotifications(): void {
+    const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
+    this.loading = true;
+    this.baseService.getItems(url).subscribe({
+      next: (resp: any) => {
+        if (this.pageSelect === 0) {
+          this.notifications = resp.notifications;
+        } else {
+          this.notifications = [...this.notifications, ...resp.notifications];
+        }
+        this.totalItems = resp.totalItems;
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading notifications', error);
+        this.loading = false;
+      },
+    });
+  }
+
+  loadMore(): void {
+    if (this.notifications.length < this.totalItems) {
+      this.pageSelect++;
+      this.getNotifications();
+    }
+  }
+
+  // ==================== SELECCIÓN DE NOTIFICACIÓN ====================
+  selectNotification(notification: any): void {
+    this.selectedNotification = notification;
+    this.selectedResourceData = null;
+    this.loadingDetails = true;
+
+    const resourceType = notification.resourceType;
+    const resourceId = notification.resourceId;
+
+    if (resourceType && resourceId) {
+      this.loadResourceData(resourceType, resourceId).subscribe({
+        next: (data: any) => {
+          this.selectedResourceData =
+            resourceType === 'USER' ? data.persons : data;
+          this.loadingDetails = false;
+        },
+        error: (err) => {
+          console.error(`Error loading ${resourceType} details`, err);
+          this.loadingDetails = false;
+        },
+      });
+    } else {
+      this.loadingDetails = false;
+    }
+  }
+
+  private loadResourceData(resourceType: string, resourceId: number) {
+    let url = '';
+    switch (resourceType) {
+      case 'USER':
+        url = `${environment.baseUrlSpring}users/fulluser/${resourceId}`;
+        break;
+      case 'COURSE':
+        url = `${environment.baseUrlSpring}courses/${resourceId}`;
+        break;
+      case 'PRODUCT':
+        url = `${environment.baseUrlSpring}products/${resourceId}`;
+        break;
+      case 'JOBS':
+        url = `${environment.baseUrlSpring}products/${resourceId}`;
+        break;
+      default:
+        throw new Error(`Unsupported resource type: ${resourceType}`);
+    }
+    return this.baseService.getItems(url);
+  }
+
+  // ==================== MÉTODOS AUXILIARES ====================
+  formatDate(date: string): string {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('es-ES', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  getIconForTitle(title: string): string {
+    const iconMap: Record<string, string> = {
+      habitacion: 'bed',
+      habitación: 'bed',
+      cama: 'bed',
+      alquiler: 'home',
+      renta: 'home',
+      hipoteca: 'home',
+      supermercado: 'shopping_cart',
+      compra: 'shopping_cart',
+      mercado: 'shopping_cart',
+      restaurante: 'restaurant',
+      comida: 'restaurant',
+      cena: 'restaurant',
+      almuerzo: 'restaurant',
+      desayuno: 'restaurant',
+      alimentación: 'restaurant',
+      'formación profesional': 'school',
+      bachillerato: 'school',
+      gasolina: 'local_gas_station',
+      combustible: 'local_gas_station',
+      transporte: 'directions_bus',
+      bus: 'directions_bus',
+      autobús: 'directions_bus',
+      metro: 'directions_subway',
+      taxi: 'local_taxi',
+      uber: 'local_taxi',
+      gym: 'fitness_center',
+      deporte: 'sports_soccer',
+      salud: 'local_hospital',
+      médico: 'local_hospital',
+      farmacia: 'local_pharmacy',
+      escuela: 'school',
+      universidad: 'school',
+      curso: 'school',
+      libros: 'menu_book',
+      internet: 'wifi',
+      teléfono: 'phone',
+      móvil: 'smartphone',
+      electricidad: 'bolt',
+      agua: 'water_drop',
+      gas: 'local_fire_department',
+      salario: 'payments',
+      nómina: 'payments',
+      sueldo: 'payments',
+      bonus: 'redeem',
+      bono: 'redeem',
+      ayuda: 'payments',
+    };
+    const lowerTitle = title.toLowerCase();
+    for (const [keyword, icon] of Object.entries(iconMap)) {
+      if (lowerTitle.includes(keyword)) return icon;
+    }
+    return 'receipt';
+  }
+
+  markAsRead(notification: any): void {
+    console.log('Marcar como leída', notification);
+    // Aquí implementar la llamada al endpoint real
+    // Ejemplo: this.baseService.put(`${endpoint}read/${notification.id}`, {});
+  }
+
+  // ==================== MÉTODOS ORIGINALES (se mantienen por compatibilidad) ====================
   formatCurrency(amount: number): string {
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
@@ -83,195 +229,27 @@ export class NotificationsAdminComponent {
     return account ? account.transactions || [] : [];
   }
 
-  getTransactions() {
-    const url: string = endpoint + '/user/' + this.character.id+'?page=' + this.pageSelect + '&size=' + this.config.itemsPerPage;
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        if(this.pageSelect === 0) {
-          this.transactions = resp.notifications;
-        } else {
-          this.transactions = [...this.transactions, ...resp.notifications];
-        }
-
-        this.totalItems = resp.totalItems;
-        this.columns = this.generateColumnsFromCourseSearch(this.transactions);
-      },
-      error: (error) => {},
-    });
-  }
-
-  toggleTransactions() {
+  toggleTransactions(): void {
     this.isTransactionsExpanded = !this.isTransactionsExpanded;
   }
-
-  onRowClick(row: any) {
-    const url: string = endpoint + 'formations/' + row.trainingId;
-    console.log(url);
-    this.baseService.getItems(url).subscribe((resp: any) => {
-      this.row = resp;
-      this.showModal = true;
-    });
-  }
-
-  onActionClick(event: { action: TableAction; row: any }) {}
-  onLoadMore() {
-    console.log('Cargando más datos...');
-    // Implementar paginación si es necesario
-  }
-  onSelectionChange(selectedRows: any[]) {
-    console.log('Filas seleccionadas:', selectedRows.length);
-  }
-  onBulkAction(selectedIds: any[]) {
-    console.log('Acción masiva en:', selectedIds);
-  }
-  onPlusData(selectedIds: any) {
-    console.log('Acción masiva en:', selectedIds);
-  }
-  loadCoursesJobs(page: number = 0): void {
-    this.pageSelect += 1;
-    this.getTransactions();
-  }
-  private generateColumnsFromCourseSearch(course: any): TableColumn[] {
-    return [
-      {
-        key: 'title',
-        label: 'Titl',
-        type: 'text',
-        sortable: true,
-        filterable: true,
-        width: '400px',
-        align: 'left',
-        render: (value: string, row: any) => {
-          // Mapa de palabras clave a iconos de Material Icons
-          const iconMap: Record<string, string> = {
-            // Vivienda
-            habitacion: 'bed',
-            habitación: 'bed',
-            cama: 'bed',
-            alquiler: 'home',
-            renta: 'home',
-            hipoteca: 'home',
-
-            // Compras
-            supermercado: 'shopping_cart',
-            compra: 'shopping_cart',
-            mercado: 'shopping_cart',
-
-            // Comida
-            restaurante: 'restaurant',
-            comida: 'restaurant',
-            cena: 'restaurant',
-            almuerzo: 'restaurant',
-            desayuno: 'restaurant',
-            // Nuevas entradas
-            alimentación: 'restaurant',
-            'formación profesional': 'school',
-            bachillerato: 'school',
-
-            // Transporte
-            gasolina: 'local_gas_station',
-            combustible: 'local_gas_station',
-            transporte: 'directions_bus',
-            bus: 'directions_bus',
-            autobús: 'directions_bus',
-            metro: 'directions_subway',
-            taxi: 'local_taxi',
-            uber: 'local_taxi',
-
-            // Salud
-            gym: 'fitness_center',
-            deporte: 'sports_soccer',
-            salud: 'local_hospital',
-            médico: 'local_hospital',
-            farmacia: 'local_pharmacy',
-
-            // Educación
-            escuela: 'school',
-            universidad: 'school',
-            curso: 'school',
-            libros: 'menu_book',
-
-            // Servicios
-            internet: 'wifi',
-            teléfono: 'phone',
-            móvil: 'smartphone',
-            electricidad: 'bolt',
-            agua: 'water_drop',
-            gas: 'local_fire_department',
-
-            // Ingresos
-            salario: 'payments',
-            nómina: 'payments',
-            sueldo: 'payments',
-            bonus: 'redeem',
-            bono: 'redeem',
-            // Ayuda
-            ayuda: 'payments',
-          };
-
-          // Buscar coincidencia en la descripción (minúsculas)
-          const lowerDesc = value.toLowerCase();
-          let icon = 'receipt'; // icono por defecto
-
-          for (const [keyword, iconName] of Object.entries(iconMap)) {
-            if (lowerDesc.includes(keyword)) {
-              icon = iconName;
-              break;
-            }
-          }
-
-          // Devolver HTML con el icono y el texto
-          return `<span class="material-icons" style="font-size: 16px; margin-right: 4px; vertical-align: middle;">${icon}</span> <span>${value}</span>`;
-        },
-      },
-      {
-        key: 'message',
-        label: 'Cantidad',
-        type: 'number',
-        sortable: true,
-        filterable: true,
-        width: '400px',
-        align: 'left',
-        render: (value: any, row: any) => {
-          // Formato con símbolo €
-          return typeof value === 'number' ? value.toFixed(2) + ' €' : value;
-        },
-      },
-      {
-        key: 'createdAt',
-        label: 'Fecha',
-        type: 'date',
-        sortable: true,
-        filterable: true,
-        align: 'left',
-        render: (value: any, row: any) => {
-          // Formato deseado (ej: dd/mm/yyyy)
-          if (!value) return '-';
-          const date = new Date(value);
-          return date.toLocaleDateString('es-ES', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-          });
-        },
-      },
-      {
-  key: 'read',
-  label: 'Leído',
-  type: 'boolean',
-  sortable: true,
-  filterable: true,
-  align: 'center',
-  render: (value: any, row: any) => {
-    if (value === true) {
-      // Icono de "check" si está leído
-      return `<span class="material-icons" style="color: green; font-size: 20px;">check_circle</span>`;
-    } else {
-      // Icono vacío o de "no leído"
-      return `<span class="material-icons" style="color: gray; font-size: 20px;">cancel</span>`;
+  goToUserProfile() {
+    if (this.selectedResourceData?.id) {
+      this.router.navigate(['/profile']);
     }
-  },
-}
-    ];
+  }
+  goToProduct() {
+    if (this.selectedResourceData?.id) {
+      this.router.navigate(['/products', this.selectedResourceData.id]);
+    }
+  }
+  goToCourse() {
+    if (this.selectedResourceData?.id) {
+      this.router.navigate(['/courses', this.selectedResourceData.id]);
+    }
+  }
+  goToJob() {
+    if (this.selectedResourceData?.id) {
+      this.router.navigate(['/jobs', this.selectedResourceData.id]);
+    }
   }
 }

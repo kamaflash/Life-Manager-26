@@ -43,9 +43,7 @@ const endpoint = environment.baseUrlSpring + 'characters';
     ProfileComponent,
     ModalComponent,
   ],
-  providers: [
-    TranslatePipe,
-  ],
+  providers: [TranslatePipe],
   templateUrl: './create-person.component.html',
   styleUrl: './create-person.component.css',
 })
@@ -56,7 +54,7 @@ export class CreatePersonComponent implements OnInit {
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
-    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png'
+    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
   ];
   selectedAvatar: string | null = null;
   created: boolean = false;
@@ -65,7 +63,7 @@ export class CreatePersonComponent implements OnInit {
   private typingInterval: any;
   characterPreview: CharacterPreview = {
     fullName: 'Nuevo Personaje',
-    avatar:'',
+    avatar: '',
     age: 0,
     currentSituation: 'high_school',
     newIncome: 0,
@@ -125,6 +123,13 @@ export class CreatePersonComponent implements OnInit {
     totalSteps: 9,
     showSocialLogin: false,
   };
+
+  // ---------- Wizard ----------
+  steps: { title: string; icon: string; config: FormConfig }[] = [];
+  currentStepIndex = 0;
+  formData: any = {}; // Acumulador de todos los datos
+  isLastStep = false;
+
   themes: ThemeOption[] = [
     {
       id: 'light',
@@ -270,50 +275,48 @@ export class CreatePersonComponent implements OnInit {
 
   ngOnInit(): void {
     const saved = localStorage.getItem('lm_theme') || 'light';
-
     this.applyTheme(saved);
     this.initializeFullLines();
     this.typeLine();
     this.selectedAvatar = this.avatars[0];
     this.initializeCharacterConfig();
 
-    // Suscribirse a cambios de idioma para reactivar el fullLines
-    this.i18nSubscription = this.i18nService.getCurrentLanguage$().subscribe(() => {
-  // 🔴 limpiar estado completo
-  if (this.typingInterval) {
-    clearInterval(this.typingInterval);
-  }
+    // Inicializar wizard
+    this.buildWizardSteps();
+    this.initFormData(); // Inicializa formData con valores por defecto
+    this.currentStepIndex = 0;
+    this.isLastStep = this.steps.length === 1;
 
-  this.initializeFullLines();
-  this.displayedLines = [];
-  this.currentLineText = null;
-  this.isTypingComplete = false;
-  this.currentLineIndex = 0;
+    // Suscribirse a cambios de idioma para reactivar el fullLines y actualizar wizard
+    this.i18nSubscription = this.i18nService
+      .getCurrentLanguage$()
+      .subscribe(() => {
+        // 🔴 limpiar estado completo
+        if (this.typingInterval) {
+          clearInterval(this.typingInterval);
+        }
 
-  this.typeLine();
-});
+        this.initializeFullLines();
+        this.displayedLines = [];
+        this.currentLineText = null;
+        this.isTypingComplete = false;
+        this.currentLineIndex = 0;
+        this.typeLine();
+
+        // Reconstruir wizard para actualizar textos
+        this.initializeCharacterConfig(); // Recarga la configuración con los nuevos textos
+        this.buildWizardSteps(); // Reconstruye los pasos
+      });
   }
 
   private initializeFullLines(): void {
-    // Limpiar el array antes de llenarlo para evitar duplicados
     this.fullLines = [];
-
     this.fullLines = [
-      {
-        plain: this.translatePipe.transform('createPerson.welcomeMessage1'),
-      },
-      {
-        plain: this.translatePipe.transform('createPerson.welcomeMessage2'),
-      },
-      {
-        plain: this.translatePipe.transform('createPerson.welcomeMessage3'),
-      },
-      {
-        plain: this.translatePipe.transform('createPerson.welcomeMessage4'),
-      },
-      {
-        plain: this.translatePipe.transform('createPerson.welcomeMessage5'),
-      },
+      { plain: this.translatePipe.transform('createPerson.welcomeMessage1') },
+      { plain: this.translatePipe.transform('createPerson.welcomeMessage2') },
+      { plain: this.translatePipe.transform('createPerson.welcomeMessage3') },
+      { plain: this.translatePipe.transform('createPerson.welcomeMessage4') },
+      { plain: this.translatePipe.transform('createPerson.welcomeMessage5') },
     ];
   }
 
@@ -328,7 +331,9 @@ export class CreatePersonComponent implements OnInit {
         {
           title: this.translatePipe.transform('createPerson.personalInfoTitle'),
           icon: 'person',
-          description: this.translatePipe.transform('createPerson.personalInfoDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.personalInfoDescription',
+          ),
           fields: [
             {
               name: 'avatar',
@@ -339,65 +344,82 @@ export class CreatePersonComponent implements OnInit {
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
-                  label: this.translatePipe.transform('createPerson.avatar1Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar1Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177829/esquzg9gchqja52tadtu.png',
                 },
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
-                  label: this.translatePipe.transform('createPerson.avatar2Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar2Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fks9zitcrxzlfrdjhlij.png',
                 },
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
-                  label: this.translatePipe.transform('createPerson.avatar3Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar3Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
                 },
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
-                  label: this.translatePipe.transform('createPerson.avatar4Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar4Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
                 },
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
-                  label: this.translatePipe.transform('createPerson.avatar5Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar5Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
                 },
                 {
                   value:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
-                  label: this.translatePipe.transform('createPerson.avatar6Label'),
+                  label: this.translatePipe.transform(
+                    'createPerson.avatar6Label',
+                  ),
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
                 },
               ],
               fullWidth: true,
-
             },
             {
               name: 'fullName',
               label: this.translatePipe.transform('createPerson.fullNameLabel'),
               type: 'text',
               icon: 'badge',
-              placeholder: this.translatePipe.transform('createPerson.fullNamePlaceholder'),
+              placeholder: this.translatePipe.transform(
+                'createPerson.fullNamePlaceholder',
+              ),
               required: true,
               fullWidth: true,
               max: 50,
             },
             {
               name: 'birthDate',
-              label: this.translatePipe.transform('createPerson.birthDateLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.birthDateLabel',
+              ),
               type: 'date',
               icon: 'cake',
-              placeholder: this.translatePipe.transform('createPerson.birthDatePlaceholder'),
+              placeholder: this.translatePipe.transform(
+                'createPerson.birthDatePlaceholder',
+              ),
               required: true,
               fullWidth: false,
               minDate: this.getDateYearsAgo(17),
@@ -423,14 +445,26 @@ export class CreatePersonComponent implements OnInit {
             },
             {
               name: 'residentialCity',
-              label: this.translatePipe.transform('createPerson.residentialCityLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.residentialCityLabel',
+              ),
               type: 'select',
               icon: 'home',
               required: true,
               fullWidth: false,
               options: [
-                { label: this.translatePipe.transform('createPerson.withFamilyLabel'), keyValue: 'si' },
-                { label: this.translatePipe.transform('createPerson.rentRoomLabel'), keyValue: 'no' },
+                {
+                  label: this.translatePipe.transform(
+                    'createPerson.withFamilyLabel',
+                  ),
+                  keyValue: 'si',
+                },
+                {
+                  label: this.translatePipe.transform(
+                    'createPerson.rentRoomLabel',
+                  ),
+                  keyValue: 'no',
+                },
               ],
             },
           ],
@@ -438,62 +472,106 @@ export class CreatePersonComponent implements OnInit {
 
         // Sección 2: Situación Educativa/Profesional
         {
-          title: this.translatePipe.transform('createPerson.educationalSituationTitle'),
+          title: this.translatePipe.transform(
+            'createPerson.educationalSituationTitle',
+          ),
           icon: 'school',
-          description: this.translatePipe.transform('createPerson.educationalSituationDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.educationalSituationDescription',
+          ),
           fields: [
             {
               name: 'currentSituation',
-              label: this.translatePipe.transform('createPerson.currentSituationLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.currentSituationLabel',
+              ),
               type: 'difficulty-selector',
               icon: 'calendar_month',
               required: true,
               fullWidth: true,
               buttons: [
                 {
-                  label: this.translatePipe.transform('createPerson.highSchoolLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.highSchoolLabel',
+                  ),
                   value: 'high_school',
                   icon: 'menu_book',
-                  description: this.translatePipe.transform('createPerson.highSchoolDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.highSchoolDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.vocationalTrainingLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.vocationalTrainingLabel',
+                  ),
                   value: 'vocational_training',
                   icon: 'settings',
-                  description: this.translatePipe.transform('createPerson.vocationalTrainingDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.vocationalTrainingDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.notStudyingLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.notStudyingLabel',
+                  ),
                   value: 'not_studying',
                   icon: 'home',
-                  description: this.translatePipe.transform('createPerson.notStudyingDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.notStudyingDescription',
+                  ),
                 },
               ],
             },
             {
               name: 'educationLevel',
-              label: this.translatePipe.transform('createPerson.educationLevelLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.educationLevelLabel',
+              ),
               type: 'select',
               icon: 'menu_book',
               required: true,
               fullWidth: true,
               options: [
-                { label: this.translatePipe.transform('createPerson.yesLabel'), keyValue: 'basic' },
-                { label: this.translatePipe.transform('createPerson.noLabel'), keyValue: 'none' },
+                {
+                  label: this.translatePipe.transform('createPerson.yesLabel'),
+                  keyValue: 'basic',
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.noLabel'),
+                  keyValue: 'none',
+                },
               ],
             },
             {
               name: 'academicPerformance',
-              label: this.translatePipe.transform('createPerson.academicPerformanceLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.academicPerformanceLabel',
+              ),
               type: 'select',
               icon: 'trending_up',
               required: false,
               fullWidth: false,
               options: [
-                { label: this.translatePipe.transform('createPerson.lowLabel'), keyValue: 'low' },
-                { label: this.translatePipe.transform('createPerson.averageLabel'), keyValue: 'average' },
-                { label: this.translatePipe.transform('createPerson.highLabel'), keyValue: 'high' },
-                { label: this.translatePipe.transform('createPerson.excellentLabel'), keyValue: 'excellent' },
+                {
+                  label: this.translatePipe.transform('createPerson.lowLabel'),
+                  keyValue: 'low',
+                },
+                {
+                  label: this.translatePipe.transform(
+                    'createPerson.averageLabel',
+                  ),
+                  keyValue: 'average',
+                },
+                {
+                  label: this.translatePipe.transform('createPerson.highLabel'),
+                  keyValue: 'high',
+                },
+                {
+                  label: this.translatePipe.transform(
+                    'createPerson.excellentLabel',
+                  ),
+                  keyValue: 'excellent',
+                },
               ],
             },
           ],
@@ -501,65 +579,103 @@ export class CreatePersonComponent implements OnInit {
 
         // Sección 3: Intereses Profesionales
         {
-          title: this.translatePipe.transform('createPerson.interestsAspirationsTitle'),
+          title: this.translatePipe.transform(
+            'createPerson.interestsAspirationsTitle',
+          ),
           icon: 'track_changes',
-          description: this.translatePipe.transform('createPerson.interestsAspirationsDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.interestsAspirationsDescription',
+          ),
           fields: [
             {
               name: 'careerInterest',
-              label: this.translatePipe.transform('createPerson.careerInterestLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.careerInterestLabel',
+              ),
               type: 'difficulty-selector',
               icon: 'work',
               required: true,
               fullWidth: true,
               buttons: [
                 {
-                  label: this.translatePipe.transform('createPerson.technologyLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.technologyLabel',
+                  ),
                   value: 'technology',
                   icon: 'computer',
-                  description: this.translatePipe.transform('createPerson.technologyDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.technologyDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.healthLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.healthLabel',
+                  ),
                   value: 'health',
                   icon: 'medical_services',
-                  description: this.translatePipe.transform('createPerson.healthDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.healthDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.constructionLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.constructionLabel',
+                  ),
                   value: 'construction',
                   icon: 'construction',
-                  description: this.translatePipe.transform('createPerson.constructionDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.constructionDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.businessLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.businessLabel',
+                  ),
                   value: 'business',
                   icon: 'trending_up',
-                  description: this.translatePipe.transform('createPerson.businessDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.businessDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.creativeLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.creativeLabel',
+                  ),
                   value: 'creative',
                   icon: 'palette',
-                  description: this.translatePipe.transform('createPerson.creativeDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.creativeDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.socialLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.socialLabel',
+                  ),
                   value: 'social',
                   icon: 'groups',
-                  description: this.translatePipe.transform('createPerson.socialDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.socialDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.scienceLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.scienceLabel',
+                  ),
                   value: 'science',
                   icon: 'science',
-                  description: this.translatePipe.transform('createPerson.scienceDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.scienceDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.hospitalityLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.hospitalityLabel',
+                  ),
                   value: 'hospitality',
                   icon: 'restaurant',
-                  description: this.translatePipe.transform('createPerson.hospitalityDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.hospitalityDescription',
+                  ),
                 },
               ],
             },
@@ -568,13 +684,19 @@ export class CreatePersonComponent implements OnInit {
 
         // Sección 4: Habilidades y Competencias
         {
-          title: this.translatePipe.transform('createPerson.personalSkillsTitle'),
+          title: this.translatePipe.transform(
+            'createPerson.personalSkillsTitle',
+          ),
           icon: 'psychology',
-          description: this.translatePipe.transform('createPerson.personalSkillsDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.personalSkillsDescription',
+          ),
           fields: [
             {
               name: 'strengths',
-              label: this.translatePipe.transform('createPerson.strengthsLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.strengthsLabel',
+              ),
               type: 'checkbox-group',
               icon: 'star',
               required: false,
@@ -584,7 +706,9 @@ export class CreatePersonComponent implements OnInit {
             },
             {
               name: 'technicalSkills',
-              label: this.translatePipe.transform('createPerson.technicalSkillsLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.technicalSkillsLabel',
+              ),
               type: 'checkbox-group',
               icon: 'build',
               required: false,
@@ -597,38 +721,58 @@ export class CreatePersonComponent implements OnInit {
 
         // Sección 5: Contexto Familiar y Económico
         {
-          title: this.translatePipe.transform('createPerson.familyEconomicContextTitle'),
+          title: this.translatePipe.transform(
+            'createPerson.familyEconomicContextTitle',
+          ),
           icon: 'family_restroom',
-          description: this.translatePipe.transform('createPerson.familyEconomicContextDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.familyEconomicContextDescription',
+          ),
           fields: [
             {
               name: 'familySituation',
-              label: this.translatePipe.transform('createPerson.familySituationLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.familySituationLabel',
+              ),
               type: 'select',
               icon: 'home',
               required: true,
               fullWidth: true,
               options: [
                 {
-                  label: this.translatePipe.transform('createPerson.stableFamilyLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.stableFamilyLabel',
+                  ),
                   keyValue: 'stable_family',
-                  description: this.translatePipe.transform('createPerson.stableFamilyDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.stableFamilyDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.workingFamilyLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.workingFamilyLabel',
+                  ),
                   keyValue: 'working_family',
-                  description: this.translatePipe.transform('createPerson.workingFamilyDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.workingFamilyDescription',
+                  ),
                 },
                 {
-                  label: this.translatePipe.transform('createPerson.difficultSituationLabel'),
+                  label: this.translatePipe.transform(
+                    'createPerson.difficultSituationLabel',
+                  ),
                   keyValue: 'difficult_situation',
-                  description: this.translatePipe.transform('createPerson.difficultSituationDescription'),
+                  description: this.translatePipe.transform(
+                    'createPerson.difficultSituationDescription',
+                  ),
                 },
               ],
             },
             {
               name: 'familyExpectations',
-              label: this.translatePipe.transform('createPerson.familyExpectationsLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.familyExpectationsLabel',
+              ),
               type: 'checkbox-group',
               icon: 'theater_comedy',
               required: false,
@@ -642,11 +786,15 @@ export class CreatePersonComponent implements OnInit {
         {
           title: this.translatePipe.transform('createPerson.finalGoalsTitle'),
           icon: 'flag',
-          description: this.translatePipe.transform('createPerson.finalGoalsDescription'),
+          description: this.translatePipe.transform(
+            'createPerson.finalGoalsDescription',
+          ),
           fields: [
             {
               name: 'longTermGoals',
-              label: this.translatePipe.transform('createPerson.longTermGoalsLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.longTermGoalsLabel',
+              ),
               type: 'checkbox-group',
               icon: 'target',
               required: false,
@@ -656,7 +804,9 @@ export class CreatePersonComponent implements OnInit {
             },
             {
               name: 'shortTermGoals',
-              label: this.translatePipe.transform('createPerson.shortTermGoalsLabel'),
+              label: this.translatePipe.transform(
+                'createPerson.shortTermGoalsLabel',
+              ),
               type: 'checkbox-group',
               icon: 'calendar_month',
               required: false,
@@ -682,38 +832,142 @@ export class CreatePersonComponent implements OnInit {
       showSocialLogin: false,
     };
   }
+
+  // ---------- Métodos del Wizard ----------
+  private buildWizardSteps(): void {
+    const sections = this.characterConfig.sections;
+    this.steps = sections.map((section, index) => ({
+      title: section.title || 'Sin título',
+      icon: section.icon || 'default',
+      config: {
+        sections: [section],
+        columns: this.characterConfig.columns ?? 2,
+        showProgress: false,
+        currentStep: index + 1,
+        totalSteps: sections.length,
+        showSocialLogin: false,
+      },
+    }));
+    this.isLastStep = this.currentStepIndex === this.steps.length - 1;
+  }
+
+  private initFormData(): void {
+    // Valores por defecto (ajustar según tus necesidades)
+    this.formData = {
+      avatar: this.avatars[0],
+      fullName: '',
+      birthDate: this.getDateYearsAgo(16),
+      gender: 'male',
+      city: PROVINCIAS_ESPAÑA[0]?.keyValue || 'madrid',
+      residentialCity: 'si',
+      currentSituation: 'high_school',
+      educationLevel: 'basic',
+      academicPerformance: 'average',
+      careerInterest: 'technology',
+      strengths: [],
+      technicalSkills: [],
+      familySituation: 'stable_family',
+      familyExpectations: [],
+      longTermGoals: [],
+      shortTermGoals: [],
+    };
+    this.updateCharacterPreview(this.formData);
+  }
+
+  nextStep(): void {
+    if (this.isCurrentStepValid()) {
+      this.saveCurrentStepData();
+      if (this.currentStepIndex < this.steps.length - 1) {
+        this.currentStepIndex++;
+        this.isLastStep = this.currentStepIndex === this.steps.length - 1;
+      } else {
+        // Último paso: enviar todo
+        this.submitForm();
+      }
+    }
+  }
+
+  previousStep(): void {
+    if (this.currentStepIndex > 0) {
+      this.saveCurrentStepData();
+      this.currentStepIndex--;
+      this.isLastStep = false;
+    }
+  }
+
+  private isCurrentStepValid(): boolean {
+    if (this.formDynamicComponent) {
+      const formGroup = this.formDynamicComponent.getForm();
+      if (formGroup) {
+        formGroup.updateValueAndValidity();
+        return formGroup.valid;
+      }
+    }
+    return true;
+  }
+
+  private saveCurrentStepData(): void {
+    if (this.formDynamicComponent) {
+      const currentData = this.formDynamicComponent.getForm().value;
+      this.formData = { ...this.formData, ...currentData };
+      this.updateCharacterPreview(this.formData);
+      // Opcional: guardar en localStorage
+      // localStorage.setItem('wizardData', JSON.stringify(this.formData));
+    }
+  }
+
+  onStepChange(data: any): void {
+    this.formData = { ...this.formData, ...data };
+    this.updateCharacterPreview(this.formData);
+  }
+
+  onStepSubmit(data: any): void {
+    this.formData = { ...this.formData, ...data };
+    this.updateCharacterPreview(this.formData);
+  }
+
+  private submitForm(): void {
+    this.isLoading = true;
+    const character = this.mapFormToCharacter(this.formData);
+    this.character = character;
+
+    this.baseService.postItem(endpoint, this.character).subscribe({
+      next: (resp: any) => {
+        if (resp) {
+          if (this.userService.user) {
+            this.userService.user.persons = resp;
+          }
+          this.router.navigate(['/index']);
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => {
+        this.isLoading = false;
+      },
+    });
+    console.log('Character to submit:', character);
+  }
+
+  // ---------- Métodos existentes (sin cambios) ----------
   loadSettings(): void {
     const saved = localStorage.getItem('userSettings');
     if (saved) {
       this.settings = { ...this.settings, ...JSON.parse(saved) };
     }
-
-    // Si no hay configuración guardada, usar tema claro por defecto
     if (!saved) {
       this.settings.theme = 'light';
     }
-
-    // Aplicar tema actual
     this.applyTheme(this.settings.theme);
-
-    // // Aplicar modo compacto
-    // if (this.settings.compactMode) {
-    //   this.document.body.classList.add('compact');
-    // } else {
-    //   this.document.body.classList.remove('compact');
-    // }
-
-    // Aplicar tamaño de fuente
-    // this.applyFontSize(this.settings.fontSize);
   }
-  // Helper methods
+
   private getDateYearsAgo(years: number): string {
     const date = new Date();
     date.setFullYear(date.getFullYear() - years);
     return date.toISOString().split('T')[0];
   }
 
-  // Cargar personaje predefinido
   loadPredefinedCharacter(type: string): void {
     let character: any = {};
 
@@ -817,31 +1071,6 @@ export class CreatePersonComponent implements OnInit {
     }
   }
 
-  // Manejar envío del formulario
-  onFormSubmit(data: any): void {
-    this.isLoading = true;
-    const character = this.mapFormToCharacter(data);
-    this.character = character;
-
-    this.baseService.postItem(endpoint, this.character).subscribe({
-      next: (resp: any) => {
-        if (resp) {
-          if (this.userService.user) {
-            this.userService.user.persons = resp;
-          }
-          this.router.navigate(['/index']);
-        }
-      },
-      error: (error) => {
-        console.log(error);
-      },
-      complete: () => {
-        this.isLoading = false;
-      },
-    });
-    console.log('Character to submit:', character);
-  }
-
   mapFormToCharacter(formValue: any): Character {
     const now = new Date().toISOString().split('.')[0];
 
@@ -879,6 +1108,7 @@ export class CreatePersonComponent implements OnInit {
       xpJobs: 0,
     };
   }
+
   private calculateStats(formValue: any): Stats {
     const base = {
       intelligence: 0,
@@ -892,25 +1122,21 @@ export class CreatePersonComponent implements OnInit {
       finances: 0,
     };
 
-    // Situación educativa
     switch (formValue.currentSituation) {
       case 'high_school':
         base.intelligence += 10;
         base.stress += 5;
         break;
-
       case 'vocational_training':
         base.intelligence += 8;
         base.finances += 5;
         break;
-
       case 'not_studying':
         base.stress += 10;
         base.happiness -= 5;
         break;
     }
 
-    // Rendimiento académico
     if (formValue.academicPerformance) {
       const map: Record<string, number> = {
         low: -5,
@@ -921,48 +1147,41 @@ export class CreatePersonComponent implements OnInit {
       base.intelligence += map[formValue.academicPerformance] ?? 0;
     }
 
-    // Intereses profesionales
     if (formValue.careerInterest === 'technology') {
       base.intelligence += 5;
     }
-
     if (formValue.careerInterest === 'creative') {
       base.creativity += 10;
     }
-
     if (formValue.careerInterest === 'social') {
       base.charisma += 10;
     }
 
-    // Contexto familiar
     if (formValue.familySituation === 'difficult_situation') {
       base.resilience += 15;
       base.stress += 10;
     }
-
     if (formValue.familySituation === 'working_family') {
       base.finances += 10;
     }
 
     return this.clampStats(base);
   }
+
   private clampStats(stats: Stats): Stats {
     const clamped = {} as Stats;
-
     (Object.keys(stats) as (keyof Stats)[]).forEach((key) => {
       clamped[key] = Math.max(0, Math.min(100, stats[key]));
     });
-
     return clamped;
   }
+
   private mapSkills(formValue: any): Record<string, SkillState> {
     const skills: Record<string, SkillState> = {};
-
     const allSkills = [
       ...(formValue.strengths ?? []),
       ...(formValue.technicalSkills ?? []),
     ];
-
     allSkills.forEach((skill) => {
       skills[skill] = {
         keyValue: skill,
@@ -971,9 +1190,9 @@ export class CreatePersonComponent implements OnInit {
         locked: false,
       };
     });
-
     return skills;
   }
+
   private mapInterests(formValue: any): string[] {
     return [
       formValue.careerInterest,
@@ -1015,7 +1234,6 @@ export class CreatePersonComponent implements OnInit {
       high: 80,
       excellent: 95,
     };
-
     return map[value];
   }
 
@@ -1023,18 +1241,15 @@ export class CreatePersonComponent implements OnInit {
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
     const monthDiff = today.getMonth() - birthDate.getMonth();
-
     if (
       monthDiff < 0 ||
       (monthDiff === 0 && today.getDate() < birthDate.getDate())
     ) {
       age--;
     }
-
     return age;
   }
 
-  // Métodos helper para obtener labels
   private getNationalityLabel(value: string): string {
     const nationalities: { [key: string]: string } = {
       es: 'Español 🇪🇸',
@@ -1068,7 +1283,6 @@ export class CreatePersonComponent implements OnInit {
     return careers[value] || value;
   }
 
-  // Manejar clics en botones de acción
   onActionClick(action: string): void {
     switch (action) {
       case 'random':
@@ -1086,7 +1300,6 @@ export class CreatePersonComponent implements OnInit {
     }
   }
 
-  // Generar personaje aleatorio
   generateRandomCharacter(): void {
     const firstNames = [
       'Carlos',
@@ -1162,14 +1375,12 @@ export class CreatePersonComponent implements OnInit {
     return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
   }
 
-  // Limpiar formulario
   clearForm(): void {
     if (this.formDynamicComponent) {
       this.formDynamicComponent.resetForm();
     }
   }
 
-  // Mostrar vista previa actual
   showCurrentPreview(): void {
     if (this.formDynamicComponent) {
       const data = this.formDynamicComponent.getForm().value;
@@ -1177,7 +1388,6 @@ export class CreatePersonComponent implements OnInit {
     }
   }
 
-  // Guardar como plantilla
   saveAsTemplate(): void {
     if (this.formDynamicComponent) {
       const data = this.formDynamicComponent.getForm().value;
@@ -1185,7 +1395,6 @@ export class CreatePersonComponent implements OnInit {
         'Nombre para la plantilla:',
         `Plantilla ${new Date().toLocaleDateString()}`,
       );
-
       if (templateName) {
         console.log('Guardando plantilla:', templateName, data);
         alert(`Plantilla "${templateName}" guardada exitosamente`);
@@ -1197,9 +1406,7 @@ export class CreatePersonComponent implements OnInit {
     this.updateCharacterPreview(data);
   }
 
-  // MÉTODOS NUEVOS PARA SECCIONES EDUCATIVAS Y ECONÓMICAS
-
-  // Métodos para la sección educativa
+  // Métodos para la sección educativa y económica
   getEducationLevelLabel(level: string): string {
     const levels: { [key: string]: string } = {
       none: 'Sin estudios formales',
@@ -1247,7 +1454,6 @@ export class CreatePersonComponent implements OnInit {
 
   calculateEducationalPotential(): number {
     let potential = 1;
-
     const levelScore: { [key: string]: number } = {
       none: 0,
       basic: 0,
@@ -1255,20 +1461,16 @@ export class CreatePersonComponent implements OnInit {
       technical: 1,
       university: 2,
     };
-
     potential += levelScore[this.characterPreview.educationLevel] || 0;
-
     if (
       this.characterPreview.academicPerformance === 'high' ||
       this.characterPreview.academicPerformance === 'excellent'
     ) {
       potential += 1;
     }
-
     return Math.max(1, Math.min(potential, 3));
   }
 
-  // Métodos para la sección económica
   formatCurrency(amount: number): string {
     if (amount === undefined || amount === null) amount = 0;
     return new Intl.NumberFormat('es-ES', {
@@ -1278,6 +1480,7 @@ export class CreatePersonComponent implements OnInit {
       maximumFractionDigits: 0,
     }).format(amount);
   }
+
   formatCurrencyEconomy(
     familySituation: string,
     onlyNumber: boolean = false,
@@ -1306,6 +1509,7 @@ export class CreatePersonComponent implements OnInit {
       maximumFractionDigits: 0,
     }).format(amount);
   }
+
   calculateIncomeLevel(): string {
     switch (this.characterPreview.familySituation) {
       case 'stable_family':
@@ -1373,30 +1577,20 @@ export class CreatePersonComponent implements OnInit {
       education: 0,
       other: 0,
     };
-
-    // Vivienda
     if (this.characterPreview.residentialCity === 'no') {
       expenses.housing = this.characterPreview.city?.avgRoomRent || 0;
     }
-
-    // Alimentación
     expenses.food = this.characterPreview.expenses?.food || 200;
-
-    // Transporte
     expenses.transport = this.characterPreview.expenses?.transport || 50;
-
-    // Educación
     if ((this.characterPreview.expenses?.education || 0) > 0) {
       expenses.education = this.characterPreview.expenses.education;
     }
-
-    // Otros gastos
     if ((this.characterPreview.expenses?.other || 0) > 0) {
       expenses.other = this.characterPreview.expenses.other;
     }
-
     return expenses;
   }
+
   getMonthlyIncomesSummary(): { category: string; amount: number } {
     const incomes = {
       category: 'Familia',
@@ -1407,6 +1601,7 @@ export class CreatePersonComponent implements OnInit {
     };
     return incomes;
   }
+
   calculateMonthlyBalance(): number {
     let income = 0;
     switch (this.characterPreview.familySituation) {
@@ -1454,7 +1649,6 @@ export class CreatePersonComponent implements OnInit {
   calculateEducationInvestmentCapacity(): string {
     const balance = this.calculateMonthlyBalance();
     const savings = this.characterPreview.savings || 0;
-
     if (balance < 0 || savings < 100) return 'none';
     if (balance < 100 && savings < 500) return 'low';
     if (balance < 300 && savings < 1000) return 'medium';
@@ -1473,7 +1667,6 @@ export class CreatePersonComponent implements OnInit {
 
   calculateEducationCareerCompatibility(): number {
     let score = 5;
-
     if (
       this.characterPreview.educationLevel === 'technical' &&
       (this.characterPreview.careerInterest === 'technology' ||
@@ -1481,7 +1674,6 @@ export class CreatePersonComponent implements OnInit {
     ) {
       score += 3;
     }
-
     if (
       this.characterPreview.academicPerformance === 'high' ||
       this.characterPreview.academicPerformance === 'excellent'
@@ -1490,31 +1682,25 @@ export class CreatePersonComponent implements OnInit {
         score += 2;
       }
     }
-
     if (
       this.characterPreview.educationGaps &&
       this.characterPreview.educationGaps.length > 2
     ) {
       score -= 2;
     }
-
     return Math.max(1, Math.min(score, 10));
   }
 
   calculateFinancialCapacity(): number {
     let capacity = 1;
-
     const incomeLevel = this.calculateIncomeLevel();
     if (incomeLevel === 'medium') capacity += 1;
     if (incomeLevel === 'high') capacity += 2;
-
     if ((this.characterPreview.savings || 0) > 1000) capacity += 1;
     if (this.calculateMonthlyBalance() > 200) capacity += 1;
-
     return Math.max(1, Math.min(capacity, 3));
   }
 
-  // Métodos existentes para obtener labels
   getAvatarByAgeAndSituation(age: number, situation: string): string {
     const avatars: { [key: string]: string } = {
       high_school: '👨‍🎓',
@@ -1715,8 +1901,6 @@ export class CreatePersonComponent implements OnInit {
 
   getPotentialScore(): number {
     let score = 3;
-
-    // Bonificaciones por recursos
     if (this.characterPreview.economicSupport === 'full_support') score++;
     if (this.characterPreview.availableTime === 'full_time') score++;
     if (
@@ -1724,8 +1908,6 @@ export class CreatePersonComponent implements OnInit {
       this.characterPreview.learningResources.length >= 3
     )
       score++;
-
-    // Bonificaciones por habilidades
     if (
       this.characterPreview.strengths &&
       this.characterPreview.strengths.length >= 2
@@ -1736,8 +1918,6 @@ export class CreatePersonComponent implements OnInit {
       this.characterPreview.technicalSkills.length >= 2
     )
       score++;
-
-    // Nuevas bonificaciones por educación
     if (
       this.characterPreview.educationLevel === 'technical' ||
       this.characterPreview.educationLevel === 'university'
@@ -1748,12 +1928,8 @@ export class CreatePersonComponent implements OnInit {
       this.characterPreview.academicPerformance === 'excellent'
     )
       score++;
-
-    // Nueva bonificación por situación económica
     if (this.calculateIncomeLevel() === 'high') score++;
     if ((this.characterPreview.savings || 0) > 1000) score++;
-
-    // Penalizaciones por desafíos
     if (
       this.characterPreview.challenges &&
       this.characterPreview.challenges.length >= 2
@@ -1761,24 +1937,20 @@ export class CreatePersonComponent implements OnInit {
       score--;
     if (this.characterPreview.familySituation === 'difficult_situation')
       score--;
-
-    // Nueva penalización por brechas educativas
     if (
       this.characterPreview.educationGaps &&
       this.characterPreview.educationGaps.length >= 3
     )
       score--;
     if ((this.characterPreview.debts || 0) > 2000) score--;
-
     return Math.max(1, Math.min(5, score));
   }
 
-  // Método para actualizar la vista previa con los datos del formulario
   updateCharacterPreview(data: any): void {
     const age = this.calculateYearsDifference(data.birthDate);
-this.selectedAvatar = data.avatar;
+    this.selectedAvatar = data.avatar;
     this.characterPreview = {
-      avatar:data.avatar,
+      avatar: data.avatar,
       fullName: data.fullName || 'Nuevo Personaje',
       age: age,
       newIncome: this.formatCurrencyEconomy(data.familySituation, true),
@@ -1788,8 +1960,8 @@ this.selectedAvatar = data.avatar;
       ),
       currentSituation: data.currentSituation || 'high_school',
       city: PROVINCIAS_ESPAÑA.find(
-        (p) => p.keyValue.toLowerCase() === data.city.toLowerCase(),
-      ),
+        (p) => p.keyValue.toLowerCase() === data.city?.toLowerCase(),
+      ) || { label: 'Madrid', keyValue: 'madrid', avgRoomRent: 600 },
       residentialCity: data.residentialCity || 'si',
       careerInterest: data.careerInterest || 'technology',
       aspiration: data.aspiration || 'university',
@@ -1810,7 +1982,6 @@ this.selectedAvatar = data.avatar;
       supportSystem: Array.isArray(data.supportSystem)
         ? data.supportSystem
         : [],
-      // Nuevos campos
       educationLevel: data.educationLevel || 'basic',
       educationField: data.educationField || '',
       educationSpecialization: data.educationSpecialization || '',
@@ -1822,7 +1993,11 @@ this.selectedAvatar = data.avatar;
       incomeSources: Array.isArray(data.incomeSources)
         ? data.incomeSources
         : [],
-      incomes: data.icomes || [],
+      incomes: data.incomes || {
+        nomina: 0,
+        educationIncome: 0,
+        otherIncome: 0,
+      },
       savings: data.savings || 0,
       debts: data.debts || 0,
       expenses: {
@@ -1832,9 +2007,13 @@ this.selectedAvatar = data.avatar;
         education: data.educationExpense || 0,
         other: data.otherExpense || 0,
       },
-      gender: 'male',
-      longTermGoals: [],
-      shortTermGoals: [],
+      gender: data.gender || 'male',
+      longTermGoals: Array.isArray(data.longTermGoals)
+        ? data.longTermGoals
+        : [],
+      shortTermGoals: Array.isArray(data.shortTermGoals)
+        ? data.shortTermGoals
+        : [],
       academicLevel: data.educationLevel || 'basic',
       academicXp: data.academicPerformance || 'average',
       workLevel: 'LEVEL_1',
@@ -1842,30 +2021,24 @@ this.selectedAvatar = data.avatar;
     };
   }
 
-  // Método para calcular años de diferencia
   calculateYearsDifference(
     date1: Date | string,
     date2: Date | string = new Date(),
   ): number {
     const d1 = date1 instanceof Date ? date1 : new Date(date1);
     const d2 = date2 instanceof Date ? date2 : new Date(date2);
-
     let years = d2.getFullYear() - d1.getFullYear();
     const monthDiff = d2.getMonth() - d1.getMonth();
     const dayDiff = d2.getDate() - d1.getDate();
-
     if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
       years--;
     }
-
     return Math.max(0, years);
   }
+
   applyTheme(themeId: string): void {
-    // Encontrar el tema en el array
     const theme = this.themes.find((t) => t.id === themeId);
     if (!theme) return;
-
-    // Remover todas las clases de tema posibles
     const themeClasses = [
       'dark',
       'dark2',
@@ -1880,17 +2053,12 @@ this.selectedAvatar = data.avatar;
       'theme-teal',
       'theme-amber',
     ];
-
     themeClasses.forEach((cls) => {
       document.documentElement.classList.remove(cls);
     });
-
-    // Aplicar la clase del tema (si no es light, que usa :root por defecto)
     if (themeId !== 'light') {
       document.documentElement.classList.add(theme.cssClass);
     }
-
-    // Guardar en localStorage
     localStorage.setItem('lm_theme', themeId);
   }
 
@@ -1919,7 +2087,6 @@ this.selectedAvatar = data.avatar;
         return education;
       case 'vocational_training':
         education.push(this.mapperEducation(FORMACION_PROFESIONAL));
-
         return education;
       default:
         return;
@@ -1943,76 +2110,43 @@ this.selectedAvatar = data.avatar;
       applied: false,
     };
   }
-  // private calculateXpAcademy(education:any): number {
-  //   if (!education || education.length === 0) {
-  //     return 0;
-  //   }
 
-  //   return education.reduce((totalXp:any, edu:any) => {
-  //     // XP base según nivel educativo
-  //     const baseXpByLevel: Record<string, number> = {
-  //       basic: 50,
-  //       secondary: 100,
-  //       vocational: 180,
-  //       technical: 220,
-  //       highschool: 250,
-  //       university: 350,
-  //     };
-
-  //     const baseXp = baseXpByLevel[edu.level] ?? 50;
-
-  //     // Performance (0–100) → factor 0.5–1.2
-  //     const performanceFactor = edu.performance
-  //       ? Math.max(0.5, edu.performance / 100)
-  //       : 0.7;
-
-  //     // Si no está completado, solo cuenta parcialmente
-  //     const completionFactor = edu.completed ? 1 : 0.4;
-
-  //     return totalXp + baseXp * performanceFactor * completionFactor;
-  //   }, 0);
-  // }
-  fullLines: { plain: string; }[] = [];
+  fullLines: { plain: string }[] = [];
   bubbleMinHeight = '120px';
   displayedLines: string[] = [];
   currentLineText: string | null = null;
   isTypingComplete = false;
   private currentLineIndex = 0;
-  private typingSpeed = 40; // ms por carácter
-  private linePause = 800; // pausa entre líneas
+  private typingSpeed = 40;
+  private linePause = 800;
 
   typeLine() {
-  if (this.currentLineIndex >= this.fullLines.length) {
-    this.isTypingComplete = true;
-    this.currentLineText = null;
-    return;
-  }
-
-  const line = this.fullLines[this.currentLineIndex];
-  const plainText = line.plain;
-  let charIndex = 0;
-  this.currentLineText = '';
-
-  // 🔴 IMPORTANTE: limpiar intervalo previo
-  if (this.typingInterval) {
-    clearInterval(this.typingInterval);
-  }
-
-  this.typingInterval = setInterval(() => {
-    if (charIndex < plainText.length) {
-      this.currentLineText = plainText.substring(0, charIndex + 1);
-      charIndex++;
-    } else {
-      clearInterval(this.typingInterval);
-
-      this.displayedLines.push(line.plain);
+    if (this.currentLineIndex >= this.fullLines.length) {
+      this.isTypingComplete = true;
       this.currentLineText = null;
-      this.currentLineIndex++;
-
-      setTimeout(() => this.typeLine(), this.linePause);
+      return;
     }
-  }, this.typingSpeed);
-}
+    const line = this.fullLines[this.currentLineIndex];
+    const plainText = line.plain;
+    let charIndex = 0;
+    this.currentLineText = '';
+    if (this.typingInterval) {
+      clearInterval(this.typingInterval);
+    }
+    this.typingInterval = setInterval(() => {
+      if (charIndex < plainText.length) {
+        this.currentLineText = plainText.substring(0, charIndex + 1);
+        charIndex++;
+      } else {
+        clearInterval(this.typingInterval);
+        this.displayedLines.push(line.plain);
+        this.currentLineText = null;
+        this.currentLineIndex++;
+        setTimeout(() => this.typeLine(), this.linePause);
+      }
+    }, this.typingSpeed);
+  }
+
   changeAvatar(): void {
     const currentIndex = this.avatars.indexOf(this.selectedAvatar!);
     const nextIndex = (currentIndex + 1) % this.avatars.length;
