@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Character } from '../../core/interfaces';
 import { UserService } from '../../models/services/users/users.service';
@@ -7,6 +7,7 @@ import { environment } from '../../../enviroments/environment';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '../../core/pipes';
 import { I18nService } from '../../core/services/i18n.service';
+import { Subject, takeUntil } from 'rxjs';
 const endpoint = environment.baseUrlSpring + 'notifications/';
 
 @Component({
@@ -17,8 +18,10 @@ const endpoint = environment.baseUrlSpring + 'notifications/';
   templateUrl: './notifications-admin.component.html',
   styleUrls: ['./notifications-admin.component.scss'],
 })
-export class NotificationsAdminComponent implements OnInit {
-  @Input() character!: Character;
+export class NotificationsAdminComponent implements OnInit, OnDestroy {
+  @Input() character!: Character | null;
+
+  private destroy$ = new Subject<void>();
 
   // Datos de notificaciones
   notifications: any[] = [];
@@ -62,16 +65,27 @@ export class NotificationsAdminComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.userChange.subscribe((user) => {
-      this.character = user?.persons;
-      if (this.character) {
-        this.getNotifications();
-      }
-    });
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user) => {
+        this.character = user?.persons ?? null;
+        if (this.character) {
+          this.getNotifications();
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   // ==================== CARGA DE NOTIFICACIONES ====================
   getNotifications(): void {
+    if (!this.character?.id) {
+      this.loading = false;
+      return;
+    }
     const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
     this.loading = true;
     this.baseService.getItems(url).subscribe({
@@ -253,7 +267,7 @@ export class NotificationsAdminComponent implements OnInit {
   }
 
   getTransactionsForAccount(accountId: number): any[] {
-    const account = this.character.accounts.find((acc) => acc.id === accountId);
+    const account = this.character?.accounts?.find((acc) => acc.id === accountId);
     return account ? account.transactions || [] : [];
   }
 

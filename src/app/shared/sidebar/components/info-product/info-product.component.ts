@@ -42,7 +42,7 @@ export class InfoProductComponent implements OnInit {
 
     this.isLoading = true;
     this.baseService.postItem(url, product).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         console.log('Producto solicitado:', response);
         this.userService.pa! -= product.pa | 0;
         this.userService.reloadData();
@@ -51,7 +51,7 @@ export class InfoProductComponent implements OnInit {
           this.closed.emit(product);
         }, 3000);
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Error al solicitar producto:', error);
         this.isLoading = false;
       },

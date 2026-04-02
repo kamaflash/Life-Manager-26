@@ -1,35 +1,16 @@
-import { BaseService } from './../../../../models/services/base/base-service.service';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Scholarship } from '../../../../core/interfaces'; // Interfaz original (puede que no tenga todos los campos)
+import { Scholarship } from '../../../../core/interfaces';
 import { ScholarshipsService } from '../../../../models/services/scholarships.service';
-import { environment } from '../../../../../enviroments/environment';
 import { UserService } from '../../../../models/services/users/users.service';
+import { Subject, takeUntil } from 'rxjs';
 
-const endpoint = environment.baseUrlSpring + 'scholarships';
-
-// Interfaz para los datos que vienen del backend (ajústala según tu modelo real)
-interface RawScholarship {
-  id: number;
+interface DisplayScholarship extends Scholarship {
   title: string;
-  description: string;
-  amount: number;
-  country: string;
-  active: boolean;
-  minXpRequired: number;
-  startDate: string;  // formato ISO
-  endDate: string;    // formato ISO
-  // Puede que haya más campos como requirements, frequency, etc.
-}
-
-// Interfaz extendida que usa el template
-interface DisplayScholarship extends RawScholarship {
-  name: string;                // mapeo de title
-  deadline: Date;              // mapeo de endDate como Date
-  requirements: string[];      // requisitos (vacío si no vienen)
-  frequency: string | null;    // frecuencia (null si no viene)
-  eligibility: 'ELIGIBLE' | 'NOT_ELIGIBLE' | 'ALREADY_APPLIED';
-  // También incluimos startDate, endDate, minXpRequired, country para usarlos en el template
+  country?: string;
+  minXpRequired?: number;
+  startDate?: string;
+  endDate?: string;
 }
 
 @Component({
@@ -39,50 +20,70 @@ interface DisplayScholarship extends RawScholarship {
   templateUrl: './scholarships.component.html',
   styleUrls: ['./scholarships.component.scss']
 })
-export class ScholarshipsComponent implements OnInit {
-  @Input() characterId!: number;
-  @Input() characterXp: number = 0; // Experiencia del personaje (debes pasarla desde el padre)
-character: any; // Aquí puedes definir el tipo real de tu personaje si lo tienes
+export class ScholarshipsComponent implements OnInit, OnDestroy {
+  @Input() characterId = 0;
+  @Input() characterXp = 0;
+  character: any;
   scholarships: DisplayScholarship[] = [];
   loading = true;
   expandedIndex: number | null = null;
 
   notificationMessage: string | null = null;
   notificationType: 'success' | 'error' = 'success';
-  private notificationTimeout: any;
+  private notificationTimeout: ReturnType<typeof setTimeout> | null = null;
+  private destroy$ = new Subject<void>();
 
   constructor(
     private scholarshipsService: ScholarshipsService,
-    private baseService: BaseService,
     private userService: UserService
   ) {}
 
   ngOnInit(): void {
     this.loadScholarships();
-    this.userService.userChange.subscribe((user:any) => {
-      if (user) {
-        this.character = user;
-      } else {
-        this.character = null;
-      }
-    });
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user: any) => {
+        this.character = user ?? null;
+      });
   }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    if (this.notificationTimeout) {
+      clearTimeout(this.notificationTimeout);
+      this.notificationTimeout = null;
+    }
+  }
+
   loadScholarships(): void {
     this.loading = true;
-    this.baseService.getItems(endpoint).subscribe({
-      next: (data:any) => {
-        this.scholarships = data;
-        this.loading = false;
-      },
-      error: (err:any) => {
-        console.error('Error al cargar becas', err);
-        this.loading = false;
-      }
-    });
+    this.scholarshipsService.getScholarshipsForCharacter(this.characterId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.scholarships = data.map((scholarship) => ({
+            ...scholarship,
+            title: (scholarship as any).title ?? scholarship.name,
+            startDate: (scholarship as any).startDate ?? scholarship.deadline,
+            endDate: (scholarship as any).endDate ?? scholarship.deadline,
+            minXpRequired: (scholarship as any).minXpRequired ?? 0,
+          }));
+          this.loading = false;
+        },
+        error: (err) => {
+          console.error('Error al cargar becas', err);
+          this.loading = false;
+        }
+      });
   }
 
   toggleExpand(index: number): void {
     this.expandedIndex = this.expandedIndex === index ? null : index;
+  }
+
+  trackByScholarship(_: number, scholarship: DisplayScholarship): number {
+    return scholarship.id;
   }
 
   applyForScholarship(scholarship: DisplayScholarship, event: MouseEvent): void {

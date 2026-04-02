@@ -648,7 +648,7 @@ export class SidebarComponent implements OnInit, OnChanges {
             }));
         });
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Error al obtener productos:', error);
       },
     });

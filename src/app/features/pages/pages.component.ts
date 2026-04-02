@@ -5,11 +5,9 @@ import { SidebarComponent } from "../../shared/sidebar/sidebar.component";
 import { RightSidebarComponent } from "../../shared/right-sidebar/right-sidebar.component";
 import { SnackbarComponent } from "../../shared/snackbar/snackbar.component";
 import { CommonModule } from '@angular/common';
-import { TranslatePipe } from '../../core/pipes';
-
 @Component({
   selector: 'app-pages',
-  imports: [HeaderComponent, RouterModule, SidebarComponent, RightSidebarComponent, SnackbarComponent,CommonModule, TranslatePipe],
+  imports: [HeaderComponent, RouterModule, SidebarComponent, RightSidebarComponent, SnackbarComponent, CommonModule],
   templateUrl: './pages.component.html',
   styleUrl: './pages.component.scss'
 })

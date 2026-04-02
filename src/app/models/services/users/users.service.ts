@@ -60,7 +60,7 @@ export class UserService {
     return this._systemSubject.value;
   }
 
-  get systemChange(): Observable<number | null> {
+  get systemChange(): Observable<any | null> {
     return this._systemSubject.asObservable();
   }
 
@@ -253,23 +253,22 @@ export class UserService {
 
     const url = `${endpoint}characters/uid/full/${currentUser.id}`;
     this.baseService.getItems(url).subscribe({
-      next: (resp) => {
+      next: (resp: any) => {
         // Creamos un nuevo objeto usuario con los datos actualizados
         const updatedUser = { ...currentUser, persons: resp };
         this.user = updatedUser; // ✅ el setter emite el cambio
-
       },
-      error: (err) => console.error('Error al recargar persons', err),
+      error: (err: any) => console.error('Error al recargar persons', err),
     });
     const urlS = `${endpoint}systems?id=${currentUser.id}`;
     this.baseService.getItems(urlS).subscribe({
-      next: (resp:any) => {
+      next: (resp: any) => {
         // Creamos un nuevo objeto usuario con los datos actualizados
         const updatedSystem = {  systems: resp.systems[0] };
         this.system = updatedSystem.systems; // ✅ el setter emite el cambio
         this.pa = updatedSystem.systems.pa; // ✅ el setter emite el cambio
       },
-      error: (err) => console.error('Error al recargar systems', err),
+      error: (err: any) => console.error('Error al recargar systems', err),
     });
 
   }

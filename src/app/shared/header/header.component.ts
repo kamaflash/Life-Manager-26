@@ -1,4 +1,4 @@
-import { Component, HostListener, ElementRef, OnInit } from '@angular/core';
+import { Component, HostListener, ElementRef, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { CharacterService } from '../../models/services/character.service';
@@ -473,10 +473,11 @@ const endpoint = environment.baseUrlSpring;
 
   `,
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   optionsOpen = false;
   menuOpen = false;
   showModal = false;
+  private destroy$ = new Subject<void>();
 
   mainNav = [
     {
@@ -690,7 +691,6 @@ export class HeaderComponent implements OnInit {
   ];
   today: any;
 
-  private destroy$ = new Subject<void>();
   constructor(
     private el: ElementRef,
     public auth: AuthService,
@@ -708,9 +708,17 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     this.getData();
     this.getNotifications();
-    // Suscripción a cambios en system
 
+    this.userService.systemChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((system: any) => {
+        if (system) {
+          this.today = system.actualityAt;
+          this.getNotifications();
+        }
+      });
   }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -1013,29 +1021,26 @@ notification:any
 
   getData() {
     const url: string = endpoint + 'systems/uid/' + this.userService.user?.id;
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        this.userService.system = resp;
-        this.today = this.userService.system.actualityAt;
-        this.userService.systemChange
+    this.baseService.getItems(url)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((system:any) => {
-        if (system) {
-          this.today = system.actualityAt; // Actualiza today cuando system cambie
-        }
+      .subscribe({
+        next: (resp: any) => {
+          this.userService.system = resp;
+          this.today = this.userService.system.actualityAt;
+        },
+        error: (error) => {},
       });
-      },
-      error: (error) => {},
-    });
   }
   getNotifications() {
     const url: string = endpoint + 'notifications/user/' + this.userService.user?.persons?.id;
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        this.notifications = resp.notifications;
-        this.unreadNotifications = this.notifications.filter((n) => !n.read).length;
-      },
-      error: (error) => {},
-    });
+    this.baseService.getItems(url)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (resp: any) => {
+          this.notifications = resp.notifications;
+          this.unreadNotifications = this.notifications.filter((n) => !n.read).length;
+        },
+        error: (error) => {},
+      });
   }
 }

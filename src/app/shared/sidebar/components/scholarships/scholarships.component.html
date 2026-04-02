@@ -28,7 +28,7 @@
     <div *ngIf="!loading && scholarships.length > 0"
          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-      <div *ngFor="let scholarship of scholarships; let i = index"
+      <div *ngFor="let scholarship of scholarships; let i = index; trackBy: trackByScholarship"
            class="auth-card  rounded-xl border theme-border overflow-hidden
                   transition-all duration-200 hover:shadow-lg flex flex-col">
 
@@ -88,7 +88,7 @@
              class="border-t theme-border p-5  animate-slideDown">
 
           <!-- Requisitos (si existen) -->
-          <div *ngIf="scholarship.requirements?.length" class="mb-4">
+          <div *ngIf="scholarship.requirements.length" class="mb-4">
             <h5 class="text-sm font-semibold theme-text mb-2 flex items-center">
               <span class="material-icons text-sm mr-1">assignment</span>
               Requisitos

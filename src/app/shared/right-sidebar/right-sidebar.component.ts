@@ -1,5 +1,5 @@
 import { Character } from './../../core/interfaces';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
@@ -35,12 +35,12 @@ interface StatCard {
 @Component({
   selector: 'app-right-sidebar',
   standalone: true,
-  imports: [CommonModule, SpinnerComponent, FechaEsPipe, DaysweekPipe, TranslatePipe, ProgressModalComponent],
+  imports: [CommonModule, FechaEsPipe, DaysweekPipe, TranslatePipe, ProgressModalComponent],
   providers: [DatePipe],
   templateUrl: './right-sidebar.component.html',
   styleUrls: ['./right-sidebar.component.scss'],
 })
-export class RightSidebarComponent implements OnInit {
+export class RightSidebarComponent implements OnInit, OnDestroy {
   @Input() rightPanelOpen: boolean = true; // Estado recibido del padre
   @Output() toggleRightPanel = new EventEmitter<void>(); // Evento para cambiar estado
   private destroy$ = new Subject<void>();
@@ -99,9 +99,17 @@ export class RightSidebarComponent implements OnInit {
     this.initializeTranslations();
 
     // Suscribirse a cambios de idioma para actualizar traducciones
-    this.translateService.getCurrentLanguage$().subscribe(() => {
-      this.initializeTranslations();
-    });
+    this.translateService
+      .getCurrentLanguage$()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.initializeTranslations();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   private initializeTranslations(): void {

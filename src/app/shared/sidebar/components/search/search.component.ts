@@ -4,6 +4,7 @@ import {
   Input,
   OnChanges,
   OnInit,
+  OnDestroy,
   SimpleChanges,
 } from '@angular/core';
 import {
@@ -25,6 +26,7 @@ import {
 } from '../../../../core/interfaces';
 import { SnackbarComponent } from '../../../snackbar/snackbar.component';
 import { JobOfferCardComponent } from '../info-modal/job-offer-card/job-offer-card.component';
+import { Subject, takeUntil } from 'rxjs';
 import { finalize } from 'rxjs';
 import {
   CATEGORY_LABELS,
@@ -50,8 +52,10 @@ const endpoint = environment.baseUrlSpring;
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
 })
-export class SearchComponent implements OnInit, OnChanges {
+export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   @Input() typeSearch: string = 'modal';
+
+  private destroy$ = new Subject<void>();
   columns: TableColumn[] = [];
   courses: any[] = []; // Un solo array para los datos
   actions: TableAction[] = [];
@@ -92,6 +96,11 @@ export class SearchComponent implements OnInit, OnChanges {
     }
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   ngOnInit() {
     switch (this.typeSearch) {
       case 'searchFormations':
@@ -123,9 +132,11 @@ export class SearchComponent implements OnInit, OnChanges {
         '/full/trainings';
     }
 
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        this.courses = resp.formations || resp;
+    this.baseService.getItems(url)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (resp: any) => {
+          this.courses = resp.formations || resp;
 
         // Configurar columnas basadas en los datos recibidos
         if (this.courses.length > 0) {
@@ -144,7 +155,7 @@ export class SearchComponent implements OnInit, OnChanges {
 
         this.loading = false;
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Error loading courses:', error);
         this.loading = false;
         this.courses = [];
@@ -185,10 +196,12 @@ export class SearchComponent implements OnInit, OnChanges {
         '/trainings';
     }
 
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        if(resp) {
-          this.totalItems = resp.totalItems ?? 0;
+    this.baseService.getItems(url)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (resp: any) => {
+          if(resp) {
+            this.totalItems = resp.totalItems ?? 0;
 
         const mappedJobs = (resp.jobs || []).map((job: any) => ({
           ...job,
@@ -233,7 +246,7 @@ export class SearchComponent implements OnInit, OnChanges {
         this.loading = false;
       },
 
-      error: (error) => {
+      error: (error: any) => {
         console.error('Error loading courses:', error);
         this.loading = false;
         this.courses = [];
@@ -757,7 +770,7 @@ export class SearchComponent implements OnInit, OnChanges {
 
           console.log(resp);
         },
-        error: (error) => {
+        error: (error: any) => {
           console.error(error);
         },
       });

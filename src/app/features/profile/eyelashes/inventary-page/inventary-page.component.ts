@@ -1,6 +1,7 @@
 // inventory-page.component.ts
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
+import { Subject, takeUntil } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../../../models/services/users/users.service';
 import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
@@ -295,11 +296,13 @@ export interface InventoryEntry {
     `,
   ],
 })
-export class InventoryPageComponent implements OnInit {
+export class InventoryPageComponent implements OnInit, OnDestroy {
   @Input() items: InventoryEntry[] = [];
   @Output() useItem = new EventEmitter<InventoryEntry>();
   @Output() sellItem = new EventEmitter<InventoryEntry>();
   @Output() removeItem = new EventEmitter<InventoryEntry>();
+
+  private destroy$ = new Subject<void>();
 
   // Filtrado y paginación
   searchTerm = '';
@@ -314,11 +317,19 @@ export class InventoryPageComponent implements OnInit {
   ngOnInit(): void {
     this.updateFilteredItems();
     this.extractRarities();
-    this.userService.userChange.subscribe((user) => {
-      this.items = user?.persons?.inventory;
-      this.updateFilteredItems();
-      this.extractRarities();
-    });
+
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user) => {
+        this.items = user?.persons?.inventory || [];
+        this.updateFilteredItems();
+        this.extractRarities();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   getRarityLabel(rarity: string): string {

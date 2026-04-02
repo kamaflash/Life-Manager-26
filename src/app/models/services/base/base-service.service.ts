@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -21,58 +22,35 @@ export class BaseService {
   }
 
 
-  postItem(url: string, formData: any, header: any = {}) {
-    // Crear los encabezados con el token
-    const headers = this.createHeaders(this.token);
-
-    // Hacer la solicitud POST con el archivo (formData) y los encabezados
-    return this.http.post(url, formData, {
-      headers: headers,
-    });
-  }
-  // Método POST sin token
-  postItemSinToken(url: string, formData: any) {
-    return this.http.post(url, formData);
+  postItem<T = any>(url: string, data: any, headers = this.createHeaders(this.token)): Observable<T> {
+    return this.http.post<T>(url, data, { headers });
   }
 
-  // Método PUT con token
-  putItem(url: string, formData: any) {
-    const headers = this.createHeaders(this.token);
-    return this.http.put(url, formData, {
-      headers: headers
-    });
-  }
-  delItem(url: string) {
-    const headers = this.createHeaders(this.token);
-    return this.http.delete(url,  {
-      headers: headers
-    });
+  postItemSinToken<T = any>(url: string, data: any, options: { headers?: HttpHeaders } = {}): Observable<T> {
+    return this.http.post<T>(url, data, options);
   }
 
-  // Método GET con token
-  getItems(url: string) {
-    const headers = this.createHeaders(this.token);
-    return this.http.get(url, {
-      headers: headers
-    });
+  putItem<T = any>(url: string, data: any, headers = this.createHeaders(this.token)): Observable<T> {
+    return this.http.put<T>(url, data, { headers });
   }
 
-  // Método GET con parámetros (para login u otros)
-  getItemsWithParams(url: string, loginUser?: any) {
+  delItem<T = any>(url: string, headers = this.createHeaders(this.token)): Observable<T> {
+    return this.http.delete<T>(url, { headers });
+  }
+
+  getItems<T = any>(url: string, headers = this.createHeaders(this.token)): Observable<T> {
+    return this.http.get<T>(url, { headers });
+  }
+
+  getItemsWithParams<T = any>(url: string, loginUser?: { email?: string; password?: string }): Observable<T> {
     const params = new HttpParams()
       .set('username', loginUser?.email || '')
       .set('password', loginUser?.password || '');
 
-    return this.http.get(url, {
-      params: params
-    });
+    return this.http.get<T>(url, { params });
   }
 
-  postItemImage(url: string, formData: any,header:any = {
-    'x-token': this.token,
-  }) {
-    return this.http.post(url, formData, {
-      headers: header,
-    });
+  postItemImage<T = any>(url: string, formData: any, headers: HttpHeaders = new HttpHeaders({ 'x-token': this.token })): Observable<T> {
+    return this.http.post<T>(url, formData, { headers });
   }
 }
