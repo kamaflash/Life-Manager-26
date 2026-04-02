@@ -138,7 +138,7 @@ export class LoginComponent {
         if (resp) {
           this.userService.user = resp;
           if (resp.persons) {
-            this.completeLogin(data, '/profile');
+            this.completeLogin(data, '/notifications-admin');
           } else {
             this.completeLogin(data, '/create-person');
           }

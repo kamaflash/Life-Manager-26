@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { Scholarship } from '../../../../core/interfaces'; // Interfaz original (puede que no tenga todos los campos)
 import { ScholarshipsService } from '../../../../models/services/scholarships.service';
 import { environment } from '../../../../../enviroments/environment';
+import { UserService } from '../../../../models/services/users/users.service';
 
 const endpoint = environment.baseUrlSpring + 'scholarships';
 
@@ -41,7 +42,7 @@ interface DisplayScholarship extends RawScholarship {
 export class ScholarshipsComponent implements OnInit {
   @Input() characterId!: number;
   @Input() characterXp: number = 0; // Experiencia del personaje (debes pasarla desde el padre)
-
+character: any; // Aquí puedes definir el tipo real de tu personaje si lo tienes
   scholarships: DisplayScholarship[] = [];
   loading = true;
   expandedIndex: number | null = null;
@@ -52,13 +53,20 @@ export class ScholarshipsComponent implements OnInit {
 
   constructor(
     private scholarshipsService: ScholarshipsService,
-    private baseService: BaseService
+    private baseService: BaseService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
     this.loadScholarships();
+    this.userService.userChange.subscribe((user:any) => {
+      if (user) {
+        this.character = user;
+      } else {
+        this.character = null;
+      }
+    });
   }
-
   loadScholarships(): void {
     this.loading = true;
     this.baseService.getItems(endpoint).subscribe({

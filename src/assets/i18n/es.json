@@ -638,7 +638,7 @@
     "shortTermGoalsLabel": "Metas a corto plazo",
     "submitLabel": "Crear Personaje",
     "welcomeMessage1": "¡Hola! 👋",
-    "welcomeMessage2": "Soy Valentina, tu asesora en Ciudad Vida. Me alegra tenerte aquí.",
+    "welcomeMessage2": "Soy Valentina, tu asesora en Ciudad Valdenia. Me alegra tenerte aquí.",
     "welcomeMessage3": "Para comenzar, crea tu personaje. Será tu identidad en el juego.",
     "welcomeMessage4": "Con él te relacionarás, trabajarás y vivirás experiencias únicas.",
     "welcomeMessage5": "Solo te tomará un minuto. ¡Las puertas de la ciudad te esperan!"
@@ -872,7 +872,53 @@
       "friday": "Viernes",
       "saturday": "Sábado",
       "sunday": "Domingo"
-    }
+    },
+  "notification": {
+    "title": "Buzón",
+    "subtitle": "Notificaciones recibidas",
+    "notifications": "Notificaciones",
+    "notifications_count": "notificaciones",
+    "load_more": "Cargar más",
+    "select_notification": "Selecciona una notificación para ver los detalles",
+    "view_profile": "Ver perfil",
+    "view_course": "Ver curso",
+    "view_product": "Ver producto",
+    "view_job": "Ver empleo",
+    "mark_as_read": "Marcar como leída",
+    "status_label": "Estado",
+    "read": "Leída",
+    "unread": "No leída",
+    "message_label": "Mensaje",
+    "welcome_title": "¡Bienvenido, ",
+    "welcome_subtitle": "El comienzo de una gran aventura",
+    "welcome_age_city": "Este es el punto de partida hacia un futuro lleno de oportunidades.",
+    "welcome_description": "Aquí aprenderás a gestionar tus finanzas, descubrirás tu vocación profesional, construirás relaciones valiosas y darás los primeros pasos hacia la independencia. Te acompañaremos en cada etapa, ayudándote a tomar decisiones inteligentes que transformarán tu vida.",
+    "welcome_journey_title": "Tu viaje incluye:",
+    "welcome_journey_professional": "📚 Formación profesional que te abrirá puertas en el mundo laboral.",
+    "welcome_journey_financial": "💰 Educación financiera para que aprendas a ahorrar, invertir y alcanzar tus metas económicas.",
+    "welcome_journey_personal": "🤝 Desarrollo personal y social para construir relaciones sólidas y una red de apoyo.",
+    "welcome_journey_family": "🏠 Planificación familiar y vital para que diseñes la vida que deseas.",
+    "welcome_quote": "El éxito no es un destino, es un viaje que empieza hoy. Estamos aquí para que lo disfrutes y lo logres.",
+    "course_title": "¡Nuevo curso disponible!",
+    "course_subtitle": "Has comenzado una nueva formación",
+    "course_default": "Curso",
+    "course_message": "Este curso te ayudará a desarrollar nuevas habilidades y avanzar en tu camino hacia el éxito profesional. ¡Dedica tiempo cada día y verás resultados increíbles!",
+    "course_quote": "El conocimiento es la llave que abre todas las puertas. ¡Aprende y crece cada día!",
+    "product_title": "¡Compra realizada con éxito!",
+    "product_subtitle": "Has adquirido un nuevo producto",
+    "product_default": "Producto",
+    "product_message": "Este producto ya forma parte de tu inventario. Úsalo para mejorar tus habilidades y alcanzar tus metas más rápido.",
+    "product_quote": "¡Cada compra es un paso más hacia tu éxito!",
+    "job_title": "¡Felicidades por tu nuevo empleo!",
+    "job_subtitle": "Comienzas una nueva etapa profesional",
+    "job_default": "Nuevo puesto",
+    "job_at_company": "en {company}",
+    "job_message": "Este es el primer paso para construir tu carrera profesional. Aplica todo lo que has aprendido, sigue creciendo y verás cómo alcanzas tus metas.",
+    "job_quote": "El éxito profesional se construye con esfuerzo, pasión y aprendizaje continuo. ¡Enhorabuena!"
+  },
+  "common": {
+    "loading": "Cargando..."
+  }
 }
 
 

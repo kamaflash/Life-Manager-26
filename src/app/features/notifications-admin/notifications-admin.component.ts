@@ -5,13 +5,15 @@ import { UserService } from '../../models/services/users/users.service';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { environment } from '../../../enviroments/environment';
 import { Router } from '@angular/router';
-
+import { TranslatePipe } from '../../core/pipes';
+import { I18nService } from '../../core/services/i18n.service';
 const endpoint = environment.baseUrlSpring + 'notifications/';
 
 @Component({
   selector: 'app-notifications-admin',
   standalone: true,
   imports: [CommonModule],
+    providers: [TranslatePipe],
   templateUrl: './notifications-admin.component.html',
   styleUrls: ['./notifications-admin.component.scss'],
 })
@@ -53,6 +55,10 @@ export class NotificationsAdminComponent implements OnInit {
     private userService: UserService,
     private baseService: BaseService,
     private router: Router,
+        public i18nService: I18nService,
+    public translatePipe: TranslatePipe,
+
+
   ) {}
 
   ngOnInit(): void {
@@ -72,9 +78,12 @@ export class NotificationsAdminComponent implements OnInit {
       next: (resp: any) => {
         if (this.pageSelect === 0) {
           this.notifications = resp.notifications;
+          this.selectedResourceData = this.notifications.length > 0 ? this.notifications[this.notifications.length] : null;
         } else {
           this.notifications = [...this.notifications, ...resp.notifications];
         }
+                  this.selectedResourceData = this.notifications.length > 0 ? this.notifications[this.notifications.length] : null;
+
         this.totalItems = resp.totalItems;
         this.loading = false;
       },
@@ -104,8 +113,7 @@ export class NotificationsAdminComponent implements OnInit {
     if (resourceType && resourceId) {
       this.loadResourceData(resourceType, resourceId).subscribe({
         next: (data: any) => {
-          this.selectedResourceData =
-            resourceType === 'USER' ? data.persons : data;
+          this.selectedResourceData = this.mapperResourceTypeToEndpoint(resourceType, data);
           this.loadingDetails = false;
         },
         error: (err) => {
@@ -118,6 +126,20 @@ export class NotificationsAdminComponent implements OnInit {
     }
   }
 
+  private mapperResourceTypeToEndpoint(resourceType: string, data:any) {
+    switch (resourceType) {
+      case 'USER':
+        return data.persons;
+      case 'COURSE':
+        return data.persons.education[data.persons.education.length - 1];
+      case 'PRODUCT':
+        return data;
+      case 'JOBS':
+        return data.persons.jobs[0];
+      default:
+        return data;
+    }
+  }
   private loadResourceData(resourceType: string, resourceId: number) {
     let url = '';
     switch (resourceType) {
@@ -131,11 +153,17 @@ export class NotificationsAdminComponent implements OnInit {
         url = `${environment.baseUrlSpring}products/${resourceId}`;
         break;
       case 'JOBS':
-        url = `${environment.baseUrlSpring}products/${resourceId}`;
+        url = `${environment.baseUrlSpring}users/fulluser/${resourceId}`;
         break;
       default:
         throw new Error(`Unsupported resource type: ${resourceType}`);
     }
+    const urlNotification = `${endpoint}read/${this.selectedNotification.id}`;
+    this.baseService.putItem(urlNotification, {}).subscribe({
+      next: () => { },
+      error: (err) => console.error('Error marking notification as read', err),
+    });
+    this.getNotifications();
     return this.baseService.getItems(url);
   }
 

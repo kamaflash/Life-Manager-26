@@ -939,7 +939,7 @@ notification:any
     }
     this.showNotificationsDropdown = false;
     this.notification = notification;
-    this.router.navigate([notification.actionUrl])
+    this.router.navigate(['/notifications-admin'])
   }
 
   viewAllNotifications(): void {

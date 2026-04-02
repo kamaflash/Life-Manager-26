@@ -872,7 +872,54 @@
       "friday": "Friday",
       "saturday": "Saturday",
       "sunday": "Sunday"
-    }
+    },
+
+  "notification": {
+    "title": "Inbox",
+    "subtitle": "Received notifications",
+    "notifications": "Notifications",
+    "notifications_count": "notifications",
+    "load_more": "Load more",
+    "select_notification": "Select a notification to view details",
+    "view_profile": "View profile",
+    "view_course": "View course",
+    "view_product": "View product",
+    "view_job": "View job",
+    "mark_as_read": "Mark as read",
+    "status_label": "Status",
+    "read": "Read",
+    "unread": "Unread",
+    "message_label": "Message",
+    "welcome_title": "Welcome, ",
+    "welcome_subtitle": "The start of a great adventure",
+    "welcome_age_city": "This is the starting point toward a future full of opportunities.",
+    "welcome_description": "Here you will learn to manage your finances, discover your professional vocation, build valuable relationships, and take the first steps toward independence. We will accompany you at every stage, helping you make smart decisions that will transform your life.",
+    "welcome_journey_title": "Your journey includes:",
+    "welcome_journey_professional": "📚 Professional training that will open doors in the working world.",
+    "welcome_journey_financial": "💰 Financial education to help you save, invest, and achieve your economic goals.",
+    "welcome_journey_personal": "🤝 Personal and social development to build strong relationships and a support network.",
+    "welcome_journey_family": "🏠 Family and life planning to design the life you desire.",
+    "welcome_quote": "Success is not a destination, it's a journey that starts today. We are here for you to enjoy it and achieve it.",
+    "course_title": "New course available!",
+    "course_subtitle": "You have started a new training",
+    "course_default": "Course",
+    "course_message": "This course will help you develop new skills and advance on your path to professional success. Dedicate time every day and you'll see incredible results!",
+    "course_quote": "Knowledge is the key that opens all doors. Learn and grow every day!",
+    "product_title": "Purchase completed successfully!",
+    "product_subtitle": "You have acquired a new product",
+    "product_default": "Product",
+    "product_message": "This product is now part of your inventory. Use it to improve your skills and achieve your goals faster.",
+    "product_quote": "Every purchase is a step toward your success!",
+    "job_title": "Congratulations on your new job!",
+    "job_subtitle": "You are starting a new professional stage",
+    "job_default": "New position",
+    "job_at_company": "at {company}",
+    "job_message": "This is the first step in building your professional career. Apply everything you've learned, keep growing, and you'll see how you reach your goals.",
+    "job_quote": "Professional success is built with effort, passion, and continuous learning. Congratulations!"
+  },
+  "common": {
+    "loading": "Loading..."
+  }
 }
 
 

@@ -54,7 +54,6 @@ export class CreatePersonComponent implements OnInit {
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/wlnyfenzatoajt5ruvkj.png',
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/q30gt1sjifhartojrzyt.png',
     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
-    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
   ];
   selectedAvatar: string | null = null;
   created: boolean = false;
@@ -386,15 +385,6 @@ export class CreatePersonComponent implements OnInit {
                   image:
                     'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/fiw7cyczy4uqi4fs5kcs.png',
                 },
-                {
-                  value:
-                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
-                  label: this.translatePipe.transform(
-                    'createPerson.avatar6Label',
-                  ),
-                  image:
-                    'https://res.cloudinary.com/dxjcjee8f/image/upload/v1773177720/ecuyv45dasif1kidyfey.png',
-                },
               ],
               fullWidth: true,
             },
@@ -433,15 +423,6 @@ export class CreatePersonComponent implements OnInit {
               required: true,
               fullWidth: false,
               options: GENDER_OPTIONS_DATA,
-            },
-            {
-              name: 'city',
-              label: this.translatePipe.transform('createPerson.cityLabel'),
-              type: 'select',
-              icon: 'location_city',
-              required: true,
-              fullWidth: false,
-              options: PROVINCIAS_ESPAÑA,
             },
             {
               name: 'residentialCity',
@@ -930,7 +911,7 @@ export class CreatePersonComponent implements OnInit {
     this.isLoading = true;
     const character = this.mapFormToCharacter(this.formData);
     this.character = character;
-
+    this.character.city = "Valdenia";
     this.baseService.postItem(endpoint, this.character).subscribe({
       next: (resp: any) => {
         if (resp) {

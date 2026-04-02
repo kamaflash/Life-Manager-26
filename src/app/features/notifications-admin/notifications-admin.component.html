@@ -2,522 +2,273 @@
   <div class="max-w-7xl mx-auto">
     <!-- Header -->
     <div class="mb-8">
-    <div
-      class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
-    >
-      <div>
-        <h1 class="text-3xl font-bold theme-text mb-2">Buzón</h1>
-        <p class="theme-muted">Notificaciones recibidas</p>
-      </div>
-    </div>
-  </div>
-<div class="flex h-fullc ">
-
-  <!-- Columna izquierda: lista de notificaciones -->
-  <div
-    class="w-1/3 flex flex-col"
-  >
-    <div class="p-4 border-b border-gray-200 dark:border-gray-700">
-      <h2 class="text-lg font-semibold">Notificaciones</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        {{ totalItems }} notificaciones
-      </p>
-    </div>
-
-    <div class="flex-1 overflow-y-auto theme-scrollbar scrollbar-left-fixed">
       <div
-        *ngIf="loading && notifications.length === 0"
-        class="p-4 text-center text-gray-500"
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
       >
-        Cargando...
-      </div>
-      <div
-        *ngIf="!loading && notifications.length === 0"
-        class="p-4 text-center text-gray-500"
-      >
-        No hay notificaciones
-      </div>
-
-      <!-- Lista manual de notificaciones -->
-      <div
-        *ngFor="let notif of notifications"
-        (click)="selectNotification(notif)"
-        class="p-4 border-b border-gray-100 dark:border-gray-700 cursor-pointer  transition-colors"
-        [class.notification-menu]="selectedNotification === notif"
-      >
-        <div class="flex items-start gap-3 ">
-          <span class="material-icons text-gray-500 dark:text-gray-400 text-xl">
-            {{ getIconForTitle(notif.title) }}
-          </span>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2">
-              <p class="font-medium truncate">{{ notif.title }}</p>
-              <span
-                *ngIf="!notif.read"
-                class="w-2 h-2 bg-blue-500 rounded-full"
-              ></span>
-            </div>
-            <p class="text-sm text-gray-600 dark:text-gray-300 truncate mt-1">
-              {{ notif.message }}
-            </p>
-            <p class="text-xs text-gray-400 mt-1">
-              {{ formatDate(notif.createdAt) }}
-            </p>
-          </div>
+        <div>
+          <h1 class="text-3xl font-bold theme-text mb-2">{{ translatePipe.transform('notification.title') }}</h1>
+          <p class="theme-muted">{{ translatePipe.transform('notification.subtitle') }}</p>
         </div>
       </div>
-
-      <div *ngIf="notifications.length < totalItems" class="p-4 text-center">
-        <button
-          (click)="loadMore()"
-          [disabled]="loading"
-          class="px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-        >
-          Cargar más
-        </button>
-      </div>
     </div>
-  </div>
 
-  <!-- Columna derecha: detalles -->
-  <div class="w-2/3 flex flex-col">
+    <div class="flex h-fullc">
+      <!-- Columna izquierda: lista de notificaciones -->
+      <div class="w-1/3 flex flex-col">
+        <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            {{ totalItems }} {{ translatePipe.transform('notification.notifications_count', { count: totalItems }) }}
+          </p>
+        </div>
 
-    <div class="flex-1 overflow-y-auto p-6">
-      <div
-        *ngIf="!selectedNotification && !loadingDetails"
-        class="text-center py-12"
-      >
-        Selecciona una notificación para ver los detalles
-      </div>
-      <div *ngIf="loadingDetails" class="flex justify-center py-12">
-        <div
-          class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"
-        ></div>
-      </div>
-      <div *ngIf="selectedNotification && !loadingDetails" class="space-y-6">
-        <!-- Plantillas según resourceType -->
-        <div [ngSwitch]="selectedNotification.resourceType">
-          <!-- Plantilla para USUARIO -->
-          <div
-            *ngSwitchCase="'USER'"
-            class="auth-card-full max-w-none w-full h-full p-6"
-          >
-            <!-- Avatar opcional (puedes mantenerlo o quitarlo) -->
-            <div class="flex justify-center mb-4">
-              <div
-                class="w-20 h-20 rounded-full shadow-lg flex items-center justify-center overflow-hidden border-2 border-blue-500"
-              >
-                <img
-                  *ngIf="selectedResourceData?.avatar"
-                  [src]="selectedResourceData.avatar"
-                  alt="Avatar"
-                  class="w-full h-full object-cover"
-                />
-                <span
-                  *ngIf="!selectedResourceData?.avatar"
-                  class="material-icons text-4xl text-blue-500"
-                  >person</span
-                >
-              </div>
-            </div>
-
-            <!-- Saludo -->
-            <h2 class="auth-title text-center">
-              ¡Bienvenido, {{ selectedResourceData?.name }}! 🎉
-            </h2>
-            <div class="auth-subtitle text-center">
-              El comienzo de una gran aventura
-            </div>
-
-            <!-- Mensaje personalizado -->
-            <div
-              class="space-y-3 leading-relaxed mt-4"
-            >
-              <p>
-                Tienes <strong>{{ selectedResourceData?.age }} años</strong> y
-                vives en
-                <strong>{{ selectedResourceData?.city || "tu ciudad" }}</strong
-                >. Este es el punto de partida hacia un futuro lleno de
-                oportunidades.
-              </p>
-
-              <p>
-                Aquí aprenderás a gestionar tus finanzas, descubrirás tu
-                vocación profesional, construirás relaciones valiosas y darás
-                los primeros pasos hacia la independencia. Te acompañaremos en
-                cada etapa, ayudándote a tomar decisiones inteligentes que
-                transformarán tu vida.
-              </p>
-
-              <p>Tu viaje incluye:</p>
-              <ul class="list-disc list-inside space-y-1 ml-4">
-                <li>
-                  📚 <strong>Formación profesional</strong> que te abrirá
-                  puertas en el mundo laboral.
-                </li>
-                <li>
-                  💰 <strong>Educación financiera</strong> para que aprendas a
-                  ahorrar, invertir y alcanzar tus metas económicas.
-                </li>
-                <li>
-                  🤝 <strong>Desarrollo personal y social</strong> para
-                  construir relaciones sólidas y una red de apoyo.
-                </li>
-                <li>
-                  🏠 <strong>Planificación familiar y vital</strong> para que
-                  diseñes la vida que deseas.
-                </li>
-              </ul>
-
-              <p *ngIf="selectedResourceData?.interests?.length">
-                Sabemos que te interesa
-                <strong>{{
-                  selectedResourceData.interests.slice(0, 3).join(", ")
-                }}</strong>
-                {{ selectedResourceData.interests.length > 3 ? "y más" : "" }}.
-                ¡Aquí encontrarás recursos y retos alineados con tus pasiones!
-              </p>
-
-              <div
-                class="mt-4 text-color italic text-center"
-              >
-                “El éxito no es un destino, es un viaje que empieza hoy. Estamos
-                aquí para que lo disfrutes y lo logres.”
-              </div>
-            </div>
-
-            <!-- Estado y acciones -->
-            <div
-              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center"
-            >
-              <div class="flex gap-2">
-                <button
-                  (click)="goToUserProfile()"
-                  class="header-btn text-sm px-3 py-1 rounded-md"
-                >
-                  Ver perfil
-                </button>
-              </div>
-            </div>
+        <div class="flex-1 overflow-y-auto theme-scrollbar scrollbar-left-fixed">
+          <div *ngIf="loading && notifications.length === 0" class="p-4 text-center text-gray-500">
+            {{ translatePipe.transform('common.loading') }}
+          </div>
+          <div *ngIf="!loading && notifications.length === 0" class="p-4 text-center text-gray-500">
+            {{ translatePipe.transform('notification.no_notifications') }}
           </div>
 
-          <!-- Plantilla para CURSO -->
+          <!-- Lista manual de notificaciones -->
           <div
-            *ngSwitchCase="'COURSE'"
-            class="auth-card-full max-w-none w-full h-full p-6"
+            *ngFor="let notif of notifications"
+            (click)="selectNotification(notif)"
+            class="p-4 border-b border-gray-100 dark:border-gray-700 cursor-pointer transition-colors"
+            [class.notification-menu]="selectedNotification === notif"
           >
-            <!-- Icono del curso -->
-            <div class="flex justify-center mb-4">
-              <div
-                class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-blue-500"
-              >
-                <img
-                  *ngIf="selectedResourceData?.imageUrl"
-                  [src]="selectedResourceData.imageUrl"
-                  alt="Curso"
-                  class="w-full h-full object-cover"
-                />
-                <span
-                  *ngIf="!selectedResourceData?.imageUrl"
-                  class="material-icons text-4xl text-blue-500"
-                  >school</span
-                >
-              </div>
-            </div>
-
-            <!-- Título -->
-            <h2 class="auth-title text-center">¡Nuevo curso disponible! 📚</h2>
-            <div class="auth-subtitle text-center">
-              Has comenzado una nueva formación
-            </div>
-
-            <!-- Detalles del curso -->
-            <div
-              class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4"
-            >
-              <p class="text-center text-lg font-semibold">
-                {{
-                  selectedResourceData?.name ||
-                    selectedResourceData?.title ||
-                    "Curso"
-                }}
-              </p>
-
-              <div class="flex justify-center gap-4 text-sm">
-                <span
-                  *ngIf="selectedResourceData?.level"
-                  class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
-                >
-                  {{ selectedResourceData.level }}
-                </span>
-                <span
-                  *ngIf="selectedResourceData?.duration"
-                  class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
-                >
-                  {{ selectedResourceData.duration }}
-                </span>
-              </div>
-
-              <p *ngIf="selectedResourceData?.description" class="text-center">
-                {{ selectedResourceData.description }}
-              </p>
-
-              <p class="mt-3 text-center">
-                Este curso te ayudará a desarrollar nuevas habilidades y avanzar
-                en tu camino hacia el éxito profesional. ¡Dedica tiempo cada día
-                y verás resultados increíbles!
-              </p>
-
-              <div
-                class="mt-4 text-color italic text-center"
-              >
-                “El conocimiento es la llave que abre todas las puertas.
-                ¡Aprende y crece cada día!”
-              </div>
-            </div>
-
-            <!-- Estado y acciones -->
-            <div
-              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center"
-            >
-              <div class="flex gap-2">
-                <button
-                  (click)="goToCourse()"
-                  class="header-btn text-sm px-3 py-1 rounded-md"
-                >
-                  Ver curso
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plantilla para PRODUCTO -->
-          <div
-            *ngSwitchCase="'PRODUCT'"
-            class="auth-card-full max-w-none w-full h-full p-6"
-          >
-            <!-- Icono/avatar del producto -->
-            <div class="flex justify-center mb-4">
-              <div
-                class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-green-500"
-              >
-                <img
-                  *ngIf="selectedResourceData?.imageUrl"
-                  [src]="selectedResourceData.imageUrl"
-                  alt="Producto"
-                  class="w-full h-full object-cover"
-                />
-                <span
-                  *ngIf="!selectedResourceData?.imageUrl"
-                  class="material-icons text-4xl text-green-500"
-                  >shopping_bag</span
-                >
-              </div>
-            </div>
-
-            <!-- Título -->
-            <h2 class="auth-title text-center">¡Gracias por tu compra! 🛍️</h2>
-            <div class="auth-subtitle text-center">
-              Has adquirido un nuevo producto
-            </div>
-
-            <!-- Detalles del producto -->
-            <div
-              class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4"
-            >
-              <p class="text-center text-lg font-semibold">
-                {{ selectedResourceData?.name || "Producto" }}
-              </p>
-
-              <p
-                *ngIf="selectedResourceData?.price"
-                class="text-center text-2xl font-bold text-color"
-              >
-                {{ selectedResourceData.price | currency: "EUR" }}
-              </p>
-
-              <p *ngIf="selectedResourceData?.description" class="text-center">
-                {{ selectedResourceData.description }}
-              </p>
-
-              <p class="mt-3 text-center">
-                Este producto ya forma parte de tu inventario. Úsalo para
-                mejorar tus habilidades y alcanzar tus metas más rápido.
-              </p>
-
-              <div
-                class="mt-4 text-color italic text-center"
-              >
-                “¡Cada compra es un paso más hacia tu éxito!”
-              </div>
-            </div>
-
-            <!-- Estado y acciones -->
-            <div
-              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center"
-            >
-              <div class="flex gap-2">
-                <button
-                  (click)="goToProduct()"
-                  class="header-btn text-sm px-3 py-1 rounded-md"
-                >
-                  Ver producto
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plantilla para JOBS -->
-          <div
-            *ngSwitchCase="'JOB'"
-            class="auth-card-full max-w-none w-full h-full p-6"
-          >
-            <!-- Icono del trabajo -->
-            <div class="flex justify-center mb-4">
-              <div
-                class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-purple-500"
-              >
-                <img
-                  *ngIf="selectedResourceData?.logoUrl"
-                  [src]="selectedResourceData.logoUrl"
-                  alt="Trabajo"
-                  class="w-full h-full object-cover"
-                />
-                <span
-                  *ngIf="!selectedResourceData?.logoUrl"
-                  class="material-icons text-4xl text-purple-500"
-                  >work</span
-                >
-              </div>
-            </div>
-
-            <!-- Título -->
-            <h2 class="auth-title text-center">
-              ¡Felicidades por tu nuevo empleo! 💼
-            </h2>
-            <div class="auth-subtitle text-center">
-              Comienzas una nueva etapa profesional
-            </div>
-
-            <!-- Detalles del trabajo -->
-            <div
-              class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4"
-            >
-              <p class="text-center text-lg font-semibold">
-                {{
-                  selectedResourceData?.title ||
-                    selectedResourceData?.name ||
-                    "Nuevo puesto"
-                }}
-              </p>
-
-              <p *ngIf="selectedResourceData?.company" class="text-center">
-                en <strong>{{ selectedResourceData.company }}</strong>
-              </p>
-
-              <div class="flex flex-wrap justify-center gap-4 text-sm">
-                <span
-                  *ngIf="selectedResourceData?.salary"
-                  class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
-                >
-                  💰 {{ selectedResourceData.salary | currency: "EUR" }}
-                </span>
-                <span
-                  *ngIf="selectedResourceData?.location"
-                  class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
-                >
-                  📍 {{ selectedResourceData.location }}
-                </span>
-                <span
-                  *ngIf="selectedResourceData?.startDate"
-                  class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
-                >
-                  📅 {{ selectedResourceData.startDate | date: "dd/MM/yyyy" }}
-                </span>
-              </div>
-
-              <p *ngIf="selectedResourceData?.description" class="text-center">
-                {{ selectedResourceData.description }}
-              </p>
-
-              <p class="mt-3 text-center">
-                Este es el primer paso para construir tu carrera profesional.
-                Aplica todo lo que has aprendido, sigue creciendo y verás cómo
-                alcanzas tus metas.
-              </p>
-
-              <div
-                class="mt-4 text-color italic text-center"
-              >
-                “El éxito profesional se construye con esfuerzo, pasión y
-                aprendizaje continuo. ¡Enhorabuena!”
-              </div>
-            </div>
-
-            <!-- Estado y acciones -->
-            <div
-              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center"
-            >
-              <div class="flex gap-2">
-                <button
-                  (click)="goToJob()"
-                  class="header-btn text-sm px-3 py-1 rounded-md"
-                >
-                  Ver empleo
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Fallback genérico -->
-          <div
-            *ngSwitchDefault
-            class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
-          >
-            <div class="flex items-start gap-3 mb-4">
-              <span class="material-icons text-2xl text-gray-500">
-                {{ getIconForTitle(selectedNotification.title) }}
+            <div class="flex items-start gap-3">
+              <span class="material-icons text-gray-500 dark:text-gray-400 text-xl">
+                {{ getIconForTitle(notif.title) }}
               </span>
-              <div>
-                <h3 class="text-xl font-bold">
-                  {{ selectedNotification.title }}
-                </h3>
-                <p class="text-sm text-gray-500">
-                  {{ formatDate(selectedNotification.createdAt) }}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="font-medium truncate">{{ notif.title }}</p>
+                  <span *ngIf="!notif.read" class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-300 truncate mt-1">
+                  {{ notif.message }}
+                </p>
+                <p class="text-xs text-gray-400 mt-1">
+                  {{ formatDate(notif.createdAt) }}
                 </p>
               </div>
             </div>
-            <div>
-              <strong>Mensaje:</strong> {{ selectedNotification.message }}
-            </div>
-            <div class="mt-4 pt-4 border-t">
-              <span class="text-sm text-gray-500">Estado: </span>
-              <span class="inline-flex items-center gap-1">
-                <span
-                  class="material-icons text-sm "
-                  [class.text-green-500]="selectedNotification.read"
-                >
-                  {{
-                    selectedNotification.read
-                      ? "check_circle"
-                      : "radio_button_unchecked"
-                  }}
-                </span>
-                {{ selectedNotification.read ? "Leída" : "No leída" }}
-              </span>
-            </div>
+          </div>
+
+          <div *ngIf="notifications.length < totalItems" class="p-4 text-center">
             <button
-              *ngIf="!selectedNotification.read"
-              (click)="markAsRead(selectedNotification)"
-              class="mt-4 text-blue-500 hover:text-blue-600"
+              (click)="loadMore()"
+              [disabled]="loading"
+              class="px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
-              Marcar como leída
+              {{ translatePipe.transform('notification.load_more') }}
             </button>
           </div>
         </div>
       </div>
+
+      <!-- Columna derecha: detalles -->
+      <div class="w-2/3 flex flex-col">
+        <div class="flex-1 overflow-y-auto p-6">
+          <div *ngIf="!selectedNotification && !loadingDetails" class="text-center py-12">
+            {{ translatePipe.transform('notification.select_notification') }}
+          </div>
+          <div *ngIf="loadingDetails" class="flex justify-center py-12">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+          </div>
+          <div *ngIf="selectedNotification && !loadingDetails" class="space-y-6">
+            <!-- Plantillas según resourceType -->
+            <div [ngSwitch]="selectedNotification.resourceType">
+              <!-- Plantilla para USUARIO -->
+              <div *ngSwitchCase="'USER'" class="auth-card-full max-w-none w-full h-full p-6">
+                <div class="flex justify-center mb-4">
+                  <div class="w-20 h-20 rounded-full shadow-lg flex items-center justify-center overflow-hidden border-2 border-blue-500">
+                    <img *ngIf="selectedResourceData?.avatar" [src]="selectedResourceData.avatar" alt="Avatar" class="w-full h-full object-cover" />
+                    <span *ngIf="!selectedResourceData?.avatar" class="material-icons text-4xl text-blue-500">person</span>
+                  </div>
+                </div>
+                <h2 class="auth-title text-center">
+                  {{ translatePipe.transform('notification.welcome_title') }} {{ selectedResourceData?.name }}! 🎉
+                </h2>
+                <div class="auth-subtitle text-center">
+                  {{ translatePipe.transform('notification.welcome_subtitle') }}
+                </div>
+                <div class="space-y-3 leading-relaxed mt-4">
+                  <p>
+                    {{ translatePipe.transform('notification.welcome_age_city', {
+                      age: selectedResourceData?.age,
+                      city: selectedResourceData?.city || 'tu ciudad'
+                    }) }}
+                  </p>
+                  <p>{{ translatePipe.transform('notification.welcome_description') }}</p>
+                  <p>{{ translatePipe.transform('notification.welcome_journey_title') }}</p>
+                  <ul class="list-disc list-inside space-y-1 ml-4">
+                    <li>{{ translatePipe.transform('notification.welcome_journey_professional') }}</li>
+                    <li>{{ translatePipe.transform('notification.welcome_journey_financial') }}</li>
+                    <li>{{ translatePipe.transform('notification.welcome_journey_personal') }}</li>
+                    <li>{{ translatePipe.transform('notification.welcome_journey_family') }}</li>
+                  </ul>
+
+                  <div class="mt-4 text-color italic text-center">
+                    “{{ translatePipe.transform('notification.welcome_quote') }}”
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                  <div class="flex gap-2">
+                    <button (click)="goToUserProfile()" class="header-btn text-sm px-3 py-1 rounded-md">
+                      {{ translatePipe.transform('notification.view_profile') }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plantilla para CURSO -->
+              <div *ngSwitchCase="'COURSE'" class="auth-card-full max-w-none w-full h-full p-6">
+                <div class="flex justify-center mb-4">
+                  <div class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-blue-500">
+                    <img *ngIf="selectedResourceData?.imageUrl" [src]="selectedResourceData.imageUrl" alt="Curso" class="w-full h-full object-cover" />
+                    <span *ngIf="!selectedResourceData?.imageUrl" class="material-icons text-4xl text-blue-500">school</span>
+                  </div>
+                </div>
+                <h2 class="auth-title text-center">{{ translatePipe.transform('notification.course_title') }} 📚</h2>
+                <div class="auth-subtitle text-center">{{ translatePipe.transform('notification.course_subtitle') }}</div>
+                <div class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+                  <p class="text-center text-lg font-semibold">
+                    {{ selectedResourceData?.name || selectedResourceData?.title || translatePipe.transform('notification.course_default') }}
+                  </p>
+                  <div class="flex justify-center gap-4 text-sm">
+                    <span *ngIf="selectedResourceData?.level" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                      {{ selectedResourceData.level }}
+                    </span>
+                    <span *ngIf="selectedResourceData?.duration" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                      {{ selectedResourceData.duration }}
+                    </span>
+                  </div>
+                  <p *ngIf="selectedResourceData?.description" class="text-center">
+                    {{ selectedResourceData.description }}
+                  </p>
+                  <p class="mt-3 text-center">{{ translatePipe.transform('notification.course_message') }}</p>
+                  <div class="mt-4 text-color italic text-center">
+                    “{{ translatePipe.transform('notification.course_quote') }}”
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                  <div class="flex gap-2">
+                    <button (click)="goToCourse()" class="header-btn text-sm px-3 py-1 rounded-md">
+                      {{ translatePipe.transform('notification.view_course') }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plantilla para PRODUCTO -->
+              <div *ngSwitchCase="'PRODUCT'" class="auth-card-full max-w-none w-full h-full p-6">
+                <div class="flex justify-center mb-4">
+                  <div class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-green-500">
+                    <img *ngIf="selectedResourceData?.imageUrl" [src]="selectedResourceData.imageUrl" alt="Producto" class="w-full h-full object-cover" />
+                    <span *ngIf="!selectedResourceData?.imageUrl" class="material-icons text-4xl text-green-500">shopping_bag</span>
+                  </div>
+                </div>
+                <h2 class="auth-title text-center">{{ translatePipe.transform('notification.product_title') }} 🛍️</h2>
+                <div class="auth-subtitle text-center">{{ translatePipe.transform('notification.product_subtitle') }}</div>
+                <div class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+                  <p class="text-center text-lg font-semibold">{{ selectedResourceData?.name || translatePipe.transform('notification.product_default') }}</p>
+                  <p *ngIf="selectedResourceData?.price" class="text-center text-2xl font-bold text-color">
+                    {{ selectedResourceData.price | currency: "EUR" }}
+                  </p>
+                  <p *ngIf="selectedResourceData?.description" class="text-center">{{ selectedResourceData.description }}</p>
+                  <p class="mt-3 text-center">{{ translatePipe.transform('notification.product_message') }}</p>
+                  <div class="mt-4 text-color italic text-center">
+                    “{{ translatePipe.transform('notification.product_quote') }}”
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                  <div class="flex gap-2">
+                    <button (click)="goToProduct()" class="header-btn text-sm px-3 py-1 rounded-md">
+                      {{ translatePipe.transform('notification.view_product') }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plantilla para JOBS -->
+              <div *ngSwitchCase="'JOBS'" class="auth-card-full max-w-none w-full h-full p-6">
+                <div class="flex justify-center mb-4">
+                  <div class="w-20 h-20 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center overflow-hidden border-2 border-purple-500">
+                    <img *ngIf="selectedResourceData?.logoUrl" [src]="selectedResourceData.logoUrl" alt="Trabajo" class="w-full h-full object-cover" />
+                    <span *ngIf="!selectedResourceData?.logoUrl" class="material-icons text-4xl text-purple-500">work</span>
+                  </div>
+                </div>
+                <h2 class="auth-title text-center">{{ translatePipe.transform('notification.job_title') }} 💼</h2>
+                <div class="auth-subtitle text-center">{{ translatePipe.transform('notification.job_subtitle') }}</div>
+                <div class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+                  <p class="text-center text-lg font-semibold">
+                    {{ selectedResourceData?.title || selectedResourceData?.name || translatePipe.transform('notification.job_default') }}
+                  </p>
+                  <p *ngIf="selectedResourceData?.companyName" class="text-center">
+                    {{  selectedResourceData.companyName  }}
+                  </p>
+                  <div class="flex flex-wrap justify-center gap-4 text-sm">
+                    <span *ngIf="selectedResourceData?.vacancies[0].salary" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                      💰 {{ selectedResourceData.vacancies[0].salary | currency: "EUR" }}
+                    </span>
+                    <span *ngIf="selectedResourceData?.location" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                      📍 {{ selectedResourceData.location }}
+                    </span>
+                    <span *ngIf="selectedResourceData?.startDate" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                      📅 {{ selectedResourceData.startDate | date: "dd/MM/yyyy" }}
+                    </span>
+                  </div>
+                  <p *ngIf="selectedResourceData?.description" class="text-center">{{ selectedResourceData.description }}</p>
+                  <p class="mt-3 text-center">{{ translatePipe.transform('notification.job_message') }}</p>
+                  <div class="mt-4 text-color italic text-center">
+                    “{{ translatePipe.transform('notification.job_quote') }}”
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                  <div class="flex gap-2">
+                    <button (click)="goToJob()" class="header-btn text-sm px-3 py-1 rounded-md">
+                      {{ translatePipe.transform('notification.view_job') }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fallback genérico -->
+              <div *ngSwitchDefault class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div class="flex items-start gap-3 mb-4">
+                  <span class="material-icons text-2xl text-gray-500">
+                    {{ getIconForTitle(selectedNotification.title) }}
+                  </span>
+                  <div>
+                    <h3 class="text-xl font-bold">{{ selectedNotification.title }}</h3>
+                    <p class="text-sm text-gray-500">{{ formatDate(selectedNotification.createdAt) }}</p>
+                  </div>
+                </div>
+                <div>
+                  <strong>{{ translatePipe.transform('notification.message_label') }}:</strong> {{ selectedNotification.message }}
+                </div>
+                <div class="mt-4 pt-4 border-t">
+                  <span class="text-sm text-gray-500">{{ translatePipe.transform('notification.status_label') }}: </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="material-icons text-sm" [class.text-green-500]="selectedNotification.read">
+                      {{ selectedNotification.read ? 'check_circle' : 'radio_button_unchecked' }}
+                    </span>
+                    {{ selectedNotification.read ? translatePipe.transform('notification.read') : translatePipe.transform('notification.unread') }}
+                  </span>
+                </div>
+                <button
+                  *ngIf="!selectedNotification.read"
+                  (click)="markAsRead(selectedNotification)"
+                  class="mt-4 text-blue-500 hover:text-blue-600"
+                >
+                  {{ translatePipe.transform('notification.mark_as_read') }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-</div>
 </div>

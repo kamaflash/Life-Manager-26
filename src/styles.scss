@@ -752,6 +752,11 @@ position: relative;
   outline-offset: 2px;
 }
 
+.bg-primary {
+  background: var(--header-grad);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+}
 .theme-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
