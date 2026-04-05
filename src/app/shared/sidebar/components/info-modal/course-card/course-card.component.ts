@@ -305,7 +305,7 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
       <button
         *ngIf="buttons === true"
         class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md shadow-blue-200 dark:shadow-none disabled:opacity-50"
-        [disabled]="!course.active || course.locked || isLoading"
+        [disabled]="setDisabledButton(course)"
         (click)="onSubscribeClick()"
       >
         <span
@@ -315,12 +315,6 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
         <span class="material-icons" *ngIf="!isLoading">{{ getButtonIcon() }}</span>
         {{ getButtonText() }}
       </button>
-    </div>
-    <div
-      *ngIf="buttons === true && setDisabledButton(course)"
-      class="text-xs text-red-600 dark:text-red-400 text-center mt-2"
-    >
-      No tienes dinero suficiente
     </div>
   </div>
 </div>

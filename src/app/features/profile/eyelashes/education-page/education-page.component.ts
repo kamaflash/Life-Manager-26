@@ -9,6 +9,7 @@ import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { UserService } from '../../../../models/services/users/users.service';
 import { SnackbarComponent } from "../../../../shared/snackbar/snackbar.component";
+import { Router } from '@angular/router';
 const endpoint = environment.baseUrlSpring ;
 
 @Component({
@@ -29,7 +30,8 @@ export class EducationPageComponent {
     selectedTraining: any = null;
     selectedFormation: any = null;
 isLoading: boolean = false;
-    constructor(private baseService: BaseService, private userService: UserService, private i18nService: I18nService) {}
+    constructor(private baseService: BaseService, private userService: UserService,
+      private i18nService: I18nService, private router: Router) {}
   getInterestGroups() {
     const careerInterests = this.character.interests.filter((interest) =>
       [
@@ -132,18 +134,7 @@ isLoading: boolean = false;
 
   setCourseSelected(event:any) {
 
-    const url:string = `${endpoint}formations/${event.trainingId}`;
-
-    this.baseService.getItems(url).subscribe(
-      (response) => {
-        this.selectedFormation = response;
-        this.showModal = true;
-        this.selectedTraining = event;
-      },
-      (error) => {
-        console.error('Error al obtener la formación:', error);
-      }
-    );
+    this.router.navigate(['/admin-education', event.id]);
   }
 
   startTraining(training: any): void {

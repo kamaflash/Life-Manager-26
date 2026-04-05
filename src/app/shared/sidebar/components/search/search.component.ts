@@ -121,9 +121,8 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     this.loading = true;
     let url =
       endpoint +
-      'trainer/character/' +
-      this.userService.user?.persons.id +
-      '/available';
+      'trainer/available/' +
+      this.userService.user?.persons.id;
     if (this.typeSearch === 'course') {
       url =
         endpoint +
@@ -136,7 +135,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (resp: any) => {
-          this.courses = resp.formations || resp;
+          this.courses = resp.courses || resp;
 
         // Configurar columnas basadas en los datos recibidos
         if (this.courses.length > 0) {

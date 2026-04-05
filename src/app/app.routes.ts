@@ -69,6 +69,13 @@ export const routes: Routes = [
             (m) => m.AdminComponent,
           ),
       },
+      {
+        path: 'admin-education/:trainingId',
+        loadComponent: () =>
+          import('./features/profile/eyelashes/education-page/admin-education/admin-education.component').then(
+            (m) => m.AdminEducationComponent,
+          ),
+      },
 
       {
         path: 'dashboard',

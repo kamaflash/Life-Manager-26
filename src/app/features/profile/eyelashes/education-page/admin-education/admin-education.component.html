@@ -1,0 +1,311 @@
+<!-- admin-education.component.html -->
+<div class="min-h-screen p-6" *ngIf="training && formation">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header con gradiente -->
+    <div class="theme-card rounded-xl p-6 mb-6 animate-fade-in">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h1 class="text-2xl font-bold theme-text">{{ formation.name }}</h1>
+          <p class="theme-muted text-sm mt-1">
+            Código: {{ formation.code }} | ID Formación: {{ formation.id }}
+          </p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span class="category-badge px-2 py-1 rounded-full text-xs">
+              Nivel {{ formation.level }}
+            </span>
+            <span *ngIf="formation.locked" class="category-badge px-2 py-1 rounded-full text-xs bg-red-500/20 text-red-400">
+              🔒 Bloqueada
+            </span>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+          <span class="status-badge" [class]="getStatusClass(training.status)">
+            {{ training.status }}
+          </span>
+          <span *ngIf="formation.repeatable" class="text-xs theme-muted">
+            🔁 Repetible
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid principal -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Columna izquierda - Info principal -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Descripción -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-3 flex items-center gap-2">
+            <span class="material-icons">description</span>
+            Descripción
+          </h3>
+          <p class="theme-text leading-relaxed">{{ formation.description }}</p>
+        </div>
+
+        <!-- Progreso -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">trending_up</span>
+            Mi Progreso
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="theme-muted">Avance</span>
+                <span class="theme-text font-medium">{{ training.progress }}%</span>
+              </div>
+              <div class="theme-progress-bg rounded-full h-3 overflow-hidden">
+                <div class="theme-progress-good rounded-full h-3 transition-all duration-500"
+                     [style.width.%]="training.progress">
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="theme-muted">Horas invertidas</span>
+              <span class="theme-text font-medium">{{ training.investedHours }} / {{ formation.durationHours }} horas</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="theme-muted">Esfuerzo requerido</span>
+              <span class="theme-text font-medium">{{ formation.effort }}%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalles de la formación -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">info</span>
+            Detalles de la formación
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Categoría</p>
+              <p class="theme-text font-medium">{{ formation.category | titlecase }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Tipo</p>
+              <p class="theme-text font-medium">{{ formatTrainingType(formation.type) }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Dificultad</p>
+              <p class="theme-text font-medium">{{ formation.difficulty | titlecase }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Costo</p>
+              <p class="theme-text font-medium">{{ formation.cost | currency:'EUR' }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">XP Base</p>
+              <p class="theme-text font-medium">{{ formation.minAcademicXp }} - {{ formation.maxAcademicXp }} XP</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Recompensa XP</p>
+              <p class="theme-text font-medium text-green-500">+{{ formation.academicXpReward }} XP</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Nivel académico mínimo</p>
+              <p class="theme-text font-medium">{{ formation.minAcademicLevel }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Nivel educativo mínimo</p>
+              <p class="theme-text font-medium">{{ formation.minEducationLevel | titlecase }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horario -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">schedule</span>
+            Horario
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Horario</p>
+              <p class="theme-text font-medium">{{ formation.startTime }} - {{ formation.endTime }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Días laborables</p>
+              <div class="flex flex-wrap gap-1">
+                <span *ngFor="let day of formation.workingDays"
+                      class="text-xs theme-muted bg-theme-border px-2 py-0.5 rounded">
+                  {{ day | slice:0:3 }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Habilidades desbloqueadas -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up" *ngIf="formation.skillsUnlocked?.length">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">emoji_events</span>
+            Habilidades que desbloquearás
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let skill of formation.skillsUnlocked"
+                  class="px-3 py-1 rounded-full text-sm bg-gradient-to-r from-purple-500/20 to-pink-500/20 theme-text">
+              {{ formatSkillName(skill) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Carreras permitidas -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up" *ngIf="formation.allowedCareers?.length">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">work</span>
+            Carreras permitidas
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let career of formation.allowedCareers"
+                  class="px-3 py-1 rounded-full text-sm theme-border border theme-muted">
+              {{ career | titlecase }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Fechas del training -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">calendar_today</span>
+            Mi cronograma
+          </h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center py-2 border-b border-theme-border">
+              <span class="theme-muted">Iniciado</span>
+              <span class="theme-text font-mono text-sm">{{ training.startedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="theme-muted">Finalización</span>
+              <span class="theme-text font-mono text-sm" [class.text-green-500]="!training.finishedAt">
+                {{ training.finishedAt ? (training.finishedAt | date:'dd/MM/yyyy HH:mm') : 'En curso' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha - Estado y acciones -->
+      <div class="space-y-6">
+        <!-- Estado actual -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">check_circle</span>
+            Mi Estado
+          </h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="theme-muted">Aplicada</span>
+              <span [class]="training.applied ? 'text-green-500' : 'text-red-500'" class="font-medium">
+                {{ training.applied ? 'Sí' : 'No' }}
+              </span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted">Character ID</span>
+              <span class="theme-text font-mono">{{ training.characterId }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted">XP Ganada</span>
+              <span class="theme-text font-medium text-green-500">+{{ training.academicXpGained }} XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requisitos -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">assignment_turned_in</span>
+            Requisitos
+          </h3>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-sm">
+              <span class="theme-muted">Nivel académico mínimo</span>
+              <span class="theme-text">≥ {{ formation.minAcademicLevel }}</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="theme-muted">XP académica mínima</span>
+              <span class="theme-text">≥ {{ formation.minAcademicXp }}</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="theme-muted">Nivel educativo</span>
+              <span class="theme-text">{{ formation.minEducationLevel | titlecase }}</span>
+            </div>
+          </div>
+        </div>
+<!-- Requisitos -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">assignment_turned_in</span>
+            Examenes
+          </h3>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-sm" *ngFor="let exam of exams">
+              <span class="theme-muted">{{ exam.name }}</span>
+              <span class="theme-text">{{ exam.requiredHours }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- Acciones -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">bolt</span>
+            Acciones
+          </h3>
+          <div class="space-y-3">
+            <button *ngIf="training.status === 'IN_PROGRESS' && !formation.locked"
+                    class="theme-btn w-full"
+                    (click)="onExams()">
+              <span class="material-icons mr-2">assignment</span>
+              Exámenes
+            </button>
+            <button *ngIf="training.status === 'IN_PROGRESS' && !formation.locked"
+                    class="w-full py-2 px-4 rounded-lg theme-border border theme-hover theme-text font-medium transition-all"
+                    (click)="onStudy()">
+              <span class="material-icons mr-2">menu_book</span>
+              Estudiar (+{{ formation.effort }}% esfuerzo)
+            </button>
+            <button *ngIf="training.status === 'NOT_STARTED' && !formation.locked"
+                    class="theme-btn w-full"
+                    (click)="onStartTraining()">
+              <span class="material-icons mr-2">play_arrow</span>
+              Iniciar formación
+            </button>
+            <button *ngIf="formation.locked"
+                    class="w-full py-2 px-4 rounded-lg bg-gray-500/20 text-gray-400 font-medium cursor-not-allowed"
+                    disabled>
+              <span class="material-icons mr-2">lock</span>
+              Formación bloqueada
+            </button>
+            <button class="w-full py-2 px-4 rounded-lg theme-border border theme-hover theme-text font-medium transition-all"
+                    (click)="onGoBack()">
+              <span class="material-icons mr-2">arrow_back</span>
+              Volver
+            </button>
+          </div>
+        </div>
+
+        <!-- Tip adicional -->
+        <div class="theme-gradient-light rounded-xl p-4 border border-theme-accent">
+          <div class="flex items-start gap-3">
+            <span class="material-icons text-color">lightbulb</span>
+            <div>
+              <p class="text-sm theme-text font-medium">Consejo</p>
+              <p class="text-xs theme-muted mt-1">
+                Completa esta formación para ganar <strong>{{ formation.academicXpReward }} XP</strong>
+                y desbloquear habilidades como {{ formation.skillsUnlocked?.slice(0,2).join(', ') }}...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading state -->
+<div *ngIf="!training || !formation" class="flex items-center justify-center min-h-screen">
+  <div class="text-center">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"></div>
+    <p class="theme-muted">Cargando detalles de la formación...</p>
+  </div>
+</div>
