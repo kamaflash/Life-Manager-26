@@ -114,7 +114,6 @@
   [footerActionsTemplate]="true"
   [closeOnBackdropClick]="false"
   (closeModal)="closedModal()">
-  <app-search *ngIf="tipeModal === 'searchJobs'" typeSearch="searchJobs"></app-search>
-  <app-search *ngIf="tipeModal === 'searchFormations'" typeSearch="searchFormations"></app-search>
+
   <app-info-product *ngIf="tipeModal === 'product'" [product]="selectedProduct" (closed)="setNotification()"></app-info-product>
 </app-modal>

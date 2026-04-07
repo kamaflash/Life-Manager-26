@@ -561,13 +561,11 @@ export class SidebarComponent implements OnInit, OnChanges {
     switch (action.name) {
       case 'Buscar Trabajo':
       case 'Search Job':
-        this.tipeModal = 'searchJobs';
-        this.showModal = true;
+        this.router.navigate(['/search-jobs']);
         break;
       case 'Buscar curso':
       case 'Search Course':
-        this.tipeModal = 'searchFormations';
-        this.showModal = true;
+        this.router.navigate(['/search-courses']);
         break;
       case 'Becas':
       case 'Scholarships':

@@ -1,3 +1,5 @@
+import { FormationidComponent } from './shared/sidebar/pagesidebar/pageformation/formationid/formationid.component';
+import { PagejobsComponent } from './shared/sidebar/pagesidebar/pagejobs/pagejobs.component';
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -199,6 +201,35 @@ export const routes: Routes = [
         ],
       },
     ],
+  },
+  {
+    path: '',
+    loadComponent: () =>
+      import('./features/pages/pages.component').then((m) => m.PagesComponent),
+    children: [
+
+      {
+        path: 'search-courses',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/pageformation/pageformation.component').then(
+            (m) => m.PageformationComponent,
+          ),
+      },
+      {
+        path: 'search-jobs',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/pagejobs/pagejobs.component').then(
+            (m) => m.PagejobsComponent,
+          ),
+      },
+      {
+        path: 'formationsearch/:id',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/pageformation/formationid/formationid.component').then(
+            (m) => m.FormationidComponent,
+          ),
+      },
+    ]
   },
   {
     path: 'create-person',

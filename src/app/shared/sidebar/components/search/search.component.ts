@@ -36,6 +36,7 @@ import {
 import { ModalComponent } from "../../../modal/modal.component";
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../../core/services/i18n.service';
+import { Router } from '@angular/router';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -78,6 +79,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     private baseService: BaseService,
     private tableConfig: TableConfigService,
     private i18nService: I18nService,
+    private router: Router,
   ) {
     this.config = {
       viewMode: 'table',
@@ -551,8 +553,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   // Event handlers
   onRowClick(row: any) {
     if (this.typeSearch === 'searchFormations') {
-      this.row = row;
-      this.showModal = true;
+      this.router.navigate(['/formationsearch', row.id]);
     } else if (this.typeSearch === 'searchJobs') {
       this.row = row;
       this.showModal = true;

@@ -314,7 +314,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     this.userService.reloadData();
     setTimeout(() => {
       this.progress = false;
-      this.router.navigate(['/profile']);
     }, 1000);
 
   }
