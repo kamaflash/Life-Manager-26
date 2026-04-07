@@ -29,7 +29,8 @@ export class DayProgressService {
   totalSteps = 0; // 👈 añadimos esto
 
   advanceDay(character: Character): Observable<DayEvent> {
-  const currentDate = new Date(this.userService.system.actualityAt);
+  let currentDate = new Date(this.userService.system.actualityAt);
+  currentDate.setDate(currentDate.getDate() + 1);
   const dayOfWeek = currentDate.getDay(); // 0 = domingo, 6 = sábado
 
   // Rango de fechas de vacaciones

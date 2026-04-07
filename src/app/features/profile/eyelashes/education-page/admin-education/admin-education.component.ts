@@ -1,6 +1,6 @@
 import { UserService } from './../../../../../models/services/users/users.service';
 import { BaseService } from './../../../../../models/services/base/base-service.service';
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../../../enviroments/environment';
 import { CommonModule } from '@angular/common';
@@ -16,7 +16,9 @@ const endpoint = environment.baseUrlSpring;
   styleUrl: './admin-education.component.scss',
 })
 export class AdminEducationComponent {
-  trainingId: number | null = null;
+  @Input() trainingId: number | null = null;
+  @Output() back = new EventEmitter<boolean>();
+
   training: any;
   formation: any;
   exams: any[] = [];
@@ -27,6 +29,8 @@ export class AdminEducationComponent {
   isLoadingStudy = false;
   pa:number | null = null;
 showSaveNotification = false;
+    isProcessable = true;
+character: any = null;
   snack: any = {
     message: '',
     title: '',}
@@ -40,21 +44,24 @@ showSaveNotification = false;
   ) {}
 
   ngOnInit() {
-    this.trainingId = Number(this.route.snapshot.paramMap.get('trainingId'));
-    const url: string = `${endpoint}trainer/${this.trainingId}`;
-    this.baseService.getItems(url).subscribe(
-      (response: any) => {
-        console.log('Detalles de la formación:', response);
-        this.training = response.trainning;
-        this.formation = response.formationDto;
-        this.getExam(this.formation.id);
-      },
-      (error) => {
-        console.error('Error al obtener detalles de la formación:', error);
-      },
-    );
+    // this.trainingId = Number(this.route.snapshot.paramMap.get('trainingId'));
+    this.loadData();
+    this.userService.userChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user) => {
+        this.character = user?.persons ?? null;
+        if (
+          this.character.stats.energy < 20 ||
+          this.character.stats.stress > 80
+        ) {
+          this.isProcessable = false;
+        } else {
+          this.isProcessable = true;
+        }
+      });
     this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
           this.pa = pa ?? 5;
+    this.loadData();
 
         });
   }
@@ -102,7 +109,20 @@ showSaveNotification = false;
   onExams(): void {
     console.log('Abrir exámenes de formación:', this.trainingId);
   }
-
+ loadData() {
+ const url: string = `${endpoint}trainer/${this.trainingId}`;
+    this.baseService.getItems(url).subscribe(
+      (response: any) => {
+        console.log('Detalles de la formación:', response);
+        this.training = response.trainning;
+        this.formation = response.formationDto;
+        this.getExam(this.formation.id);
+      },
+      (error) => {
+        console.error('Error al obtener detalles de la formación:', error);
+      },
+    );
+}
   asistir(training: any): void {
     this.isLoading = true; // Puedes usar esta variable para mostrar un spinner o deshabilitar el botón mientras se procesa la solicitud
     this.baseService
@@ -156,12 +176,17 @@ showSaveNotification = false;
   }
 
   onGoBack(): void {
-    window.history.back();
+    this.back.emit(false);
   }
 
   getAvailableExams() {
     return this.exams.filter(
-      (exam) => this.training.investedHours >= exam.requiredHours,
+      (exam) => this.training.investedHours >= exam.requiredHours && this.training.grade < exam.minPassingScore,
+    );
+  }
+  getFinnishExams() {
+    return this.exams.filter(
+      (exam) => this.training.grade >= exam.minPassingScore,
     );
   }
 

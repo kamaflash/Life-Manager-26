@@ -1018,7 +1018,7 @@ button:disabled {
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: var(--header-grad);
+      background-color: var(--header-grad);
       color: white;
       border: none;
       cursor: pointer;
@@ -1026,7 +1026,7 @@ button:disabled {
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 4px 12px var(--header-grad);
       transition: all 0.3s ease;
     }
 

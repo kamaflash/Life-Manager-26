@@ -1435,9 +1435,8 @@ export interface TableConfig {
       }
 
       .action-primary {
-        background: rgba(99, 102, 241, 0.1);
-        border-color: rgba(99, 102, 241, 0.2);
-        color: #6366f1;
+        background: var(--header-grad);
+        color: var(--text);
       }
 
       .action-danger {
