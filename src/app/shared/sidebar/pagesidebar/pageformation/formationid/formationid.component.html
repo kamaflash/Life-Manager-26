@@ -10,14 +10,21 @@
               {{ formation.name }}
             </h1>
             <span class="status-badge theme-status-info text-xs">
-              {{ formation.type }}
+              {{ formation.type | translate }}
             </span>
             <span
               class="status-badge"
               [class.theme-status-good]="formation.active"
               [class.theme-status-bad]="!formation.active"
             >
-              {{ formation.active ? "ACTIVO" : "INACTIVO" }}
+              {{ (formation.active ? 'education.active' : 'education.inactive') | translate | uppercase }}
+            </span>
+            <span
+              class="status-badge"
+              [class.theme-status-warning]="formation.locked"
+              [class.theme-status-good]="!formation.locked"
+            >
+              {{ (formation.locked ? 'education.locked' : 'education.available') | translate | uppercase }}
             </span>
           </div>
           <p class="theme-text-secondary text-sm mb-2">{{ formation.code }}</p>
@@ -31,12 +38,10 @@
           <span
             class="status-badge"
             [class.theme-status-good]="formation.difficulty === 'BASIC'"
-            [class.theme-status-warning]="
-              formation.difficulty === 'INTERMEDIATE'
-            "
+            [class.theme-status-warning]="formation.difficulty === 'INTERMEDIATE'"
             [class.theme-status-bad]="formation.difficulty === 'ADVANCED'"
           >
-            {{ formation.difficulty }}
+            {{ ('education.' + (formation.difficulty | lowercase)) | translate }}
           </span>
         </div>
       </div>
@@ -48,37 +53,35 @@
       <div class="lg:col-span-2 space-y-6">
         <!-- Requirements Card -->
         <div class="theme-card rounded-2xl p-6">
-          <h2
-            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
-          >
+          <h2 class="text-lg font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons text-color">assignment</span>
-            Requisitos
+            {{ 'education.requirements' | translate }}
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="theme-panel rounded-xl p-3">
               <div class="text-xs theme-muted uppercase mb-1">
-                Nivel educativo
+                {{ 'education.minEducationLevel' | translate }}
               </div>
               <div class="font-medium theme-text capitalize">
-                {{ formation.minEducationLevel }}
+                {{ ('education.' + formation.minEducationLevel) | translate }}
               </div>
             </div>
             <div class="theme-panel rounded-xl p-3">
               <div class="text-xs theme-muted uppercase mb-1">
-                Nivel académico
+                {{ 'education.minAcademicLevel' | translate }}
               </div>
               <div class="font-medium theme-text">
                 {{ formation.minAcademicLevel }}
               </div>
             </div>
             <div class="theme-panel rounded-xl p-3">
-              <div class="text-xs theme-muted uppercase mb-1">XP mínima</div>
+              <div class="text-xs theme-muted uppercase mb-1">{{ 'education.minAcademicXp' | translate }}</div>
               <div class="font-medium theme-text">
                 {{ formation.minAcademicXp }}
               </div>
             </div>
             <div class="theme-panel rounded-xl p-3">
-              <div class="text-xs theme-muted uppercase mb-1">XP máxima</div>
+              <div class="text-xs theme-muted uppercase mb-1">{{ 'education.maxAcademicXp' | translate }}</div>
               <div class="font-medium theme-text">
                 {{ formation.maxAcademicXp }}
               </div>
@@ -88,14 +91,14 @@
           <!-- Allowed Careers -->
           <div class="mt-4">
             <div class="text-xs theme-muted uppercase mb-2">
-              Carreras permitidas
+              {{ 'education.allowedCareers' | translate }}
             </div>
             <div class="flex flex-wrap gap-2">
               <span
                 *ngFor="let career of formation.allowedCareers"
                 class="interest-tag theme-tag-info"
               >
-                {{ career }}
+                {{ ('education.career_' + (career | lowercase)) | translate }}
               </span>
             </div>
           </div>
@@ -103,19 +106,34 @@
 
         <!-- Skills Unlocked Card -->
         <div class="theme-card rounded-2xl p-6">
-          <h2
-            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
-          >
+          <h2 class="text-lg font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons text-color">stars</span>
-            Habilidades que desbloquearás
+            {{ 'education.skillsUnlocked' | translate }}
           </h2>
           <div class="flex flex-wrap gap-2">
             <span
               *ngFor="let skill of formation.skillsUnlocked"
               class="px-3 py-1.5 rounded-lg theme-gradient-light theme-text text-sm font-medium"
             >
-              {{ skill }}
+              {{ ('education.skill_' + skill) | translate }}
             </span>
+          </div>
+        </div>
+
+        <!-- Stat Rewards Card -->
+        <div class="theme-card rounded-2xl p-6">
+          <h2 class="text-lg font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons text-color">trending_up</span>
+            {{ 'education.statRewards' | translate }}
+          </h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div
+              *ngFor="let reward of formation.statRewards | keyvalue"
+              class="theme-panel rounded-xl p-3 text-center"
+            >
+              <div class="text-xs theme-muted uppercase mb-1">{{ ('profile.' + reward.key) | translate }}</div>
+              <div class="font-bold theme-status-good text-xl">+{{ reward.value }}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -124,74 +142,50 @@
       <div class="space-y-6">
         <!-- Stats Card -->
         <div class="theme-card rounded-2xl p-6 sticky top-6">
-          <h2
-            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
-          >
+          <h2 class="text-lg font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons text-color">analytics</span>
-            Información del curso
+            {{ 'education.courseInfo' | translate }}
           </h2>
 
           <div class="space-y-4">
-            <div
-              class="flex justify-between items-center pb-2 border-b theme-border"
-            >
-              <span class="theme-muted">Duración</span>
-              <span class="font-semibold theme-text"
-                >{{ formation.durationHours }} horas</span
-              >
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.duration' | translate }}</span>
+              <span class="font-semibold theme-text">{{ formation.durationHours }} {{ 'education.hours' | translate }}</span>
             </div>
-            <div
-              class="flex justify-between items-center pb-2 border-b theme-border"
-            >
-              <span class="theme-muted">Coste</span>
-              <span class="font-semibold theme-text">{{ formation.cost }}</span>
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.cost' | translate }}</span>
+              <span class="font-semibold theme-text">{{ formation.cost === 0 ? ('education.free' | translate) : (formation.cost + ' €') }}</span>
             </div>
-            <div
-              class="flex justify-between items-center pb-2 border-b theme-border"
-            >
-              <span class="theme-muted">Esfuerzo requerido</span>
-              <span class="font-semibold theme-text"
-                >{{ formation.effort }} pts</span
-              >
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.effort' | translate }}</span>
+              <span class="font-semibold theme-text">{{ formation.effort }} {{ 'education.effortUnit' | translate }}</span>
             </div>
-            <div
-              class="flex justify-between items-center pb-2 border-b theme-border"
-            >
-              <span class="theme-muted">Recompensa XP</span>
-              <span class="font-semibold theme-status-good"
-                >+{{ formation.academicXpReward }} XP</span
-              >
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.xpReward' | translate }}</span>
+              <span class="font-semibold theme-status-good">+{{ formation.academicXpReward }} XP</span>
             </div>
-            <div
-              class="flex justify-between items-center pb-2 border-b theme-border"
-            >
-              <span class="theme-muted">Nivel</span>
-              <span class="font-semibold theme-text">{{
-                formation.level
-              }}</span>
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.level' | translate }}</span>
+              <span class="font-semibold theme-text">{{ formation.level }}</span>
             </div>
-            <div class="flex justify-between items-center">
-              <span class="theme-muted">Repetible</span>
-              <span
-                class="font-semibold"
-                [class.theme-status-good]="formation.repeatable"
-                [class.theme-status-bad]="!formation.repeatable"
-              >
-                {{ formation.repeatable ? "Sí" : "No" }}
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">{{ 'education.repeatable' | translate }}</span>
+              <span class="font-semibold" [class.theme-status-good]="formation.repeatable" [class.theme-status-bad]="!formation.repeatable">
+                {{ (formation.repeatable ? 'common.yes' : 'common.no') | translate }}
               </span>
+            </div>
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">ID</span>
+              <span class="font-semibold theme-text">{{ formation.id }}</span>
             </div>
           </div>
 
           <!-- Category Badge -->
           <div class="mt-6 pt-4 border-t theme-border">
-            <div class="text-xs theme-muted uppercase mb-2">Categoría</div>
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg theme-gradient-light"
-            >
+            <div class="text-xs theme-muted uppercase mb-2">{{ 'education.category' | translate }}</div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg theme-gradient-light">
               <span class="material-icons text-color text-sm">category</span>
-              <span class="font-medium theme-text">{{
-                formation.category
-              }}</span>
+              <span class="font-medium theme-text">{{ ('education.career_' + (formation.category | lowercase)) | translate }}</span>
             </div>
           </div>
 
@@ -200,35 +194,19 @@
             <button
               class="theme-btn w-full gap-2"
               (click)="subscribeCourse(formation)"
-              [disabled]="isLoading || isEnrolled || isBalance"
+              [disabled]="isLoading || isEnrolled || formation.locked"
             >
               <span class="flex items-center justify-center gap-3">
                 <span *ngIf="isLoading" class="theme-loading-spinner">
-                  <svg
-                    class="animate-spin h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      class="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      stroke-width="4"
-                    />
-                    <path
-                      class="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
+                  <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                   </svg>
                 </span>
-                <span *ngIf="!isLoading" class="material-icons">
-                  play_circle
-                </span>
+                <span *ngIf="!isLoading" class="material-icons">play_circle</span>
                 <span class="font-medium">
-                  {{ isEnrolled ? "Inscrito" : "Inscribirse ahora" }}</span>
+                  {{ formation.locked ? ('education.locked' | translate) : (isEnrolled ? ('education.enrolled' | translate) : ('education.enrollNow' | translate)) }}
+                </span>
               </span>
             </button>
             <button
@@ -236,7 +214,7 @@
               (click)="goBack()"
             >
               <span class="material-icons text-color">arrow_back</span>
-              Atrás
+              {{ 'common.back' | translate }}
             </button>
           </div>
         </div>
@@ -250,21 +228,16 @@
     class="flex flex-col items-center justify-center py-20 text-center"
   >
     <span class="material-icons text-6xl theme-muted mb-4">error_outline</span>
-    <h3 class="text-xl font-semibold theme-text mb-2">
-      Formación no encontrada
-    </h3>
-    <p class="theme-muted">
-      No se pudieron cargar los detalles de esta formación.
-    </p>
+    <h3 class="text-xl font-semibold theme-text mb-2">{{ 'education.trainingNotFound' | translate }}</h3>
+    <p class="theme-muted">{{ 'education.trainingNotFoundDesc' | translate }}</p>
   </div>
 </div>
 <app-snackbar
   *ngIf="showSaveNotification"
-
-  [message]="snack.message "
+  [message]="snack.message"
   [title]="snack.title"
   [type]="'success'"
   [duration]="3000"
   [position]="'top-right'"
-  [actionText]="'Deshacer'"
+  [actionText]="('common.undo' | translate)"
 ></app-snackbar>

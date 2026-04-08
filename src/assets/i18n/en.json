@@ -865,14 +865,14 @@
     }
   },
   "days": {
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday",
-      "friday": "Friday",
-      "saturday": "Saturday",
-      "sunday": "Sunday"
-    },
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
 
   "notification": {
     "title": "Inbox",
@@ -919,7 +919,20 @@
   },
   "common": {
     "loading": "Loading..."
+  },
+  "scholarships": {
+    "title": "Scholarships",
+    "amount": "Amount",
+    "minGrade": "Minimum grade",
+    "minXpRequired": "Minimum XP required",
+    "deadline": "Deadline",
+    "educationLevel": "Education level",
+    "apply": "Apply",
+    "applicationSent": "Application sent for: {{title}}",
+    "applicationSuccess": "Application sent!",
+    "applicationFailed": "Application failed",
+    "notEligible": "You do not meet the requirements for this scholarship",
+    "applicationError": "Error processing the application",
+    "noScholarships": "No scholarships available"
   }
 }
-
-

@@ -71,9 +71,7 @@ export class EducationPageComponent implements OnInit {
   pageSelect: number = 0;
   trainingId: number | null = null;
   showSaveNotification = false;
-  showErrorNotification = false;
   showDetails = false;
-  selectedTraining: TrainingProgress | null = null;
   isLoading: boolean = false;
   snack: any = {
     message: '',
@@ -104,28 +102,31 @@ export class EducationPageComponent implements OnInit {
   ngOnInit(): void {
     this.character = this.userService.user?.persons ?? null;
     this.columns = this.generateTrainingProgressColumns();
-
-    // Configurar acciones de la tabla
     this.actions = this.generateTableActions();
     this.totalItems = this.character?.education.length ?? 0;
+
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user) => {
         this.character = user?.persons ?? null;
         if (
           this.character.stats.energy < 20 ||
-          this.character.stats.stress > 80
+          this.character.stats.stress > 90
         ) {
           this.isProcessable = false;
         } else {
           this.isProcessable = true;
         }
       });
-    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
+      this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       this.pa = pa ?? 5;
     });
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   /**
    * Genera las columnas para mostrar el progreso de entrenamientos
    */
@@ -268,156 +269,11 @@ export class EducationPageComponent implements OnInit {
   }
 
   /**
-   * Obtiene la clase CSS para la calificación
-   */
-  private getGradeClass(grade: string): string {
-    if (!grade) return '';
-    const gradeNum = parseFloat(grade);
-    if (gradeNum >= 9) return 'grade-excellent';
-    if (gradeNum >= 7) return 'grade-good';
-    if (gradeNum >= 5) return 'grade-pass';
-    return 'grade-fail';
-  }
-
-  /**
    * Ver detalles del entrenamiento
    */
   viewDetails(training: TrainingProgress): void {
-    this.selectedTraining = training;
     this.trainingId = training.id;
     this.showDetails = true;
-  }
-
-  /**
-   * Continuar con el entrenamiento
-   */
-  continueTraining(training: TrainingProgress): void {
-    this.router.navigate(['/admin-education', training.trainingId]);
-  }
-
-  /**
-   * Obtiene la etiqueta traducida de una habilidad
-   */
-  private getSkillLabel(skill: string): string {
-    const labels: Record<string, string> = {
-      reading: this.i18nService.translate('skills.reading'),
-      writing: this.i18nService.translate('skills.writing'),
-      basic_math: this.i18nService.translate('skills.basicMath'),
-      advanced_math: this.i18nService.translate('skills.advancedMath'),
-      programming: this.i18nService.translate('skills.programming'),
-      communication: this.i18nService.translate('skills.communication'),
-      leadership: this.i18nService.translate('skills.leadership'),
-      teamwork: this.i18nService.translate('skills.teamwork'),
-    };
-    return labels[skill] || skill;
-  }
-
-  // Métodos existentes que se mantienen
-  getInterestGroups() {
-    const careerInterests =
-      this.character?.interests?.filter((interest) =>
-        [
-          'technology',
-          'health',
-          'construction',
-          'business',
-          'creative',
-          'social',
-          'science',
-          'hospitality',
-        ].includes(interest),
-      ) || [];
-
-    const longTermGoals =
-      this.character?.interests?.filter((interest) =>
-        [
-          'stable_career',
-          'own_business',
-          'travel',
-          'family',
-          'contribute',
-          'recognition',
-          'work_life_balance',
-          'financial_independence',
-        ].includes(interest),
-      ) || [];
-
-    const shortTermGoals =
-      this.character?.interests?.filter((interest) =>
-        [
-          'finish_studies',
-          'learn_skill',
-          'first_job',
-          'save_money',
-          'improve_grades',
-          'new_friends',
-          'extracurricular',
-          'future_decisions',
-        ].includes(interest),
-      ) || [];
-
-    const groups = [];
-
-    if (careerInterests.length > 0) {
-      groups.push({
-        category: this.i18nService.translate('profile.careerInterests'),
-        items: careerInterests,
-      });
-    }
-
-    if (longTermGoals.length > 0) {
-      groups.push({
-        category: this.i18nService.translate('profile.longTermGoals'),
-        items: longTermGoals,
-      });
-    }
-
-    if (shortTermGoals.length > 0) {
-      groups.push({
-        category: this.i18nService.translate('profile.shortTermGoals'),
-        items: shortTermGoals,
-      });
-    }
-
-    return groups;
-  }
-
-  getInterestLabel(interestKey: string): string {
-    const labels: { [key: string]: string } = {
-      technology: this.i18nService.translate('education.technology'),
-      health: this.i18nService.translate('education.health'),
-      construction: this.i18nService.translate('education.construction'),
-      business: this.i18nService.translate('education.business'),
-      creative: this.i18nService.translate('education.creative'),
-      social: this.i18nService.translate('education.social'),
-      science: this.i18nService.translate('education.science'),
-      hospitality: this.i18nService.translate('education.hospitality'),
-      stable_career: this.i18nService.translate('education.stableCareer'),
-      own_business: this.i18nService.translate('education.ownBusiness'),
-      travel: this.i18nService.translate('education.travel'),
-      family: this.i18nService.translate('education.family'),
-      contribute: this.i18nService.translate('education.contribute'),
-      recognition: this.i18nService.translate('education.recognition'),
-      work_life_balance: this.i18nService.translate(
-        'education.workLifeBalance',
-      ),
-      financial_independence: this.i18nService.translate(
-        'education.financialIndependence',
-      ),
-      finish_studies: this.i18nService.translate('education.finishStudies'),
-      learn_skill: this.i18nService.translate('education.learnSkill'),
-      first_job: this.i18nService.translate('education.firstJob'),
-      save_money: this.i18nService.translate('education.saveMoney'),
-      improve_grades: this.i18nService.translate('education.improveGrades'),
-      new_friends: this.i18nService.translate('education.newFriends'),
-      extracurricular: this.i18nService.translate('education.extracurricular'),
-      future_decisions: this.i18nService.translate('education.futureDecisions'),
-    };
-    return labels[interestKey] || interestKey.replace('_', ' ');
-  }
-
-  setCourseSelected(event: TrainingProgress) {
-    this.router.navigate(['/admin-education', event.trainingId]);
   }
 
   getTrainingTypeIcon(type: string): string {
@@ -456,16 +312,6 @@ export class EducationPageComponent implements OnInit {
     return map[type] || type;
   }
 
-  getDifficultyLabel(difficulty: string): string {
-    const map: Record<string, string> = {
-      BASIC: this.i18nService.translate('education.basic'),
-      INTERMEDIATE: this.i18nService.translate('education.intermediate'),
-      ADVANCED: this.i18nService.translate('education.advanced'),
-      EXPERT: this.i18nService.translate('education.expert'),
-    };
-    return map[difficulty] || difficulty;
-  }
-
   getStatusLabel(status: string): string {
     const map: Record<string, string> = {
       AVAILABLE: this.i18nService.translate('education.available'),
@@ -476,42 +322,11 @@ export class EducationPageComponent implements OnInit {
     return map[status] || status;
   }
 
-  getFormationIcon(type: string): string {
-    const icons: Record<string, string> = {
-      HIGH_SCHOOL: 'school',
-      VOCATIONAL_TRAINING: 'build',
-      UNIVERSITY_DEGREE: 'account_balance',
-      BACHELOR_DEGREE: 'school',
-      MASTER_DEGREE: 'workspace_premium',
-      DOCTORATE: 'biotech',
-      COURSE: 'menu_book',
-      WORKSHOP: 'handyman',
-      CERTIFICATION: 'verified',
-      BOOTCAMP: 'computer',
-    };
-    return icons[type] || 'school';
-  }
-
-  formatWorkingDays(days: string[]): string {
-    const map: Record<string, string> = {
-      MONDAY: this.i18nService.translate('education.monday'),
-      TUESDAY: this.i18nService.translate('education.tuesday'),
-      WEDNESDAY: this.i18nService.translate('education.wednesday'),
-      THURSDAY: this.i18nService.translate('education.thursday'),
-      FRIDAY: this.i18nService.translate('education.friday'),
-      SATURDAY: this.i18nService.translate('education.saturday'),
-      SUNDAY: this.i18nService.translate('education.sunday'),
-    };
-    return days.map((day) => map[day] || day).join(', ');
-  }
-
   onRowClick(row: TrainingProgress) {
     this.viewDetails(row);
   }
 
   onActionClick(event: { action: TableAction; row: TrainingProgress }) {
-    // Las acciones ya manejan su propia lógica
-    console.log('Acción ejecutada:', event.action.id);
     switch (event.action.id) {
       case 'goClass':
         this.asistir(event.row);
@@ -522,24 +337,16 @@ export class EducationPageComponent implements OnInit {
     }
   }
 
-  onLoadMore() {
-    console.log('Cargando más datos...');
-  }
+  onLoadMore() {}
 
-  onSelectionChange(selectedRows: TrainingProgress[]) {
-    console.log('Filas seleccionadas:', selectedRows.length);
-  }
+  onSelectionChange(selectedRows: TrainingProgress[]) {}
 
-  onBulkAction(selectedIds: number[]) {
-    console.log('Acción masiva en:', selectedIds);
-  }
+  onBulkAction(selectedIds: number[]) {}
 
-  loadCoursesJobs(page: number = 0): void {
-    // Implementar carga de cursos
-  }
+  loadCoursesJobs(page: number = 0) {}
 
   asistir(training: any): void {
-    this.isLoading = true; // Puedes usar esta variable para mostrar un spinner o deshabilitar el botón mientras se procesa la solicitud
+    this.isLoading = true;
     this.baseService
       .putItem(`${endpoint}trainer/assist/${training.id}`, { ...training })
       .subscribe(
@@ -552,10 +359,11 @@ export class EducationPageComponent implements OnInit {
           setTimeout(() => {
             this.showSaveNotification = false;
           }, 3000);
-          this.isLoading = false; // Volver a habilitar el botón o ocultar el spinner después de procesar la respuesta
+          this.isLoading = false;
         },
         (error) => {
           console.error('Error al registrar asistencia', error);
+          this.isLoading = false;
         },
       );
   }
@@ -579,6 +387,7 @@ export class EducationPageComponent implements OnInit {
         },
         (error) => {
           console.error('Error al estudiar', error);
+          this.isLoadingStudy = false;
         },
       );
     }

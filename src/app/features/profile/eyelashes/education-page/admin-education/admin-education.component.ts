@@ -1,21 +1,24 @@
 import { UserService } from './../../../../../models/services/users/users.service';
 import { BaseService } from './../../../../../models/services/base/base-service.service';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../../../enviroments/environment';
 import { CommonModule } from '@angular/common';
 import { ModalComponent } from '../../../../../shared/modal/modal.component';
 import { Subject, takeUntil } from 'rxjs';
 import { SnackbarComponent } from "../../../../../shared/snackbar/snackbar.component";
+import { I18nService } from '../../../../../core/services/i18n.service';
+import { TranslatePipe } from '../../../../../core/pipes/translate.pipe';
 
 const endpoint = environment.baseUrlSpring;
+
 @Component({
   selector: 'app-admin-education',
-  imports: [CommonModule, ModalComponent, SnackbarComponent],
+  imports: [CommonModule, ModalComponent, SnackbarComponent, TranslatePipe],
   templateUrl: './admin-education.component.html',
   styleUrl: './admin-education.component.scss',
 })
-export class AdminEducationComponent {
+export class AdminEducationComponent implements OnInit, OnDestroy {
   @Input() trainingId: number | null = null;
   @Output() back = new EventEmitter<boolean>();
 
@@ -27,43 +30,70 @@ export class AdminEducationComponent {
   isTakingExam = false;
   isLoading = false;
   isLoadingStudy = false;
-  pa:number | null = null;
-showSaveNotification = false;
-    isProcessable = true;
-character: any = null;
+  pa: number | null = null;
+  showSaveNotification = false;
+  isProcessable = true;
+  character: any = null;
+
   snack: any = {
     message: '',
-    title: '',}
-    private destroy$ = new Subject<void>();
+    title: '',
+  };
 
+  private destroy$ = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
     private baseService: BaseService,
     private userService: UserService,
+    private translateService: I18nService,
   ) {}
 
-  ngOnInit() {
-    // this.trainingId = Number(this.route.snapshot.paramMap.get('trainingId'));
+  ngOnInit(): void {
     this.loadData();
+
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user) => {
         this.character = user?.persons ?? null;
         if (
-          this.character.stats.energy < 20 ||
-          this.character.stats.stress > 80
+          this.character?.stats?.energy < 20 ||
+          this.character?.stats?.stress > 80
         ) {
           this.isProcessable = false;
         } else {
           this.isProcessable = true;
         }
       });
-    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
-          this.pa = pa ?? 5;
-    this.loadData();
 
-        });
+    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
+      this.pa = pa ?? 5;
+      this.loadData();
+    });
+
+    // Suscribirse a cambios de idioma
+    this.translateService.getCurrentLanguage$()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        if (this.showSaveNotification) {
+          this.updateSnackMessages();
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private updateSnackMessages(): void {
+    if (this.snack.message.includes('Clase online')) {
+      this.snack.message = this.translateService.translate('education.notification.attended', { name: this.formation?.name });
+      this.snack.title = this.translateService.translate('education.notification.attendedTitle');
+    } else if (this.snack.message.includes('Has estudiado')) {
+      this.snack.message = this.translateService.translate('education.notification.studied', { name: this.formation?.name });
+      this.snack.title = this.translateService.translate('education.notification.studiedTitle');
+    }
   }
 
   getExam(formationId: number): void {
@@ -94,23 +124,20 @@ character: any = null;
 
   formatTrainingType(type: string): string {
     const types: Record<string, string> = {
-      VOCATIONAL_TRAINING: 'Formación Profesional',
-      UNIVERSITY: 'Universitaria',
-      COURSE: 'Curso',
-      WORKSHOP: 'Taller',
+      VOCATIONAL_TRAINING: 'education.vocationalTraining',
+      UNIVERSITY: 'education.university',
+      COURSE: 'education.course',
+      WORKSHOP: 'education.workshop',
     };
     return types[type] || type.replace('_', ' ').toLowerCase();
-  }
-
-  formatSkillName(skill: string): string {
-    return skill.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
   }
 
   onExams(): void {
     console.log('Abrir exámenes de formación:', this.trainingId);
   }
- loadData() {
- const url: string = `${endpoint}trainer/${this.trainingId}`;
+
+  loadData(): void {
+    const url: string = `${endpoint}trainer/${this.trainingId}`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
         console.log('Detalles de la formación:', response);
@@ -122,26 +149,34 @@ character: any = null;
         console.error('Error al obtener detalles de la formación:', error);
       },
     );
-}
+  }
+
   asistir(training: any): void {
-    this.isLoading = true; // Puedes usar esta variable para mostrar un spinner o deshabilitar el botón mientras se procesa la solicitud
+    this.isLoading = true;
     this.baseService
       .putItem(`${endpoint}trainer/assist/${training.id}`, { ...training })
       .subscribe(
         (response) => {
           console.log('Asistencia registrada', response);
-          this.training = response; // Actualizar training con la respuesta del backend
-          this.snack.message = 'Clase online: ' + this.formation.name;
-          this.snack.title = 'Has asistido a clase';
+          this.training = response;
+          this.snack.message = this.translateService.translate('education.notification.attended', { name: this.formation.name });
+          this.snack.title = this.translateService.translate('education.notification.attendedTitle');
           this.userService.reloadData();
           this.showSaveNotification = true;
           setTimeout(() => {
             this.showSaveNotification = false;
           }, 3000);
-          this.isLoading = false; // Volver a habilitar el botón o ocultar el spinner después de procesar la respuesta
+          this.isLoading = false;
         },
         (error) => {
           console.error('Error al registrar asistencia', error);
+          this.isLoading = false;
+          this.snack.message = this.translateService.translate('errors.attendanceFailed');
+          this.snack.title = this.translateService.translate('common.error');
+          this.showSaveNotification = true;
+          setTimeout(() => {
+            this.showSaveNotification = false;
+          }, 3000);
         },
       );
   }
@@ -154,9 +189,9 @@ character: any = null;
       this.baseService.putItem(url, {}).subscribe(
         (response: any) => {
           console.log('Estudio registrado', response);
-          this.training = response; // Actualizar training
-          this.snack.message = 'Has estudiado la formación: ' + this.formation.name;
-          this.snack.title = 'Has estudiado 2 horas';
+          this.training = response;
+          this.snack.message = this.translateService.translate('education.notification.studied', { name: this.formation.name });
+          this.snack.title = this.translateService.translate('education.notification.studiedTitle');
           this.userService.reloadData();
           this.isLoadingStudy = false;
           this.showSaveNotification = true;
@@ -166,6 +201,13 @@ character: any = null;
         },
         (error) => {
           console.error('Error al estudiar', error);
+          this.isLoadingStudy = false;
+          this.snack.message = this.translateService.translate('errors.studyFailed');
+          this.snack.title = this.translateService.translate('common.error');
+          this.showSaveNotification = true;
+          setTimeout(() => {
+            this.showSaveNotification = false;
+          }, 3000);
         },
       );
     }
@@ -179,12 +221,13 @@ character: any = null;
     this.back.emit(false);
   }
 
-  getAvailableExams() {
+  getAvailableExams(): any[] {
     return this.exams.filter(
       (exam) => this.training.investedHours >= exam.requiredHours && this.training.grade < exam.minPassingScore,
     );
   }
-  getFinnishExams() {
+
+  getFinnishExams(): any[] {
     return this.exams.filter(
       (exam) => this.training.grade >= exam.minPassingScore,
     );
@@ -205,15 +248,17 @@ character: any = null;
           this.showExamResultModal = true;
           this.isTakingExam = false;
           this.userService.reloadData();
-          // Recargar exámenes o training
-          this.ngOnInit();
+          this.loadData();
         },
         (error) => {
           console.error('Error al tomar examen', error);
           this.isTakingExam = false;
-          alert(
-            'Error al tomar examen: ' + error.error?.message || error.message,
-          );
+          this.snack.message = this.translateService.translate('errors.examFailed', { message: error.error?.message || error.message });
+          this.snack.title = this.translateService.translate('common.error');
+          this.showSaveNotification = true;
+          setTimeout(() => {
+            this.showSaveNotification = false;
+          }, 3000);
         },
       );
     }
