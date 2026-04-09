@@ -40,11 +40,12 @@
     <!-- Contenido de pestañas - SWITCH PRINCIPAL -->
     <div [ngSwitch]="activeTab">
       <!-- ========== PESTAÑA: RESUMEN (SOLO DATOS PERSONALES REALES) ========== -->
+       <!-- Pestaña 'summary'" -->
       <div *ngSwitchCase="'summary'" class="space-y-6">
         <!-- Tarjeta de perfil básico -->
         <app-summary-page [character]="character"></app-summary-page>
       </div>
-      <!-- Fin *ngSwitchCase="'summary'" -->
+
       <!-- ========== PESTAÑA: Stast (sin cambios) ========== -->
       <!-- Pestaña: Status -->
       <div *ngIf="activeTab === 'status'" class="space-y-6">

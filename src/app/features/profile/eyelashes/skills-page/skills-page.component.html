@@ -1,52 +1,22 @@
-<div class="theme-card rounded-2xl p-6 m-6">
-          <h3 class="text-lg font-bold theme-text mb-6 flex items-center gap-2">
-            <span class="material-icons">psychology</span>
-            {{ 'profile.acquiredSkills' | translate }}
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div
-              *ngFor="let skill of getSkillsArray()"
-              class="theme-panel rounded-xl p-4"
-            >
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-3">
-                  <div
-                    class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center"
-                  >
-                    <span class="material-icons text-sm">{{
-                      getSkillIcon(skill.keyValue)
-                    }}</span>
-                  </div>
-                  <div>
-                    <h4 class="font-bold theme-text">
-                      {{ getSkillLabel(skill.keyValue) }}
-                    </h4>
-                    <p class="theme-muted text-xs">{{ 'profile.level' | translate }} {{ skill.level }}</p>
-                  </div>
-                </div>
-                <span
-                  class="theme-tag-info rounded-full px-2 py-1 text-xs"
-                  [ngClass]="
-                    skill.locked
-                      ? 'theme-status-bad-text'
-                      : 'theme-status-good-text'
-                  "
-                >
-                  {{ skill.locked ? ('profile.locked' | translate) : ('profile.available' | translate) }}
-                </span>
-              </div>
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="theme-muted">{{ 'profile.experience' | translate }}</span>
-                  <span class="theme-text">{{ skill.xp }}/100 XP</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-1.5">
-                  <div
-                    class="h-1.5 rounded-full theme-progress-good"
-                    [style.width.%]="skill.xp"
-                  ></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<div *ngIf="!showDetails">
+  <div *ngIf="getSkillsArray().length === 0" class="text-center theme-muted py-4 text-sm">
+    {{ 'profile.noSkills' | translate }}
+  </div>
+  <div *ngIf="getSkillsArray().length > 0" class="space-y-2 overflow-y-auto pr-1">
+    <app-table
+      [columns]="columns"
+      [data]="getSkillsArray()"
+      [config]="config"
+      [totalItems]="totalItems"
+      [pageSelect]="pageSelect"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+      (loadMore)="onLoadMore()"
+      (selectionChange)="onSelectionChange($event)"
+      (onBulkAction)="onBulkAction($event)"
+      (onPlusData)="loadMoreSkills($event)"
+    ></app-table>
+  </div>
+</div>
+
+<app-skill-detail *ngIf="showDetails" [skill]="selectedSkill!" (back)="showDetails=false"></app-skill-detail>

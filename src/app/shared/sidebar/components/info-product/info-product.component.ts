@@ -15,6 +15,9 @@ const endpoint = environment.baseUrlSpring + 'inventory';
 export class InfoProductComponent implements OnInit {
   isLoading = false;
   @Output() closed = new EventEmitter<any>();
+  @Output() useProduct = new EventEmitter<any>();
+  @Output() sellProduct = new EventEmitter<any>();
+  @Output() deleteProduct = new EventEmitter<any>();
 
   @Input() product: any = {
     name: 'Alquiler Estudio',
@@ -36,23 +39,29 @@ export class InfoProductComponent implements OnInit {
     ],
   };
 
+  // 🔥 NUEVO: Indica si el producto ya está en el inventario
+  @Input() isOwned: boolean = false;
+
+  // 🔥 NUEVO: ID del item en inventario (para usar/vender/eliminar)
+  @Input() inventoryItemId: number | null = null;
+
+  // 🔥 NUEVO: Cantidad en inventario
+  @Input() quantity: number = 1;
+
   constructor(
     private userService: UserService,
     private baseService: BaseService,
   ) {}
 
   ngOnInit(): void {
-    console.log('Producto:', this.product);
+    console.log('Producto:', this.product, 'Owned:', this.isOwned);
   }
 
   volver(): void {
     this.closed.emit(null);
   }
 
-  editarProducto(product: any): void {
-    // editar
-  }
-
+  // ========== ACCIONES PARA PRODUCTO NO ADQUIRIDO (TIENDA) ==========
   solicitarProducto(product: any): void {
     const characterId = this.userService.user?.persons?.id;
     const url: string = `${endpoint}/buy/${characterId}/${product.id}/${product.pa}`;
@@ -60,7 +69,7 @@ export class InfoProductComponent implements OnInit {
     this.isLoading = true;
     this.baseService.postItem(url, {}).subscribe({
       next: (response: any) => {
-        console.log('Producto solicitado:', response);
+        console.log('Producto adquirido:', response);
         this.userService.reloadData();
         setTimeout(() => {
           this.isLoading = false;
@@ -68,11 +77,102 @@ export class InfoProductComponent implements OnInit {
         }, 3000);
       },
       error: (error: any) => {
-        console.error('Error al solicitar producto:', error);
+        console.error('Error al adquirir producto:', error);
         this.isLoading = false;
       },
     });
   }
+
+  // ========== ACCIONES PARA PRODUCTO YA ADQUIRIDO (INVENTARIO) ==========
+
+  /**
+   * Usar producto del inventario
+   */
+  usarProducto(): void {
+    if (!this.inventoryItemId) {
+      console.error('No se puede usar: falta inventoryItemId');
+      return;
+    }
+
+    this.isLoading = true;
+    const url = `${endpoint}/use/${this.inventoryItemId}?characterId=${this.userService.user?.persons?.id}`;
+
+    this.baseService.postItem(url, {}).subscribe({
+      next: (response: any) => {
+        console.log('Producto usado:', response);
+        this.userService.reloadData();
+        setTimeout(() => {
+          this.isLoading = false;
+          this.useProduct.emit(this.product);
+          this.closed.emit(this.product);
+        }, 2000);
+      },
+      error: (error: any) => {
+        console.error('Error al usar producto:', error);
+        this.isLoading = false;
+      },
+    });
+  }
+
+  /**
+   * Vender producto del inventario
+   */
+  venderProducto(): void {
+    if (!this.inventoryItemId) {
+      console.error('No se puede vender: falta inventoryItemId');
+      return;
+    }
+
+    this.isLoading = true;
+    const url = `${endpoint}/sell/${this.inventoryItemId}?characterId=${this.userService.user?.persons?.id}&quantity=1`;
+
+    this.baseService.postItem(url, {}).subscribe({
+      next: (response: any) => {
+        console.log('Producto vendido:', response);
+        this.userService.reloadData();
+        setTimeout(() => {
+          this.isLoading = false;
+          this.sellProduct.emit(this.product);
+          this.closed.emit(this.product);
+        }, 2000);
+      },
+      error: (error: any) => {
+        console.error('Error al vender producto:', error);
+        this.isLoading = false;
+      },
+    });
+  }
+
+  /**
+   * Eliminar producto del inventario
+   */
+  eliminarProducto(): void {
+    if (!this.inventoryItemId) {
+      console.error('No se puede eliminar: falta inventoryItemId');
+      return;
+    }
+
+    this.isLoading = true;
+    const url = `${endpoint}/delete/${this.inventoryItemId}`;
+
+    // this.baseService.deleteItem(url).subscribe({
+    //   next: (response: any) => {
+    //     console.log('Producto eliminado:', response);
+    //     this.userService.reloadData();
+    //     setTimeout(() => {
+    //       this.isLoading = false;
+    //       this.deleteProduct.emit(this.product);
+    //       this.closed.emit(this.product);
+    //     }, 2000);
+    //   },
+    //   error: (error: any) => {
+    //     console.error('Error al eliminar producto:', error);
+    //     this.isLoading = false;
+    //   },
+    // });
+  }
+
+  // ========== MÉTODOS AUXILIARES ==========
 
   getCategoryLabel(category: string): string {
     const labels: { [key: string]: string } = {
@@ -131,9 +231,6 @@ export class InfoProductComponent implements OnInit {
     return labels[category] || category;
   }
 
-  /**
-   * Obtiene la clase CSS según la rareza
-   */
   getRarityClass(rarity: string): string {
     const classes: Record<string, string> = {
       'COMMON': 'bg-gray-500 text-white',
@@ -145,9 +242,6 @@ export class InfoProductComponent implements OnInit {
     return classes[rarity] || 'bg-gray-500 text-white';
   }
 
-  /**
-   * Obtiene la etiqueta de la rareza en español
-   */
   getRarityLabel(rarity: string): string {
     const labels: Record<string, string> = {
       'COMMON': 'Común',
@@ -159,9 +253,6 @@ export class InfoProductComponent implements OnInit {
     return labels[rarity] || rarity;
   }
 
-  /**
-   * Obtiene la clase CSS según el tipo de uso
-   */
   getUsageTypeClass(usageType: string): string {
     const classes: Record<string, string> = {
       'CONSUMABLE': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
@@ -174,9 +265,6 @@ export class InfoProductComponent implements OnInit {
     return classes[usageType] || 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300';
   }
 
-  /**
-   * Obtiene el icono según el tipo de uso
-   */
   getUsageTypeIcon(usageType: string): string {
     const icons: Record<string, string> = {
       'CONSUMABLE': 'inventory',
@@ -189,9 +277,6 @@ export class InfoProductComponent implements OnInit {
     return icons[usageType] || 'shopping_cart';
   }
 
-  /**
-   * Obtiene la etiqueta del tipo de uso en español
-   */
   getUsageTypeLabel(usageType: string): string {
     const labels: Record<string, string> = {
       'CONSUMABLE': 'Consumible',
@@ -204,9 +289,6 @@ export class InfoProductComponent implements OnInit {
     return labels[usageType] || usageType;
   }
 
-  /**
-   * Obtiene el icono según la categoría del efecto
-   */
   getEffectIcon(category: string): string {
     const icons: Record<string, string> = {
       'ENERGY': 'bolt',

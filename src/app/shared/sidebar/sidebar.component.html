@@ -115,5 +115,5 @@
   [closeOnBackdropClick]="false"
   (closeModal)="closedModal()">
 
-  <app-info-product *ngIf="tipeModal === 'product'" [product]="selectedProduct" (closed)="setNotification()"></app-info-product>
+  <app-info-product *ngIf="tipeModal === 'product'" [product]="selectedProduct" [isOwned]="false" (closed)="setNotification()"></app-info-product>
 </app-modal>

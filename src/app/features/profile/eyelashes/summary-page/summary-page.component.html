@@ -1,221 +1,242 @@
 <!-- Tarjeta de perfil básico -->
-        <div class="theme-card rounded-2xl p-6">
-          <div
-            class="flex flex-col md:flex-row gap-6 items-center md:items-start"
-          >
-            <!-- Avatar e info esencial -->
-            <div class="text-center md:text-left">
-              <div
-                class="inline-flex items-center justify-center w-24 h-24 theme-gradient rounded-3xl mb-4"
-              >
-                <img
-                  *ngIf="character.avatar;"
-                  [src]="character.avatar"
-                  alt="{{ character.name }}"
-                  class="w-full h-full object-cover rounded-3xl">
-              </div>
-            </div>
+<div class="theme-card rounded-2xl p-6">
+  <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+    <!-- Avatar e info esencial -->
+    <div class="text-center md:text-left">
+      <div class="inline-flex items-center justify-center w-24 h-24 theme-gradient rounded-3xl mb-4">
+        <img *ngIf="character.avatar"
+             [src]="character.avatar"
+             [alt]="character.name"
+             class="w-full h-full object-cover rounded-3xl">
+        <div *ngIf="!character.avatar" class="w-full h-full flex items-center justify-center">
+          <span class="material-icons text-5xl text-white">{{ getCharacterEmoji(character) }}</span>
+        </div>
+      </div>
+    </div>
 
-            <!-- Mini descripción genérica (no se inventa bio) -->
-            <div class="md:flex-1 rounded-xl p-5 w-full">
-              <h2 class="text-2xl font-bold theme-text mb-2">
-                {{ character.name }}
-              </h2>
-            <div class="flex flex-wrap justify-center md:justify-start gap-2">
-                <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
-                  {{ character.age }} {{ 'createPerson.years' | translate }}
-                </span>
-                <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
-                  {{ getGenderLabel(character.gender) }}
-                </span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <button
-                class="header-btn header-btn-primary"
-                (click)="editCharacter()"
-              >
-                <span class="material-icons text-sm mr-1">edit</span>
-                {{ 'profile.edit' | translate }}
-              </button>
-            </div>
+    <!-- Mini descripción -->
+    <div class="md:flex-1 rounded-xl p-5 w-full">
+      <h2 class="text-2xl font-bold theme-text mb-2">{{ character.name }}</h2>
+      <div class="flex flex-wrap justify-center md:justify-start gap-2">
+        <span class="theme-tag-info rounded-full px-3 py-1 text-sm">
+          {{ character.age }} {{ 'createPerson.years' | translate }}
+        </span>
+        <span class="theme-tag-success rounded-full px-3 py-1 text-sm">
+          {{ getGenderLabel(character.gender) }}
+        </span>
+        <span class="theme-tag-warning rounded-full px-3 py-1 text-sm">
+          <span class="material-icons text-sm align-middle">location_on</span>
+          Valdenia
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button class="header-btn header-btn-primary" (click)="editCharacter()">
+        <span class="material-icons text-sm mr-1">edit</span>
+        {{ 'profile.edit' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Grid de estadísticas rápidas -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+  <div class="theme-card rounded-xl p-3 text-center">
+    <div class="text-2xl font-bold theme-status-info-text">{{ character.stats.intelligence }}</div>
+    <div class="text-xs theme-muted">{{ 'profile.intelligence' | translate }}</div>
+  </div>
+  <div class="theme-card rounded-xl p-3 text-center">
+    <div class="text-2xl font-bold theme-status-success-text">{{ character.stats.charisma }}</div>
+    <div class="text-xs theme-muted">{{ 'profile.charisma' | translate }}</div>
+  </div>
+  <div class="theme-card rounded-xl p-3 text-center">
+    <div class="text-2xl font-bold theme-status-warning-text">{{ character.stats.creativity }}</div>
+    <div class="text-xs theme-muted">{{ 'profile.creativity' | translate }}</div>
+  </div>
+  <div class="theme-card rounded-xl p-3 text-center">
+    <div class="text-2xl font-bold theme-status-bad-text">{{ character.stats.resilience }}</div>
+    <div class="text-xs theme-muted">{{ 'profile.resilience' | translate }}</div>
+  </div>
+</div>
+
+<!-- Barras de estado vital -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+  <div class="theme-card rounded-xl p-4">
+    <div class="flex justify-between text-sm mb-1">
+      <span class="theme-muted flex items-center gap-1">
+        <span class="material-icons text-sm">bolt</span>
+        {{ 'profile.energy' | translate }}
+      </span>
+      <span class="theme-text font-medium">{{ character.stats.energy }}/100</span>
+    </div>
+    <div class="theme-progress-bg rounded-full h-2 overflow-hidden">
+      <div class="h-full rounded-full theme-progress-good" [style.width.%]="character.stats.energy"></div>
+    </div>
+  </div>
+  <div class="theme-card rounded-xl p-4">
+    <div class="flex justify-between text-sm mb-1">
+      <span class="theme-muted flex items-center gap-1">
+        <span class="material-icons text-sm">favorite</span>
+        {{ 'profile.health' | translate }}
+      </span>
+      <span class="theme-text font-medium">{{ character.stats.health }}/100</span>
+    </div>
+    <div class="theme-progress-bg rounded-full h-2 overflow-hidden">
+      <div class="h-full rounded-full theme-progress-good" [style.width.%]="character.stats.health"></div>
+    </div>
+  </div>
+  <div class="theme-card rounded-xl p-4">
+    <div class="flex justify-between text-sm mb-1">
+      <span class="theme-muted flex items-center gap-1">
+        <span class="material-icons text-sm">sentiment_satisfied</span>
+        {{ 'profile.happiness' | translate }}
+      </span>
+      <span class="theme-text font-medium">{{ character.stats.happiness }}/100</span>
+    </div>
+    <div class="theme-progress-bg rounded-full h-2 overflow-hidden">
+      <div class="h-full rounded-full theme-progress-good" [style.width.%]="character.stats.happiness"></div>
+    </div>
+  </div>
+  <div class="theme-card rounded-xl p-4">
+    <div class="flex justify-between text-sm mb-1">
+      <span class="theme-muted flex items-center gap-1">
+        <span class="material-icons text-sm">psychology</span>
+        {{ 'profile.stress' | translate }}
+      </span>
+      <span class="theme-text font-medium">{{ character.stats.stress }}/100</span>
+    </div>
+    <div class="theme-progress-bg rounded-full h-2 overflow-hidden">
+      <!-- Para estrés, cuanto más bajo mejor, así que invertimos la lógica -->
+      <div class="h-full rounded-full theme-progress-bad" [style.width.%]="character.stats.stress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Datos personales detallados -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+
+  <!-- Formación (Educación) -->
+  <div class="theme-card rounded-2xl p-6" *ngIf="character.education?.length">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">school</span>
+      {{ 'profile.education' | translate }}
+    </h3>
+    <div class="space-y-3">
+      <div *ngFor="let training of character.education.slice(0, 3)" class="flex items-start gap-3 theme-panel rounded-xl p-3">
+        <div class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center flex-shrink-0">
+          <span class="material-icons text-sm">school</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-medium theme-text truncate">{{ training.trainingName }}</p>
+          <p class="theme-muted text-xs">{{ training.trainingType }}</p>
+          <div class="mt-1 theme-progress-bg rounded-full h-1 overflow-hidden">
+            <div class="h-full rounded-full theme-progress-good" [style.width.%]="training.progress"></div>
+          </div>
+          <p class="text-xs theme-muted mt-0.5">{{ training.progress }}% completado</p>
+        </div>
+        <span class="status-badge" [ngClass]="getStatusBadgeClass(training.status)">
+          {{ training.status }}
+        </span>
+      </div>
+      <button *ngIf="character.education.length > 3" class="text-sm theme-accent-text flex items-center gap-1 mt-1"
+              (click)="setActiveTab('education')">
+        {{ 'profile.viewAll' | translate }} ({{ character.education.length }})
+        <span class="material-icons text-sm">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Habilidades destacadas -->
+  <div class="theme-card rounded-2xl p-6">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">psychology</span>
+      {{ 'profile.skillslabel' | translate }}
+    </h3>
+    <div class="space-y-3">
+      <div *ngFor="let skill of getTopSkills(3)" class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-icons text-sm theme-text-subtle">{{ getSkillIcon(skill.keyValue) }}</span>
+          <span class="theme-text text-sm">{{ getSkillLabel(skill.keyValue) }}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-16 theme-progress-bg rounded-full h-1 overflow-hidden">
+            <div class="h-full rounded-full theme-progress-good" [style.width.%]="getSkillProgress(skill)"></div>
+          </div>
+          <span class="theme-tag-info text-xs px-2 py-0.5 rounded-full">Nv.{{ skill.level }}</span>
+        </div>
+      </div>
+      <button *ngIf="getSkillsArray().length > 3" class="text-sm theme-accent-text flex items-center gap-1 mt-2"
+              (click)="setActiveTab('skills')">
+        {{ 'profile.viewAllSkills' | translate }} ({{ getSkillsArray().length }})
+        <span class="material-icons text-sm">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Intereses -->
+  <div class="theme-card rounded-2xl p-6">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">star</span>
+      {{ 'profile.careerInterests' | translate }}
+    </h3>
+    <div class="space-y-3">
+      <ng-container *ngFor="let group of getInterestGroups()">
+        <div *ngIf="group.items.length" class="space-y-1">
+          <h4 class="theme-text-subtle text-xs uppercase tracking-wider">{{ group.category }}</h4>
+          <div class="flex flex-wrap gap-1">
+            <span *ngFor="let item of group.items.slice(0, 4)" class="interest-tag theme-tag-info rounded-full px-2 py-0.5 text-xs">
+              {{ getInterestLabel(item) }}
+            </span>
+            <span *ngIf="group.items.length > 4" class="theme-muted text-xs flex items-center">
+              +{{ group.items.length - 4 }}
+            </span>
           </div>
         </div>
+      </ng-container>
+      <div *ngIf="getInterestGroups().length === 0" class="theme-muted text-sm text-center py-2">
+        {{ 'profile.noInterests' | translate }}
+      </div>
+    </div>
+  </div>
 
-        <!-- Datos personales detallados (solo lo que existe en character) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
-          <!-- Formación (Educación) -->
-          <div
-            class="theme-card rounded-2xl p-6"
-            *ngIf="character.education?.length"
-          >
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">school</span>
-              {{ 'profile.education' | translate }}
-            </h3>
-            <div class="space-y-3">
-              <div
-                *ngFor="let training of character.education.slice(0, 3)"
-                class="flex items-start gap-3 theme-panel rounded-xl p-3"
-              >
-                <div
-                  class="w-8 h-8 rounded-lg theme-gradient flex items-center justify-center flex-shrink-0"
-                >
-                  <span class="material-icons text-sm">school</span>
-                </div>
-                <div class="flex-1 min-w-0">
-                  <p class="font-medium theme-text truncate">
-                    {{ training.trainingName }}
-                  </p>
-                  <p class="theme-muted text-xs">
-                    {{ training.trainingType }} · {{ training.progress }}{{ 'createPerson.years' | translate }}
-                  </p>
-                </div>
-              </div>
-              <button
-                *ngIf="character.education.length > 3"
-                class="text-sm theme-accent-text flex items-center gap-1 mt-1"
-                (click)="setActiveTab('education')"
-              >
-                {{ 'profile.created' | translate }} ({{ character.education.length }})
-                <span class="material-icons text-sm">arrow_forward</span>
-              </button>
-            </div>
-          </div>
+  <!-- Detalles del personaje -->
+  <div class="theme-card rounded-2xl p-6">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">info</span>
+      {{ 'profile.personalInfo' | translate }}
+    </h3>
+    <dl class="space-y-2 text-sm">
+      <div class="flex justify-between">
+        <dt class="theme-muted">{{ 'profile.characterId' | translate }}</dt>
+        <dd class="theme-text font-mono">#{{ character.id }}</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="theme-muted">{{ 'profile.city' | translate }}</dt>
+        <dd class="theme-text"> Valdenia</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="theme-muted">{{ 'profile.residence' | translate }}</dt>
+        <dd class="theme-text">aa</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="theme-muted">{{ 'profile.created' | translate }}</dt>
+        <dd class="theme-text">{{ character.createdAt | date:'dd/MM/yyyy' }}</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="theme-muted">{{ 'profile.lastUpdate' | translate }}</dt>
+        <dd class="theme-text">{{ character.updatedAt | date:'dd/MM/yyyy' }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>
 
-          <!-- Intereses (desde getInterestGroups) -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">interests</span>
-              {{ 'profile.skills' | translate }}
-            </h3>
-            <div class="space-y-3">
-              <ng-container *ngFor="let group of getInterestGroups()">
-                <div *ngIf="group.items.length" class="space-y-1">
-                  <h4
-                    class="theme-text-subtle text-xs uppercase tracking-wider"
-                  >
-                    {{ group.category }}
-                  </h4>
-                  <div class="flex flex-wrap gap-1">
-                    <span
-                      *ngFor="let item of group.items.slice(0, 3)"
-                      class="theme-tag-default rounded-full px-2 py-0.5 text-xs"
-                    >
-                      {{ getInterestLabel(item) }}
-                    </span>
-                    <span
-                      *ngIf="group.items.length > 3"
-                      class="theme-muted text-xs flex items-center"
-                    >
-                      +{{ group.items.length - 3 }} {{ 'profile.created' | translate }}
-                    </span>
-                  </div>
-                </div>
-              </ng-container>
-              <div
-                *ngIf="getInterestGroups().length === 0"
-                class="theme-muted text-sm"
-              >
-                {{ 'profile.created' | translate }}
-              </div>
-            </div>
-          </div>
 
-          <!-- Habilidades destacadas (top 3 por nivel) -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">psychology</span>
-              {{ 'profile.skills' | translate }}
-            </h3>
-            <div class="space-y-2">
-              <div
-                *ngFor="let skill of getTopSkills(3)"
-                class="flex items-center justify-between"
-              >
-                <div class="flex items-center gap-2">
-                  <span class="material-icons text-sm theme-text-subtle">{{
-                    getSkillIcon(skill.keyValue)
-                  }}</span>
-                  <span class="theme-text text-sm">{{
-                    getSkillLabel(skill.keyValue)
-                  }}</span>
-                </div>
-                <span class="theme-tag-info text-xs px-2 py-0.5 rounded-full">
-                  Nv. {{ skill.level }}
-                </span>
-              </div>
-              <button
-                *ngIf="getSkillsArray().length > 3"
-                class="text-sm theme-accent-text flex items-center gap-1 mt-2"
-                (click)="setActiveTab('skills')"
-              >
-                {{ 'profile.created' | translate }}
-                <span class="material-icons text-sm">arrow_forward</span>
-              </button>
-            </div>
-          </div>
 
-          <!-- Detalles del personaje (ID y fechas) -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">info</span>
-              {{ 'profile.personalInfo' | translate }}
-            </h3>
-            <dl class="space-y-2 text-sm">
-              <div class="flex justify-between">
-                <dt class="theme-muted">{{ 'profile.characterId' | translate }}</dt>
-                <dd class="theme-text font-mono text-xs">{{ character.id }}</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="theme-muted">{{ 'profile.created' | translate }}</dt>
-                <dd class="theme-text">
-                  {{ character.createdAt | date: "dd/MM/yyyy" }}
-                </dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="theme-muted">{{ 'profile.lastUpdate' | translate }}</dt>
-                <dd class="theme-text">
-                  {{ character.updatedAt | date: "dd/MM/yyyy" }}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-
-        <!-- Acciones rápidas (se mantienen) -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-              <span class="material-icons">rocket_launch</span>
-              {{ 'profile.created' | translate }}
-            </h3>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button
-              class="flex-1 theme-btn justify-center"
-
-            >
-              <span class="material-icons mr-2">play_arrow</span>
-              {{ 'profile.created' | translate }}
-            </button>
-            <button
-              class="flex-1 header-btn justify-center"
-            >
-              <span class="material-icons mr-2">flag</span>
-              {{ 'profile.created' | translate }}
-            </button>
-          </div>
-        </div>
+<!-- Modal de edición -->
 <app-modal
   [open]="showModal"
-  title="Modificar"
+  title="Modificar Personaje"
   size="md"
   [showCloseButton]="true"
   [footerActionsTemplate]="true"
@@ -228,5 +249,5 @@
     [initialData]="initialData"
     (formSubmit)="onFormSubmit($event)"
   >
-  </app-form-dynamic
-></app-modal>
+  </app-form-dynamic>
+</app-modal>

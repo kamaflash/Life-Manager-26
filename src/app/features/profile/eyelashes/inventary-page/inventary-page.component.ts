@@ -1,4 +1,3 @@
-// inventory-page.component.ts
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
@@ -6,9 +5,18 @@ import { FormsModule } from '@angular/forms';
 import { UserService } from '../../../../models/services/users/users.service';
 import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
 import { I18nService } from '../../../../core/services/i18n.service';
+import { TableAction, TableColumn, TableComponent, TableConfig } from '../../../../shared/table/table.component';
+import { SnackbarComponent } from '../../../../shared/snackbar/snackbar.component';
+import { Router } from '@angular/router';
+import { InfoProductComponent } from '../../../../shared/sidebar/components/info-product/info-product.component';
+import { environment } from '../../../../../enviroments/environment';
+import { BaseService } from '../../../../models/services/base/base-service.service';
+import { ModalComponent } from "../../../../shared/modal/modal.component";
+const endpoint = environment.baseUrlSpring + 'systems';
 
-// Interfaz que coincide con el objeto recibido
+// Interfaz para el inventario
 export interface InventoryEntry {
+  id: number;
   productId: number;
   productName: string;
   category: string;
@@ -35,266 +43,77 @@ export interface InventoryEntry {
 @Component({
   selector: 'app-inventory-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, TableComponent, SnackbarComponent, InfoProductComponent, ModalComponent],
   template: `
-    <div class="theme-card inventory-container">
-      <!-- ========== CABECERA ========== -->
-      <div class="header-section p-5 border-b theme-border">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold theme-text">{{ 'inventory.title' | translate }}</h2>
-            <div class="flex gap-3 mt-1 text-sm theme-muted">
-              <span>{{ items.length }} {{ 'inventory.items' | translate }}</span>
-              <span>•</span>
-              <span
-                >{{ 'inventory.totalValue' | translate }}:
-                {{
-                  getTotalValue() | currency: 'USD' : 'symbol' : '1.0-0'
-                }}</span
-              >
-            </div>
-          </div>
-          <!-- Búsqueda y filtro -->
-          <div class="flex gap-2">
-            <div class="relative">
-              <span
-                class="material-icons absolute left-3 top-1/2 transform -translate-y-1/2 text-muted text-sm"
-                >search</span
-              >
-              <input
-                type="text"
-                [(ngModel)]="searchTerm"
-                (ngModelChange)="onSearch()"
-                [placeholder]="'inventory.searchPlaceholder' | translate"
-                class="pl-9 pr-3 py-1.5 rounded-lg border theme-border bg-transparent theme-text text-sm focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-            <select
-              [(ngModel)]="selectedRarity"
-              (ngModelChange)="onFilterRarity()"
-              class="px-3 py-1.5 rounded-lg border theme-border bg-transparent theme-text text-sm focus:outline-none"
-            >
-              <option value="">{{ 'inventory.allRarities' | translate }}</option>
-              <option *ngFor="let rarity of availableRarities" [value]="rarity">
-                {{ getRarityLabel(rarity) }}
-              </option>
-            </select>
-          </div>
+    <div class="inventory-container">
+      <div *ngIf="!showDetails">
+        <div *ngIf="!items || items.length === 0" class="text-center theme-muted py-4 text-sm">
+          {{ 'inventory.empty' | translate }}
+        </div>
+        <div *ngIf="items && items.length > 0" class="space-y-2 overflow-y-auto pr-1">
+          <app-table
+            [columns]="columns"
+            [data]="items"
+            [actions]="actions"
+            [config]="config"
+            [totalItems]="totalItems"
+            [pageSelect]="pageSelect"
+            (rowClick)="onRowClick($event)"
+            (actionClick)="onActionClick($event)"
+            (loadMore)="onLoadMore()"
+            (selectionChange)="onSelectionChange($event)"
+            (onBulkAction)="onBulkAction($event)"
+            (onPlusData)="loadMoreItems($event)"
+          ></app-table>
         </div>
       </div>
 
-      <!-- ========== GRID DE OBJETOS ========== -->
-      <div
-        *ngIf="filteredItems.length > 0; else emptyInventory"
-        class="items-grid p-5"
-      >
-        <div *ngFor="let item of paginatedItems" class="item-card theme-card">
-          <div class="item-icon">
-            <img [src]="item.product.icon" class="material-icons text-3xl" />
-          </div>
-          <div class="item-details">
-            <div class="flex justify-between items-start gap-2">
-              <h3 class="font-semibold theme-text">{{ item.product.name }}</h3>
-              <span class="badge" *ngIf="item.product.rarity">{{
-                getRarityLabel(item.product.rarity)
-              }}</span>
-            </div>
-            <p
-              *ngIf="item.product.description"
-              class="text-xs theme-muted mt-1 line-clamp-2"
-            >
-              {{ item.product.description }}
-            </p>
-            <div class="flex flex-wrap gap-3 mt-2 text-xs">
-              <span class="flex items-center gap-1"
-                ><span class="material-icons text-sm">inventory</span> x{{
-                  item.quantity
-                }}</span
-              >
-              <span class="flex items-center gap-1"
-                ><span class="material-icons text-sm">attach_money</span>
-                {{
-                  item.product.price | currency: 'USD' : 'symbol' : '1.0-0'
-                }}</span
-              >
-            </div>
-          </div>
-          <div class="item-actions flex gap-2 mt-3">
-            <button
-              *ngIf="item.product.active"
-              class="btn-sm btn-primary"
-              (click)="useItem.emit(item)"
-            >
-              <span class="material-icons text-sm">play_arrow</span>
-              {{ 'inventory.use' | translate }}
-            </button>
-            <button
-              *ngIf="item.product.sellable"
-              class="btn-sm btn-secondary"
-              (click)="sellItem.emit(item)"
-            >
-              <span class="material-icons text-sm">sell</span>
-              {{ 'inventory.sell' | translate }}
-            </button>
-            <button class="btn-sm btn-danger" (click)="removeItem.emit(item)">
-              <span class="material-icons text-sm">delete</span>
-              {{ 'inventory.delete' | translate }}
-            </button>
-          </div>
-        </div>
+      <div class="px-9">
+<app-info-product
+        *ngIf="showDetails"
+        [product]="selectedProduct"
+        [isOwned]="true"
+        [inventoryItemId]="selectedItem?.id!"
+        [quantity]="selectedItem?.quantity || 1"
+        (closed)="onModalClosed()"
+        (useProduct)="onProductUsed($event)"
+        (sellProduct)="onProductSold($event)"
+        (deleteProduct)="onProductDeleted($event)"
+      ></app-info-product>
       </div>
+      <!-- Modal de detalles del producto -->
 
-      <!-- Paginación -->
-      <div
-        *ngIf="totalPages > 1"
-        class="pagination p-5 border-t theme-border flex justify-center gap-2"
-      >
-        <button
-          class="page-btn"
-          [disabled]="currentPage === 1"
-          (click)="goToPage(currentPage - 1)"
-        >
-          <span class="material-icons">chevron_left</span>
-        </button>
-        <span class="theme-muted text-sm"
-          >{{ 'inventory.page' | translate }} {{ currentPage }}
-          {{ 'inventory.of' | translate }} {{ totalPages }}</span
-        >
-        <button
-          class="page-btn"
-          [disabled]="currentPage === totalPages"
-          (click)="goToPage(currentPage + 1)"
-        >
-          <span class="material-icons">chevron_right</span>
-        </button>
-      </div>
-
-      <ng-template #emptyInventory>
-        <div class="empty-state p-10 text-center">
-          <span class="material-icons text-5xl theme-muted mb-2"
-            >inventory</span
-          >
-          <p class="theme-muted">{{ 'inventory.empty' | translate }}</p>
-        </div>
-      </ng-template>
     </div>
+
+    <app-snackbar
+      *ngIf="showSaveNotification"
+      [message]="snack.message"
+      [title]="snack.title"
+      [type]="'success'"
+      [duration]="3000"
+      [position]="'top-right'"
+      [actionText]="('common.undo' | translate)"
+    ></app-snackbar>
+    <app-modal
+  [open]="showModal"
+  [title]="actionTitle"
+  [size]="'auto'"
+  [showCloseButton]="true"
+  [footerActionsTemplate]="true"
+  [closeOnBackdropClick]="false">
+
+</app-modal>
   `,
-  styles: [
-    `
-      :host {
-        display: block;
-      }
-      .inventory-container {
-        background: var(--bg);
-        border-radius: 0.75rem;
-        overflow: hidden;
-      }
-      .items-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 1.25rem;
-      }
-      .item-card {
-        background: var(--glass-bg);
-        backdrop-filter: blur(var(--glass-blur));
-        border-radius: 0.75rem;
-        padding: 1rem;
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-        display: flex;
-        flex-direction: column;
-      }
-      .item-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -8px var(--shadow);
-      }
-      .item-icon {
-        background: color-mix(in srgb, var(--text) 5%, transparent);
-        width: 3rem;
-        height: 3rem;
-        border-radius: 0.75rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 0.75rem;
-      }
-      .badge {
-        background: color-mix(in srgb, var(--text) 10%, transparent);
-        color: var(--text);
-        border-radius: 9999px;
-        padding: 0.125rem 0.5rem;
-        font-size: 0.7rem;
-        font-weight: 500;
-      }
-      .btn-sm {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        padding: 0.25rem 0.75rem;
-        border-radius: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s;
-        border: none;
-      }
-      .btn-primary {
-        background: var(--header-grad);
-        color: white;
-      }
-      .btn-secondary {
-        background: color-mix(in srgb, var(--text) 5%, transparent);
-        color: var(--text);
-      }
-      .btn-secondary:hover {
-        background: color-mix(in srgb, var(--text) 10%, transparent);
-      }
-      .btn-danger {
-        background: color-mix(in srgb, #ef4444 10%, transparent);
-        color: #ef4444;
-      }
-      .btn-danger:hover {
-        background: color-mix(in srgb, #ef4444 20%, transparent);
-      }
-      .page-btn {
-        background: transparent;
-        border: 1px solid var(--border);
-        border-radius: 0.5rem;
-        width: 2rem;
-        height: 2rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text);
-      }
-      .page-btn:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-      }
-      .empty-state {
-        text-align: center;
-        padding: 3rem;
-      }
-      @media (max-width: 640px) {
-        .items-grid {
-          grid-template-columns: 1fr;
-        }
-        .header-section > div {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .header-section .flex.gap-2 {
-          width: 100%;
-        }
-        .header-section input,
-        .header-section select {
-          width: 100%;
-        }
-      }
-    `,
-  ],
+  styles: [`
+    :host {
+      display: block;
+    }
+    .inventory-container {
+      background: var(--bg);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+  `]
 })
 export class InventoryPageComponent implements OnInit, OnDestroy {
   @Input() items: InventoryEntry[] = [];
@@ -304,26 +123,51 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  // Filtrado y paginación
-  searchTerm = '';
-  selectedRarity = '';
-  filteredItems: InventoryEntry[] = [];
-  availableRarities: string[] = [];
+  columns: TableColumn[] = [];
+  actions: TableAction[] = [];
+  config: TableConfig;
+  totalItems: number = 0;
+  pageSelect: number = 0;
+  showDetails = false;
+  selectedProduct: any = null;
+  selectedItem: InventoryEntry | null = null; // ✅ Item seleccionado
+  showSaveNotification = false;
+  isLoading = false;
 
-  currentPage = 1;
-  pageSize = 12;
-  totalPages = 1;
-  constructor(private userService: UserService, private i18nService: I18nService) {}
+  snack: any = {
+    message: '',
+    title: '',
+  };
+  showModal = false;
+
+  actionTitle = '';
+  constructor(
+    private userService: UserService,
+    private i18nService: I18nService,
+    private router: Router,
+    private baseService: BaseService,
+  ) {
+    this.config = {
+      viewMode: 'table',
+      itemsPerPage: 50,
+      showFilters: true,
+      showSearch: true,
+      showActions: true,
+      selectable: false,
+      stickyHeader: true,
+    };
+  }
+
   ngOnInit(): void {
-    this.updateFilteredItems();
-    this.extractRarities();
+    this.columns = this.generateInventoryColumns();
+    this.actions = this.generateTableActions();
+    this.totalItems = this.items.length;
 
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user) => {
         this.items = user?.persons?.inventory || [];
-        this.updateFilteredItems();
-        this.extractRarities();
+        this.totalItems = this.items.length;
       });
   }
 
@@ -332,113 +176,389 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  /**
+   * Genera las columnas para mostrar el inventario
+   */
+  private generateInventoryColumns(): TableColumn[] {
+    return [
+      {
+        key: 'productName',
+        label: this.i18nService.translate('inventory.name'),
+        type: 'text',
+        sortable: true,
+        filterable: true,
+        width: '250px',
+        align: 'left',
+        render: (value: string, row: InventoryEntry) => {
+          const icon = row.product.icon || this.getCategoryIcon(row.category);
+          return `<span class="material-icons text-color p-2">${icon}</span>
+                  <span>${value}</span>`;
+        },
+      },
+      {
+        key: 'category',
+        label: this.i18nService.translate('inventory.category'),
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'center',
+        render: (value: string, row: InventoryEntry) => {
+          return {
+            text: this.getCategoryLabel(value),
+            class: this.getCategoryBadgeClass(value),
+          };
+        },
+      },
+      {
+        key: 'quantity',
+        label: this.i18nService.translate('inventory.quantity'),
+        type: 'number',
+        sortable: true,
+        filterable: true,
+        width: '100px',
+        align: 'center',
+        render: (value: number) => {
+          return `x${value}`;
+        },
+      },
+      {
+        key: 'price',
+        label: this.i18nService.translate('inventory.price'),
+        type: 'number',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'center',
+        render: (value: any, row: InventoryEntry) => {
+          const price = row.product?.price || 0;
+          return `${price.toFixed(2)} €`;
+        },
+      },
+      {
+        key: 'rarity',
+        label: this.i18nService.translate('inventory.rarity'),
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '100px',
+        align: 'center',
+        render: (value: any, row: InventoryEntry) => {
+          const rarity = row.product?.rarity || 'COMMON';
+          return {
+            text: this.getRarityLabel(rarity),
+            class: this.getRarityBadgeClass(rarity),
+          };
+        },
+      },
+      {
+        key: 'usageType',
+        label: this.i18nService.translate('inventory.usageType'),
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'center',
+        render: (value: any, row: InventoryEntry) => {
+          const usageType = row.product?.usageType || 'CONSUMABLE';
+          return {
+            text: this.getUsageTypeLabel(usageType),
+            class: this.getUsageTypeBadgeClass(usageType),
+          };
+        },
+      },
+    ];
+  }
+
+  /**
+   * Genera las acciones disponibles para cada producto
+   */
+  private generateTableActions(): TableAction[] {
+    return [
+      {
+        id: 'use',
+        label: this.i18nService.translate('inventory.use'),
+        icon: 'play_arrow',
+        condition: (row: InventoryEntry) => row.product?.active === true,
+        disabled: (row: InventoryEntry) => this.isLoading,
+      },
+      {
+        id: 'sell',
+        label: this.i18nService.translate('inventory.sell'),
+        icon: 'sell',
+        condition: (row: InventoryEntry) => row.product?.sellable === true,
+        disabled: (row: InventoryEntry) => this.isLoading,
+      },
+      {
+        id: 'delete',
+        label: this.i18nService.translate('inventory.delete'),
+        icon: 'delete',
+        disabled: (row: InventoryEntry) => this.isLoading,
+      },
+    ];
+  }
+
+  /**
+   * Obtiene el icono según la categoría
+   */
+  private getCategoryIcon(category: string): string {
+    const icons: Record<string, string> = {
+      ALIMENTACION: 'restaurant',
+      VIVIENDA: 'home',
+      TRANSPORTE: 'directions_car',
+      SALUD: 'favorite',
+      ENTRETENIMIENTO: 'sports_esports',
+      TECNOLOGIA: 'computer',
+      SOCIAL: 'group',
+      EDUCACION: 'school',
+      SUSCRIPCION: 'subscriptions',
+      DEPORTE: 'fitness_center',
+      BIENESTAR: 'spa',
+      CULTURA: 'theater_comedy',
+      OCIO: 'celebration'
+    };
+    return icons[category] || 'shopping_bag';
+  }
+
+  /**
+   * Obtiene la etiqueta de la categoría
+   */
+  getCategoryLabel(category: string): string {
+    const labels: Record<string, string> = {
+      ALIMENTACION: this.i18nService.translate('inventory.category_food'),
+      VIVIENDA: this.i18nService.translate('inventory.category_housing'),
+      TRANSPORTE: this.i18nService.translate('inventory.category_transport'),
+      SALUD: this.i18nService.translate('inventory.category_health'),
+      ENTRETENIMIENTO: this.i18nService.translate('inventory.category_entertainment'),
+      TECNOLOGIA: this.i18nService.translate('inventory.category_technology'),
+      SOCIAL: this.i18nService.translate('inventory.category_social'),
+      EDUCACION: this.i18nService.translate('inventory.category_education'),
+      SUSCRIPCION: this.i18nService.translate('inventory.category_subscription'),
+      DEPORTE: this.i18nService.translate('inventory.category_sports'),
+      BIENESTAR: this.i18nService.translate('inventory.category_wellness'),
+      CULTURA: this.i18nService.translate('inventory.category_culture'),
+      OCIO: this.i18nService.translate('inventory.category_leisure')
+    };
+    return labels[category] || category;
+  }
+
+  /**
+   * Obtiene la clase CSS para el badge según la categoría
+   */
+  private getCategoryBadgeClass(category: string): string {
+    const classes: Record<string, string> = {
+      ALIMENTACION: 'badge-warning',
+      VIVIENDA: 'badge-info',
+      TRANSPORTE: 'badge-primary',
+      SALUD: 'badge-success',
+      ENTRETENIMIENTO: 'badge-danger',
+      TECNOLOGIA: 'badge-dark',
+      SOCIAL: 'badge-secondary',
+      EDUCACION: 'badge-info',
+      SUSCRIPCION: 'badge-purple',
+      DEPORTE: 'badge-success',
+      BIENESTAR: 'badge-light',
+      CULTURA: 'badge-warning',
+      OCIO: 'badge-danger'
+    };
+    return classes[category] || 'badge-default';
+  }
+
+  /**
+   * Obtiene la clase CSS para el badge según la rareza
+   */
+  private getRarityBadgeClass(rarity: string): string {
+    const classes: Record<string, string> = {
+      COMMON: 'badge-secondary',
+      RARE: 'badge-info',
+      EPIC: 'badge-purple',
+      LEGENDARY: 'badge-warning',
+      MYTHIC: 'badge-danger'
+    };
+    return classes[rarity] || 'badge-default';
+  }
+
+  /**
+   * Obtiene la clase CSS para el badge según el tipo de uso
+   */
+  private getUsageTypeBadgeClass(usageType: string): string {
+    const classes: Record<string, string> = {
+      CONSUMABLE: 'badge-warning',
+      REUSABLE: 'badge-info',
+      EQUIPABLE: 'badge-purple',
+      SUBSCRIPTION: 'badge-success',
+      UPGRADE: 'badge-danger',
+      DECORATION: 'badge-secondary'
+    };
+    return classes[usageType] || 'badge-default';
+  }
+
+  /**
+   * Obtiene la etiqueta de la rareza
+   */
   getRarityLabel(rarity: string): string {
-    const labels: { [key: string]: string } = {
-      'COMMON': this.i18nService.translate('inventory.common'),
-      'UNCOMMON': this.i18nService.translate('inventory.uncommon'),
-      'RARE': this.i18nService.translate('inventory.rare'),
-      'EPIC': this.i18nService.translate('inventory.epic'),
-      'LEGENDARY': this.i18nService.translate('inventory.legendary'),
-      'MYTHIC': this.i18nService.translate('inventory.mythic')
+    const labels: Record<string, string> = {
+      COMMON: this.i18nService.translate('inventory.common'),
+      RARE: this.i18nService.translate('inventory.rare'),
+      EPIC: this.i18nService.translate('inventory.epic'),
+      LEGENDARY: this.i18nService.translate('inventory.legendary'),
+      MYTHIC: this.i18nService.translate('inventory.mythic')
     };
     return labels[rarity] || rarity;
   }
 
-  getButtonLabel(action: string): string {
-    const labels: { [key: string]: string } = {
-      'use': this.i18nService.translate('inventory.use'),
-      'sell': this.i18nService.translate('inventory.sell'),
-      'delete': this.i18nService.translate('inventory.delete')
+  /**
+   * Obtiene la etiqueta del tipo de uso
+   */
+  getUsageTypeLabel(usageType: string): string {
+    const labels: Record<string, string> = {
+      CONSUMABLE: this.i18nService.translate('inventory.consumable'),
+      REUSABLE: this.i18nService.translate('inventory.reusable'),
+      EQUIPABLE: this.i18nService.translate('inventory.equipable'),
+      SUBSCRIPTION: this.i18nService.translate('inventory.subscription'),
+      UPGRADE: this.i18nService.translate('inventory.upgrade'),
+      DECORATION: this.i18nService.translate('inventory.decoration')
     };
-    return labels[action] || action;
+    return labels[usageType] || usageType;
   }
 
-  get paginatedItems(): InventoryEntry[] {
-    const start = (this.currentPage - 1) * this.pageSize;
-    return this.filteredItems.slice(start, start + this.pageSize);
+  /**
+   * Ver detalles del producto
+   */
+  viewDetails(item: InventoryEntry): void {
+    this.selectedItem = item; // ✅ Guardar el item completo
+    this.selectedProduct = item.product;
+    this.showDetails = true;
   }
 
-  getTotalValue(): number {
-    return this.items.reduce(
-      (sum, item) => sum + item.product.price * item.quantity,
-      0,
-    );
+  /**
+   * Cierra el modal y recarga el inventario
+   */
+  onModalClosed(): void {
+    this.showDetails = false;
+    this.selectedItem = null;
+    this.selectedProduct = null;
+    this.loadInventory();
   }
 
-  onSearch(): void {
-    this.currentPage = 1;
-    this.updateFilteredItems();
+  /**
+   * Evento cuando se usa un producto
+   */
+  onProductUsed(product: any): void {
+    console.log('Producto usado:', product);
+    this.selectedProduct = product; // Actualizar el producto seleccionado
+    this.showModal = true;
+    this.actionTitle = this.i18nService.translate('inventory.use_product', { name: product.name });
+    // Mostrar notificación
+    this.snack.message = this.i18nService.translate('inventory.product_used', { name: product.name });
+    this.snack.title = this.i18nService.translate('inventory.use_success');
+    this.showSaveNotification = true;
+
+
+    setTimeout(() => {
+      this.showSaveNotification = false;
+    }, 3000);
+
+    // Recargar inventario
+    this.loadInventory();
   }
 
-  onFilterRarity(): void {
-    this.currentPage = 1;
-    this.updateFilteredItems();
-  }
+  /**
+   * Evento cuando se vende un producto
+   */
+  onProductSold(product: any): void {
+    console.log('Producto vendido:', product);
 
-  private updateFilteredItems(): void {
-    let filtered = this.items;
-    if (this.searchTerm.trim()) {
-      const term = this.searchTerm.toLowerCase();
-      filtered = filtered.filter((item) =>
-        item.product.name.toLowerCase().includes(term),
-      );
+    // Mostrar notificación
+    this.snack.message = this.i18nService.translate('inventory.product_sold', { name: product.name });
+    this.snack.title = this.i18nService.translate('inventory.sell_success');
+    this.showSaveNotification = true;
+
+    // Emitir evento al padre
+    if (this.selectedItem) {
+      this.sellItem.emit(this.selectedItem);
     }
-    if (this.selectedRarity) {
-      filtered = filtered.filter(
-        (item) => item.product.rarity === this.selectedRarity,
-      );
+
+    setTimeout(() => {
+      this.showSaveNotification = false;
+    }, 3000);
+
+    // Recargar inventario
+    this.loadInventory();
+  }
+
+  /**
+   * Evento cuando se elimina un producto
+   */
+  onProductDeleted(product: any): void {
+    console.log('Producto eliminado:', product);
+
+    // Mostrar notificación
+    this.snack.message = this.i18nService.translate('inventory.product_deleted', { name: product.name });
+    this.snack.title = this.i18nService.translate('inventory.delete_success');
+    this.showSaveNotification = true;
+
+    // Emitir evento al padre
+    if (this.selectedItem) {
+      this.removeItem.emit(this.selectedItem);
     }
-    this.filteredItems = filtered;
-    this.totalPages = Math.ceil(this.filteredItems.length / this.pageSize);
-    if (this.currentPage > this.totalPages && this.totalPages > 0) {
-      this.currentPage = this.totalPages;
-    } else if (this.totalPages === 0) {
-      this.currentPage = 1;
+
+    setTimeout(() => {
+      this.showSaveNotification = false;
+    }, 3000);
+
+    // Recargar inventario
+    this.loadInventory();
+  }
+
+  onRowClick(row: InventoryEntry): void {
+    this.viewDetails(row);
+  }
+
+  onActionClick(event: { action: TableAction; row: InventoryEntry }): void {
+    switch (event.action.id) {
+      case 'use':
+        this.useItem.emit(event.row);
+        break;
+      case 'sell':
+        this.sellItem.emit(event.row);
+        break;
+      case 'delete':
+        this.removeItem.emit(event.row);
+        break;
     }
   }
 
-  private extractRarities(): void {
-    const rarities = new Set<string>();
-    this.items.forEach((item) => {
-      if (item.product.rarity) rarities.add(item.product.rarity);
+  onLoadMore(): void {}
+
+  onSelectionChange(selectedRows: InventoryEntry[]): void {}
+
+  onBulkAction(selectedIds: number[]): void {}
+
+  loadMoreItems(page: number = 0): void {}
+
+  loadInventory(): void {
+    this.userService.reloadData();
+  }
+
+  useProduct(product: any, hours:number): void {
+    if (!this.selectedItem) {
+      console.error('No se puede usar el producto: no hay item seleccionado');
+      return;
+    }
+    this.isLoading = true;
+    const url = `${endpoint}/ussed/${this.userService.user?.persons?.idd}/${this.selectedItem.id}/${hours}`;
+    this.baseService.postItem(url, {}).subscribe({
+      next: (response: any) => {
+        console.log('Producto usado:', response);
+        this.userService.reloadData();
+        this.isLoading = false;
+        this.showModal = false; // Cerrar modal después de usar el producto
+      },
+      error: (error: any) => {
+        console.error('Error al usar producto:', error);
+        this.isLoading = false;
+      },
     });
-    this.availableRarities = Array.from(rarities);
   }
-
-  goToPage(page: number): void {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
-    }
-  }
-}
-
-// Función helper (opcional) para mapear desde la estructura antigua a la nueva
-// Si la necesitas, puedes conservarla o eliminarla según tu caso.
-export function mapProductToInventoryEntry(
-  product: any,
-  quantity: number = 1,
-): InventoryEntry {
-  return {
-    productId: product.id,
-    productName: product.name,
-    category: product.category,
-    quantity,
-    product: {
-      id: product.id,
-      name: product.name,
-      description: product.description,
-      img: product.img,
-      icon: product.icon,
-      price: product.price,
-      sellable: product.sellable,
-      pa: product.pa,
-      usageType: product.usageType,
-      active: product.active,
-      rarity: product.rarity,
-      stackable: product.stackable,
-      cooldownHours: product.cooldownHours,
-      category: product.category,
-      effects: product.effects || [],
-    },
-  };
 }

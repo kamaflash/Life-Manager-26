@@ -9,11 +9,12 @@ import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../core/pipes';
+
 const endpoint = environment.baseUrlSpring + 'characters/';
 
 @Component({
   selector: 'app-summary-page',
-  imports: [CommonModule, ModalComponent, FormDynamicComponent,TranslatePipe],
+  imports: [CommonModule, ModalComponent, FormDynamicComponent, TranslatePipe],
   templateUrl: './summary-page.component.html',
   styleUrl: './summary-page.component.scss'
 })
@@ -24,9 +25,8 @@ export class SummaryPageComponent {
   isLoading: boolean = false;
   initialData = {};
 
-characterConfig: FormConfig = {
+  characterConfig: FormConfig = {
     sections: [
-      // Sección 1: Información Básica
       {
         fields: [
           {
@@ -47,7 +47,6 @@ characterConfig: FormConfig = {
         ],
       },
     ],
-
     columns: 2,
     showProgress: false,
     currentStep: 1,
@@ -62,19 +61,19 @@ characterConfig: FormConfig = {
     private translateService: I18nService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit(): void {}
 
-  }
   getCharacterEmoji(character: Character): string {
-      const emojiMap: { [key: string]: string } = {
-        male: '👨',
-        female: '👩',
-        nonbinary: '🧑',
-        unspecified: '😊',
-      };
-      return emojiMap[character.gender] || '👤';
-    }
-getGenderLabel(gender: string): string {
+    const emojiMap: { [key: string]: string } = {
+      male: '👨',
+      female: '👩',
+      nonbinary: '🧑',
+      unspecified: '😊',
+    };
+    return emojiMap[character.gender] || '👤';
+  }
+
+  getGenderLabel(gender: string): string {
     const labels: { [key: string]: string } = {
       male: 'Hombre',
       female: 'Mujer',
@@ -83,49 +82,72 @@ getGenderLabel(gender: string): string {
     };
     return labels[gender] || gender;
   }
+
+  getStatusBadgeClass(status: string): string {
+    switch (status) {
+      case 'IN_PROGRESS': return 'theme-status-info';
+      case 'COMPLETED': return 'theme-status-good';
+      case 'FAILED': return 'theme-status-bad';
+      default: return 'theme-status-warning';
+    }
+  }
+
+  getSkillProgress(skill: any): number {
+    const xpNeeded = skill.level * 100;
+    return (skill.xp / xpNeeded) * 100;
+  }
+
   editCharacter(): void {
     this.showModal = true;
   }
+
   setActiveTab(tabId: string): void {
     this.activeTab = tabId;
+    // Navegar a la ruta correspondiente según la pestaña
+    switch (tabId) {
+      case 'education':
+        this.router.navigate(['/profile/education']);
+        break;
+      case 'skills':
+        this.router.navigate(['/profile/skills']);
+        break;
+      case 'finances':
+        this.router.navigate(['/profile/finances']);
+        break;
+    }
   }
+
+  goToEducation(): void {
+    this.router.navigate(['/profile/education']);
+  }
+
+  goToSkills(): void {
+    this.router.navigate(['/profile/skills']);
+  }
+
+  goToFinances(): void {
+    this.router.navigate(['/profile/finances']);
+  }
+
   getInterestGroups() {
     const careerInterests = this.character.interests.filter((interest) =>
       [
-        'technology',
-        'health',
-        'construction',
-        'business',
-        'creative',
-        'social',
-        'science',
-        'hospitality',
+        'technology', 'health', 'construction', 'business', 'creative',
+        'social', 'science', 'hospitality'
       ].includes(interest),
     );
 
     const longTermGoals = this.character.interests.filter((interest) =>
       [
-        'stable_career',
-        'own_business',
-        'travel',
-        'family',
-        'contribute',
-        'recognition',
-        'work_life_balance',
-        'financial_independence',
+        'stable_career', 'own_business', 'travel', 'family', 'contribute',
+        'recognition', 'work_life_balance', 'financial_independence'
       ].includes(interest),
     );
 
     const shortTermGoals = this.character.interests.filter((interest) =>
       [
-        'finish_studies',
-        'learn_skill',
-        'first_job',
-        'save_money',
-        'improve_grades',
-        'new_friends',
-        'extracurricular',
-        'future_decisions',
+        'finish_studies', 'learn_skill', 'first_job', 'save_money',
+        'improve_grades', 'new_friends', 'extracurricular', 'future_decisions'
       ].includes(interest),
     );
 
@@ -154,6 +176,7 @@ getGenderLabel(gender: string): string {
 
     return groups;
   }
+
   getInterestLabel(interestKey: string): string {
     const labels: { [key: string]: string } = {
       // Intereses profesionales
@@ -165,7 +188,6 @@ getGenderLabel(gender: string): string {
       social: 'Social',
       science: 'Ciencia',
       hospitality: 'Hostelería',
-
       // Metas a largo plazo
       stable_career: 'Carrera estable',
       own_business: 'Negocio propio',
@@ -175,7 +197,6 @@ getGenderLabel(gender: string): string {
       recognition: 'Reconocimiento profesional',
       work_life_balance: 'Equilibrio vida-trabajo',
       financial_independence: 'Independencia financiera',
-
       // Metas inmediatas
       finish_studies: 'Terminar estudios',
       learn_skill: 'Aprender habilidad',
@@ -186,20 +207,23 @@ getGenderLabel(gender: string): string {
       extracurricular: 'Actividades extra',
       future_decisions: 'Decisiones futuras',
     };
-    return labels[interestKey] || interestKey.replace('_', ' ');
+    return labels[interestKey] || interestKey.replace(/_/g, ' ');
   }
+
   getSkillsArray() {
+    if (!this.character.skills) return [];
     return Object.values(this.character.skills);
   }
+
   getTopSkills(limit: number): any[] {
     const skills = this.getSkillsArray();
     if (!skills || skills.length === 0) return [];
-    // Ordenar por nivel descendente y tomar los primeros 'limit'
     return skills
-      .filter((s) => !s.locked) // Solo disponibles
+      .filter((s) => !s.locked)
       .sort((a, b) => b.level - a.level)
       .slice(0, limit);
   }
+
   getSkillIcon(skillKey: string): string {
     const icons: { [key: string]: string } = {
       math_logic: 'calculate',
@@ -221,10 +245,9 @@ getGenderLabel(gender: string): string {
     };
     return icons[skillKey] || 'psychology';
   }
+
   getSkillLabel(skillKey: string | null | undefined): string {
-    if (!skillKey) {
-      return '—';
-    }
+    if (!skillKey) return '—';
 
     const labels: { [key: string]: string } = {
       math_logic: 'Matemáticas y Lógica',
@@ -244,30 +267,14 @@ getGenderLabel(gender: string): string {
       cooking: 'Cocina',
       languages: 'Idiomas',
     };
+    return labels[skillKey] || skillKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  }
 
-    return labels[skillKey] || skillKey.replace(/_/g, ' ').toUpperCase();
-  }
-  private calculateMonthlyAmount(amount: number, frequency: string): number {
-    switch (frequency) {
-      case 'DAILY':
-        return amount * 30;
-      case 'WEEKLY':
-        return amount * 4;
-      case 'MONTHLY':
-        return amount;
-      case 'YEARLY':
-        return amount / 12;
-      case 'ONE_TIME':
-        return amount / 12; // Distribuido en un año
-      default:
-        return amount;
-    }
-  }
   onFormSubmit(data: any): void {
     this.isLoading = true;
     const url: string = endpoint + this.userService.user?.persons.id;
     const name = data.name;
-    this.baseService.putItem(url, name).subscribe((resp: any) => {
+    this.baseService.putItem(url, { name }).subscribe((resp: any) => {
       this.character = resp;
       this.userService.reloadData();
       setTimeout(() => {
@@ -276,6 +283,7 @@ getGenderLabel(gender: string): string {
       }, 3000);
     });
   }
+
   closedModal() {
     this.userService.reloadData();
     this.showModal = false;
