@@ -15,6 +15,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { UserService } from '../../models/services/users/users.service';
 import { DayEvent, DayProgressService } from '../../core/services/data.service';
 import { Character } from '../../core/interfaces';
+import { Router } from '@angular/router';
 
 export interface LogEntry {
   timestamp: string;
@@ -43,7 +44,8 @@ animatedPercentage = 0;
   constructor(
     private dayProgressService: DayProgressService,
     private userService: UserService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private routes: Router
   ) {}
 
   ngOnInit(): void {
@@ -96,6 +98,7 @@ animatedPercentage = 0;
           this.isProcessing = false;
           this.onClose();
           this.cdr.detectChanges();
+          this.routes.navigate(['/notifications-admin']); // redirige al dashboard después de completar el proceso
 
         }
       });

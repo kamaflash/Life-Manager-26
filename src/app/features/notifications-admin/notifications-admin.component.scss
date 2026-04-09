@@ -1,0 +1,16 @@
+/* Opcional: si quieres un efecto de brillo sutil */
+.selected-notification {
+  border: 2px solid var(--border);
+  box-shadow: 0 0 0 1px var(--border), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Modo oscuro - ajuste opcional */
+.dark .selected-notification {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.selected-notification {
+  outline: 2px solid var(--border);
+  outline-offset: -1px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: var(--dropdown-hover);
+}

@@ -49,7 +49,6 @@ interface TrainingProgress {
   selector: 'app-education-page',
   imports: [
     CommonModule,
-    ModalComponent,
     TranslatePipe,
     SnackbarComponent,
     TableComponent,

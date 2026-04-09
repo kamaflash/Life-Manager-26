@@ -81,32 +81,41 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
   }
 
   // ==================== CARGA DE NOTIFICACIONES ====================
-  getNotifications(): void {
-    if (!this.character?.id) {
-      this.loading = false;
-      return;
-    }
-    const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
-    this.loading = true;
-    this.baseService.getItems(url).subscribe({
-      next: (resp: any) => {
-        if (this.pageSelect === 0) {
-          this.notifications = resp.notifications;
-          this.selectedResourceData = this.notifications.length > 0 ? this.notifications[this.notifications.length] : null;
-        } else {
-          this.notifications = [...this.notifications, ...resp.notifications];
-        }
-                  this.selectedResourceData = this.notifications.length > 0 ? this.notifications[this.notifications.length] : null;
-
-        this.totalItems = resp.totalItems;
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Error loading notifications', error);
-        this.loading = false;
-      },
-    });
+  // ==================== CARGA DE NOTIFICACIONES ====================
+getNotifications(): void {
+  if (!this.character?.id) {
+    this.loading = false;
+    return;
   }
+  const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
+  this.loading = true;
+  this.baseService.getItems(url).subscribe({
+    next: (resp: any) => {
+      if (this.pageSelect === 0) {
+        this.notifications = resp.notifications;
+
+        // ✅ SELECCIONAR LA ÚLTIMA NOTIFICACIÓN (más reciente)
+        if (this.notifications.length > 0 && !this.selectedNotification) {
+          // Ordenar por fecha descendente (más reciente primero)
+          const sortedNotifications = [...this.notifications].sort((a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+          const lastNotification = sortedNotifications[0]; // La más reciente
+          this.selectNotification(lastNotification);
+        }
+      } else {
+        this.notifications = [...this.notifications, ...resp.notifications];
+      }
+
+      this.totalItems = resp.totalItems;
+      this.loading = false;
+    },
+    error: (error) => {
+      console.error('Error loading notifications', error);
+      this.loading = false;
+    },
+  });
+}
 
   loadMore(): void {
     if (this.notifications.length < this.totalItems) {
@@ -294,4 +303,151 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
       this.router.navigate(['/jobs', this.selectedResourceData.id]);
     }
   }
+  /**
+ * Verifica si es un evento conocido de COURSE
+ */
+isKnownCourseEvent(eventType: string): boolean {
+  const knownEvents = ['EXAM_PASSED', 'COURSE_COMPLETED', 'SCHOLARSHIP_APPROVED', 'SCHOLARSHIP_APPLIED', 'NEW_COURSE'];
+  return knownEvents.includes(eventType);
+}
+
+/**
+ * Obtiene el icono según el tipo de evento
+ */
+getIconForEventType(eventType: string, resourceType: string): string {
+  const iconMap: Record<string, string> = {
+    // Course events
+    EXAM_PASSED: 'check_circle',
+    EXAM_FAILED: 'cancel',
+    COURSE_COMPLETED: 'school',
+    NEW_COURSE: 'new_releases',
+    COURSE_ENROLLMENT: 'play_circle',
+
+    // Scholarship events
+    SCHOLARSHIP_APPROVED: 'emoji_events',
+    SCHOLARSHIP_REJECTED: 'cancel',
+    SCHOLARSHIP_APPLIED: 'send',
+
+    // Job events
+    JOB_OFFER: 'work',
+    JOB_APPLICATION_ACCEPTED: 'check_circle',
+    JOB_APPLICATION_REJECTED: 'cancel',
+
+    // General
+    WELCOME: 'waving_hand',
+    ACHIEVEMENT_UNLOCKED: 'stars',
+    LEVEL_UP: 'trending_up'
+  };
+
+  if (eventType && iconMap[eventType]) {
+    return iconMap[eventType];
+  }
+
+  // Fallback por resourceType
+  const resourceIcons: Record<string, string> = {
+    USER: 'person',
+    COURSE: 'school',
+    PRODUCT: 'shopping_bag',
+    JOBS: 'work'
+  };
+
+  return resourceIcons[resourceType] || 'notifications';
+}
+
+/**
+ * Navegar a beca
+ */
+goToScholarship(): void {
+  if (this.selectedResourceData?.id) {
+    this.router.navigate(['/scholarships', this.selectedResourceData.id]);
+  }
+}
+
+/**
+ * Navegar a finanzas
+ */
+goToFinances(): void {
+  this.router.navigate(['/profile/finances']);
+}
+
+searchTerm: string = '';
+filteredNotifications: any[] = [];
+isDarkMode: boolean = false;
+
+// Formato de tiempo relativo
+formatTimeAgo(date: string): string {
+  if (!date) return '-';
+  const now = new Date();
+  const past = new Date(date);
+  const diffMs = now.getTime() - past.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return 'Ahora';
+  if (diffMins < 60) return `${diffMins} min`;
+  if (diffHours < 24) return `${diffHours} h`;
+  if (diffDays < 7) return `${diffDays} d`;
+  return past.toLocaleDateString();
+}
+
+// Agrupar notificaciones por fecha
+get groupedNotifications(): { label: string; notifications: any[] }[] {
+  const groups: { [key: string]: any[] } = {};
+
+  this.filteredNotifications.forEach(notif => {
+    const date = new Date(notif.createdAt);
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    let label: string;
+    if (date.toDateString() === today.toDateString()) {
+      label = 'Hoy';
+    } else if (date.toDateString() === yesterday.toDateString()) {
+      label = 'Ayer';
+    } else if (date.getTime() > today.getTime() - 7 * 86400000) {
+      label = 'Esta semana';
+    } else {
+      label = 'Anterior';
+    }
+
+    if (!groups[label]) groups[label] = [];
+    groups[label].push(notif);
+  });
+
+  return Object.entries(groups).map(([label, notifications]) => ({ label, notifications }));
+}
+
+// Filtrar notificaciones
+filterNotifications(): void {
+  if (!this.searchTerm.trim()) {
+    this.filteredNotifications = [...this.notifications];
+  } else {
+    const term = this.searchTerm.toLowerCase();
+    this.filteredNotifications = this.notifications.filter(n =>
+      n.title?.toLowerCase().includes(term) ||
+      n.message?.toLowerCase().includes(term) ||
+      n.resourceType?.toLowerCase().includes(term)
+    );
+  }
+}
+
+// Badge por resourceType
+getResourceTypeBadgeClass(resourceType: string): string {
+  const classes: Record<string, string> = {
+    USER: 'bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400',
+    COURSE: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
+    PRODUCT: 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400',
+    JOBS: 'bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400'
+  };
+  return classes[resourceType] || 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400';
+}
+
+// Detectar modo oscuro
+detectDarkMode(): void {
+  this.isDarkMode = document.documentElement.classList.contains('dark');
+  // O si usas un servicio:
+  // this.isDarkMode = this.themeService.isDarkMode();
+}
 }

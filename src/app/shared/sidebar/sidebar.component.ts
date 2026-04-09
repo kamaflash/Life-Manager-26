@@ -25,7 +25,6 @@ const endpoint = environment.baseUrlSpring + 'products';
   imports: [
     CommonModule,
     ModalComponent,
-    SearchComponent,
     InfoProductComponent,
   ],
   templateUrl: './sidebar.component.html',

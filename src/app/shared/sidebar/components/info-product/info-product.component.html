@@ -1,9 +1,16 @@
 <div class="rounded-xl overflow-hidden flex flex-col md:flex-row">
   <!-- ========== COLUMNA IZQUIERDA: IMAGEN ========== -->
-  <div *ngIf="product.img" class="w-full md:w-1/3 lg:w-1/4 h-64 md:h-auto">
+  <div *ngIf="product.img" class="w-full md:w-1/3 lg:w-1/4 h-64 md:h-auto relative">
     <img [src]="product.img"
          alt="{{ product.name }}"
          class="w-full h-full object-cover">
+    <!-- Badge de rareza sobre la imagen -->
+    <div class="absolute top-3 left-3">
+      <span class="px-2 py-1 rounded-lg text-xs font-bold shadow-lg"
+            [ngClass]="getRarityClass(product.rarity)">
+        {{ getRarityLabel(product.rarity) }}
+      </span>
+    </div>
   </div>
 
   <!-- ========== COLUMNA DERECHA: CONTENIDO ========== -->
@@ -18,6 +25,15 @@
               {{ getCategoryLabel(product.category) }}
             </span>
 
+            <!-- Tipo de uso -->
+            <span class="rounded-full px-3 py-1 text-xs font-medium"
+                  [ngClass]="getUsageTypeClass(product.usageType)">
+              <span class="material-icons text-xs align-text-bottom mr-0.5">
+                {{ getUsageTypeIcon(product.usageType) }}
+              </span>
+              {{ getUsageTypeLabel(product.usageType) }}
+            </span>
+
             <!-- Estado -->
             <span class="rounded-full px-3 py-1 text-xs font-medium"
                   [ngClass]="product.active
@@ -28,39 +44,47 @@
               </span>
               {{ product.active ? 'Activo' : 'Inactivo' }}
             </span>
-
-            <span class="theme-tag-success rounded-full px-3 py-1 text-xs font-medium">
-              {{ product.pa }} PA
-            </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ========== MÉTRICAS ========== -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-5">
+    <!-- ========== MÉTRICAS PRINCIPALES ========== -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-5">
       <!-- Precio -->
       <div class="theme-panel rounded-lg p-3 text-center">
-        <div class="text-2xl font-bold theme-accent-text">
+        <div class="text-2xl font-bold text-green-600 dark:text-green-400">
           {{ formatCurrency(product.price) }}
         </div>
-        <div class="theme-muted text-xs mt-0.5">Precio mensual</div>
+        <div class="theme-muted text-xs mt-0.5">Precio</div>
       </div>
 
-      <!-- Nº efectos -->
+      <!-- PA (Puntos de Acción) -->
       <div class="theme-panel rounded-lg p-3 text-center">
         <div class="text-2xl font-bold theme-accent-text">
-          {{ product.effects?.length || 0 }}
+          {{ product.pa || 0 }}
         </div>
-        <div class="theme-muted text-xs mt-0.5">Efectos</div>
+        <div class="theme-muted text-xs mt-0.5">Puntos de Acción</div>
       </div>
 
-      <!-- ID -->
+      <!-- Cooldown -->
       <div class="theme-panel rounded-lg p-3 text-center">
-        <div class="text-sm font-bold theme-text">
-          #{{ product.id }}
+        <div class="text-2xl font-bold theme-accent-text">
+          {{ product.cooldownHours || 0 }}
         </div>
-        <div class="theme-muted text-xs mt-0.5">Identificador</div>
+        <div class="theme-muted text-xs mt-0.5">Horas de enfriamiento</div>
+      </div>
+
+      <!-- Stackable -->
+      <div class="theme-panel rounded-lg p-3 text-center">
+        <div class="text-2xl font-bold theme-accent-text">
+          <span class="material-icons text-2xl">
+            {{ product.stackable ? 'layers' : 'layers_clear' }}
+          </span>
+        </div>
+        <div class="theme-muted text-xs mt-0.5">
+          {{ product.stackable ? 'Acumulable' : 'No acumulable' }}
+        </div>
       </div>
     </div>
 
@@ -83,7 +107,7 @@
     <div class="px-5 pb-5">
       <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
         <span class="material-icons text-base mr-1">bolt</span>
-        Efectos
+        Efectos al usar
       </h4>
       <div class="space-y-2">
         <div *ngFor="let effect of product.effects"
@@ -91,12 +115,7 @@
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
               <span class="material-icons text-sm text-blue-600 dark:text-blue-400">
-                {{
-                  effect.category === 'ENERGY' ? 'electric_bolt' :
-                  effect.category === 'WATER' ? 'water_drop' :
-                  effect.category === 'CO2' ? 'cloud' :
-                  'tune'
-                }}
+                {{ getEffectIcon(effect.category) }}
               </span>
             </span>
             <span class="font-medium theme-text">
@@ -118,6 +137,22 @@
       </div>
     </div>
 
+    <!-- ========== INFORMACIÓN ADICIONAL ========== -->
+    <div class="px-5 pb-3">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="theme-panel rounded-lg p-2 text-center">
+          <div class="text-xs theme-muted">ID Producto</div>
+          <div class="text-sm font-semibold theme-text">#{{ product.id }}</div>
+        </div>
+        <div class="theme-panel rounded-lg p-2 text-center">
+          <div class="text-xs theme-muted">Vendible</div>
+          <div class="text-sm font-semibold" [class.text-green-600]="product.sellable" [class.text-red-600]="!product.sellable">
+            {{ product.sellable ? 'Sí' : 'No' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ========== BOTONES ========== -->
     <div class="border-t theme-border p-5 flex gap-3">
       <button class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50"
@@ -129,7 +164,12 @@
         <span class="material-icons" *ngIf="!isLoading">
           shopping_cart
         </span>
-        Adquirir
+        Adquirir por {{ product.pa || 0 }} PA
+      </button>
+      <button class="flex-1 header-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
+              (click)="volver()">
+        <span class="material-icons">close</span>
+        Cerrar
       </button>
     </div>
   </div>

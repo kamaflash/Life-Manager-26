@@ -1218,5 +1218,25 @@
     "attendedTitle": "Has asistido a clase",
     "studied": "Has estudiado la formación: {{name}}",
     "studiedTitle": "Has estudiado 2 horas"
-  }
+  },
+  "products": {
+  "price": "Precio",
+  "actionPoints": "Puntos de Acción",
+  "cooldown": "Horas de enfriamiento",
+  "stackable": "Acumulable",
+  "nonStackable": "No acumulable",
+  "sellable": "Vendible",
+  "nonSellable": "No vendible",
+  "common": "Común",
+  "rare": "Raro",
+  "epic": "Épico",
+  "legendary": "Legendario",
+  "mythic": "Mítico",
+  "consumable": "Consumible",
+  "reusable": "Reutilizable",
+  "equipable": "Equipable",
+  "subscription": "Suscripción",
+  "upgrade": "Mejora",
+  "decoration": "Decoración"
+}
 }

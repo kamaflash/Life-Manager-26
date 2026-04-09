@@ -5,37 +5,50 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root {
-  --bg: #f8fafc; /* slate-50 - light theme */
-  --text: #0f172a; /* slate-900 */
-  --muted: #475569; /* slate-600 */
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
   --header-grad: linear-gradient(90deg,#eef2ff,#e9d5ff,#fee2e2);
   --dropdown-bg: rgba(255,255,255,0.95);
   --dropdown-text: #0f172a;
   --dropdown-hover: rgba(0,0,0,0.04);
   --btn-primary-border: rgba(0,0,0,0.06);
-  --btn-primary-bg:rgba(0,0,0,0.06);
-   --income-bg: #22c55e;      /* o var(--success) si ya existe */
-  --expense-bg: #ef4444;     /* o var(--danger) */
+  --btn-primary-bg: rgba(0,0,0,0.06);
+  --income-bg: #22c55e;
+  --expense-bg: #ef4444;
   --badge-default-bg: #64748b;
-  --text-alert:#e9d5ff;
+  --text-alert: #e9d5ff;
+
+  /* Estados con color acorde al tema */
+  --status-bad: #ef4444;
+  --status-warning: #f59e0b;
+  --status-good: #22c55e;
+  --status-info: #3b82f6;
+  --status-excellent: #8b5cf6;
 }
 
 .dark {
-  --bg: #0a0f1f;                    /* Fondo más profundo con matiz azul oscuro */
-  --text: #f3f4f6;                   /* Texto principal blanco suave (gray-100) */
-  --text-button: #ffffff;             /* Texto de botones blanco puro */
-  --muted: #9aa4b6;                  /* Gris azulado suave para texto secundario */
-  --header-grad: linear-gradient(90deg, #4f46e5, #d946ef, #ec4899); /* Índigo → magenta → rosa */
-  --dropdown-bg: #0c1122;              /* Fondo de desplegables (gray-800) */
+  --bg: #0a0f1f;
+  --text: #f3f4f6;
+  --text-button: #ffffff;
+  --muted: #9aa4b6;
+  --header-grad: linear-gradient(90deg, #4f46e5, #d946ef, #ec4899);
+  --dropdown-bg: #0c1122;
   --dropdown-text: #f3f4f6;
   --dropdown-hover: rgba(255, 255, 255, 0.08);
   --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --border:#d946ef;
-  --text-alert:#e9d5ff;
-  --text-alert:#e9d5ff;
+  --border: #d946ef;
+  --text-alert: #e9d5ff;
+
+  --status-bad: #f87171;
+  --status-warning: #fbbf24;
+  --status-good: #4ade80;
+  --status-info: #60a5fa;
+  --status-excellent: #a78bfa;
 }
+
 .dark2 {
-  --bg: #0f172a; /* azul-negro */
+  --bg: #0f172a;
   --text: #e5e7eb;
   --text-buton: #e5e7eb;
   --muted: #9ca3af;
@@ -44,232 +57,280 @@
   --dropdown-text: #e5e7eb;
   --dropdown-hover: rgba(255,255,255,0.06);
   --btn-primary-border: rgba(255,255,255,0.12);
-  --border:#d946ef;
-  --text-alert:#e9d5ff;
+  --border: #d946ef;
+  --text-alert: #e9d5ff;
 
+  --status-bad: #f87171;
+  --status-warning: #fbbf24;
+  --status-good: #4ade80;
+  --status-info: #60a5fa;
+  --status-excellent: #a78bfa;
 }
+
 /* Theme Indigo - equilibrado, oscuro pero brillante */
 .theme-indigo {
-  --bg: #f0f2f5;                    /* Fondo general gris claro */
-  --text: #1c1e21;                   /* Texto principal casi negro */
-  --text-button: #ffffff;             /* Texto en botones */
-  --muted: #65676b;                  /* Gris para textos secundarios */
-  --header-grad: linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5); /* Gradiente azul */
-  --dropdown-bg: #ffffff;              /* Fondo desplegables blanco */
-  --dropdown-text: #1c1e21;            /* Texto negro */
-  --dropdown-hover: rgba(0, 0, 0, 0.05); /* Hover gris sutil */
-  --btn-primary-bg: linear-gradient(135deg, #1877f2, #2d88ff); /* Botón primario azul */
+  --bg: #f0f2f5;
+  --text: #1c1e21;
+  --text-button: #ffffff;
+  --muted: #65676b;
+  --header-grad: linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5);
+  --dropdown-bg: #ffffff;
+  --dropdown-text: #1c1e21;
+  --dropdown-hover: rgba(0, 0, 0, 0.05);
+  --btn-primary-bg: linear-gradient(135deg, #1877f2, #2d88ff);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
-  --border:#2d88ff;
-  --text-alert:#e9d5ff;
-
-
-  /* Colores de estado complementarios */
-  --success: #42b72a;                /* Verde de Facebook */
-  --danger: #e41e3f;                  /* Rojo para errores */
-  --warning: #f7b928;                  /* Amarillo */
+  --border: #2d88ff;
+  --text-alert: #e9d5ff;
+  --success: #42b72a;
+  --danger: #e41e3f;
+  --warning: #f7b928;
   --info: #1877f2;
 
+  --status-bad: #e41e3f;
+  --status-warning: #f7b928;
+  --status-good: #42b72a;
+  --status-info: #1877f2;
+  --status-excellent: #8b5cf6;
 }
+
 .theme-indigo2 {
- --bg: #18191a;                    /* Fondo general oscuro */
-  --text: #e4e6eb;                   /* Texto principal blanco suave */
-  --text-button: #ffffff;             /* Texto en botones */
-  --muted: #b0b3b8;                  /* Gris claro para texto secundario */
-  --header-grad: linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5); /* Gradiente azul más brillante */
-  --dropdown-bg: #242526;              /* Fondo desplegables gris oscuro */
-  --dropdown-text: #e4e6eb;            /* Texto claro */
-  --dropdown-hover: rgba(255, 255, 255, 0.1); /* Hover blanco sutil */
-  --btn-primary-bg: linear-gradient(135deg, #2d88ff, #1877f2); /* Botón primario azul */
+  --bg: #18191a;
+  --text: #e4e6eb;
+  --text-button: #ffffff;
+  --muted: #b0b3b8;
+  --header-grad: linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5);
+  --dropdown-bg: #242526;
+  --dropdown-text: #e4e6eb;
+  --dropdown-hover: rgba(255, 255, 255, 0.1);
+  --btn-primary-bg: linear-gradient(135deg, #2d88ff, #1877f2);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --border:#1877f2;
-  --text-alert:#e9d5ff;
+  --border: #1877f2;
+  --text-alert: #e9d5ff;
+  --success: #42b72a;
+  --danger: #f02849;
+  --warning: #f7b928;
+  --info: #2d88ff;
 
-
-  /* Colores de estado */
-  --success: #42b72a;                /* Verde */
-  --danger: #f02849;                  /* Rojo claro */
-  --warning: #f7b928;                  /* Amarillo */
-  --info: #2d88ff;                     /* Azul */
+  --status-bad: #f02849;
+  --status-warning: #f7b928;
+  --status-good: #42b72a;
+  --status-info: #2d88ff;
+  --status-excellent: #a78bfa;
 }
 
 /* Theme Emerald - fresco, claro */
 .theme-emerald {
-  --bg: #ffffff;                    /* Fondo blanco puro */
-  --text: #1a1a1a;                   /* Texto principal negro */
-  --text-button: #ffffff;             /* Texto en botones (blanco) */
-  --muted: #6b7280;                  /* Gris para textos secundarios */
-  --header-grad: linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b); /* Gradiente verde lima */
-  --dropdown-bg: rgba(255, 255, 255, 0.96);  /* Fondo desplegables blanco semitransparente */
-  --dropdown-text: #1a1a1a;            /* Texto en desplegables negro */
-  --dropdown-hover: rgba(0, 0, 0, 0.04); /* Hover gris muy claro */
-  --btn-primary-bg: linear-gradient(135deg, #8cc63f, #a5d600); /* Botón primario verde */
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --text-button: #ffffff;
+  --muted: #6b7280;
+  --header-grad: linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b);
+  --dropdown-bg: rgba(255, 255, 255, 0.96);
+  --dropdown-text: #1a1a1a;
+  --dropdown-hover: rgba(0, 0, 0, 0.04);
+  --btn-primary-bg: linear-gradient(135deg, #8cc63f, #a5d600);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
-  --border:#a5d600;
-  --text-alert:#e9d5ff;
+  --border: #a5d600;
+  --text-alert: #e9d5ff;
+  --success: #8cc63f;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #3498db;
 
-
-  /* Colores de estado complementarios */
-  --success: #8cc63f;                /* Verde Aena para éxito */
-  --danger: #e74c3c;                  /* Rojo suave para errores */
-  --warning: #f39c12;                  /* Naranja para advertencias */
-  --info: #3498db;                     /* Azul para información (opcional) */
+  --status-bad: #e74c3c;
+  --status-warning: #f39c12;
+  --status-good: #8cc63f;
+  --status-info: #3498db;
+  --status-excellent: #8b5cf6;
 }
-.theme-emerald2 {
- --bg: #121212;                    /* Fondo oscuro casi negro */
-  --text: #ffffff;                   /* Texto principal blanco */
-  --text-button: #ffffff;             /* Texto en botones blanco */
-  --muted: #a0a0a0;                  /* Gris medio para texto secundario */
-  --header-grad: linear-gradient(90deg, #6a994e, #8cc63f, #a5d600); /* Verdes más oscuros a claros */
-  --dropdown-bg: rgba(30, 30, 30, 0.96);  /* Fondo desplegables oscuro */
-  --dropdown-text: #ffffff;            /* Texto en desplegables blanco */
-  --dropdown-hover: rgba(255, 255, 255, 0.08); /* Hover con blanco sutil */
-  --btn-primary-bg: linear-gradient(135deg, #6a994e, #8cc63f); /* Botón primario verde */
-  --btn-primary-text: #ffffff;
-  --border:#8cc63f;
-  --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --text-alert:#e9d5ff;
 
-  /* Colores de estado en versión oscura */
-  --success: #8cc63f;                /* Mantenemos verde */
-  --danger: #ff6b6b;                  /* Rojo más suave para oscuro */
-  --warning: #f39c12;                  /* Mismo naranja */
+.theme-emerald2 {
+  --bg: #121212;
+  --text: #ffffff;
+  --text-button: #ffffff;
+  --muted: #a0a0a0;
+  --header-grad: linear-gradient(90deg, #6a994e, #8cc63f, #a5d600);
+  --dropdown-bg: rgba(30, 30, 30, 0.96);
+  --dropdown-text: #ffffff;
+  --dropdown-hover: rgba(255, 255, 255, 0.08);
+  --btn-primary-bg: linear-gradient(135deg, #6a994e, #8cc63f);
+  --btn-primary-text: #ffffff;
+  --border: #8cc63f;
+  --btn-primary-border: rgba(255, 255, 255, 0.15);
+  --text-alert: #e9d5ff;
+  --success: #8cc63f;
+  --danger: #ff6b6b;
+  --warning: #f39c12;
   --info: #5faee3;
+
+  --status-bad: #ff6b6b;
+  --status-warning: #f39c12;
+  --status-good: #8cc63f;
+  --status-info: #5faee3;
+  --status-excellent: #a78bfa;
 }
 
 /* Theme Rose - elegante, vibrante */
 .theme-rose {
-  --bg: #fafafa;                    /* Fondo general blanco roto */
-  --text: #262626;                   /* Texto principal casi negro */
-  --text-button: #ffffff;             /* Texto en botones */
-  --muted: #8e8e8e;                  /* Gris para textos secundarios */
-  --header-grad: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); /* Gradiente instagram */
-  --dropdown-bg: #ffffff;              /* Fondo desplegables blanco */
-  --dropdown-text: #262626;            /* Texto negro */
-  --dropdown-hover: rgba(0, 0, 0, 0.05); /* Hover gris sutil */
-  --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc); /* Botón primario azul Instagram */
+  --bg: #fafafa;
+  --text: #262626;
+  --text-button: #ffffff;
+  --muted: #8e8e8e;
+  --header-grad: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+  --dropdown-bg: #ffffff;
+  --dropdown-text: #262626;
+  --dropdown-hover: rgba(0, 0, 0, 0.05);
+  --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
-  --border:#dd2a7b;
-  --text-alert:#e9d5ff;
-
-  /* Colores de estado complementarios */
-  --success: #78b159;                /* Verde */
-  --danger: #ed4956;                  /* Rojo */
-  --warning: #f7b928;                  /* Amarillo */
+  --border: #dd2a7b;
+  --text-alert: #e9d5ff;
+  --success: #78b159;
+  --danger: #ed4956;
+  --warning: #f7b928;
   --info: #0095f6;
+
+  --status-bad: #ed4956;
+  --status-warning: #f7b928;
+  --status-good: #78b159;
+  --status-info: #0095f6;
+  --status-excellent: #8b5cf6;
 }
+
 .theme-rose2 {
-   --bg: #121212;                    /* Fondo general negro */
-  --text: #f5f5f5;                   /* Texto principal blanco */
-  --text-button: #ffffff;             /* Texto en botones */
-  --muted: #a8a8a8;                  /* Gris claro para texto secundario */
-  --header-grad: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); /* Gradiente instagram (se mantiene vibrante) */
-  --dropdown-bg: #1e1e1e;              /* Fondo desplegables gris oscuro */
-  --dropdown-text: #f5f5f5;            /* Texto claro */
-  --dropdown-hover: rgba(255, 255, 255, 0.1); /* Hover blanco sutil */
-  --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc); /* Botón primario azul Instagram */
+  --bg: #121212;
+  --text: #f5f5f5;
+  --text-button: #ffffff;
+  --muted: #a8a8a8;
+  --header-grad: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+  --dropdown-bg: #1e1e1e;
+  --dropdown-text: #f5f5f5;
+  --dropdown-hover: rgba(255, 255, 255, 0.1);
+  --btn-primary-bg: linear-gradient(135deg, #0095f6, #0066cc);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --border:#dd2a7b;
-  --text-alert:#e9d5ff;
-
-  /* Colores de estado */
-  --success: #78b159;                /* Verde */
-  --danger: #ed4956;                  /* Rojo */
-  --warning: #f7b928;                  /* Amarillo */
+  --border: #dd2a7b;
+  --text-alert: #e9d5ff;
+  --success: #78b159;
+  --danger: #ed4956;
+  --warning: #f7b928;
   --info: #0095f6;
+
+  --status-bad: #ed4956;
+  --status-warning: #f7b928;
+  --status-good: #78b159;
+  --status-info: #0095f6;
+  --status-excellent: #a78bfa;
 }
+
 /* Theme Sapphire - luminoso y limpio */
 .theme-sapphire {
-  --bg: #fff5f5;                    /* Fondo blanco con un leve toque rosado */
-  --text: #2d1f1f;                   /* Texto principal casi negro (cálido) */
-  --text-button: #ffffff;             /* Texto en botones blanco */
-  --muted: #7a5a5a;                  /* Gris rojizo suave para texto secundario */
-  --header-grad: linear-gradient(90deg, #c0392b, #b0302a, #a32620); /* Rojos vino elegantes */
-  --dropdown-bg: #ffffff;              /* Fondo desplegables blanco */
-  --dropdown-text: #2d1f1f;            /* Texto oscuro */
-  --dropdown-hover: rgba(192, 57, 43, 0.06); /* Hover rojo sutil */
-  --btn-primary-bg: linear-gradient(135deg, #c0392b, #a32620); /* Botón rojo degradado */
+  --bg: #fff5f5;
+  --text: #2d1f1f;
+  --text-button: #ffffff;
+  --muted: #7a5a5a;
+  --header-grad: linear-gradient(90deg, #c0392b, #b0302a, #a32620);
+  --dropdown-bg: #ffffff;
+  --dropdown-text: #2d1f1f;
+  --dropdown-hover: rgba(192, 57, 43, 0.06);
+  --btn-primary-bg: linear-gradient(135deg, #c0392b, #a32620);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
-  --border:#b0302a;
-  --text-alert:#e9d5ff;
-
-  /* Colores de estado complementarios */
-  --success: #2e7d32;                 /* Verde oscuro */
-  --danger: #c0392b;                   /* Rojo (coherente) */
-  --warning: #e67e22;                   /* Naranja */
+  --border: #b0302a;
+  --text-alert: #e9d5ff;
+  --success: #2e7d32;
+  --danger: #c0392b;
+  --warning: #e67e22;
   --info: #2980b9;
+
+  --status-bad: #c0392b;
+  --status-warning: #e67e22;
+  --status-good: #2e7d32;
+  --status-info: #2980b9;
+  --status-excellent: #8b5cf6;
 }
+
 .theme-sapphire2 {
-   --bg: #1c1212;                    /* Fondo marrón muy oscuro (cálido) */
-  --text: #f0e0e0;                   /* Texto principal blanco rosado */
+  --bg: #1c1212;
+  --text: #f0e0e0;
   --text-button: #ffffff;
-  --muted: #b28b8b;                  /* Gris rojizo claro */
-  --header-grad: linear-gradient(90deg, #e74c3c, #c0392b, #a32620); /* Rojos brillantes a vino */
-  --dropdown-bg: #2a1c1c;              /* Fondo desplegables más claro */
+  --muted: #b28b8b;
+  --header-grad: linear-gradient(90deg, #e74c3c, #c0392b, #a32620);
+  --dropdown-bg: #2a1c1c;
   --dropdown-text: #f0e0e0;
-  --dropdown-hover: rgba(230, 80, 60, 0.15); /* Hover rojo suave */
-  --btn-primary-bg: linear-gradient(135deg, #e74c3c, #c0392b); /* Botón rojo */
+  --dropdown-hover: rgba(230, 80, 60, 0.15);
+  --btn-primary-bg: linear-gradient(135deg, #e74c3c, #c0392b);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --border:#c0392b;
-  --text-alert:#e9d5ff;
-
-  /* Colores de estado */
-  --success: #2ecc71;                 /* Verde claro */
-  --danger: #e74c3c;                   /* Rojo */
-  --warning: #f39c12;                   /* Naranja */
+  --border: #c0392b;
+  --text-alert: #e9d5ff;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
   --info: #3498db;
+
+  --status-bad: #e74c3c;
+  --status-warning: #f39c12;
+  --status-good: #2ecc71;
+  --status-info: #3498db;
+  --status-excellent: #a78bfa;
 }
 
 /* Theme Teal - oscuro y moderno */
 .theme-teal {
-  --bg: #ffffff;                    /* Blanco */
-  --text: #24292e;                   /* Casi negro */
+  --bg: #ffffff;
+  --text: #24292e;
   --text-button: #ffffff;
-  --muted: #6a737d;                  /* Gris */
-  --header-grad: linear-gradient(90deg, #24292e, #2b3137, #333b41); /* Gradiente gris oscuro */
+  --muted: #6a737d;
+  --header-grad: linear-gradient(90deg, #24292e, #2b3137, #333b41);
   --dropdown-bg: #ffffff;
   --dropdown-text: #24292e;
   --dropdown-hover: rgba(0, 0, 0, 0.05);
-  --btn-primary-bg: linear-gradient(135deg, #2c974b, #22863a); /* Botón verde GitHub */
+  --btn-primary-bg: linear-gradient(135deg, #2c974b, #22863a);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(0,0,0,0.06);
-  --border:#2b3137;
-  --text-alert:#e9d5ff;
-
-  --success: #2c974b;                 /* Verde */
-  --danger: #cb2431;                   /* Rojo */
-  --warning: #f9c513;                   /* Amarillo */
+  --border: #2b3137;
+  --text-alert: #e9d5ff;
+  --success: #2c974b;
+  --danger: #cb2431;
+  --warning: #f9c513;
   --info: #0366d6;
-}
 
+  --status-bad: #cb2431;
+  --status-warning: #f9c513;
+  --status-good: #2c974b;
+  --status-info: #0366d6;
+  --status-excellent: #8b5cf6;
+}
 
 /* Theme Amber - cálido y suave */
 .theme-amber {
-  --bg: #0d1117;                    /* Fondo oscuro GitHub */
-  --text: #c9d1d9;                   /* Texto claro */
+  --bg: #0d1117;
+  --text: #c9d1d9;
   --text-button: #ffffff;
-  --muted: #8b949e;                  /* Gris claro */
-  --header-grad: linear-gradient(90deg, #161b22, #21262d, #30363d); /* Gradiente oscuro */
+  --muted: #8b949e;
+  --header-grad: linear-gradient(90deg, #161b22, #21262d, #30363d);
   --dropdown-bg: #161b22;
   --dropdown-text: #c9d1d9;
   --dropdown-hover: rgba(255, 255, 255, 0.1);
   --btn-primary-bg: linear-gradient(135deg, #238636, #2ea043);
   --btn-primary-text: #ffffff;
   --btn-primary-border: rgba(255, 255, 255, 0.15);
-  --border:#21262d;
-  --text-alert:#e9d5ff;
-
+  --border: #21262d;
+  --text-alert: #e9d5ff;
   --success: #238636;
   --danger: #f85149;
   --warning: #f9c513;
   --info: #58a6ff;
+
+  --status-bad: #f85149;
+  --status-warning: #f9c513;
+  --status-good: #238636;
+  --status-info: #58a6ff;
+  --status-excellent: #a78bfa;
 }
 
 .badge.income {
@@ -836,30 +897,47 @@ position: relative;
   color: #3b8857;
 }
 
+/* Estados y etiquetas - ahora usan variables del tema */
+.theme-status-bad {
+  background: color-mix(in srgb, var(--status-bad) 20%, transparent);
+  color: var(--status-bad);
+}
+
+.theme-status-warning {
+  background: color-mix(in srgb, var(--status-warning) 20%, transparent);
+  color: var(--status-warning);
+}
+
+.theme-status-good {
+  background: color-mix(in srgb, var(--status-good) 20%, transparent);
+  color: var(--status-good);
+}
+
 .theme-status-info {
-  background: rgba(59, 130, 246, 0.2);
-  color: #bfdbfe;
+  background: color-mix(in srgb, var(--status-info) 20%, transparent);
+  color: var(--status-info);
 }
 
 .theme-status-excellent {
-  background: rgba(168, 85, 247, 0.2);
-  color: #894dc9;
+  background: color-mix(in srgb, var(--status-excellent) 20%, transparent);
+  color: var(--status-excellent);
 }
 
+/* Textos de estado */
 .theme-status-bad-text {
-  color: #fca5a5;
+  color: var(--status-bad);
 }
 
 .theme-status-warning-text {
-  color: #fcd34d;
+  color: var(--status-warning);
 }
 
 .theme-status-good-text {
-  color: #86efac;
+  color: var(--status-good);
 }
 
 .theme-status-excellent-text {
-  color: #c4b5fd;
+  color: var(--status-excellent);
 }
 
 /* Etiquetas (tags) adaptables al tema */
