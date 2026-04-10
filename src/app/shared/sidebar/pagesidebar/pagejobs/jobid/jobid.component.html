@@ -1,0 +1,410 @@
+<div class="min-h-screen p-6 animate-fade-in">
+  <!-- Content -->
+  <div *ngIf="vacancy" class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6 relative overflow-hidden border-b">
+      <div class="flex flex-wrap justify-between items-start gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2 flex-wrap">
+            <!-- Company Logo -->
+            <div
+              *ngIf="vacancy.companyLogo"
+              class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0"
+            >
+              <img
+                [src]="vacancy.companyLogo"
+                [alt]="vacancy.companyName"
+                class="w-full h-full object-contain p-1"
+              />
+            </div>
+            <div>
+              <h1 class="text-2xl md:text-3xl font-bold theme-text">
+                {{ vacancy.positionTitle }}
+              </h1>
+              <p class="theme-text-secondary text-lg">
+                {{ vacancy.companyName }}
+              </p>
+            </div>
+            <span
+              class="status-badge"
+              [class.theme-status-good]="vacancy.active"
+              [class.theme-status-bad]="!vacancy.active"
+            >
+              {{
+                (vacancy.active ? "job.active" : "job.inactive")
+                  | translate
+                  | uppercase
+              }}
+            </span>
+          </div>
+          <p class="theme-muted text-base leading-relaxed pb-6">
+            {{ vacancy.description || ("job.noDescription" | translate) }}
+          </p>
+        </div>
+
+        <!-- Match Score Badge (si está disponible) -->
+        <div
+          *ngIf="vacancy.matchScore"
+          class="px-4 py-2 rounded-xl text-center min-w-[100px]"
+        >
+          <div class="text-xs theme-muted uppercase">
+            {{ "job.matchScore" | translate }}
+          </div>
+          <div class="text-2xl font-bold theme-status-good">
+            {{ vacancy.matchScore }}%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two column layout -->
+    <div class="grid p-6 grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left Column - Main Info -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Requirements Card -->
+        <div class="theme-card rounded-2xl p-6">
+          <h2
+            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
+          >
+            <span class="material-icons text-color">check_circle</span>
+            {{ "job.requirements" | translate }}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="theme-panel rounded-xl p-3">
+              <div class="text-xs theme-muted uppercase mb-1">
+                {{ "job.experience" | translate }}
+              </div>
+              <div class="font-medium theme-text">
+                {{ vacancy.minExperienceYears || 0 }}
+                {{ "job.years" | translate }}
+              </div>
+            </div>
+            <div class="theme-panel rounded-xl p-3">
+              <div class="text-xs theme-muted uppercase mb-1">
+                {{ "job.education" | translate }}
+              </div>
+              <div class="font-medium theme-text capitalize">
+                {{
+                  vacancy.minEducationLevel || ("job.notSpecified" | translate)
+                }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Required Skills -->
+          <div *ngIf="vacancy.requirements?.length > 0" class="mt-4">
+            <div class="text-xs theme-muted uppercase mb-2">
+              {{ "job.requiredSkills" | translate }}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                *ngFor="let req of vacancy.requirements"
+                class="interest-tag theme-tag-info"
+              >
+                {{ getSkillLabel(req.skill_key) }}
+                <span *ngIf="req.minValue" class="text-xs ml-1"
+                  >({{ req.minValue }}+)</span
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Card -->
+        <div
+          *ngIf="vacancy.benefits?.length > 0"
+          class="theme-card rounded-2xl p-6"
+        >
+          <h2
+            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
+          >
+            <span class="material-icons text-color">redeem</span>
+            {{ "job.benefits" | translate }}
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            <span
+              *ngFor="let benefit of vacancy.benefits"
+              class="interest-tag theme-tag-info"
+            >
+              {{ benefit }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Working Days & Hours -->
+        <div class="theme-card rounded-2xl p-6">
+          <h2
+            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
+          >
+            <span class="material-icons text-color">schedule</span>
+            {{ "job.workingConditions" | translate }}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="theme-panel rounded-xl p-3">
+              <div class="text-xs theme-muted uppercase mb-1">
+                {{ "job.weeklyHours" | translate }}
+              </div>
+              <div class="font-medium theme-text">
+                {{ vacancy.weeklyHours || 40 }} {{ "job.hours" | translate }}
+              </div>
+            </div>
+            <div class="theme-panel rounded-xl p-3">
+              <div class="text-xs theme-muted uppercase mb-1">
+                {{ "job.workingDays" | translate }}
+              </div>
+              <div class="font-medium theme-text">
+                <span *ngIf="vacancy.workingDays?.length > 0">
+                  {{ formatWorkingDays(vacancy.workingDays) }}
+                </span>
+                <span *ngIf="!vacancy.workingDays?.length">{{
+                  "job.mondayToFriday" | translate
+                }}</span>
+              </div>
+            </div>
+            <!-- 🔥 NUEVO: Horario de trabajo -->
+            <div *ngIf="vacancy.startTime || vacancy.endTime" class="theme-panel rounded-xl p-3">
+              <div class="text-xs theme-muted uppercase mb-1">
+                {{ "job.schedule" | translate }}
+              </div>
+              <div class="font-medium theme-text">
+                {{ vacancy.startTime | slice:0:5 }} - {{ vacancy.endTime | slice:0:5 }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Stats & Actions -->
+      <div class="space-y-6">
+        <!-- Stats Card -->
+        <div class="theme-card rounded-2xl p-6 sticky top-6">
+          <h2
+            class="text-lg font-semibold theme-text mb-4 flex items-center gap-2"
+          >
+            <span class="material-icons text-color">info</span>
+            {{ "job.jobDetails" | translate }}
+          </h2>
+
+          <div class="space-y-4">
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{ "job.salary" | translate }}</span>
+              <span class="font-semibold theme-status-good">
+                {{ vacancy.minSalary | number }}€ -
+                {{ vacancy.maxSalary | number }}€
+              </span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.contractType" | translate
+              }}</span>
+              <span class="font-semibold theme-text">
+                {{
+                  "contract." + getContractLabel(vacancy.contractType)
+                    | translate
+                }}
+              </span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.workModality" | translate
+              }}</span>
+              <span class="font-semibold theme-text">
+                {{
+                  "workModality." + getWorkModalityLabel(vacancy.workModality)
+                    | translate
+                }}
+              </span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{ "job.location" | translate }}</span>
+              <span class="font-semibold theme-text">{{
+                vacancy.location || ("job.notSpecified" | translate)
+              }}</span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.availableSlots" | translate
+              }}</span>
+              <span
+                class="font-semibold"
+                [class.theme-status-good]="vacancy.availableSlots > 0"
+                [class.theme-status-bad]="vacancy.availableSlots === 0"
+              >
+                {{ vacancy.availableSlots || 0 }}
+              </span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.visaSponsorship" | translate
+              }}</span>
+              <span
+                class="font-semibold"
+                [class.theme-status-good]="vacancy.visaSponsorship"
+                [class.theme-status-bad]="!vacancy.visaSponsorship"
+              >
+                {{
+                  (vacancy.visaSponsorship ? "common.yes" : "common.no")
+                    | translate
+                }}
+              </span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.postedDate" | translate
+              }}</span>
+              <span class="font-semibold theme-text">{{
+                vacancy.openingDate | date: "dd/MM/yyyy"
+              }}</span>
+            </div>
+            <div
+              *ngIf="vacancy.closingDate"
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.closingDate" | translate
+              }}</span>
+              <span class="font-semibold theme-text">{{
+                vacancy.closingDate | date: "dd/MM/yyyy"
+              }}</span>
+            </div>
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{
+                "job.totalApplicants" | translate
+              }}</span>
+              <span class="font-semibold theme-text">{{
+                vacancy.totalApplicants || 0
+              }}</span>
+            </div>
+            <!-- 🔥 NUEVO: Horario en la columna derecha también -->
+            <div
+              *ngIf="vacancy.startTime || vacancy.endTime"
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
+              <span class="theme-muted">{{ "job.schedule" | translate }}</span>
+              <span class="font-semibold theme-text">
+                {{ vacancy.startTime | slice:0:5 }} - {{ vacancy.endTime | slice:0:5 }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Category Badge -->
+          <div class="mt-6 pt-4 border-t theme-border">
+            <div class="text-xs theme-muted uppercase mb-2">
+              {{ "job.category" | translate }}
+            </div>
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg theme-gradient-light"
+            >
+              <span class="material-icons text-color text-sm">work</span>
+              <span class="font-medium theme-text">{{
+                vacancy.category || ("job.notSpecified" | translate)
+              }}</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-6 space-y-3">
+            <button
+              class="theme-btn w-full gap-2"
+              (click)="applyToJob()"
+              [disabled]="
+                isLoading ||
+                isApplied ||
+                !vacancy.active ||
+                vacancy.availableSlots === 0
+              "
+            >
+              <span class="flex items-center justify-center gap-3">
+                <span *ngIf="isLoading" class="theme-loading-spinner">
+                  <svg
+                    class="animate-spin h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    />
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                </span>
+                <span *ngIf="!isLoading" class="material-icons">work</span>
+                <span class="font-medium">
+                  <ng-container *ngIf="vacancy.availableSlots === 0">
+                    {{ "job.noSlots" | translate }}
+                  </ng-container>
+                  <ng-container *ngIf="isApplied && vacancy.availableSlots > 0">
+                    {{ "job.alreadyApplied" | translate }}
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!isApplied && vacancy.availableSlots > 0"
+                  >
+                    {{ "job.applyNow" | translate }}
+                  </ng-container>
+                </span>
+              </span>
+            </button>
+            <button
+              class="w-full py-2 rounded-xl theme-text theme-hover transition-all flex items-center justify-center gap-2"
+              (click)="goBack()"
+            >
+              <span class="material-icons text-color">arrow_back</span>
+              {{ "common.back" | translate }}
+            </button>
+          </div>
+
+          <!-- PA Cost Info -->
+          <div class="mt-4 text-center text-xs theme-muted">
+            {{ "job.applicationCost" | translate }}: 2 PA
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!isLoading && !vacancy"
+    class="flex flex-col items-center justify-center py-20 text-center"
+  >
+    <span class="material-icons text-6xl theme-muted mb-4">work_off</span>
+    <h3 class="text-xl font-semibold theme-text mb-2">
+      {{ "job.jobNotFound" | translate }}
+    </h3>
+    <p class="theme-muted">{{ "job.jobNotFoundDesc" | translate }}</p>
+  </div>
+</div>
+
+<!-- Snackbar Notification -->
+<app-snackbar
+  *ngIf="showSaveNotification"
+  [message]="snack.message"
+  [title]="snack.title"
+  [type]="snack.title === ('common.error' | translate) ? 'error' : 'success'"
+  [duration]="3000"
+  [position]="'top-right'"
+></app-snackbar>

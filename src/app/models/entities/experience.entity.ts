@@ -1,4 +1,5 @@
 export interface EducationExperience {
+  id?:number,
   institution: string;
   courseName: string;
   startDate: string;

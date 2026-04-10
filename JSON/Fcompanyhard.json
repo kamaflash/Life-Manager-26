@@ -1614,5 +1614,21 @@
     "foundedYear": 2023,
     "remoteFriendly": true,
     "internshipAvailable": true
-  }
+  },
+  {
+  "id": 105,
+  "name": "Sur Empleo ETT",
+  "category": "OTHER",
+  "description": "Empresa de trabajo temporal especializada en selección y gestión de personal para sectores como hostelería, logística e industria.",
+  "location": "Sevilla, España",
+  "website": "https://www.surempreoett.es",
+  "logoUrl": "https://example.com/logos/sur-empleo.png",
+  "contactEmail": "info@surempreoett.es",
+  "phone": "+34 954 987 321",
+  "active": true,
+  "employeesCount": 35,
+  "foundedYear": 2016,
+  "remoteFriendly": false,
+  "internshipAvailable": true
+}
 ]

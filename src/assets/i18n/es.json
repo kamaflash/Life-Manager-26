@@ -830,7 +830,7 @@
     "familyEconomicContextTitle": "Contexto Familiar y Económico",
     "familyEconomicContextDescription": "Describe tu situación familiar y económica",
     "familySituationLabel": "Situación familiar",
-    "stableFamilyLabel": "Familia estable",
+    "stableFamilyLabel": "Familia acomodada",
     "stableFamilyDescription": "Familia con estabilidad económica",
     "workingFamilyLabel": "Familia trabajadora",
     "workingFamilyDescription": "Familia con ingresos por trabajo",
@@ -1203,7 +1203,11 @@
       "visa": "Visa",
       "benefits": "Beneficios",
       "skills": "Habilidades",
-      "vacancies": "Vacantes"
+    "company": "Empresa",
+    "weeklyHours": "Horas/semana",
+    "schedule": "Horario",
+    "vacancies": "Vacantes",
+      "matchScore": "Puntuación de compatibilidad"
     },
     "labels": {
       "notStarted": "Sin iniciar",
@@ -1342,5 +1346,57 @@
     "product_used": "Has usado: ",
     "product_sold": "Has vendido:",
     "product_deleted": "Has eliminado: "
+  },
+  "job": {
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "matchScore": "Compatibilidad",
+    "requirements": "Requisitos",
+    "experience": "Experiencia",
+    "years": "años",
+    "education": "Educación",
+    "requiredSkills": "Habilidades Requeridas",
+    "benefits": "Beneficios",
+    "workingConditions": "Condiciones Laborales",
+    "weeklyHours": "Horas semanales",
+    "hours": "horas",
+    "workingDays": "Días laborales",
+    "mondayToFriday": "Lunes a Viernes",
+    "jobDetails": "Detalles del Puesto",
+    "salary": "Salario",
+    "contractType": "Tipo de Contrato",
+    "workModality": "Modalidad",
+    "location": "Ubicación",
+    "availableSlots": "Vacantes",
+    "visaSponsorship": "Patrocinio Visa",
+    "postedDate": "Fecha Publicación",
+    "closingDate": "Fecha Cierre",
+    "totalApplicants": "Postulantes",
+    "category": "Categoría",
+    "applyNow": "Postularme",
+    "alreadyApplied": "Ya Postulado",
+    "noSlots": "Sin Vacantes",
+    "applicationCost": "Costo de Postulación",
+    "jobNotFound": "Trabajo No Encontrado",
+    "jobNotFoundDesc": "El trabajo que buscas no existe o ha sido eliminado.",
+    "noDescription": "No hay descripción disponible.",
+    "notSpecified": "No especificado",
+    "schedule": "Horario",
+    "notifications": {
+      "applicationSuccess": "¡Postulación exitosa a {{name}}!",
+      "applicationFailed": "Error al postular a este trabajo.",
+      "insufficientPA": "Necesitas 2 PA para postular a un trabajo."
+    }
+  },
+  "contract": {
+    "full_time": "Jornada Completa",
+    "part_time": "Media Jornada",
+    "internship": "Prácticas",
+    "freelance": "Freelance"
+  },
+  "workModality": {
+    "onsite": "Presencial",
+    "remote": "Remoto",
+    "hybrid": "Híbrido"
   }
 }

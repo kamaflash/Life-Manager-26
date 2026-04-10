@@ -117,7 +117,7 @@ export class EducationPageComponent implements OnInit {
           this.isProcessable = true;
         }
       });
-      this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
+    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       this.pa = pa ?? 5;
     });
   }

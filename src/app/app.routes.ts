@@ -1,5 +1,4 @@
-import { FormationidComponent } from './shared/sidebar/pagesidebar/pageformation/formationid/formationid.component';
-import { PagejobsComponent } from './shared/sidebar/pagesidebar/pagejobs/pagejobs.component';
+
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -220,6 +219,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./shared/sidebar/pagesidebar/pagejobs/pagejobs.component').then(
             (m) => m.PagejobsComponent,
+          ),
+      },
+      {
+        path: 'jobsearch/:id',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/pagejobs/jobid/jobid.component').then(
+            (m) => m.JobidComponent,
           ),
       },
       {
