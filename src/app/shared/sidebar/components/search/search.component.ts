@@ -203,8 +203,8 @@ loadCoursesJobs(page: number = 0): void {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
             next: (resp: any) => {
-                if (resp) {
-                    const vacancies = Array.isArray(resp) ? resp : resp.content || resp.items || [];
+                if (resp.jobs) {
+                    const vacancies = Array.isArray(resp.jobs) ? resp.jobs : [];
                     this.totalItems = resp.totalElements || resp.totalItems || vacancies.length;
 
                     // 🔥 Mapeo completo con todos los campos
@@ -719,7 +719,7 @@ private getUserCategory(): string {
     console.log('Acción masiva en:', selectedIds);
   }
   onPlusData(selectedIds: any) {
-    console.log('Acción masiva en:', selectedIds);
+    this.loadCoursesJobs(this.pageSelect + 1);
   }
 
   editCourse(course: any) {
