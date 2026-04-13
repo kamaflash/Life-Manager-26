@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HeaderComponent } from "../../shared/header/header.component";
+import { HeaderComponent } from '../../shared/header/header.component';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
@@ -9,7 +9,7 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
   standalone: true,
   imports: [CommonModule, RouterModule, HeaderComponent, TranslatePipe],
   template: `
-  <app-header></app-header>
+    <app-header></app-header>
     <div class="home-container">
       <!-- Hero Section -->
       <section class="hero-section">
@@ -20,8 +20,12 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           </div>
 
           <h1 class="hero-title">
-            <span class="gradient-text">{{ 'home.heroTitle' | translate }}</span>
-            <span class="hero-highlight">{{ 'home.heroDescription' | translate }}</span>
+            <span class="gradient-text">{{
+              'home.heroTitle' | translate
+            }}</span>
+            <span class="hero-highlight">{{
+              'home.heroDescription' | translate
+            }}</span>
           </h1>
 
           <p class="hero-description">
@@ -43,7 +47,9 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-number">5K+</span>
-              <span class="stat-label">{{ 'home.activePlayers' | translate }}</span>
+              <span class="stat-label">{{
+                'home.activePlayers' | translate
+              }}</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">120+</span>
@@ -51,35 +57,41 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
             </div>
             <div class="stat-item">
               <span class="stat-number">98%</span>
-              <span class="stat-label">{{ 'home.satisfaction' | translate }}</span>
+              <span class="stat-label">{{
+                'home.satisfaction' | translate
+              }}</span>
             </div>
           </div>
         </div>
 
         <div class="hero-illustration">
           <!-- Ilustración SVG de juego educativo -->
-          <img src="https://res.cloudinary.com/dxjcjee8f/image/upload/v1770733348/ebcea9bpuik7dhi2viql.png">
+          <img
+            src="https://res.cloudinary.com/dxjcjee8f/image/upload/v1770733348/ebcea9bpuik7dhi2viql.png"
+          />
         </div>
       </section>
 
       <!-- Features Section -->
       <section class="features-section">
-          <div class="section-header">
-            <h2 class="section-title">
-              <span class="material-icons">auto_awesome</span>
-              {{ 'home.startJourney' | translate }}
-            </h2>
-            <p class="section-subtitle">
-              {{ 'home.journeyDescription' | translate }}
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-icons">auto_awesome</span>
+            {{ 'home.startJourney' | translate }}
+          </h2>
+          <p class="section-subtitle">
+            {{ 'home.journeyDescription' | translate }}
+          </p>
+        </div>
 
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">
               <span class="material-icons">psychology</span>
             </div>
-            <h3 class="feature-title">{{ 'home.developSkills' | translate }}</h3>
+            <h3 class="feature-title">
+              {{ 'home.developSkills' | translate }}
+            </h3>
             <p class="feature-description">
               {{ 'home.skillsDescription' | translate }}
             </p>
@@ -113,7 +125,9 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
             <div class="feature-icon">
               <span class="material-icons">work</span>
             </div>
-            <h3 class="feature-title">{{ 'home.opportunities' | translate }}</h3>
+            <h3 class="feature-title">
+              {{ 'home.opportunities' | translate }}
+            </h3>
             <p class="feature-description">
               {{ 'home.opportunitiesDescription' | translate }}
             </p>
@@ -128,15 +142,15 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
       <!-- How It Works Section -->
       <section class="how-it-works">
-          <div class="section-header">
-            <h2 class="section-title">
-              <span class="material-icons">play_circle</span>
-              {{ 'home.howItWorks' | translate }}
-            </h2>
-            <p class="section-subtitle">
-              {{ 'home.howItWorksDescription' | translate }}
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-icons">play_circle</span>
+            {{ 'home.howItWorks' | translate }}
+          </h2>
+          <p class="section-subtitle">
+            {{ 'home.howItWorksDescription' | translate }}
+          </p>
+        </div>
 
         <div class="steps-container">
           <div class="step">
@@ -220,30 +234,94 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
           <div class="cta-illustration">
             <!-- Ilustración SVG adicional -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="cta-svg">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 400 300"
+              class="cta-svg"
+            >
               <!-- Libros apilados -->
-              <rect x="50" y="100" width="80" height="100" rx="5" fill="#8b5cf6" opacity="0.8"/>
-              <rect x="70" y="90" width="80" height="100" rx="5" fill="#3b82f6" opacity="0.8"/>
-              <rect x="90" y="80" width="80" height="100" rx="5" fill="#10b981" opacity="0.8"/>
+              <rect
+                x="50"
+                y="100"
+                width="80"
+                height="100"
+                rx="5"
+                fill="#8b5cf6"
+                opacity="0.8"
+              />
+              <rect
+                x="70"
+                y="90"
+                width="80"
+                height="100"
+                rx="5"
+                fill="#3b82f6"
+                opacity="0.8"
+              />
+              <rect
+                x="90"
+                y="80"
+                width="80"
+                height="100"
+                rx="5"
+                fill="#10b981"
+                opacity="0.8"
+              />
 
               <!-- Trofeo en la cima -->
-              <path d="M170 60 L150 90 L160 120 L180 120 L190 90 Z" fill="#FFD700"/>
-              <circle cx="175" cy="130" r="20" fill="#FFD700"/>
-              <circle cx="175" cy="130" r="12" fill="#FFF"/>
-              <text x="175" y="135" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#000">#1</text>
+              <path
+                d="M170 60 L150 90 L160 120 L180 120 L190 90 Z"
+                fill="#FFD700"
+              />
+              <circle cx="175" cy="130" r="20" fill="#FFD700" />
+              <circle cx="175" cy="130" r="12" fill="#FFF" />
+              <text
+                x="175"
+                y="135"
+                text-anchor="middle"
+                font-family="Arial"
+                font-weight="bold"
+                font-size="10"
+                fill="#000"
+              >
+                #1
+              </text>
 
               <!-- Rayos de logro -->
-              <path d="M175 40 L185 30" stroke="#f59e0b" stroke-width="3"/>
-              <path d="M175 40 L165 30" stroke="#f59e0b" stroke-width="3"/>
-              <path d="M175 40 L185 50" stroke="#f59e0b" stroke-width="3"/>
-              <path d="M175 40 L165 50" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M175 40 L185 30" stroke="#f59e0b" stroke-width="3" />
+              <path d="M175 40 L165 30" stroke="#f59e0b" stroke-width="3" />
+              <path d="M175 40 L185 50" stroke="#f59e0b" stroke-width="3" />
+              <path d="M175 40 L165 50" stroke="#f59e0b" stroke-width="3" />
 
               <!-- Etiquetas de logro -->
-              <rect x="220" y="120" width="150" height="40" rx="5" fill="var(--header-grad)" opacity="0.9"/>
-              <text x="295" y="140" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="var(--dropdown-text)">
+              <rect
+                x="220"
+                y="120"
+                width="150"
+                height="40"
+                rx="5"
+                fill="var(--header-grad)"
+                opacity="0.9"
+              />
+              <text
+                x="295"
+                y="140"
+                text-anchor="middle"
+                font-family="Arial"
+                font-weight="bold"
+                font-size="14"
+                fill="var(--dropdown-text)"
+              >
                 Logro Desbloqueado
               </text>
-              <text x="295" y="160" text-anchor="middle" font-family="Arial" font-size="12" fill="var(--dropdown-text)">
+              <text
+                x="295"
+                y="160"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="12"
+                fill="var(--dropdown-text)"
+              >
                 Maestro del Conocimiento
               </text>
             </svg>
@@ -253,34 +331,56 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
       <!-- Footer -->
       <footer class="home-footer">
-          <div class="footer-content">
-            <div class="footer-brand">
-              <div class="brand-logo">{{ 'home.footer.brand' | translate }}</div>
-              <p class="brand-tagline">{{ 'home.footer.tagline' | translate }}</p>
+        <div class="footer-content">
+          <div class="footer-brand">
+            <div class="brand-logo">{{ 'home.footer.brand' | translate }}</div>
+            <p class="brand-tagline">{{ 'home.footer.tagline' | translate }}</p>
+          </div>
+
+          <div class="footer-links">
+            <div class="link-group">
+              <h4 class="link-title">{{ 'home.footer.game' | translate }}</h4>
+              <a routerLink="/courses" class="footer-link">{{
+                'home.footer.courses' | translate
+              }}</a>
+              <a routerLink="/jobs" class="footer-link">{{
+                'home.footer.jobs' | translate
+              }}</a>
+              <a routerLink="/leaderboard" class="footer-link">{{
+                'home.footer.leaderboard' | translate
+              }}</a>
             </div>
 
-            <div class="footer-links">
-              <div class="link-group">
-                <h4 class="link-title">{{ 'home.footer.game' | translate }}</h4>
-                <a routerLink="/courses" class="footer-link">{{ 'home.footer.courses' | translate }}</a>
-                <a routerLink="/jobs" class="footer-link">{{ 'home.footer.jobs' | translate }}</a>
-                <a routerLink="/leaderboard" class="footer-link">{{ 'home.footer.leaderboard' | translate }}</a>
-              </div>
-
-              <div class="link-group">
-                <h4 class="link-title">{{ 'home.footer.community' | translate }}</h4>
-                <a routerLink="/forum" class="footer-link">{{ 'home.footer.forum' | translate }}</a>
-                <a routerLink="/groups" class="footer-link">{{ 'home.footer.groups' | translate }}</a>
-                <a routerLink="/events" class="footer-link">{{ 'home.footer.events' | translate }}</a>
-              </div>
-
-              <div class="link-group">
-                <h4 class="link-title">{{ 'home.footer.support' | translate }}</h4>
-                <a routerLink="/help" class="footer-link">{{ 'home.footer.help' | translate }}</a>
-                <a routerLink="/faq" class="footer-link">{{ 'home.footer.faq' | translate }}</a>
-                <a routerLink="/contact" class="footer-link">{{ 'home.footer.contact' | translate }}</a>
-              </div>
+            <div class="link-group">
+              <h4 class="link-title">
+                {{ 'home.footer.community' | translate }}
+              </h4>
+              <a routerLink="/forum" class="footer-link">{{
+                'home.footer.forum' | translate
+              }}</a>
+              <a routerLink="/groups" class="footer-link">{{
+                'home.footer.groups' | translate
+              }}</a>
+              <a routerLink="/events" class="footer-link">{{
+                'home.footer.events' | translate
+              }}</a>
             </div>
+
+            <div class="link-group">
+              <h4 class="link-title">
+                {{ 'home.footer.support' | translate }}
+              </h4>
+              <a routerLink="/help" class="footer-link">{{
+                'home.footer.help' | translate
+              }}</a>
+              <a routerLink="/faq" class="footer-link">{{
+                'home.footer.faq' | translate
+              }}</a>
+              <a routerLink="/contact" class="footer-link">{{
+                'home.footer.contact' | translate
+              }}</a>
+            </div>
+          </div>
 
           <div class="footer-social">
             <h4 class="social-title">Síguenos</h4>
@@ -301,18 +401,24 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           </div>
         </div>
 
-          <div class="footer-bottom">
-            <div class="footer-copyright">
-              {{ 'home.footer.copyright' | translate }}
-            </div>
-            <div class="footer-legal">
-              <a routerLink="/privacy" class="legal-link">{{ 'home.footer.privacy' | translate }}</a>
-              <span class="separator">•</span>
-              <a routerLink="/terms" class="legal-link">{{ 'home.footer.terms' | translate }}</a>
-              <span class="separator">•</span>
-              <a routerLink="/cookies" class="legal-link">{{ 'home.footer.cookies' | translate }}</a>
-            </div>
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            {{ 'home.footer.copyright' | translate }}
           </div>
+          <div class="footer-legal">
+            <a routerLink="/privacy" class="legal-link">{{
+              'home.footer.privacy' | translate
+            }}</a>
+            <span class="separator">•</span>
+            <a routerLink="/terms" class="legal-link">{{
+              'home.footer.terms' | translate
+            }}</a>
+            <span class="separator">•</span>
+            <a routerLink="/cookies" class="legal-link">{{
+              'home.footer.cookies' | translate
+            }}</a>
+          </div>
+        </div>
       </footer>
     </div>
   `,
@@ -604,49 +710,49 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
         background: var(--header-grad);
         border-radius: 4px;
       }
-.hero-illustration {
-  position: relative;
-  overflow: hidden;
-}
+      .hero-illustration {
+        position: relative;
+        overflow: hidden;
+      }
 
-.hero-illustration img {
-  width: 100%;
-  height: auto;
+      .hero-illustration img {
+        width: 100%;
+        height: auto;
 
-  /* Gradiente lineal en los bordes horizontales y verticales */
-  -webkit-mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      black 10%,
-      black 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 10%,
-      black 90%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      black 10%,
-      black 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 10%,
-      black 90%,
-      transparent 100%
-    );
-  mask-composite: intersect;
-}
+        /* Gradiente lineal en los bordes horizontales y verticales */
+        -webkit-mask-image:
+          linear-gradient(
+            to right,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          ),
+          linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          );
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(
+            to right,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          ),
+          linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          );
+        mask-composite: intersect;
+      }
       .job-tags {
         display: flex;
         gap: 0.5rem;
@@ -1081,8 +1187,8 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           padding: 1.5rem;
         }
       }
-    `
-  ]
+    `,
+  ],
 })
 export class HomeComponent implements OnInit {
   ngOnInit(): void {

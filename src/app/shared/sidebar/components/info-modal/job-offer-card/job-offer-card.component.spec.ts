@@ -27,9 +27,16 @@ describe('JobOfferCardComponent', () => {
     companyName: 'Test Company',
     experienceRequired: null,
     vacancies: [
-      { id: 1, salary: 2000, payNumber: 12, active: true, availableSlots: 1, positionId: null },
-      { id: 2, salary: 2500, payNumber: 12, active: false, positionId: null }
-    ]
+      {
+        id: 1,
+        salary: 2000,
+        payNumber: 12,
+        active: true,
+        availableSlots: 1,
+        positionId: null,
+      },
+      { id: 2, salary: 2500, payNumber: 12, active: false, positionId: null },
+    ],
   };
 
   beforeEach(async () => {
@@ -96,7 +103,9 @@ describe('JobOfferCardComponent', () => {
   });
 
   it('should return contract type label', () => {
-    expect(component.getContractTypeLabel('FULL_TIME')).toBe('Jornada completa');
+    expect(component.getContractTypeLabel('FULL_TIME')).toBe(
+      'Jornada completa',
+    );
   });
 
   it('should return work modality label', () => {
@@ -125,7 +134,10 @@ describe('JobOfferCardComponent', () => {
   });
 
   it('should format optional skills labels', () => {
-    const result = component.getOptionalSkillsLabels(['git', 'problem_solving']);
+    const result = component.getOptionalSkillsLabels([
+      'git',
+      'problem_solving',
+    ]);
     expect(result).toBe('Git, Resolución');
   });
 

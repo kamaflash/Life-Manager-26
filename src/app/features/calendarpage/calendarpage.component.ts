@@ -1,42 +1,42 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CalendarComponent } from "../../shared/calendar/calendar.component";
+import { CalendarComponent } from '../../shared/calendar/calendar.component';
 import { CalendarEvent } from '../../core/interfaces';
 
 @Component({
   selector: 'app-calendarpage',
   imports: [CommonModule, CalendarComponent],
   templateUrl: './calendarpage.component.html',
-  styleUrl: './calendarpage.component.scss'
+  styleUrl: './calendarpage.component.scss',
 })
 export class CalendarpageComponent {
   // Lista completa de eventos
   calendarEvents: CalendarEvent[] = [
-  {
-    id: 1,
-    title: 'Reunión de equipo',
-    description: 'Revisión semanal',
-    date: new Date(2026, 2, 15),
-    time: '10:00',
-    duration: 60,
-    type: 'MEETING',
-    color: 'theme-tag-success',
-    location: 'Sala 3',
-    attendees: ['ana@email.com'],
-    repeat: 'NONE',
-    completed: false
-  },
-  {
-    id: 2,
-    title: 'Entregable informe',
-    date: new Date(2026, 2, 20),
-    time: '17:00',
-    duration: 0,
-    type: 'DEADLINE',
-    color: 'theme-tag-warning',
-    completed: false
-  }
-];
+    {
+      id: 1,
+      title: 'Reunión de equipo',
+      description: 'Revisión semanal',
+      date: new Date(2026, 2, 15),
+      time: '10:00',
+      duration: 60,
+      type: 'MEETING',
+      color: 'theme-tag-success',
+      location: 'Sala 3',
+      attendees: ['ana@email.com'],
+      repeat: 'NONE',
+      completed: false,
+    },
+    {
+      id: 2,
+      title: 'Entregable informe',
+      date: new Date(2026, 2, 20),
+      time: '17:00',
+      duration: 0,
+      type: 'DEADLINE',
+      color: 'theme-tag-warning',
+      completed: false,
+    },
+  ];
 
   selectedDate: Date = new Date();
   eventsForSelectedDay: CalendarEvent[] = [];
@@ -47,7 +47,10 @@ export class CalendarpageComponent {
 
   // Getters para valores calculados
   get currentMonthYear(): string {
-    return this.selectedDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    return this.selectedDate.toLocaleDateString('es-ES', {
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   get totalEvents(): number {
@@ -70,21 +73,22 @@ export class CalendarpageComponent {
 
   // Actualiza la lista de eventos para el día seleccionado
   private updateEventsForSelectedDay(): void {
-    this.eventsForSelectedDay = this.calendarEvents.filter(event =>
-      event.date.getDate() === this.selectedDate.getDate() &&
-      event.date.getMonth() === this.selectedDate.getMonth() &&
-      event.date.getFullYear() === this.selectedDate.getFullYear()
+    this.eventsForSelectedDay = this.calendarEvents.filter(
+      (event) =>
+        event.date.getDate() === this.selectedDate.getDate() &&
+        event.date.getMonth() === this.selectedDate.getMonth() &&
+        event.date.getFullYear() === this.selectedDate.getFullYear(),
     );
   }
 
   // Devuelve el icono material según el tipo de evento
   getEventIcon(type: string): string {
     const icons: Record<string, string> = {
-      'MEETING': 'group',
-      'TASK': 'assignment',
-      'REMINDER': 'notifications',
-      'EVENT': 'celebration',
-      'DEADLINE': 'warning'
+      MEETING: 'group',
+      TASK: 'assignment',
+      REMINDER: 'notifications',
+      EVENT: 'celebration',
+      DEADLINE: 'warning',
     };
     return icons[type] || 'event';
   }

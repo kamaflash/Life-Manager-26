@@ -1,6 +1,6 @@
-import { Character } from "../entities/character.entity";
-import { applyActionWithTradeoffs, ACTIONS } from "./skill.service";
-import { applySkillDecay } from "./decay.service";
+import { Character } from '../entities/character.entity';
+import { applyActionWithTradeoffs, ACTIONS } from './skill.service';
+import { applySkillDecay } from './decay.service';
 
 export interface SimActionStep {
   name: string;
@@ -14,7 +14,10 @@ export interface ActionDescriptor {
   tradeoffs?: { key: string; xp: number }[];
 }
 
-export function performAction(character: Character, descriptor: ActionDescriptor) {
+export function performAction(
+  character: Character,
+  descriptor: ActionDescriptor,
+) {
   applyActionWithTradeoffs(character, descriptor.gains, descriptor.tradeoffs);
 }
 

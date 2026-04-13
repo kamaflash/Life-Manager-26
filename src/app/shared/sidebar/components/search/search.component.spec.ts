@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+  fakeAsync,
+  tick,
+} from '@angular/core/testing';
 import { SearchComponent } from './search.component';
 import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
@@ -23,8 +28,8 @@ describe('SearchComponent', () => {
       user: {
         persons: {
           id: 1,
-          accounts: [{}],  // evita error al leer accounts[0]
-          jobs: [],         // evita error al leer jobs
+          accounts: [{}], // evita error al leer accounts[0]
+          jobs: [], // evita error al leer jobs
           xpAcademy: 0,
           xpJobs: 0,
           interests: ['technology'],
@@ -37,12 +42,16 @@ describe('SearchComponent', () => {
     };
 
     mockBaseService = {
-      getItems: jasmine.createSpy('getItems').and.returnValue(of({ formations: [] })),
+      getItems: jasmine
+        .createSpy('getItems')
+        .and.returnValue(of({ formations: [] })),
       postItem: jasmine.createSpy('postItem').and.returnValue(of({})),
     };
 
     mockTableConfig = {
-      getCourseColumns: jasmine.createSpy('getCourseColumns').and.returnValue([]),
+      getCourseColumns: jasmine
+        .createSpy('getCourseColumns')
+        .and.returnValue([]),
     };
 
     await TestBed.configureTestingModule({

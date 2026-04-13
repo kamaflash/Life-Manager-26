@@ -12,18 +12,21 @@ describe('CreatePersonComponent', () => {
   let userService: jasmine.SpyObj<UserService>;
 
   beforeEach(async () => {
-    const baseServiceSpy = jasmine.createSpyObj('BaseService', ['getItems', 'createItem']);
+    const baseServiceSpy = jasmine.createSpyObj('BaseService', [
+      'getItems',
+      'createItem',
+    ]);
     const userServiceSpy = jasmine.createSpyObj('UserService', ['getUser'], {
-      userChange: of(null)
+      userChange: of(null),
     });
 
     await TestBed.configureTestingModule({
       imports: [CreatePersonComponent],
       providers: [
         { provide: BaseService, useValue: baseServiceSpy },
-        { provide: UserService, useValue: userServiceSpy }
+        { provide: UserService, useValue: userServiceSpy },
       ],
-      schemas: [NO_ERRORS_SCHEMA]
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     baseService = TestBed.inject(BaseService) as jasmine.SpyObj<BaseService>;

@@ -1,5 +1,5 @@
-import { Character } from "../entities/character.entity";
-import { SKILL_MAP } from "../data/skills-catalog";
+import { Character } from '../entities/character.entity';
+import { SKILL_MAP } from '../data/skills-catalog';
 
 /**
  * Calcula un multiplicador de XP basado en educación, experiencia laboral y maestría.
@@ -27,7 +27,7 @@ export function computeXpMultiplier(character: Character, skillKey: string) {
   mult += eduBoost;
 
   // trabajo
-  let workBoost = 0;
+  const workBoost = 0;
   // character.jobs.forEach((j) => {
   //   (j.skillsGained || []).forEach((s) => {
   //     if (s.key === skillKey) {
@@ -53,7 +53,7 @@ export function computeXpMultiplier(character: Character, skillKey: string) {
   }
 
   // small adjustment por categoría (example)
-  if (meta.category === "technical") mult += 0.02;
+  if (meta.category === 'technical') mult += 0.02;
 
   return Math.max(0.1, +mult.toFixed(3));
 }

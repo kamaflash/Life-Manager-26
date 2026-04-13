@@ -2,11 +2,17 @@ import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../../../../../enviroments/environment';
-import { TableAction, TableColumn, TableComponent, TableConfig } from '../../../../../../shared/table/table.component';
+import {
+  TableAction,
+  TableColumn,
+  TableComponent,
+  TableConfig,
+} from '../../../../../../shared/table/table.component';
 import { BaseService } from '../../../../../../models/services/base/base-service.service';
 import { UserService } from '../../../../../../models/services/users/users.service';
 import { I18nService } from '../../../../../../core/services/i18n.service';
-import { ContractDetailComponent } from "./components/contract-detail/contract-detail.component";
+import { ContractDetailComponent } from './components/contract-detail/contract-detail.component';
+import { ModalComponent } from "../../../../../../shared/modal/modal.component";
 
 const endpoint = environment.baseUrlSpring;
 
@@ -32,9 +38,9 @@ interface JobContract {
 @Component({
   selector: 'app-contract-experience',
   standalone: true,
-  imports: [CommonModule, TableComponent, ContractDetailComponent],
+  imports: [CommonModule, TableComponent, ContractDetailComponent, ModalComponent],
   templateUrl: './contract-experience.component.html',
-  styleUrls: ['./contract-experience.component.scss']
+  styleUrls: ['./contract-experience.component.scss'],
 })
 export class ContractExperienceComponent implements OnInit, OnDestroy {
   @Input() characterId!: number;
@@ -50,9 +56,9 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
   pageSize = 10;
 
   // Variables de backend (filtros y ordenamiento)
-  sortBy: string = 'issuedAt';
-  sortDir: string = 'desc';
-  searchKeyword: string = '';
+  sortBy = 'issuedAt';
+  sortDir = 'desc';
+  searchKeyword = '';
   backendFilters: any = {};
 
   // Configuración de la tabla
@@ -62,12 +68,15 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
 
   // Modal
   showContractModal = false;
-  selectedContract: JobContract | null = null;
+  selectedContract: any | null = null;
+showModal = false;
+    typeModal = '';
+    textModal = '';
 
   constructor(
     private baseService: BaseService,
     private userService: UserService,
-    private i18nService: I18nService
+    private i18nService: I18nService,
   ) {
     this.config = {
       viewMode: 'table',
@@ -76,7 +85,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
       showSearch: true,
       showActions: true,
       selectable: false,
-      stickyHeader: true
+      stickyHeader: true,
     };
   }
 
@@ -125,7 +134,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         sortable: true,
         filterable: true,
         width: '180px',
-        align: 'left'
+        align: 'left',
       },
       {
         key: 'companyName',
@@ -134,7 +143,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         sortable: true,
         filterable: true,
         width: '180px',
-        align: 'left'
+        align: 'left',
       },
       {
         key: 'status',
@@ -144,7 +153,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '120px',
         align: 'center',
-        render: (value) => this.getStatusBadge(value)
+        render: (value) => this.getStatusBadge(value),
       },
       {
         key: 'baseSalary',
@@ -154,7 +163,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '120px',
         align: 'center',
-        render: (value) => this.formatSalary(value)
+        render: (value) => this.formatSalary(value),
       },
       {
         key: 'contractType',
@@ -164,7 +173,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '120px',
         align: 'center',
-        render: (value) => this.formatContractType(value)
+        render: (value) => this.formatContractType(value),
       },
       {
         key: 'workModality',
@@ -174,7 +183,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '100px',
         align: 'center',
-        render: (value) => this.formatWorkModality(value)
+        render: (value) => this.formatWorkModality(value),
       },
       {
         key: 'weeklyHours',
@@ -184,7 +193,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '90px',
         align: 'center',
-        render: (value) => `${value || 40}h`
+        render: (value) => `${value || 40}h`,
       },
       {
         key: 'schedule',
@@ -193,9 +202,10 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         sortable: true,
         width: '130px',
         align: 'center',
-        render: (_, row) => row.startTime && row.endTime
-          ? `${row.startTime.substring(0, 5)} - ${row.endTime.substring(0, 5)}`
-          : 'Flexible'
+        render: (_, row) =>
+          row.startTime && row.endTime
+            ? `${row.startTime.substring(0, 5)} - ${row.endTime.substring(0, 5)}`
+            : 'Flexible',
       },
       {
         key: 'issuedAt',
@@ -205,7 +215,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '100px',
         align: 'center',
-        render: (value) => this.formatDate(value)
+        render: (value) => this.formatDate(value),
       },
       {
         key: 'startDate',
@@ -215,8 +225,8 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '100px',
         align: 'center',
-        render: (value) => value ? this.formatDate(value) : 'Por definir'
-      }
+        render: (value) => (value ? this.formatDate(value) : 'Por definir'),
+      },
     ];
   }
 
@@ -228,7 +238,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         icon: 'check_circle',
         color: 'success',
         condition: (row: any) => row.status === 'PENDING',
-        onClick: (row: any) => this.acceptContract(row)
+        onClick: (row: any) => this.showModalMethod(true),
       },
       {
         id: 'reject',
@@ -236,14 +246,14 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
         icon: 'cancel',
         color: 'danger',
         condition: (row: any) => row.status === 'PENDING',
-        onClick: (row: any) => this.rejectContract(row)
-      }
+        onClick: (row: any) => this.showModalMethod(false),
+      },
     ];
   }
 
   // ==================== CARGA DE DATOS CON FILTROS ====================
 
-  loadContracts(page: number = 0): void {
+  loadContracts(page = 0): void {
     if (!this.characterId) return;
 
     this.loading = true;
@@ -354,7 +364,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
             issuedAt: contract.issuedAt,
             validUntil: contract.validUntil,
             startDate: contract.startDate,
-            applicationId: contract.applicationId
+            applicationId: contract.applicationId,
           }));
 
           if (page === 0) {
@@ -394,7 +404,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
 
     const processedFilters: any = {};
 
-    const fieldMapping: { [key: string]: string } = {
+    const fieldMapping: Record<string, string> = {
       positionTitle: 'positionTitle',
       companyName: 'companyName',
       status: 'status',
@@ -402,11 +412,11 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
       workModality: 'workModality',
       baseSalary: 'baseSalary',
       issuedAt: 'issuedAt',
-      startDate: 'startDate'
+      startDate: 'startDate',
     };
 
     Object.keys(event).forEach((key) => {
-      let values = event[key];
+      const values = event[key];
 
       if (values && values.length > 0 && values[0] !== '') {
         const mappedKey = fieldMapping[key] || key;
@@ -440,41 +450,9 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
 
   // ==================== ACCIONES ====================
 
-  viewContract(contract: JobContract): void {
+  viewContract(contract: any): void {
     this.selectedContract = contract;
     this.showContractModal = true;
-  }
-
-  acceptContract(contract: JobContract): void {
-    if (confirm(`¿Aceptar el contrato para el puesto de ${contract.positionTitle} en ${contract.companyName}?`)) {
-      this.baseService.postItem(`${endpoint}job-applications/contracts/${contract.contractId}/accept`, {})
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: () => {
-            this.loadContracts(0);
-            this.showContractModal = false;
-          },
-          error: (error) => {
-            console.error('Error accepting contract:', error);
-          }
-        });
-    }
-  }
-
-  rejectContract(contract: JobContract): void {
-    if (confirm(`¿Rechazar el contrato para el puesto de ${contract.positionTitle} en ${contract.companyName}?`)) {
-      this.baseService.postItem(`${endpoint}job-applications/contracts/${contract.contractId}/reject`, {})
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: () => {
-            this.loadContracts(0);
-            this.showContractModal = false;
-          },
-          error: (error) => {
-            console.error('Error rejecting contract:', error);
-          }
-        });
-    }
   }
 
   closeModal(): void {
@@ -491,39 +469,41 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
 
   getStatusBadge(status: string): { text: string; class: string } {
     const badges: Record<string, { text: string; class: string }> = {
-      'PENDING': { text: 'Pendiente', class: 'theme-status-warning' },
-      'ACCEPTED': { text: 'Aceptado', class: 'theme-status-good' },
-      'REJECTED': { text: 'Rechazado', class: 'theme-status-bad' },
-      'SIGNED': { text: 'Firmado', class: 'theme-status-good' }
+      PENDING: { text: 'Pendiente', class: 'theme-status-warning' },
+      ACCEPTED: { text: 'Aceptado', class: 'theme-status-good' },
+      REJECTED: { text: 'Rechazado', class: 'theme-status-bad' },
+      SIGNED: { text: 'Firmado', class: 'theme-status-good' },
     };
-    return badges[status] || { text: status || 'Desconocido', class: 'theme-muted' };
+    return (
+      badges[status] || { text: status || 'Desconocido', class: 'theme-muted' }
+    );
   }
 
   getStatusText(status: string): string {
     const texts: Record<string, string> = {
-      'PENDING': 'Pendiente',
-      'ACCEPTED': 'Aceptado',
-      'REJECTED': 'Rechazado',
-      'SIGNED': 'Firmado'
+      PENDING: 'Pendiente',
+      ACCEPTED: 'Aceptado',
+      REJECTED: 'Rechazado',
+      SIGNED: 'Firmado',
     };
     return texts[status] || status || 'Desconocido';
   }
 
   formatContractType(contractType: string): string {
     const labels: Record<string, string> = {
-      'FULL_TIME': 'Jornada completa',
-      'PART_TIME': 'Media jornada',
-      'INTERNSHIP': 'Prácticas',
-      'FREELANCE': 'Freelance'
+      FULL_TIME: 'Jornada completa',
+      PART_TIME: 'Media jornada',
+      INTERNSHIP: 'Prácticas',
+      FREELANCE: 'Freelance',
     };
     return labels[contractType] || contractType;
   }
 
   formatWorkModality(workModality: string): string {
     const labels: Record<string, string> = {
-      'ONSITE': 'Presencial',
-      'HYBRID': 'Híbrido',
-      'REMOTE': 'Remoto'
+      ONSITE: 'Presencial',
+      HYBRID: 'Híbrido',
+      REMOTE: 'Remoto',
     };
     return labels[workModality] || workModality;
   }
@@ -533,7 +513,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
       style: 'currency',
       currency: 'EUR',
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     }).format(salary);
   }
 
@@ -542,7 +522,7 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
     return new Date(date).toLocaleDateString('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
+      year: 'numeric',
     });
   }
 
@@ -573,4 +553,89 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
       this.loadContracts(page);
     }
   }
+
+  showModalMethod(accep:boolean = true): void {
+    this.showModal = true;
+    if(accep){
+      this.typeModal = 'accept';
+      this.textModal = `¿Aceptas el contrato? `;
+    }else{
+      this.typeModal = 'reject';
+      this.textModal = `¿Rechazas el contrato? `;
+    }
+  }
+  responseModal(): void {
+    if(this.typeModal === 'accept'){
+      this.onAccept();
+    }else if(this.typeModal === 'reject'){
+      this.onReject();
+    }
+    this.showModal = false;
+  }
+
+  onAccept(): void {
+  if (!this.selectedContract) return;
+
+  const request = {
+    contractId: this.selectedContract.contractId,
+    accepted: true,
+    notes: "Acepto las condiciones del contrato"
+  };
+
+  const url = `${endpoint}job-applications/contracts/action`;
+
+  this.baseService
+    .postItem(url, request)
+    .pipe(takeUntil(this.destroy$))
+    .subscribe({
+      next: (response: any) => {
+        console.log('Contrato aceptado:', response);
+        // Recargar la lista de contratos
+        this.loadContracts(0);
+        // Cerrar modales
+        this.closeDetailModal();
+        this.selectedContract = null;
+        // Opcional: Mostrar mensaje de éxito
+        // this.showSuccessMessage('Contrato aceptado correctamente');
+      },
+      error: (error: any) => {
+        console.error('Error al aceptar el contrato:', error);
+        // Opcional: Mostrar mensaje de error
+        // this.showErrorMessage('Error al aceptar el contrato');
+      }
+    });
+}
+
+onReject(): void {
+  if (!this.selectedContract) return;
+
+  const request = {
+    contractId: this.selectedContract.contractId,
+    accepted: false,
+    notes: "Rechazo las condiciones del contrato"
+  };
+
+  const url = `${endpoint}job-applications/contracts/action`;
+
+  this.baseService
+    .postItem(url, request)
+    .pipe(takeUntil(this.destroy$))
+    .subscribe({
+      next: (response: any) => {
+        console.log('Contrato rechazado:', response);
+        // Recargar la lista de contratos
+        this.loadContracts(0);
+        // Cerrar modales
+        this.closeDetailModal();
+        this.selectedContract = null;
+        // Opcional: Mostrar mensaje de éxito
+        // this.showSuccessMessage('Contrato rechazado correctamente');
+      },
+      error: (error: any) => {
+        console.error('Error al rechazar el contrato:', error);
+        // Opcional: Mostrar mensaje de error
+        // this.showErrorMessage('Error al rechazar el contrato');
+      }
+    });
+}
 }

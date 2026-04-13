@@ -8,7 +8,7 @@ export interface Translation {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class I18nService {
   private currentLang = 'es';
@@ -27,7 +27,10 @@ export class I18nService {
    */
   private init(): void {
     const savedLang = localStorage.getItem('language');
-    const langToLoad = savedLang && (savedLang === 'es' || savedLang === 'en') ? savedLang : 'es';
+    const langToLoad =
+      savedLang && (savedLang === 'es' || savedLang === 'en')
+        ? savedLang
+        : 'es';
 
     // Cargar las traducciones síncronamente
     this.loadLanguageSync(langToLoad);
@@ -73,7 +76,7 @@ export class I18nService {
         this.translationsSubject.next(translations);
         this.langSubject.next(lang);
         localStorage.setItem('language', lang);
-      })
+      }),
     );
   }
 
@@ -88,7 +91,7 @@ export class I18nService {
         },
         error: (error) => {
           console.error('Error cambiando de idioma:', error);
-        }
+        },
       });
     }
   }
@@ -150,7 +153,11 @@ export class I18nService {
   /**
    * Traduce una clave de texto a un idioma específico (síncrono)
    */
-  translateToLanguage(key: string, targetLang: string, ...params: any[]): string {
+  translateToLanguage(
+    key: string,
+    targetLang: string,
+    ...params: any[]
+  ): string {
     // Validar que la clave no sea undefined o null
     if (!key || typeof key !== 'string') {
       return key || '';

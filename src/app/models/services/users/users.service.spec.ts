@@ -58,7 +58,7 @@ describe('UserService', () => {
         id: user.id,
         username: user.username,
         email: user.email,
-      })
+      }),
     );
 
     service.user = null;
@@ -156,12 +156,7 @@ describe('UserService', () => {
   });
 
   it('should update user', () => {
-    const user = new User(
-      'type',
-      'username',
-      'email',
-      'lastname',
-    );
+    const user = new User('type', 'username', 'email', 'lastname');
     service.updateUser(user).subscribe((resp: any) => {
       expect(resp).toEqual(user);
     });

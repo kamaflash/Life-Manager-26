@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+  fakeAsync,
+  tick,
+} from '@angular/core/testing';
 import { SidebarComponent } from './sidebar.component';
 import { UserService } from '../../models/services/users/users.service';
 import { BaseService } from '../../models/services/base/base-service.service';
@@ -31,8 +36,12 @@ describe('SidebarComponent', () => {
 
     fixture = TestBed.createComponent(SidebarComponent);
     component = fixture.componentInstance;
-    mockUserService = TestBed.inject(UserService) as jasmine.SpyObj<UserService>;
-    mockBaseService = TestBed.inject(BaseService) as jasmine.SpyObj<BaseService>;
+    mockUserService = TestBed.inject(
+      UserService,
+    ) as jasmine.SpyObj<UserService>;
+    mockBaseService = TestBed.inject(
+      BaseService,
+    ) as jasmine.SpyObj<BaseService>;
     mockRouter = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 
@@ -43,7 +52,9 @@ describe('SidebarComponent', () => {
   it('should initialize expandedStates and balance on ngOnInit', () => {
     mockBaseService.getItems.and.returnValue(of([]));
     component.ngOnInit();
-    expect(component.expandedStates.length).toBe(component.actionCategories.length);
+    expect(component.expandedStates.length).toBe(
+      component.actionCategories.length,
+    );
     expect(component.expandedStates[0]).toBeTrue();
     expect(component.balance).toBe(100);
   });
@@ -100,7 +111,9 @@ describe('SidebarComponent', () => {
     component.selectedProduct = { name: 'Producto Test' };
     component.setNotification();
     expect(mockUserService.reloadData).toHaveBeenCalledTimes(2); // cerrado modal + setNotification
-    expect(component.notifications.emit).toHaveBeenCalledWith(component.selectedProduct);
+    expect(component.notifications.emit).toHaveBeenCalledWith(
+      component.selectedProduct,
+    );
   });
 
   it('should fetch products in getAllProducts', fakeAsync(() => {
@@ -115,7 +128,9 @@ describe('SidebarComponent', () => {
 
     expect(component.products).toEqual(mockProducts);
     // Comprueba que las categorías recibieron los productos correspondientes
-    const finanzasCategory = component.actionCategories.find(c => c.id === 'finanzas');
+    const finanzasCategory = component.actionCategories.find(
+      (c) => c.id === 'finanzas',
+    );
     expect(finanzasCategory?.actions.length).toBeGreaterThan(0);
     expect(finanzasCategory?.actions[0].name).toBe('Producto1');
   }));

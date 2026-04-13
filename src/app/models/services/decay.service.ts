@@ -1,6 +1,6 @@
-import { Character } from "../entities/character.entity";
-import { SKILL_MAP } from "../data/skills-catalog";
-import { applyStatDelta } from "./stats.service";
+import { Character } from '../entities/character.entity';
+import { SKILL_MAP } from '../data/skills-catalog';
+import { applyStatDelta } from './stats.service';
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
@@ -53,8 +53,8 @@ export function applySkillDecay(character: Character, now = new Date()) {
   // aplique regeneraciones pasivas de stats por día
   const days = 1; // para ahora, asumimos 1 día ha pasado cuando esta función se llama
   // energy y stress se gestionan en applyStatRegeneration; aquí aplicamos una llamada simple
-  applyStatDelta(character, "energy", 5 * days);
-  applyStatDelta(character, "stress", -3 * days);
+  applyStatDelta(character, 'energy', 5 * days);
+  applyStatDelta(character, 'stress', -3 * days);
 
   character.updatedAt = new Date().toISOString();
   return changes;

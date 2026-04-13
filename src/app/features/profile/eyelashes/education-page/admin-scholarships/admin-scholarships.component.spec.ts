@@ -8,9 +8,8 @@ describe('AdminScholarshipsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminScholarshipsComponent]
-    })
-    .compileComponents();
+      imports: [AdminScholarshipsComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AdminScholarshipsComponent);
     component = fixture.componentInstance;

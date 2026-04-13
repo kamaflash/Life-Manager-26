@@ -3,7 +3,7 @@ import { CourseCardComponent } from './course-card.component';
 import { EventEmitter } from '@angular/core';
 
 describe('CourseCardComponent', () => {
-   let component: CourseCardComponent;
+  let component: CourseCardComponent;
   let fixture: ComponentFixture<CourseCardComponent>;
 
   const mockCourse = {
@@ -117,9 +117,27 @@ describe('CourseCardComponent', () => {
   it('should return correct stats array', () => {
     const stats = component.getStatsArray();
     expect(stats.length).toBe(3);
-    expect(stats).toContain(jasmine.objectContaining({ key: 'intelligence', label: 'Inteligencia', value: 50 }));
-    expect(stats).toContain(jasmine.objectContaining({ key: 'charisma', label: 'Carisma', value: 20 }));
-    expect(stats).toContain(jasmine.objectContaining({ key: 'finances', label: 'Finanzas', value: 200 }));
+    expect(stats).toContain(
+      jasmine.objectContaining({
+        key: 'intelligence',
+        label: 'Inteligencia',
+        value: 50,
+      }),
+    );
+    expect(stats).toContain(
+      jasmine.objectContaining({
+        key: 'charisma',
+        label: 'Carisma',
+        value: 20,
+      }),
+    );
+    expect(stats).toContain(
+      jasmine.objectContaining({
+        key: 'finances',
+        label: 'Finanzas',
+        value: 200,
+      }),
+    );
   });
 
   it('should return correct stat icon', () => {
@@ -137,7 +155,12 @@ describe('CourseCardComponent', () => {
   it('ngOnChanges should update balance', () => {
     component.balance = 0;
     component.ngOnChanges({
-      balance: { currentValue: 200, previousValue: 0, firstChange: false, isFirstChange: () => false }
+      balance: {
+        currentValue: 200,
+        previousValue: 0,
+        firstChange: false,
+        isFirstChange: () => false,
+      },
     } as any);
     expect(component.balance).toBe(200);
   });

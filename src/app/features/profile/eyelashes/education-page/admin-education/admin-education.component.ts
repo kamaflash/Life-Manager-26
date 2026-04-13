@@ -1,12 +1,19 @@
 import { UserService } from './../../../../../models/services/users/users.service';
 import { BaseService } from './../../../../../models/services/base/base-service.service';
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../../../enviroments/environment';
 import { CommonModule } from '@angular/common';
 import { ModalComponent } from '../../../../../shared/modal/modal.component';
 import { Subject, takeUntil } from 'rxjs';
-import { SnackbarComponent } from "../../../../../shared/snackbar/snackbar.component";
+import { SnackbarComponent } from '../../../../../shared/snackbar/snackbar.component';
 import { I18nService } from '../../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../../core/pipes/translate.pipe';
 
@@ -72,7 +79,8 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
     });
 
     // Suscribirse a cambios de idioma
-    this.translateService.getCurrentLanguage$()
+    this.translateService
+      .getCurrentLanguage$()
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         if (this.showSaveNotification) {
@@ -88,16 +96,26 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
 
   private updateSnackMessages(): void {
     if (this.snack.message.includes('Clase online')) {
-      this.snack.message = this.translateService.translate('education.notification.attended', { name: this.formation?.name });
-      this.snack.title = this.translateService.translate('education.notification.attendedTitle');
+      this.snack.message = this.translateService.translate(
+        'education.notification.attended',
+        { name: this.formation?.name },
+      );
+      this.snack.title = this.translateService.translate(
+        'education.notification.attendedTitle',
+      );
     } else if (this.snack.message.includes('Has estudiado')) {
-      this.snack.message = this.translateService.translate('education.notification.studied', { name: this.formation?.name });
-      this.snack.title = this.translateService.translate('education.notification.studiedTitle');
+      this.snack.message = this.translateService.translate(
+        'education.notification.studied',
+        { name: this.formation?.name },
+      );
+      this.snack.title = this.translateService.translate(
+        'education.notification.studiedTitle',
+      );
     }
   }
 
   getExam(formationId: number): void {
-    const url: string = `${endpoint}trainer/${formationId}/exams`;
+    const url = `${endpoint}trainer/${formationId}/exams`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
         console.log('Exámenes obtenidos:', response);
@@ -137,7 +155,7 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
   }
 
   loadData(): void {
-    const url: string = `${endpoint}trainer/${this.trainingId}`;
+    const url = `${endpoint}trainer/${this.trainingId}`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
         console.log('Detalles de la formación:', response);
@@ -159,8 +177,13 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
         (response) => {
           console.log('Asistencia registrada', response);
           this.training = response;
-          this.snack.message = this.translateService.translate('education.notification.attended', { name: this.formation.name });
-          this.snack.title = this.translateService.translate('education.notification.attendedTitle');
+          this.snack.message = this.translateService.translate(
+            'education.notification.attended',
+            { name: this.formation.name },
+          );
+          this.snack.title = this.translateService.translate(
+            'education.notification.attendedTitle',
+          );
           this.userService.reloadData();
           this.showSaveNotification = true;
           setTimeout(() => {
@@ -171,7 +194,9 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
         (error) => {
           console.error('Error al registrar asistencia', error);
           this.isLoading = false;
-          this.snack.message = this.translateService.translate('errors.attendanceFailed');
+          this.snack.message = this.translateService.translate(
+            'errors.attendanceFailed',
+          );
           this.snack.title = this.translateService.translate('common.error');
           this.showSaveNotification = true;
           setTimeout(() => {
@@ -190,8 +215,13 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
         (response: any) => {
           console.log('Estudio registrado', response);
           this.training = response;
-          this.snack.message = this.translateService.translate('education.notification.studied', { name: this.formation.name });
-          this.snack.title = this.translateService.translate('education.notification.studiedTitle');
+          this.snack.message = this.translateService.translate(
+            'education.notification.studied',
+            { name: this.formation.name },
+          );
+          this.snack.title = this.translateService.translate(
+            'education.notification.studiedTitle',
+          );
           this.userService.reloadData();
           this.isLoadingStudy = false;
           this.showSaveNotification = true;
@@ -202,7 +232,8 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
         (error) => {
           console.error('Error al estudiar', error);
           this.isLoadingStudy = false;
-          this.snack.message = this.translateService.translate('errors.studyFailed');
+          this.snack.message =
+            this.translateService.translate('errors.studyFailed');
           this.snack.title = this.translateService.translate('common.error');
           this.showSaveNotification = true;
           setTimeout(() => {
@@ -223,7 +254,9 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
 
   getAvailableExams(): any[] {
     return this.exams.filter(
-      (exam) => this.training.investedHours >= exam.requiredHours && this.training.grade < exam.minPassingScore,
+      (exam) =>
+        this.training.investedHours >= exam.requiredHours &&
+        this.training.grade < exam.minPassingScore,
     );
   }
 
@@ -253,7 +286,10 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
         (error) => {
           console.error('Error al tomar examen', error);
           this.isTakingExam = false;
-          this.snack.message = this.translateService.translate('errors.examFailed', { message: error.error?.message || error.message });
+          this.snack.message = this.translateService.translate(
+            'errors.examFailed',
+            { message: error.error?.message || error.message },
+          );
           this.snack.title = this.translateService.translate('common.error');
           this.showSaveNotification = true;
           setTimeout(() => {

@@ -14,7 +14,7 @@ const endpoint = environment.baseUrlSpring + 'notifications/';
   selector: 'app-notifications-admin',
   standalone: true,
   imports: [CommonModule],
-    providers: [TranslatePipe],
+  providers: [TranslatePipe],
   templateUrl: './notifications-admin.component.html',
   styleUrls: ['./notifications-admin.component.scss'],
 })
@@ -58,10 +58,8 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private baseService: BaseService,
     private router: Router,
-        public i18nService: I18nService,
+    public i18nService: I18nService,
     public translatePipe: TranslatePipe,
-
-
   ) {}
 
   ngOnInit(): void {
@@ -82,40 +80,42 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
 
   // ==================== CARGA DE NOTIFICACIONES ====================
   // ==================== CARGA DE NOTIFICACIONES ====================
-getNotifications(): void {
-  if (!this.character?.id) {
-    this.loading = false;
-    return;
-  }
-  const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
-  this.loading = true;
-  this.baseService.getItems(url).subscribe({
-    next: (resp: any) => {
-      if (this.pageSelect === 0) {
-        this.notifications = resp.notifications;
+  getNotifications(): void {
+    if (!this.character?.id) {
+      this.loading = false;
+      return;
+    }
+    const url = `${endpoint}user/${this.character.id}?page=${this.pageSelect}&size=${this.itemsPerPage}`;
+    this.loading = true;
+    this.baseService.getItems(url).subscribe({
+      next: (resp: any) => {
+        if (this.pageSelect === 0) {
+          this.notifications = resp.notifications;
 
-        // ✅ SELECCIONAR LA ÚLTIMA NOTIFICACIÓN (más reciente)
-        if (this.notifications.length > 0 && !this.selectedNotification) {
-          // Ordenar por fecha descendente (más reciente primero)
-          const sortedNotifications = [...this.notifications].sort((a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          );
-          const lastNotification = sortedNotifications[0]; // La más reciente
-          this.selectNotification(lastNotification);
+          // ✅ SELECCIONAR LA ÚLTIMA NOTIFICACIÓN (más reciente)
+          if (this.notifications.length > 0 && !this.selectedNotification) {
+            // Ordenar por fecha descendente (más reciente primero)
+            const sortedNotifications = [...this.notifications].sort(
+              (a, b) =>
+                new Date(b.createdAt).getTime() -
+                new Date(a.createdAt).getTime(),
+            );
+            const lastNotification = sortedNotifications[0]; // La más reciente
+            this.selectNotification(lastNotification);
+          }
+        } else {
+          this.notifications = [...this.notifications, ...resp.notifications];
         }
-      } else {
-        this.notifications = [...this.notifications, ...resp.notifications];
-      }
 
-      this.totalItems = resp.totalItems;
-      this.loading = false;
-    },
-    error: (error) => {
-      console.error('Error loading notifications', error);
-      this.loading = false;
-    },
-  });
-}
+        this.totalItems = resp.totalItems;
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading notifications', error);
+        this.loading = false;
+      },
+    });
+  }
 
   loadMore(): void {
     if (this.notifications.length < this.totalItems) {
@@ -136,7 +136,10 @@ getNotifications(): void {
     if (resourceType && resourceId) {
       this.loadResourceData(resourceType, resourceId).subscribe({
         next: (data: any) => {
-          this.selectedResourceData = this.mapperResourceTypeToEndpoint(resourceType, data);
+          this.selectedResourceData = this.mapperResourceTypeToEndpoint(
+            resourceType,
+            data,
+          );
           this.loadingDetails = false;
         },
         error: (err) => {
@@ -168,12 +171,12 @@ getNotifications(): void {
           stage: data.stage,
           appliedAt: data.appliedAt,
           salary: data.salary,
-          location: data.location
+          location: data.location,
         };
       default:
         return data;
     }
-}
+  }
   private loadResourceData(resourceType: string, resourceId: number) {
     let url = '';
     switch (resourceType) {
@@ -205,7 +208,7 @@ getNotifications(): void {
     });
 
     return this.baseService.getItems(url);
-}
+  }
 
   // ==================== MÉTODOS AUXILIARES ====================
   formatDate(date: string): string {
@@ -293,7 +296,9 @@ getNotifications(): void {
   }
 
   getTransactionsForAccount(accountId: number): any[] {
-    const account = this.character?.accounts?.find((acc) => acc.id === accountId);
+    const account = this.character?.accounts?.find(
+      (acc) => acc.id === accountId,
+    );
     return account ? account.transactions || [] : [];
   }
 
@@ -321,224 +326,239 @@ getNotifications(): void {
     }
   }
   /**
- * Verifica si es un evento conocido de COURSE
- */
-isKnownCourseEvent(eventType: string): boolean {
-  const knownEvents = ['EXAM_PASSED', 'COURSE_COMPLETED', 'SCHOLARSHIP_APPROVED', 'SCHOLARSHIP_APPLIED', 'NEW_COURSE'];
-  return knownEvents.includes(eventType);
-}
-
-/**
- * Obtiene el icono según el tipo de evento
- */
-getIconForEventType(eventType: string, resourceType: string): string {
-  const iconMap: Record<string, string> = {
-    // Course events
-    EXAM_PASSED: 'check_circle',
-    EXAM_FAILED: 'cancel',
-    COURSE_COMPLETED: 'school',
-    NEW_COURSE: 'new_releases',
-    COURSE_ENROLLMENT: 'play_circle',
-
-    // Scholarship events
-    SCHOLARSHIP_APPROVED: 'emoji_events',
-    SCHOLARSHIP_REJECTED: 'cancel',
-    SCHOLARSHIP_APPLIED: 'send',
-
-    // Job events
-    JOB_OFFER: 'work',
-    JOB_APPLICATION_ACCEPTED: 'check_circle',
-    JOB_APPLICATION_REJECTED: 'cancel',
-
-    // General
-    WELCOME: 'waving_hand',
-    ACHIEVEMENT_UNLOCKED: 'stars',
-    LEVEL_UP: 'trending_up'
-  };
-
-  if (eventType && iconMap[eventType]) {
-    return iconMap[eventType];
+   * Verifica si es un evento conocido de COURSE
+   */
+  isKnownCourseEvent(eventType: string): boolean {
+    const knownEvents = [
+      'EXAM_PASSED',
+      'COURSE_COMPLETED',
+      'SCHOLARSHIP_APPROVED',
+      'SCHOLARSHIP_APPLIED',
+      'NEW_COURSE',
+    ];
+    return knownEvents.includes(eventType);
   }
 
-  // Fallback por resourceType
-  const resourceIcons: Record<string, string> = {
-    USER: 'person',
-    COURSE: 'school',
-    PRODUCT: 'shopping_bag',
-    JOBS: 'work'
-  };
+  /**
+   * Obtiene el icono según el tipo de evento
+   */
+  getIconForEventType(eventType: string, resourceType: string): string {
+    const iconMap: Record<string, string> = {
+      // Course events
+      EXAM_PASSED: 'check_circle',
+      EXAM_FAILED: 'cancel',
+      COURSE_COMPLETED: 'school',
+      NEW_COURSE: 'new_releases',
+      COURSE_ENROLLMENT: 'play_circle',
 
-  return resourceIcons[resourceType] || 'notifications';
-}
+      // Scholarship events
+      SCHOLARSHIP_APPROVED: 'emoji_events',
+      SCHOLARSHIP_REJECTED: 'cancel',
+      SCHOLARSHIP_APPLIED: 'send',
 
-/**
- * Navegar a beca
- */
-goToScholarship(): void {
-  if (this.selectedResourceData?.id) {
-    this.router.navigate(['/scholarships', this.selectedResourceData.id]);
-  }
-}
+      // Job events
+      JOB_OFFER: 'work',
+      JOB_APPLICATION_ACCEPTED: 'check_circle',
+      JOB_APPLICATION_REJECTED: 'cancel',
 
-/**
- * Navegar a finanzas
- */
-goToFinances(): void {
-  this.router.navigate(['/profile/finances']);
-}
+      // General
+      WELCOME: 'waving_hand',
+      ACHIEVEMENT_UNLOCKED: 'stars',
+      LEVEL_UP: 'trending_up',
+    };
 
-searchTerm: string = '';
-filteredNotifications: any[] = [];
-isDarkMode: boolean = false;
-
-// Formato de tiempo relativo
-formatTimeAgo(date: string): string {
-  if (!date) return '-';
-  const now = new Date();
-  const past = new Date(date);
-  const diffMs = now.getTime() - past.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMins < 1) return 'Ahora';
-  if (diffMins < 60) return `${diffMins} min`;
-  if (diffHours < 24) return `${diffHours} h`;
-  if (diffDays < 7) return `${diffDays} d`;
-  return past.toLocaleDateString();
-}
-
-// Agrupar notificaciones por fecha
-get groupedNotifications(): { label: string; notifications: any[] }[] {
-  const groups: { [key: string]: any[] } = {};
-
-  this.filteredNotifications.forEach(notif => {
-    const date = new Date(notif.createdAt);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    let label: string;
-    if (date.toDateString() === today.toDateString()) {
-      label = 'Hoy';
-    } else if (date.toDateString() === yesterday.toDateString()) {
-      label = 'Ayer';
-    } else if (date.getTime() > today.getTime() - 7 * 86400000) {
-      label = 'Esta semana';
-    } else {
-      label = 'Anterior';
+    if (eventType && iconMap[eventType]) {
+      return iconMap[eventType];
     }
 
-    if (!groups[label]) groups[label] = [];
-    groups[label].push(notif);
-  });
+    // Fallback por resourceType
+    const resourceIcons: Record<string, string> = {
+      USER: 'person',
+      COURSE: 'school',
+      PRODUCT: 'shopping_bag',
+      JOBS: 'work',
+    };
 
-  return Object.entries(groups).map(([label, notifications]) => ({ label, notifications }));
-}
+    return resourceIcons[resourceType] || 'notifications';
+  }
 
-// Filtrar notificaciones
-filterNotifications(): void {
-  if (!this.searchTerm.trim()) {
-    this.filteredNotifications = [...this.notifications];
-  } else {
-    const term = this.searchTerm.toLowerCase();
-    this.filteredNotifications = this.notifications.filter(n =>
-      n.title?.toLowerCase().includes(term) ||
-      n.message?.toLowerCase().includes(term) ||
-      n.resourceType?.toLowerCase().includes(term)
+  /**
+   * Navegar a beca
+   */
+  goToScholarship(): void {
+    if (this.selectedResourceData?.id) {
+      this.router.navigate(['/scholarships', this.selectedResourceData.id]);
+    }
+  }
+
+  /**
+   * Navegar a finanzas
+   */
+  goToFinances(): void {
+    this.router.navigate(['/profile/finances']);
+  }
+
+  searchTerm = '';
+  filteredNotifications: any[] = [];
+  isDarkMode = false;
+
+  // Formato de tiempo relativo
+  formatTimeAgo(date: string): string {
+    if (!date) return '-';
+    const now = new Date();
+    const past = new Date(date);
+    const diffMs = now.getTime() - past.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return 'Ahora';
+    if (diffMins < 60) return `${diffMins} min`;
+    if (diffHours < 24) return `${diffHours} h`;
+    if (diffDays < 7) return `${diffDays} d`;
+    return past.toLocaleDateString();
+  }
+
+  // Agrupar notificaciones por fecha
+  get groupedNotifications(): { label: string; notifications: any[] }[] {
+    const groups: Record<string, any[]> = {};
+
+    this.filteredNotifications.forEach((notif) => {
+      const date = new Date(notif.createdAt);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      let label: string;
+      if (date.toDateString() === today.toDateString()) {
+        label = 'Hoy';
+      } else if (date.toDateString() === yesterday.toDateString()) {
+        label = 'Ayer';
+      } else if (date.getTime() > today.getTime() - 7 * 86400000) {
+        label = 'Esta semana';
+      } else {
+        label = 'Anterior';
+      }
+
+      if (!groups[label]) groups[label] = [];
+      groups[label].push(notif);
+    });
+
+    return Object.entries(groups).map(([label, notifications]) => ({
+      label,
+      notifications,
+    }));
+  }
+
+  // Filtrar notificaciones
+  filterNotifications(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredNotifications = [...this.notifications];
+    } else {
+      const term = this.searchTerm.toLowerCase();
+      this.filteredNotifications = this.notifications.filter(
+        (n) =>
+          n.title?.toLowerCase().includes(term) ||
+          n.message?.toLowerCase().includes(term) ||
+          n.resourceType?.toLowerCase().includes(term),
+      );
+    }
+  }
+
+  // Badge por resourceType
+  getResourceTypeBadgeClass(resourceType: string): string {
+    const classes: Record<string, string> = {
+      USER: 'bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400',
+      COURSE:
+        'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
+      PRODUCT:
+        'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400',
+      JOBS: 'bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400',
+    };
+    return (
+      classes[resourceType] ||
+      'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400'
     );
   }
-}
 
-// Badge por resourceType
-getResourceTypeBadgeClass(resourceType: string): string {
-  const classes: Record<string, string> = {
-    USER: 'bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400',
-    COURSE: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
-    PRODUCT: 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400',
-    JOBS: 'bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400'
-  };
-  return classes[resourceType] || 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400';
-}
-
-// Detectar modo oscuro
-detectDarkMode(): void {
-  this.isDarkMode = document.documentElement.classList.contains('dark');
-  // O si usas un servicio:
-  // this.isDarkMode = this.themeService.isDarkMode();
-}
-
-// Obtener icono según el estado del trabajo
-getIconForJobStatus(notification: any): string {
-  const title = notification.title || '';
-  if (title.includes('aceptada') || title.includes('Buenas')) {
-    return 'check_circle';
+  // Detectar modo oscuro
+  detectDarkMode(): void {
+    this.isDarkMode = document.documentElement.classList.contains('dark');
+    // O si usas un servicio:
+    // this.isDarkMode = this.themeService.isDarkMode();
   }
-  if (title.includes('seleccionada') || title.includes('Actualización')) {
-    return 'cancel';
+
+  // Obtener icono según el estado del trabajo
+  getIconForJobStatus(notification: any): string {
+    const title = notification.title || '';
+    if (title.includes('aceptada') || title.includes('Buenas')) {
+      return 'check_circle';
+    }
+    if (title.includes('seleccionada') || title.includes('Actualización')) {
+      return 'cancel';
+    }
+    return 'work';
   }
-  return 'work';
-}
 
-// Obtener icono según el status
-getStatusIcon(status: string): string {
-  const icons: Record<string, string> = {
-    'PENDING': 'pending',
-    'INTERVIEW_SCHEDULED': 'event',
-    'ACCEPTED': 'check_circle',
-    'REJECTED': 'cancel'
-  };
-  return icons[status] || 'info';
-}
+  // Obtener icono según el status
+  getStatusIcon(status: string): string {
+    const icons: Record<string, string> = {
+      PENDING: 'pending',
+      INTERVIEW_SCHEDULED: 'event',
+      ACCEPTED: 'check_circle',
+      REJECTED: 'cancel',
+    };
+    return icons[status] || 'info';
+  }
 
-// Traducir status
-translateStatus(status: string): string {
-  const translations: Record<string, string> = {
-    'PENDING': 'Pendiente',
-    'INTERVIEW_SCHEDULED': 'Entrevista programada',
-    'ACCEPTED': 'Aceptada',
-    'REJECTED': 'Rechazada'
-  };
-  return translations[status] || status;
-}
+  // Traducir status
+  translateStatus(status: string): string {
+    const translations: Record<string, string> = {
+      PENDING: 'Pendiente',
+      INTERVIEW_SCHEDULED: 'Entrevista programada',
+      ACCEPTED: 'Aceptada',
+      REJECTED: 'Rechazada',
+    };
+    return translations[status] || status;
+  }
 
-// Obtener metadata como objeto
-getMetadataObject(): any {
-  if (this.selectedNotification?.metadata) {
-    try {
-      return JSON.parse(this.selectedNotification.metadata);
-    } catch (e) {
-      return null;
+  // Obtener metadata como objeto
+  getMetadataObject(): any {
+    if (this.selectedNotification?.metadata) {
+      try {
+        return JSON.parse(this.selectedNotification.metadata);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  // Obtener salario desde metadata (si está disponible)
+  getSalaryFromMetadata(): number | null {
+    // Aquí puedes obtener el salario desde el resourceData si tu API lo devuelve
+    return this.selectedResourceData?.salary || null;
+  }
+
+  // Obtener ubicación desde metadata
+  getLocationFromMetadata(): string | null {
+    return this.selectedResourceData?.location || null;
+  }
+
+  // Navegar a la aplicación de trabajo
+  goToJobApplication(): void {
+    const metadata = this.getMetadataObject();
+    if (metadata?.applicationId) {
+      this.router.navigate(['/jobsearch', metadata.vacancyId]);
+    } else if (this.selectedResourceData?.id) {
+      this.router.navigate(['/jobsearch', this.selectedResourceData.id]);
+    } else {
+      this.router.navigate(['/jsearch-jobsbs']);
     }
   }
-  return null;
-}
 
-// Obtener salario desde metadata (si está disponible)
-getSalaryFromMetadata(): number | null {
-  // Aquí puedes obtener el salario desde el resourceData si tu API lo devuelve
-  return this.selectedResourceData?.salary || null;
-}
-
-// Obtener ubicación desde metadata
-getLocationFromMetadata(): string | null {
-  return this.selectedResourceData?.location || null;
-}
-
-// Navegar a la aplicación de trabajo
-goToJobApplication(): void {
-  const metadata = this.getMetadataObject();
-  if (metadata?.applicationId) {
-    this.router.navigate(['/jobsearch', metadata.vacancyId]);
-  } else if (this.selectedResourceData?.id) {
-    this.router.navigate(['/jobsearch', this.selectedResourceData.id]);
-  } else {
-    this.router.navigate(['/jsearch-jobsbs']);
+  // Navegar a búsqueda de empleos
+  goToJobSearch(): void {
+    this.router.navigate(['/search-jobs']);
   }
-}
-
-// Navegar a búsqueda de empleos
-goToJobSearch(): void {
-  this.router.navigate(['/search-jobs']);
-}
 }

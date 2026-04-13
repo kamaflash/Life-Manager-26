@@ -7,7 +7,7 @@ describe('ModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ModalComponent]
+      imports: [ModalComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ModalComponent);
@@ -26,13 +26,13 @@ describe('ModalComponent', () => {
 
   describe('Modal Visibility', () => {
     it('should render modal when open is true', () => {
-  component.open = true;
-  component.title = 'Test Modal';
-  fixture.detectChanges();
+      component.open = true;
+      component.title = 'Test Modal';
+      fixture.detectChanges();
 
-  const modal = fixture.nativeElement.querySelector('.modal-theme');
-  expect(modal).toBeTruthy();
-});
+      const modal = fixture.nativeElement.querySelector('.modal-theme');
+      expect(modal).toBeTruthy();
+    });
 
     it('should not render modal when open is false', () => {
       component.open = false;

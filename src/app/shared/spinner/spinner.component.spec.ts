@@ -7,7 +7,7 @@ describe('SpinnerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SpinnerComponent]
+      imports: [SpinnerComponent],
     }).compileComponents();
     fixture = TestBed.createComponent(SpinnerComponent);
     component = fixture.componentInstance;
@@ -147,7 +147,8 @@ describe('SpinnerComponent', () => {
     });
 
     it('should handle long text', () => {
-      const longText = 'This is a very long loading message that should be displayed';
+      const longText =
+        'This is a very long loading message that should be displayed';
       component.text = longText;
       expect(component.text).toBe(longText);
     });

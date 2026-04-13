@@ -189,14 +189,12 @@ export class ContractDetailComponent implements OnInit {
   }
 
   onAccept(): void {
-    if (confirm(`¿Aceptar el contrato para el puesto de ${this.contract.positionTitle} en ${this.contract.companyName}?`)) {
-      this.accept.emit(this.contract);
-    }
+          this.accept.emit(this.contract);
+
   }
 
   onReject(): void {
-    if (confirm(`¿Rechazar el contrato para el puesto de ${this.contract.positionTitle} en ${this.contract.companyName}?`)) {
-      this.reject.emit(this.contract);
-    }
+          this.reject.emit(this.contract);
+
   }
 }

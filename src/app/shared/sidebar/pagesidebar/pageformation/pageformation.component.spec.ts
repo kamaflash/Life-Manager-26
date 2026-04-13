@@ -8,9 +8,8 @@ describe('PageformationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PageformationComponent]
-    })
-    .compileComponents();
+      imports: [PageformationComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PageformationComponent);
     component = fixture.componentInstance;

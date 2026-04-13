@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+  fakeAsync,
+  tick,
+} from '@angular/core/testing';
 import { LoginComponent } from './login.component';
 import { UserService } from '../../../models/services/users/users.service';
 import { BaseService } from '../../../models/services/base/base-service.service';
@@ -30,10 +35,10 @@ describe('LoginComponent', () => {
       imports: [
         CommonModule,
         FormsModule,
-        RouterTestingModule,     // <-- Provee Router y ActivatedRoute
-        LoginComponent,          // Standalone component
+        RouterTestingModule, // <-- Provee Router y ActivatedRoute
+        LoginComponent, // Standalone component
         FormDynamicComponent,
-        SnackbarComponent
+        SnackbarComponent,
       ],
       providers: [
         { provide: UserService, useValue: mockUserService },
@@ -61,10 +66,11 @@ describe('LoginComponent', () => {
     });
   });
 
-
   it('should handle error in onFormSubmit', fakeAsync(() => {
     const formData = { email: 'a@b.com', password: '123' };
-    mockBaseService.postItemSinToken.and.returnValue(throwError(() => new Error('Fail')));
+    mockBaseService.postItemSinToken.and.returnValue(
+      throwError(() => new Error('Fail')),
+    );
 
     component.onFormSubmit(formData);
     tick();
@@ -80,7 +86,7 @@ describe('LoginComponent', () => {
     expect(console.log).toHaveBeenCalledWith('Inicio de sesión con google');
     expect(console.log).toHaveBeenCalledWith(
       'Datos de red social:',
-      jasmine.objectContaining({ email: 'usuario.google@gmail.com' })
+      jasmine.objectContaining({ email: 'usuario.google@gmail.com' }),
     );
   });
 
@@ -90,6 +96,8 @@ describe('LoginComponent', () => {
     expect(localStorage.getItem('lm_theme')).toBe('dark');
 
     component.applyTheme('theme-indigo');
-    expect(document.documentElement.classList.contains('theme-theme-indigo')).toBeTrue();
+    expect(
+      document.documentElement.classList.contains('theme-theme-indigo'),
+    ).toBeTrue();
   });
 });

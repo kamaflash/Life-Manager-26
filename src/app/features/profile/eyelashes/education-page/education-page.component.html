@@ -22,11 +22,14 @@
     ></app-table>
   </div>
 </div>
-<app-admin-education *ngIf="showDetails" [trainingId]="trainingId" (back)="showDetails=false"></app-admin-education>
+<app-admin-education
+  *ngIf="showDetails"
+  [trainingId]="trainingId"
+  (back)="showDetails = false"
+></app-admin-education>
 <app-snackbar
   *ngIf="showSaveNotification"
-
-  [message]="snack.message "
+  [message]="snack.message"
   [title]="snack.title"
   [type]="'success'"
   [duration]="3000"

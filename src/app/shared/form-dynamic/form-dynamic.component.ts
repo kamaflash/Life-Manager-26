@@ -14,12 +14,8 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import {
-  FormConfig,
-  FormField,
-  PasswordStrength,
-} from '../../core/interfaces';
-import { RouterLink } from "@angular/router";
+import { FormConfig, FormField, PasswordStrength } from '../../core/interfaces';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
@@ -39,9 +35,9 @@ export class FormDynamicComponent implements OnInit, OnChanges {
   };
 
   @Input() initialData: any = {};
-  @Input() isLoading: boolean = false;
-  @Input() isRegister: boolean = false;
-  @Input() isLogin: boolean = false;
+  @Input() isLoading = false;
+  @Input() isRegister = false;
+  @Input() isLogin = false;
 
   @Output() formSubmit = new EventEmitter<any>();
   @Output() formChange = new EventEmitter<any>();
@@ -72,7 +68,7 @@ export class FormDynamicComponent implements OnInit, OnChanges {
   }
 
   private initializeForm(): void {
-    const formControls: { [key: string]: any } = {};
+    const formControls: Record<string, any> = {};
 
     this.config.sections.forEach((section) => {
       section.fields.forEach((field) => {
@@ -84,7 +80,7 @@ export class FormDynamicComponent implements OnInit, OnChanges {
           // CORREGIDO: Configurar disabled correctamente
           const controlConfig = {
             value: value,
-            disabled: field.disabled || false
+            disabled: field.disabled || false,
           };
 
           formControls[field.name] = [controlConfig, validators];
@@ -124,11 +120,17 @@ export class FormDynamicComponent implements OnInit, OnChanges {
       validators.push(Validators.max(field.max));
     }
 
-    if ((field.type === 'text' || field.type === 'password') && field.min !== undefined) {
+    if (
+      (field.type === 'text' || field.type === 'password') &&
+      field.min !== undefined
+    ) {
       validators.push(Validators.minLength(field.min));
     }
 
-    if ((field.type === 'text' || field.type === 'password') && field.max !== undefined) {
+    if (
+      (field.type === 'text' || field.type === 'password') &&
+      field.max !== undefined
+    ) {
       validators.push(Validators.maxLength(field.max));
     }
 
@@ -162,7 +164,7 @@ export class FormDynamicComponent implements OnInit, OnChanges {
 
   // AÑADIDO: Método que falta
   getVisibleFields(fields: FormField[]): FormField[] {
-    return fields.filter(field => !field.hidden);
+    return fields.filter((field) => !field.hidden);
   }
 
   getInputType(field: FormField): string {
@@ -339,8 +341,8 @@ export class FormDynamicComponent implements OnInit, OnChanges {
     }
   }
 
-  getFieldContainerClasses(field: FormField): { [key: string]: boolean } {
-    const classes: { [key: string]: boolean } = {
+  getFieldContainerClasses(field: FormField): Record<string, boolean> {
+    const classes: Record<string, boolean> = {
       'form-field': true,
       'w-full': field.fullWidth || this.config.columns === 1,
       'col-span-1': !field.fullWidth && this.config.columns! > 1,
@@ -357,7 +359,7 @@ export class FormDynamicComponent implements OnInit, OnChanges {
 
     return classes;
   }
- // Método público para setear valor de un campo
+  // Método público para setear valor de un campo
   setFieldValue(fieldName: string, value: any): void {
     if (this.form.get(fieldName)) {
       this.form.get(fieldName)?.setValue(value);
@@ -370,11 +372,11 @@ export class FormDynamicComponent implements OnInit, OnChanges {
   }
 
   // Método público para setear valores múltiples
-  setFormValues(values: { [key: string]: any }): void {
+  setFormValues(values: Record<string, any>): void {
     this.form.patchValue(values);
 
     // Disparar eventos de cambio para cada campo
-    Object.keys(values).forEach(fieldName => {
+    Object.keys(values).forEach((fieldName) => {
       const field = this.findFieldByName(fieldName);
       if (field) {
         this.onFieldChange(field);
@@ -393,7 +395,7 @@ export class FormDynamicComponent implements OnInit, OnChanges {
   }
 
   // Método público para resetear con valores específicos
-  resetFormWithValues(values: { [key: string]: any }): void {
+  resetFormWithValues(values: Record<string, any>): void {
     this.form.reset(values);
   }
 
@@ -414,133 +416,141 @@ export class FormDynamicComponent implements OnInit, OnChanges {
     }
     return null;
   }
-// En form-dynamic.component.ts
+  // En form-dynamic.component.ts
 
-// Método para verificar si una opción está seleccionada
-isOptionChecked(fieldName: string, optionValue: string): boolean {
-  const value = this.form.get(fieldName)?.value;
-  if (Array.isArray(value)) {
-    return value.includes(optionValue);
+  // Método para verificar si una opción está seleccionada
+  isOptionChecked(fieldName: string, optionValue: string): boolean {
+    const value = this.form.get(fieldName)?.value;
+    if (Array.isArray(value)) {
+      return value.includes(optionValue);
+    }
+    return value === optionValue || value === true;
   }
-  return value === optionValue || value === true;
-}
 
-// Método para alternar checkbox
-toggleCheckbox(field: any, optionValue: string): void {
-  const currentValue = this.form.get(field.name)?.value || [];
-  let newValue: any[] = [];
+  // Método para alternar checkbox
+  toggleCheckbox(field: any, optionValue: string): void {
+    const currentValue = this.form.get(field.name)?.value || [];
+    let newValue: any[] = [];
 
-  if (Array.isArray(currentValue)) {
-    // Si ya está seleccionado, quitarlo
-    if (currentValue.includes(optionValue)) {
-      newValue = currentValue.filter((v: string) => v !== optionValue);
-    } else {
-      // Si no está seleccionado y hay límite máximo
-      if (field.maxSelections && currentValue.length >= field.maxSelections) {
-        // Mostrar mensaje de error
-        this.showMaxSelectionsError(field);
-        return;
+    if (Array.isArray(currentValue)) {
+      // Si ya está seleccionado, quitarlo
+      if (currentValue.includes(optionValue)) {
+        newValue = currentValue.filter((v: string) => v !== optionValue);
+      } else {
+        // Si no está seleccionado y hay límite máximo
+        if (field.maxSelections && currentValue.length >= field.maxSelections) {
+          // Mostrar mensaje de error
+          this.showMaxSelectionsError(field);
+          return;
+        }
+        newValue = [...currentValue, optionValue];
       }
-      newValue = [...currentValue, optionValue];
+    } else {
+      // Si no es array, iniciar uno nuevo
+      newValue = [optionValue];
     }
-  } else {
-    // Si no es array, iniciar uno nuevo
-    newValue = [optionValue];
-  }
 
-  // Actualizar el valor en el formulario
-  this.form.get(field.name)?.setValue(newValue);
+    // Actualizar el valor en el formulario
+    this.form.get(field.name)?.setValue(newValue);
 
-  // Validar después de cambiar
-  this.validateCheckboxGroup(field, newValue);
+    // Validar después de cambiar
+    this.validateCheckboxGroup(field, newValue);
 
-  // Disparar evento de cambio
-  this.onFieldChange(field);
-}
-
-// Método para verificar si un checkbox está deshabilitado
-isCheckboxDisabled(field: any, optionValue: string): boolean {
-  const currentValue = this.form.get(field.name)?.value || [];
-
-  // Si hay un límite máximo y ya se alcanzó, deshabilitar opciones no seleccionadas
-  if (field.maxSelections && Array.isArray(currentValue)) {
-    if (currentValue.length >= field.maxSelections && !currentValue.includes(optionValue)) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-// Método para mostrar error de máximo seleccionado
-showMaxSelectionsError(field: any): void {
-  // Puedes implementar una notificación o alerta aquí
-  console.warn(`Máximo ${field.maxSelections} opciones permitidas para ${field.label}`);
-
-  // Opcional: Mostrar mensaje temporal
-  const errorElement = document.querySelector(`#${field.name}-max-error`);
-  if (errorElement) {
-    errorElement.classList.remove('hidden');
-    setTimeout(() => {
-      errorElement.classList.add('hidden');
-    }, 3000);
-  }
-}
-
-// Método para obtener el conteo de selecciones
-getSelectedCount(fieldName: string): number {
-  const value = this.form.get(fieldName)?.value;
-  if (Array.isArray(value)) {
-    return value.length;
-  }
-  return value ? 1 : 0;
-}
-
-// Método para limpiar todos los checkboxes
-clearCheckboxes(fieldName: string): void {
-  this.form.get(fieldName)?.setValue([]);
-
-  // Encontrar el campo y disparar evento de cambio
-  const field = this.findFieldByName(fieldName);
-  if (field) {
+    // Disparar evento de cambio
     this.onFieldChange(field);
   }
-}
 
-// Método para validar el grupo de checkboxes
-validateCheckboxGroup(field: any, value: any[]): void {
-  const errors: any = {};
+  // Método para verificar si un checkbox está deshabilitado
+  isCheckboxDisabled(field: any, optionValue: string): boolean {
+    const currentValue = this.form.get(field.name)?.value || [];
 
-  // Validar requerido
-  if (field.required && (!Array.isArray(value) || value.length === 0)) {
-    errors['required'] = true;
+    // Si hay un límite máximo y ya se alcanzó, deshabilitar opciones no seleccionadas
+    if (field.maxSelections && Array.isArray(currentValue)) {
+      if (
+        currentValue.length >= field.maxSelections &&
+        !currentValue.includes(optionValue)
+      ) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
-  // Validar máximo selecciones
-  if (field.maxSelections && Array.isArray(value) && value.length > field.maxSelections) {
-    errors['maxSelections'] = true;
+  // Método para mostrar error de máximo seleccionado
+  showMaxSelectionsError(field: any): void {
+    // Puedes implementar una notificación o alerta aquí
+    console.warn(
+      `Máximo ${field.maxSelections} opciones permitidas para ${field.label}`,
+    );
+
+    // Opcional: Mostrar mensaje temporal
+    const errorElement = document.querySelector(`#${field.name}-max-error`);
+    if (errorElement) {
+      errorElement.classList.remove('hidden');
+      setTimeout(() => {
+        errorElement.classList.add('hidden');
+      }, 3000);
+    }
   }
 
-  // Aplicar errores al control
-  if (Object.keys(errors).length > 0) {
-    this.form.get(field.name)?.setErrors(errors);
-  } else {
-    this.form.get(field.name)?.setErrors(null);
+  // Método para obtener el conteo de selecciones
+  getSelectedCount(fieldName: string): number {
+    const value = this.form.get(fieldName)?.value;
+    if (Array.isArray(value)) {
+      return value.length;
+    }
+    return value ? 1 : 0;
   }
-}
-// Método para seleccionar una imagen
-selectImage(fieldName: string, imageUrl: string): void {
-  this.form.get(fieldName)?.setValue(imageUrl);
-  this.form.get(fieldName)?.markAsTouched();
-  const field = this.findFieldByName(fieldName);
-  if (field) {
-    this.onFieldChange(field);
+
+  // Método para limpiar todos los checkboxes
+  clearCheckboxes(fieldName: string): void {
+    this.form.get(fieldName)?.setValue([]);
+
+    // Encontrar el campo y disparar evento de cambio
+    const field = this.findFieldByName(fieldName);
+    if (field) {
+      this.onFieldChange(field);
+    }
   }
-}
 
-// Método para verificar si una imagen está seleccionada
-isImageSelected(fieldName: string, imageUrl: string): boolean {
-  return this.form.get(fieldName)?.value === imageUrl;
-}
+  // Método para validar el grupo de checkboxes
+  validateCheckboxGroup(field: any, value: any[]): void {
+    const errors: any = {};
 
+    // Validar requerido
+    if (field.required && (!Array.isArray(value) || value.length === 0)) {
+      errors['required'] = true;
+    }
+
+    // Validar máximo selecciones
+    if (
+      field.maxSelections &&
+      Array.isArray(value) &&
+      value.length > field.maxSelections
+    ) {
+      errors['maxSelections'] = true;
+    }
+
+    // Aplicar errores al control
+    if (Object.keys(errors).length > 0) {
+      this.form.get(field.name)?.setErrors(errors);
+    } else {
+      this.form.get(field.name)?.setErrors(null);
+    }
+  }
+  // Método para seleccionar una imagen
+  selectImage(fieldName: string, imageUrl: string): void {
+    this.form.get(fieldName)?.setValue(imageUrl);
+    this.form.get(fieldName)?.markAsTouched();
+    const field = this.findFieldByName(fieldName);
+    if (field) {
+      this.onFieldChange(field);
+    }
+  }
+
+  // Método para verificar si una imagen está seleccionada
+  isImageSelected(fieldName: string, imageUrl: string): boolean {
+    return this.form.get(fieldName)?.value === imageUrl;
+  }
 }

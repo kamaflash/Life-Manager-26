@@ -4,14 +4,15 @@ import { BaseService } from '../../../../../models/services/base/base-service.se
 import { UserService } from '../../../../../models/services/users/users.service';
 import { environment } from '../../../../../../enviroments/environment';
 import { CommonModule } from '@angular/common';
-import { SnackbarComponent } from "../../../../snackbar/snackbar.component";
+import { SnackbarComponent } from '../../../../snackbar/snackbar.component';
 import { I18nService } from '../../../../../core/services/i18n.service';
 import { Subject, takeUntil } from 'rxjs';
 import { TranslatePipe } from '../../../../../core/pipes/translate.pipe';
+import { CATEGORY_LABELS } from '../../../../../core/constantes';
 import {
-  CATEGORY_LABELS
-} from '../../../../../core/constantes';
-import { CONTRACT_LABELS, WORK_MODALITY_LABELS } from '../../../../../core/interfaces';
+  CONTRACT_LABELS,
+  WORK_MODALITY_LABELS,
+} from '../../../../../core/interfaces';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -19,10 +20,9 @@ const endpoint = environment.baseUrlSpring;
   selector: 'app-jobid',
   imports: [CommonModule, SnackbarComponent, TranslatePipe],
   templateUrl: './jobid.component.html',
-  styleUrl: './jobid.component.scss'
+  styleUrl: './jobid.component.scss',
 })
 export class JobidComponent implements OnInit, OnDestroy {
-
   vacancy: any;
   isBalance = false;
   isApplied = false;
@@ -39,18 +39,18 @@ export class JobidComponent implements OnInit, OnDestroy {
   CONTRACT_LABELS = CONTRACT_LABELS;
   WORK_MODALITY_LABELS = WORK_MODALITY_LABELS;
   CATEGORY_LABELS = CATEGORY_LABELS;
-pa: number = 0;
+  pa = 0;
   constructor(
     private route: ActivatedRoute,
     private baseService: BaseService,
     private userService: UserService,
     private translateService: I18nService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     const characterId = this.userService.user?.persons?.id;
-    const url: string = `${endpoint}job-vacancies/${id}`;
+    const url = `${endpoint}job-vacancies/${id}`;
 
     this.baseService.getItems(url).subscribe(
       (response: any) => {
@@ -60,17 +60,21 @@ pa: number = 0;
       },
       (error) => {
         console.error('Error al obtener detalles de la vacante:', error);
-      }
+      },
     );
-this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
+    this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       this.pa = pa ?? 5;
     });
     // Suscribirse a cambios de idioma
-    this.translateService.getCurrentLanguage$()
+    this.translateService
+      .getCurrentLanguage$()
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         if (this.showSaveNotification) {
-          this.snack.message = this.translateService.translate('job.notifications.applicationSuccess', { name: this.vacancy?.positionTitle });
+          this.snack.message = this.translateService.translate(
+            'job.notifications.applicationSuccess',
+            { name: this.vacancy?.positionTitle },
+          );
           this.snack.title = this.translateService.translate('common.success');
         }
       });
@@ -92,7 +96,7 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       (error) => {
         console.error('Error checking application status:', error);
         this.isApplied = false;
-      }
+      },
     );
   }
 
@@ -102,7 +106,9 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
 
     // Verificar si tiene saldo suficiente (cuesta 2 PA)
     if (this.pa < 2) {
-      this.snack.message = this.translateService.translate('job.notifications.insufficientPA');
+      this.snack.message = this.translateService.translate(
+        'job.notifications.insufficientPA',
+      );
       this.snack.title = this.translateService.translate('common.error');
       this.showSaveNotification = true;
       setTimeout(() => {
@@ -113,7 +119,7 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
 
     const applicationRequest = {
       characterId: characterId,
-      vacancyId: this.vacancy.id
+      vacancyId: this.vacancy.id,
     };
 
     const url = `${endpoint}job-applications/apply`;
@@ -125,7 +131,10 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
         setTimeout(() => {
           this.isApplied = true;
           this.userService.reloadData();
-          this.snack.message = this.translateService.translate('job.notifications.applicationSuccess', { name: this.vacancy.positionTitle });
+          this.snack.message = this.translateService.translate(
+            'job.notifications.applicationSuccess',
+            { name: this.vacancy.positionTitle },
+          );
           this.snack.title = this.translateService.translate('common.success');
           this.isLoading = false;
           this.showSaveNotification = true;
@@ -138,33 +147,35 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
       error: (error: any) => {
         console.error('Error applying to job:', error);
         this.isLoading = false;
-        this.snack.message = this.translateService.translate('job.notifications.applicationFailed');
+        this.snack.message = this.translateService.translate(
+          'job.notifications.applicationFailed',
+        );
         this.snack.title = this.translateService.translate('common.error');
         this.showSaveNotification = true;
         setTimeout(() => {
           this.showSaveNotification = false;
         }, 3000);
-      }
+      },
     });
   }
 
   // Formatear tipo de contrato
   getContractLabel(contractType: string): string {
-    const mapping: { [key: string]: string } = {
-      'FULL_TIME': 'full_time',
-      'PART_TIME': 'part_time',
-      'INTERNSHIP': 'internship',
-      'FREELANCE': 'freelance'
+    const mapping: Record<string, string> = {
+      FULL_TIME: 'full_time',
+      PART_TIME: 'part_time',
+      INTERNSHIP: 'internship',
+      FREELANCE: 'freelance',
     };
     return mapping[contractType] || contractType?.toLowerCase() || '';
   }
 
   // Formatear modalidad de trabajo
   getWorkModalityLabel(modality: string): string {
-    const mapping: { [key: string]: string } = {
-      'ONSITE': 'onsite',
-      'REMOTE': 'remote',
-      'HYBRID': 'hybrid'
+    const mapping: Record<string, string> = {
+      ONSITE: 'onsite',
+      REMOTE: 'remote',
+      HYBRID: 'hybrid',
     };
     return mapping[modality] || modality?.toLowerCase() || '';
   }
@@ -174,21 +185,25 @@ this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
   }
 
   getSkillLabel(skillKey: string): string {
-    const translation = this.translateService.translate(`job.skill_${skillKey.toLowerCase()}`);
+    const translation = this.translateService.translate(
+      `job.skill_${skillKey.toLowerCase()}`,
+    );
     // Si la traducción es la misma que la key (no existe), devolver la key original
-    return translation === `job.skill_${skillKey.toLowerCase()}` ? skillKey : translation;
-}
-formatWorkingDays(days: string[]): string {
-  const dayLabels: { [key: string]: string } = {
-    'MONDAY': 'Lunes',
-    'TUESDAY': 'Martes',
-    'WEDNESDAY': 'Miércoles',
-    'THURSDAY': 'Jueves',
-    'FRIDAY': 'Viernes',
-    'SATURDAY': 'Sábado',
-    'SUNDAY': 'Domingo'
-  };
+    return translation === `job.skill_${skillKey.toLowerCase()}`
+      ? skillKey
+      : translation;
+  }
+  formatWorkingDays(days: string[]): string {
+    const dayLabels: Record<string, string> = {
+      MONDAY: 'Lunes',
+      TUESDAY: 'Martes',
+      WEDNESDAY: 'Miércoles',
+      THURSDAY: 'Jueves',
+      FRIDAY: 'Viernes',
+      SATURDAY: 'Sábado',
+      SUNDAY: 'Domingo',
+    };
 
-  return days.map(day => dayLabels[day] || day).join(', ');
-}
+    return days.map((day) => dayLabels[day] || day).join(', ');
+  }
 }

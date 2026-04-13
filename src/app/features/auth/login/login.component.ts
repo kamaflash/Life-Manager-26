@@ -15,7 +15,13 @@ const endpoint = environment.baseUrlSpring + 'users';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, FormDynamicComponent, SnackbarComponent, TranslatePipe],
+  imports: [
+    CommonModule,
+    FormsModule,
+    FormDynamicComponent,
+    SnackbarComponent,
+    TranslatePipe,
+  ],
   template: `
     <div class="fixed inset-0 flex items-center justify-center">
       <div class="auth-card">
@@ -52,8 +58,8 @@ export class LoginComponent {
   @Output() login = new EventEmitter<{ username: string; password: string }>();
   @Output() createAccount = new EventEmitter<void>();
 
-  isLoading: boolean = false;
-  error: boolean = false;
+  isLoading = false;
+  error = false;
   registrationConfig: FormConfig = {
     sections: [
       {
@@ -114,11 +120,16 @@ export class LoginComponent {
   }
 
   private setupFormTranslations(): void {
-    this.registrationConfig.sections[0].fields[0].label = 'auth.login.form.email.label';
-    this.registrationConfig.sections[0].fields[0].placeholder = 'auth.login.form.email.placeholder';
-    this.registrationConfig.sections[0].fields[1].label = 'auth.login.form.password.label';
-    this.registrationConfig.sections[0].fields[1].placeholder = 'auth.login.form.password.placeholder';
-    this.registrationConfig.sections[0].fields[2].label = 'auth.login.form.submit.label';
+    this.registrationConfig.sections[0].fields[0].label =
+      'auth.login.form.email.label';
+    this.registrationConfig.sections[0].fields[0].placeholder =
+      'auth.login.form.email.placeholder';
+    this.registrationConfig.sections[0].fields[1].label =
+      'auth.login.form.password.label';
+    this.registrationConfig.sections[0].fields[1].placeholder =
+      'auth.login.form.password.placeholder';
+    this.registrationConfig.sections[0].fields[2].label =
+      'auth.login.form.submit.label';
   }
 
   /**
@@ -144,10 +155,10 @@ export class LoginComponent {
           }
         } else {
           this.error = true;
-        setTimeout(() => {
-          this.isLoading = false;
-          this.error = false;
-        }, 3000);
+          setTimeout(() => {
+            this.isLoading = false;
+            this.error = false;
+          }, 3000);
         }
       },
       error: (error) => {
@@ -241,7 +252,7 @@ export class LoginComponent {
       'theme-sapphire',
       'theme-sapphire2',
       'theme-teal',
-      'theme-amber'
+      'theme-amber',
     );
     if (theme === 'dark') document.documentElement.classList.add('dark');
     else if (theme !== 'light')

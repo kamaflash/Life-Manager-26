@@ -7,7 +7,7 @@ import { environment } from '../../../../enviroments/environment';
 import { UserService } from '../../../models/services/users/users.service';
 import { BaseService } from '../../../models/services/base/base-service.service';
 import { TECHNICAL_SKILLS_DATA } from '../../../core/constantes';
-import { SearchComponent } from "../../../shared/sidebar/components/search/search.component";
+import { SearchComponent } from '../../../shared/sidebar/components/search/search.component';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 const endpoint = environment.baseUrlSpring + 'trainer';
 
@@ -15,8 +15,24 @@ export interface Course {
   id: string;
   title: string;
   provider: string;
-  platform: 'coursera' | 'udemy' | 'linkedin' | 'platzi' | 'edx' | 'custom' | 'university';
-  category: 'web' | 'mobile' | 'devops' | 'data' | 'ai' | 'cloud' | 'security' | 'soft-skills' | 'other';
+  platform:
+    | 'coursera'
+    | 'udemy'
+    | 'linkedin'
+    | 'platzi'
+    | 'edx'
+    | 'custom'
+    | 'university';
+  category:
+    | 'web'
+    | 'mobile'
+    | 'devops'
+    | 'data'
+    | 'ai'
+    | 'cloud'
+    | 'security'
+    | 'soft-skills'
+    | 'other';
   level: 'beginner' | 'intermediate' | 'advanced' | 'expert';
   duration: number; // horas
   progress: number; // 0-100
@@ -34,8 +50,23 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
-  type: 'technical' | 'cloud' | 'security' | 'methodology' | 'vendor' | 'university';
-  category: 'web' | 'mobile' | 'devops' | 'data' | 'ai' | 'cloud' | 'security' | 'soft-skills' | 'other';
+  type:
+    | 'technical'
+    | 'cloud'
+    | 'security'
+    | 'methodology'
+    | 'vendor'
+    | 'university';
+  category:
+    | 'web'
+    | 'mobile'
+    | 'devops'
+    | 'data'
+    | 'ai'
+    | 'cloud'
+    | 'security'
+    | 'soft-skills'
+    | 'other';
   issueDate: Date;
   expirationDate?: Date;
   credentialId?: string;
@@ -62,10 +93,9 @@ export interface Certification {
     </div>
 
     <!-- Main Content -->
-     <div class="p-5">
-<app-search typeSearch="course"></app-search>
-
-     </div>
+    <div class="p-5">
+      <app-search typeSearch="course"></app-search>
+    </div>
 
     <!-- Detail Panel -->
     <!-- <div *ngIf="selectedCourse || selectedCertification" class="detail-panel-overlay" (click)="closeDetailPanel()">
@@ -263,1045 +293,1045 @@ export interface Certification {
         </div>
       </div>
     </div> -->
-
-
   `,
-  styles: [`
-    /* Variables del theme - Coherente con el diseño anterior */
-    :host {
-      display: block;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    /* Header */
-    .courses-header {
-      background: var(--dropdown-bg);
-      border-bottom: 1px solid var(--btn-primary-border);
-      padding: 1rem 2rem;
-    }
-
-    .header-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .header-left h1 {
-      margin: 0 0 0.25rem 0;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    .header-left p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .search-box {
-      position: relative;
-    }
-
-    .search-box input {
-      padding: 0.5rem 1rem 0.5rem 2rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      width: 250px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-    }
-
-    /* Stats Bar */
-    .stats-bar {
-      display: flex;
-      gap: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--btn-primary-border);
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stat-label {
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    /* Main Container */
-    .courses-container {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      min-height: calc(100vh - 180px);
-    }
-
-    @media (max-width: 1024px) {
-      .courses-container {
-        grid-template-columns: 1fr;
+  styles: [
+    `
+      /* Variables del theme - Coherente con el diseño anterior */
+      :host {
+        display: block;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
       }
-    }
 
-    /* Sidebar */
-    .courses-sidebar {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1rem;
-      height: fit-content;
-    }
-
-    .sidebar-section {
-      margin-bottom: 2rem;
-    }
-
-    .tab-switcher {
-      display: flex;
-      background: var(--btn-bg);
-      border-radius: 0.5rem;
-      padding: 0.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .tab-switcher button {
-      flex: 1;
-      padding: 0.75rem;
-      background: transparent;
-      border: none;
-      border-radius: 0.375rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-switcher button.active {
-      background: var(--header-grad);
-      color: white;
-    }
-
-    .sidebar-section h3 {
-      margin: 0 0 1rem 0;
-      font-size: 1rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .filter-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .filter-options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .filter-options button {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-options button:hover,
-    .filter-options button.active {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-    }
-
-    .favorite-filter {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      width: 100%;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .favorite-filter.active {
-      background: rgba(245, 158, 11, 0.1);
-      color: #f59e0b;
-      border-color: rgba(245, 158, 11, 0.2);
-    }
-
-    .star {
-      color: #f59e0b;
-    }
-
-    .clear-btn {
-      width: 100%;
-      margin-top: 0.5rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-    }
-
-    .clear-btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    /* Skill Cloud */
-    .skill-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-tag {
-      padding: 0.25rem 0.5rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .skill-tag.highlight {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-    }
-
-    /* Main Area */
-    .courses-main {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
-
-    .tab-content {
-      height: 100%;
-    }
-
-    .list-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--btn-primary-border);
-    }
-
-    .list-header h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--text);
-    }
-
-    .view-controls {
-      display: flex;
-      gap: 0.25rem;
-      background: var(--btn-bg);
-      padding: 0.25rem;
-      border-radius: 0.5rem;
-    }
-
-    .view-controls button {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.375rem;
-    }
-
-    .view-controls button.active {
-      background: var(--header-grad);
-      color: white;
-    }
-
-    /* Cards Grid */
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1rem;
-      padding: 1.5rem;
-    }
-
-    .course-card {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .course-card.completed {
-      border-left: 4px solid #10b981;
-    }
-
-    .course-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.1);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      color: white;
-    }
-
-    .platform-badge,
-    .level-badge,
-    .issuer-badge,
-    .type-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.5rem;
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .favorite-btn {
-      background: transparent;
-      border: none;
-      color: white;
-      cursor: pointer;
-      font-size: 1.25rem;
-    }
-
-    .card-body {
-      padding: 1rem;
-      cursor: pointer;
-    }
-
-    .progress-container {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .progress-bar {
-      flex: 1;
-      height: 6px;
-      background: var(--btn-primary-border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--header-grad);
-      transition: width 0.3s ease;
-    }
-
-    .progress-text {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-      min-width: 45px;
-    }
-
-    .course-card h3 {
-      margin: 0 0 0.5rem 0;
-      font-size: 1rem;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .provider {
-      margin: 0 0 1rem 0;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .course-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .skill-tag-small {
-      padding: 0.125rem 0.375rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      font-size: 0.625rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      border-top: 1px solid var(--btn-primary-border);
-    }
-
-    .btn-small {
-      padding: 0.375rem 0.75rem;
-      font-size: 0.75rem;
-      border-radius: 0.5rem;
-      border: none;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .completed-btn {
-      background: rgba(16, 185, 129, 0.1);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.2);
-    }
-
-    .in-progress-btn {
-      background: rgba(59, 130, 246, 0.1);
-      color: #3b82f6;
-      border: 1px solid rgba(59, 130, 246, 0.2);
-    }
-
-    .planned-btn {
-      background: rgba(139, 92, 246, 0.1);
-      color: #8b5cf6;
-      border: 1px solid rgba(139, 92, 246, 0.2);
-    }
-
-    .expired-btn {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-
-    .expiring-btn {
-      background: rgba(245, 158, 11, 0.1);
-      color: #f59e0b;
-      border: 1px solid rgba(245, 158, 11, 0.2);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .icon-btn {
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.375rem;
-      font-size: 1rem;
-    }
-
-    .icon-btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    /* Tables */
-    .courses-table,
-    .certifications-table {
-      padding: 1.5rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th {
-      padding: 0.75rem 1rem;
-      text-align: left;
-      font-weight: 600;
-      color: var(--text);
-      border-bottom: 2px solid var(--btn-primary-border);
-      font-size: 0.875rem;
-    }
-
-    td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--btn-primary-border);
-    }
-
-    .course-title,
-    .cert-title {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .course-icon,
-    .cert-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--header-grad);
-      color: white;
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .progress-container-small {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .progress-bar-small {
-      width: 60px;
-      height: 4px;
-      background: var(--btn-primary-border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .progress-fill-small {
-      height: 100%;
-      background: var(--header-grad);
-    }
-
-    .status-badge {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .status-badge.in-progress {
-      background: rgba(59, 130, 246, 0.1);
-      color: #3b82f6;
-    }
-
-    .status-badge.completed {
-      background: rgba(16, 185, 129, 0.1);
-      color: #10b981;
-    }
-
-    .status-badge.planned {
-      background: rgba(139, 92, 246, 0.1);
-      color: #8b5cf6;
-    }
-
-    .status-badge.paused {
-      background: rgba(107, 114, 128, 0.1);
-      color: #6b7280;
-    }
-
-    .status-badge.valid {
-      background: rgba(16, 185, 129, 0.1);
-      color: #10b981;
-    }
-
-    .status-badge.expired {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-    }
-
-    .status-badge.expiring {
-      background: rgba(245, 158, 11, 0.1);
-      color: #f59e0b;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .icon-btn-small {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.375rem;
-      font-size: 0.875rem;
-    }
-
-    .expired-row {
-      opacity: 0.6;
-    }
-
-    .expiring {
-      color: #f59e0b;
-      font-weight: 600;
-    }
-
-    .expired {
-      color: #ef4444;
-      font-weight: 600;
-    }
-
-    /* Timeline View */
-    .courses-timeline {
-      padding: 1.5rem;
-    }
-
-    .timeline {
-      position: relative;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 100px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--btn-primary-border);
-    }
-
-    .timeline-item {
-      display: flex;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-date {
-      width: 100px;
-      padding-right: 1.5rem;
-      text-align: right;
-      font-size: 0.875rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .timeline-content {
-      flex: 1;
-      padding-left: 2rem;
-      position: relative;
-    }
-
-    .timeline-content::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.5rem;
-      width: 12px;
-      height: 12px;
-      background: var(--header-grad);
-      border-radius: 50%;
-      transform: translateX(-50%);
-    }
-
-    .timeline-card {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1rem;
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-header h4 {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .timeline-description {
-      margin: 0 0 1rem 0;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .timeline-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Detail Panel */
-    .detail-panel-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 1rem;
-    }
-
-    .detail-panel {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      width: 100%;
-      max-width: 800px;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 32px;
-      height: 32px;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-    }
-
-    .course-detail,
-    .certification-detail {
-      padding: 2rem;
-    }
-
-    .detail-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .detail-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--header-grad);
-      color: white;
-      border-radius: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .detail-header h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--text);
-      flex: 1;
-    }
-
-    .detail-subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .detail-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .stat {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-value {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .progress-container-large {
-      margin: 2rem 0;
-    }
-
-    .progress-bar-large {
-      height: 10px;
-      background: var(--btn-primary-border);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .progress-fill-large {
-      height: 100%;
-      background: var(--header-grad);
-    }
-
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0.5rem;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .detail-section {
-      margin-bottom: 2rem;
-    }
-
-    .detail-section h3 {
-      margin: 0 0 1rem 0;
-      font-size: 1.125rem;
-      color: var(--text);
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .date-info,
-    .credential-info,
-    .info-item {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1rem;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .credential-link {
-      color: var(--header-grad);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .validity-indicator {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      margin: 2rem 0;
-    }
-
-    .validity-bar {
-      height: 8px;
-      background: var(--btn-primary-border);
-      border-radius: 4px;
-      overflow: hidden;
-      margin: 1rem 0;
-    }
-
-    .validity-fill {
-      height: 100%;
-      background: var(--header-grad);
-    }
-
-    .validity-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .validity-status {
-      margin: 1rem 0 0 0;
-      font-size: 0.875rem;
-      color: var(--text);
-    }
-
-    .validity-status.expiring {
-      color: #f59e0b;
-      font-weight: 600;
-    }
-
-    .detail-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .btn-primary {
-      background: var(--header-grad);
-      color: white;
-      border: none;
-      padding: 0.5rem 1.5rem;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-
-    /* Quick Actions */
-    .quick-actions-panel {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      z-index: 100;
-    }
-
-    .action-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--header-grad);
-      color: white;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-      transition: all 0.3s ease;
-    }
-
-    .action-btn:hover {
-      transform: scale(1.1);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .courses-container {
-        padding: 1rem;
+      /* Header */
+      .courses-header {
+        background: var(--dropdown-bg);
+        border-bottom: 1px solid var(--btn-primary-border);
+        padding: 1rem 2rem;
       }
 
       .header-main {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .header-left h1 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.5rem;
+        color: var(--text);
+      }
+
+      .header-left p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
       }
 
       .header-right {
-        flex-direction: column;
-      }
-
-      .search-box input {
-        width: 100%;
-      }
-
-      .stats-bar {
-        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
         gap: 1rem;
       }
 
-      .courses-grid,
-      .certifications-grid {
-        grid-template-columns: 1fr;
+      .search-box {
+        position: relative;
+      }
+
+      .search-box input {
+        padding: 0.5rem 1rem 0.5rem 2rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        width: 250px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        display: flex;
+        gap: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--btn-primary-border);
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* Main Container */
+      .courses-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        min-height: calc(100vh - 180px);
+      }
+
+      @media (max-width: 1024px) {
+        .courses-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Sidebar */
+      .courses-sidebar {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        height: fit-content;
+      }
+
+      .sidebar-section {
+        margin-bottom: 2rem;
+      }
+
+      .tab-switcher {
+        display: flex;
+        background: var(--btn-bg);
+        border-radius: 0.5rem;
+        padding: 0.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .tab-switcher button {
+        flex: 1;
+        padding: 0.75rem;
+        background: transparent;
+        border: none;
+        border-radius: 0.375rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab-switcher button.active {
+        background: var(--header-grad);
+        color: white;
+      }
+
+      .sidebar-section h3 {
+        margin: 0 0 1rem 0;
+        font-size: 1rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .filter-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .filter-options button {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-options button:hover,
+      .filter-options button.active {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+      }
+
+      .favorite-filter {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        width: 100%;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .favorite-filter.active {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        border-color: rgba(245, 158, 11, 0.2);
+      }
+
+      .star {
+        color: #f59e0b;
+      }
+
+      .clear-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+      }
+
+      .clear-btn:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      /* Skill Cloud */
+      .skill-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .skill-tag {
+        padding: 0.25rem 0.5rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .skill-tag.highlight {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+      }
+
+      /* Main Area */
+      .courses-main {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+
+      .tab-content {
+        height: 100%;
+      }
+
+      .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--btn-primary-border);
+      }
+
+      .list-header h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--text);
+      }
+
+      .view-controls {
+        display: flex;
+        gap: 0.25rem;
+        background: var(--btn-bg);
+        padding: 0.25rem;
+        border-radius: 0.5rem;
+      }
+
+      .view-controls button {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.375rem;
+      }
+
+      .view-controls button.active {
+        background: var(--header-grad);
+        color: white;
+      }
+
+      /* Cards Grid */
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .course-card {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .course-card.completed {
+        border-left: 4px solid #10b981;
+      }
+
+      .course-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.1);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        color: white;
+      }
+
+      .platform-badge,
+      .level-badge,
+      .issuer-badge,
+      .type-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .favorite-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+
+      .card-body {
+        padding: 1rem;
+        cursor: pointer;
+      }
+
+      .progress-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .progress-bar {
+        flex: 1;
+        height: 6px;
+        background: var(--btn-primary-border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--header-grad);
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+        min-width: 45px;
+      }
+
+      .course-card h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1rem;
+        color: var(--text);
+        line-height: 1.4;
+      }
+
+      .provider {
+        margin: 0 0 1rem 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .skill-tag-small {
+        padding: 0.125rem 0.375rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        font-size: 0.625rem;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid var(--btn-primary-border);
+      }
+
+      .btn-small {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .completed-btn {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+      }
+
+      .in-progress-btn {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .planned-btn {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+        border: 1px solid rgba(139, 92, 246, 0.2);
+      }
+
+      .expired-btn {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      .expiring-btn {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .icon-btn {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.375rem;
+        font-size: 1rem;
+      }
+
+      .icon-btn:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      /* Tables */
+      .courses-table,
+      .certifications-table {
+        padding: 1.5rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text);
+        border-bottom: 2px solid var(--btn-primary-border);
+        font-size: 0.875rem;
+      }
+
+      td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--btn-primary-border);
+      }
+
+      .course-title,
+      .cert-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .course-icon,
+      .cert-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--header-grad);
+        color: white;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .progress-container-small {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .progress-bar-small {
+        width: 60px;
+        height: 4px;
+        background: var(--btn-primary-border);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .progress-fill-small {
+        height: 100%;
+        background: var(--header-grad);
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .status-badge.in-progress {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .status-badge.completed {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      .status-badge.planned {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+      }
+
+      .status-badge.paused {
+        background: rgba(107, 114, 128, 0.1);
+        color: #6b7280;
+      }
+
+      .status-badge.valid {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      .status-badge.expired {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .status-badge.expiring {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .icon-btn-small {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+      }
+
+      .expired-row {
+        opacity: 0.6;
+      }
+
+      .expiring {
+        color: #f59e0b;
+        font-weight: 600;
+      }
+
+      .expired {
+        color: #ef4444;
+        font-weight: 600;
+      }
+
+      /* Timeline View */
+      .courses-timeline {
+        padding: 1.5rem;
+      }
+
+      .timeline {
+        position: relative;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 100px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--btn-primary-border);
+      }
+
+      .timeline-item {
+        display: flex;
+        margin-bottom: 2rem;
+      }
+
+      .timeline-date {
+        width: 100px;
+        padding-right: 1.5rem;
+        text-align: right;
+        font-size: 0.875rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .timeline-content {
+        flex: 1;
+        padding-left: 2rem;
+        position: relative;
+      }
+
+      .timeline-content::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        background: var(--header-grad);
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+
+      .timeline-card {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-header h4 {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--text);
+      }
+
+      .timeline-description {
+        margin: 0 0 1rem 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .timeline-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* Detail Panel */
+      .detail-panel-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 1rem;
+      }
+
+      .detail-panel {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 32px;
+        height: 32px;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      .course-detail,
+      .certification-detail {
+        padding: 2rem;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .detail-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--header-grad);
+        color: white;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .detail-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--text);
+        flex: 1;
+      }
+
+      .detail-subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
       }
 
       .detail-stats {
-        grid-template-columns: 1fr 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .progress-container-large {
+        margin: 2rem 0;
+      }
+
+      .progress-bar-large {
+        height: 10px;
+        background: var(--btn-primary-border);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress-fill-large {
+        height: 100%;
+        background: var(--header-grad);
+      }
+
+      .progress-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .detail-section {
+        margin-bottom: 2rem;
+      }
+
+      .detail-section h3 {
+        margin: 0 0 1rem 0;
+        font-size: 1.125rem;
+        color: var(--text);
+      }
+
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
       }
 
       .date-info,
       .credential-info,
       .info-item {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
       }
 
-      .quick-actions-panel {
-        bottom: 1rem;
-        right: 1rem;
+      .credential-link {
+        color: var(--header-grad);
+        text-decoration: none;
+        word-break: break-all;
       }
-    }
-  `]
+
+      .validity-indicator {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .validity-bar {
+        height: 8px;
+        background: var(--btn-primary-border);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+
+      .validity-fill {
+        height: 100%;
+        background: var(--header-grad);
+      }
+
+      .validity-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .validity-status {
+        margin: 1rem 0 0 0;
+        font-size: 0.875rem;
+        color: var(--text);
+      }
+
+      .validity-status.expiring {
+        color: #f59e0b;
+        font-weight: 600;
+      }
+
+      .detail-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      .btn-primary {
+        background: var(--header-grad);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .btn-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      /* Quick Actions */
+      .quick-actions-panel {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        z-index: 100;
+      }
+
+      .action-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--header-grad);
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .action-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .courses-container {
+          padding: 1rem;
+        }
+
+        .header-main {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .header-right {
+          flex-direction: column;
+        }
+
+        .search-box input {
+          width: 100%;
+        }
+
+        .stats-bar {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .courses-grid,
+        .certifications-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .date-info,
+        .credential-info,
+        .info-item {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+
+        .quick-actions-panel {
+          bottom: 1rem;
+          right: 1rem;
+        }
+      }
+    `,
+  ],
 })
 export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   // Datos de ejemplo
@@ -1320,8 +1350,15 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
       credentialUrl: 'https://aws.amazon.com/verification',
       favorite: true,
       tags: ['aws', 'cloud', 'architecture'],
-      skills: ['Cloud Architecture', 'AWS Services', 'Security', 'Networking', 'Cost Optimization'],
-      description: 'Certificación oficial de AWS que valida la capacidad para diseñar y desplegar sistemas escalables y resilientes en la nube de AWS.'
+      skills: [
+        'Cloud Architecture',
+        'AWS Services',
+        'Security',
+        'Networking',
+        'Cost Optimization',
+      ],
+      description:
+        'Certificación oficial de AWS que valida la capacidad para diseñar y desplegar sistemas escalables y resilientes en la nube de AWS.',
     },
     {
       id: '2',
@@ -1335,8 +1372,15 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
       credentialUrl: 'https://cloud.google.com/certification',
       favorite: true,
       tags: ['gcp', 'cloud', 'architecture'],
-      skills: ['Google Cloud', 'System Design', 'Security', 'Compliance', 'Data Solutions'],
-      description: 'Certificación que valida la capacidad para diseñar, desarrollar y administrar soluciones seguras, escalables y confiables en Google Cloud.'
+      skills: [
+        'Google Cloud',
+        'System Design',
+        'Security',
+        'Compliance',
+        'Data Solutions',
+      ],
+      description:
+        'Certificación que valida la capacidad para diseñar, desarrollar y administrar soluciones seguras, escalables y confiables en Google Cloud.',
     },
     {
       id: '3',
@@ -1349,8 +1393,14 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
       credentialUrl: 'https://scrum.org/certificates/54321',
       favorite: false,
       tags: ['scrum', 'agile', 'project-management'],
-      skills: ['Scrum Framework', 'Agile Methodologies', 'Team Facilitation', 'Continuous Improvement'],
-      description: 'Certificación que valida el conocimiento y habilidades para facilitar equipos Scrum y aplicar principios ágiles.'
+      skills: [
+        'Scrum Framework',
+        'Agile Methodologies',
+        'Team Facilitation',
+        'Continuous Improvement',
+      ],
+      description:
+        'Certificación que valida el conocimiento y habilidades para facilitar equipos Scrum y aplicar principios ágiles.',
     },
     {
       id: '4',
@@ -1364,9 +1414,16 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
       credentialUrl: 'https://learn.microsoft.com/certifications',
       favorite: false,
       tags: ['azure', 'cloud', 'fundamentals'],
-      skills: ['Azure Services', 'Cloud Concepts', 'Security', 'Pricing', 'Support'],
-      description: 'Certificación de nivel fundamental que valida el conocimiento básico de los servicios en la nube y cómo se proporcionan con Microsoft Azure.'
-    }
+      skills: [
+        'Azure Services',
+        'Cloud Concepts',
+        'Security',
+        'Pricing',
+        'Support',
+      ],
+      description:
+        'Certificación de nivel fundamental que valida el conocimiento básico de los servicios en la nube y cómo se proporcionan con Microsoft Azure.',
+    },
   ];
 
   // Estado del componente
@@ -1389,7 +1446,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     { id: 'security', label: 'Seguridad' },
     { id: 'data', label: 'Datos' },
     { id: 'ai', label: 'IA & ML' },
-    { id: 'other', label: 'Otras' }
+    { id: 'other', label: 'Otras' },
   ];
 
   certificationTypes = [
@@ -1399,7 +1456,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     { id: 'security', label: 'Seguridad' },
     { id: 'methodology', label: 'Metodologías' },
     { id: 'vendor', label: 'Vendor' },
-    { id: 'university', label: 'Universidad' }
+    { id: 'university', label: 'Universidad' },
   ];
 
   levels = [
@@ -1407,7 +1464,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     { id: 'beginner', label: 'Principiante' },
     { id: 'intermediate', label: 'Intermedio' },
     { id: 'advanced', label: 'Avanzado' },
-    { id: 'expert', label: 'Experto' }
+    { id: 'expert', label: 'Experto' },
   ];
 
   courseStatuses = [
@@ -1415,7 +1472,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     { id: 'in-progress', label: 'En Progreso' },
     { id: 'completed', label: 'Completados' },
     { id: 'planned', label: 'Planificados' },
-    { id: 'paused', label: 'Pausados' }
+    { id: 'paused', label: 'Pausados' },
   ];
 
   activeCourseCategory = 'all';
@@ -1432,28 +1489,27 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   inProgressCourses = 0;
 
   // Skill cloud
-  topSkills: { name: string, count: number }[] = [];
+  topSkills: { name: string; count: number }[] = [];
 
   private destroy$ = new Subject<void>();
   private searchSubject = new Subject<string>();
-  character!:any
-  constructor(private userService:UserService, private baseService:BaseService){
-
-  }
+  character!: any;
+  constructor(
+    private userService: UserService,
+    private baseService: BaseService,
+  ) {}
   ngOnInit() {
-    this.character = this.userService.user?.persons
+    this.character = this.userService.user?.persons;
     this.calculateStats();
     this.filteredCourses = [...this.courses];
     this.filteredCertifications = [...this.certifications];
     this.calculateTopSkills();
 
-    this.searchSubject.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      takeUntil(this.destroy$)
-    ).subscribe(() => {
-      this.applyFilters();
-    });
+    this.searchSubject
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.applyFilters();
+      });
   }
 
   ngOnDestroy() {
@@ -1462,29 +1518,34 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   }
 
   calculateStats() {
-    const url: string = endpoint+'/character/'+this.character.id+'/trainings'
-    this.baseService.getItems(url).subscribe((resp:any) => {
+    const url: string =
+      endpoint + '/character/' + this.character.id + '/trainings';
+    this.baseService.getItems(url).subscribe((resp: any) => {
       this.courses = resp;
-    this.totalCourses = this.courses.length;
-    this.totalCertifications = this.certifications.length;
-    this.completedCourses = this.courses.filter(c => c.status === 'completed').length;
-    this.inProgressCourses = this.courses.filter(c => c.status === 'in-progress').length;
-    })
+      this.totalCourses = this.courses.length;
+      this.totalCertifications = this.certifications.length;
+      this.completedCourses = this.courses.filter(
+        (c) => c.status === 'completed',
+      ).length;
+      this.inProgressCourses = this.courses.filter(
+        (c) => c.status === 'in-progress',
+      ).length;
+    });
   }
 
   calculateTopSkills() {
     const skillMap = new Map<string, number>();
 
     // Contar habilidades de cursos
-    this.courses.forEach(course => {
-      course.skills.forEach(skill => {
+    this.courses.forEach((course) => {
+      course.skills.forEach((skill) => {
         skillMap.set(skill, (skillMap.get(skill) || 0) + 1);
       });
     });
 
     // Contar habilidades de certificaciones
-    this.certifications.forEach(cert => {
-      cert.skills.forEach(skill => {
+    this.certifications.forEach((cert) => {
+      cert.skills.forEach((skill) => {
         skillMap.set(skill, (skillMap.get(skill) || 0) + 1);
       });
     });
@@ -1515,39 +1576,48 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     // Filtro por búsqueda
     if (this.searchQuery) {
       const query = this.searchQuery.toLowerCase();
-      filtered = filtered.filter(course =>
-        course.title.toLowerCase().includes(query) ||
-        course.provider.toLowerCase().includes(query) ||
-        course.tags.some(tag => tag.toLowerCase().includes(query)) ||
-        course.skills.some(skill => skill.toLowerCase().includes(query))
+      filtered = filtered.filter(
+        (course) =>
+          course.title.toLowerCase().includes(query) ||
+          course.provider.toLowerCase().includes(query) ||
+          course.tags.some((tag) => tag.toLowerCase().includes(query)) ||
+          course.skills.some((skill) => skill.toLowerCase().includes(query)),
       );
     }
 
     // Filtro por categoría
     if (this.activeCourseCategory !== 'all') {
-      filtered = filtered.filter(course => course.category === this.activeCourseCategory);
+      filtered = filtered.filter(
+        (course) => course.category === this.activeCourseCategory,
+      );
     }
 
     // Filtro por nivel
     if (this.activeCourseLevel !== 'all') {
-      filtered = filtered.filter(course => course.level === this.activeCourseLevel);
+      filtered = filtered.filter(
+        (course) => course.level === this.activeCourseLevel,
+      );
     }
 
     // Filtro por estado
     if (this.activeCourseStatus !== 'all') {
-      filtered = filtered.filter(course => course.status === this.activeCourseStatus);
+      filtered = filtered.filter(
+        (course) => course.status === this.activeCourseStatus,
+      );
     }
 
     // Filtro por habilidad
     if (this.selectedSkill) {
-      filtered = filtered.filter(course =>
-        course.skills.some(skill => skill.toLowerCase().includes(this.selectedSkill!.toLowerCase()))
+      filtered = filtered.filter((course) =>
+        course.skills.some((skill) =>
+          skill.toLowerCase().includes(this.selectedSkill!.toLowerCase()),
+        ),
       );
     }
 
     // Filtro por favoritos
     if (this.showFavoritesOnly) {
-      filtered = filtered.filter(course => course.favorite);
+      filtered = filtered.filter((course) => course.favorite);
     }
 
     this.filteredCourses = filtered;
@@ -1559,34 +1629,39 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     // Filtro por búsqueda
     if (this.searchQuery) {
       const query = this.searchQuery.toLowerCase();
-      filtered = filtered.filter(cert =>
-        cert.title.toLowerCase().includes(query) ||
-        cert.issuer.toLowerCase().includes(query) ||
-        cert.tags.some(tag => tag.toLowerCase().includes(query)) ||
-        cert.skills.some(skill => skill.toLowerCase().includes(query))
+      filtered = filtered.filter(
+        (cert) =>
+          cert.title.toLowerCase().includes(query) ||
+          cert.issuer.toLowerCase().includes(query) ||
+          cert.tags.some((tag) => tag.toLowerCase().includes(query)) ||
+          cert.skills.some((skill) => skill.toLowerCase().includes(query)),
       );
     }
 
     // Filtro por tipo
     if (this.activeCertType !== 'all') {
-      filtered = filtered.filter(cert => cert.type === this.activeCertType);
+      filtered = filtered.filter((cert) => cert.type === this.activeCertType);
     }
 
     // Filtro por categoría
     if (this.activeCertCategory !== 'all') {
-      filtered = filtered.filter(cert => cert.category === this.activeCertCategory);
+      filtered = filtered.filter(
+        (cert) => cert.category === this.activeCertCategory,
+      );
     }
 
     // Filtro por habilidad
     if (this.selectedSkill) {
-      filtered = filtered.filter(cert =>
-        cert.skills.some(skill => skill.toLowerCase().includes(this.selectedSkill!.toLowerCase()))
+      filtered = filtered.filter((cert) =>
+        cert.skills.some((skill) =>
+          skill.toLowerCase().includes(this.selectedSkill!.toLowerCase()),
+        ),
       );
     }
 
     // Filtro por favoritos
     if (this.showFavoritesOnly) {
-      filtered = filtered.filter(cert => cert.favorite);
+      filtered = filtered.filter((cert) => cert.favorite);
     }
 
     this.filteredCertifications = filtered;
@@ -1641,86 +1716,86 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
   // Métodos de utilidad
   getPlatformIcon(platform: string): string {
-    const icons: { [key: string]: string } = {
-      'coursera': '🎓',
-      'udemy': '📚',
-      'linkedin': '💼',
-      'platzi': '🚀',
-      'edx': '🏛️',
-      'custom': '📋',
-      'university': '🎓'
+    const icons: Record<string, string> = {
+      coursera: '🎓',
+      udemy: '📚',
+      linkedin: '💼',
+      platzi: '🚀',
+      edx: '🏛️',
+      custom: '📋',
+      university: '🎓',
     };
     return icons[platform] || '📚';
   }
 
   getPlatformLabel(platform: string): string {
-    const labels: { [key: string]: string } = {
-      'coursera': 'Coursera',
-      'udemy': 'Udemy',
-      'linkedin': 'LinkedIn',
-      'platzi': 'Platzi',
-      'edx': 'edX',
-      'custom': 'Personalizado',
-      'university': 'Universidad'
+    const labels: Record<string, string> = {
+      coursera: 'Coursera',
+      udemy: 'Udemy',
+      linkedin: 'LinkedIn',
+      platzi: 'Platzi',
+      edx: 'edX',
+      custom: 'Personalizado',
+      university: 'Universidad',
     };
     return labels[platform] || platform;
   }
 
   getIssuerIcon(issuer: string): string {
-    const icons: { [key: string]: string } = {
+    const icons: Record<string, string> = {
       'Amazon Web Services': '☁️',
       'Google Cloud': '☁️',
-      'Microsoft': '☁️',
+      Microsoft: '☁️',
       'Scrum.org': '🔄',
-      'Oracle': '🗄️',
-      'IBM': '💡'
+      Oracle: '🗄️',
+      IBM: '💡',
     };
     return icons[issuer] || '🏆';
   }
 
   getLevelLabel(level: string): string {
-    const labels: { [key: string]: string } = {
-      'beginner': 'Principiante',
-      'intermediate': 'Intermedio',
-      'advanced': 'Avanzado',
-      'expert': 'Experto'
+    const labels: Record<string, string> = {
+      beginner: 'Principiante',
+      intermediate: 'Intermedio',
+      advanced: 'Avanzado',
+      expert: 'Experto',
     };
     return labels[level] || level;
   }
 
   getStatusLabel(status: string): string {
-    const labels: { [key: string]: string } = {
+    const labels: Record<string, string> = {
       'in-progress': 'En Progreso',
-      'completed': 'Completado',
-      'planned': 'Planificado',
-      'paused': 'Pausado'
+      completed: 'Completado',
+      planned: 'Planificado',
+      paused: 'Pausado',
     };
     return labels[status] || status;
   }
 
   getCertTypeLabel(type: string): string {
-    const labels: { [key: string]: string } = {
-      'technical': 'Técnica',
-      'cloud': 'Cloud',
-      'security': 'Seguridad',
-      'methodology': 'Metodología',
-      'vendor': 'Vendor',
-      'university': 'Universidad'
+    const labels: Record<string, string> = {
+      technical: 'Técnica',
+      cloud: 'Cloud',
+      security: 'Seguridad',
+      methodology: 'Metodología',
+      vendor: 'Vendor',
+      university: 'Universidad',
     };
     return labels[type] || type;
   }
 
   getCategoryLabel(category: string): string {
-    const labels: { [key: string]: string } = {
-      'web': 'Desarrollo Web',
-      'mobile': 'Mobile',
-      'devops': 'DevOps',
-      'data': 'Ciencia de Datos',
-      'ai': 'IA & ML',
-      'cloud': 'Cloud Computing',
-      'security': 'Seguridad',
+    const labels: Record<string, string> = {
+      web: 'Desarrollo Web',
+      mobile: 'Mobile',
+      devops: 'DevOps',
+      data: 'Ciencia de Datos',
+      ai: 'IA & ML',
+      cloud: 'Cloud Computing',
+      security: 'Seguridad',
       'soft-skills': 'Habilidades Blandas',
-      'other': 'Otras'
+      other: 'Otras',
     };
     return labels[category] || category;
   }
@@ -1729,14 +1804,14 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
+      year: 'numeric',
     });
   }
 
   formatMonthYear(date: Date): string {
     return date.toLocaleDateString('es-ES', {
       month: 'short',
-      year: 'numeric'
+      year: 'numeric',
     });
   }
 
@@ -1757,7 +1832,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   }
 
   toggleFavoriteCourse(courseId: string) {
-    const course = this.courses.find(c => c.id === courseId);
+    const course = this.courses.find((c) => c.id === courseId);
     if (course) {
       course.favorite = !course.favorite;
       this.applyFilters();
@@ -1765,7 +1840,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   }
 
   toggleFavoriteCertification(certId: string) {
-    const cert = this.certifications.find(c => c.id === certId);
+    const cert = this.certifications.find((c) => c.id === certId);
     if (cert) {
       cert.favorite = !cert.favorite;
       this.applyFilters();
@@ -1802,7 +1877,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
   deleteCourse(course: Course) {
     if (confirm(`¿Eliminar el curso "${course.title}"?`)) {
-      this.courses = this.courses.filter(c => c.id !== course.id);
+      this.courses = this.courses.filter((c) => c.id !== course.id);
       this.selectedCourse = null;
       this.calculateStats();
       this.calculateTopSkills();
@@ -1812,7 +1887,7 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
   deleteCertification(cert: Certification) {
     if (confirm(`¿Eliminar la certificación "${cert.title}"?`)) {
-      this.certifications = this.certifications.filter(c => c.id !== cert.id);
+      this.certifications = this.certifications.filter((c) => c.id !== cert.id);
       this.selectedCertification = null;
       this.calculateStats();
       this.calculateTopSkills();
@@ -1873,24 +1948,34 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
     }
 
     if (this.isExpiringSoon(cert)) {
-      const daysLeft = Math.ceil((new Date(cert.expirationDate!).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+      const daysLeft = Math.ceil(
+        (new Date(cert.expirationDate!).getTime() - new Date().getTime()) /
+          (1000 * 60 * 60 * 24),
+      );
       return `Expira en ${daysLeft} días`;
     }
 
-    const daysTotal = Math.ceil((new Date(cert.expirationDate!).getTime() - new Date(cert.issueDate).getTime()) / (1000 * 60 * 60 * 24));
-    const daysElapsed = Math.ceil((new Date().getTime() - new Date(cert.issueDate).getTime()) / (1000 * 60 * 60 * 24));
+    const daysTotal = Math.ceil(
+      (new Date(cert.expirationDate!).getTime() -
+        new Date(cert.issueDate).getTime()) /
+        (1000 * 60 * 60 * 24),
+    );
+    const daysElapsed = Math.ceil(
+      (new Date().getTime() - new Date(cert.issueDate).getTime()) /
+        (1000 * 60 * 60 * 24),
+    );
     const percentage = Math.round((daysElapsed / daysTotal) * 100);
 
     return `${percentage}% completado, ${100 - percentage}% restante`;
   }
 
   getCategory() {
-  return [
-    {
-      label: 'Todos',
-      keyValue: 'all',
-    },
-    ...TECHNICAL_SKILLS_DATA
-  ];
-}
+    return [
+      {
+        label: 'Todos',
+        keyValue: 'all',
+      },
+      ...TECHNICAL_SKILLS_DATA,
+    ];
+  }
 }

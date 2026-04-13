@@ -6,15 +6,15 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './spinner.component.html',
-  styleUrls: ['./spinner.component.scss']
+  styleUrls: ['./spinner.component.scss'],
 })
 export class SpinnerComponent {
   @Input() size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' = 'md';
   @Input() type: 'ring' | 'circle' | 'dots' | 'pulse' | 'bars' = 'circle';
   @Input() color: 'theme' | 'accent' | 'white' = 'theme';
-  @Input() text: string = '';
-  @Input() fullScreen: boolean = false;
-  @Input() overlay: boolean = true;
+  @Input() text = '';
+  @Input() fullScreen = false;
+  @Input() overlay = true;
 
   get containerClass(): string {
     return this.fullScreen ? 'spinner-full-screen' : 'spinner-inline';
@@ -26,11 +26,11 @@ export class SpinnerComponent {
 
   get sizeInPixels(): number {
     const sizes = {
-      'xs': 20,
-      'sm': 32,
-      'md': 48,
-      'lg': 64,
-      'xl': 80
+      xs: 20,
+      sm: 32,
+      md: 48,
+      lg: 64,
+      xl: 80,
     };
     return sizes[this.size] || 48;
   }

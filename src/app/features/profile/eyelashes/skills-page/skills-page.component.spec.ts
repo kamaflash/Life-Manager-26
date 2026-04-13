@@ -36,7 +36,12 @@ describe('SkillsPageComponent', () => {
   it('should return an array of skills', () => {
     const skillsArray = component.getSkillsArray();
     expect(skillsArray.length).toBe(3);
-    expect(skillsArray[0]).toEqual({ keyValue: 'math_logic', level: 1, xp: 80, locked: false });
+    expect(skillsArray[0]).toEqual({
+      keyValue: 'math_logic',
+      level: 1,
+      xp: 80,
+      locked: false,
+    });
   });
 
   it('should return correct icon for each skill', () => {

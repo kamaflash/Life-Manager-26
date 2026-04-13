@@ -1,13 +1,18 @@
 <!-- work-experience.component.html -->
 <div class="min-h-screen theme-bg p-4 md:p-6">
   <div class="max-w-7xl mx-auto">
-
     <!-- Header -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">Experiencia Laboral</h1>
-          <p class="theme-muted">Gestiona tu carrera profesional, solicitudes y ofertas de trabajo</p>
+          <h1 class="text-3xl font-bold theme-text mb-2">
+            Experiencia Laboral
+          </h1>
+          <p class="theme-muted">
+            Gestiona tu carrera profesional, solicitudes y ofertas de trabajo
+          </p>
         </div>
         <button
           (click)="goToJobSearch()"
@@ -46,33 +51,61 @@
 
     <!-- Contenido de pestañas - SWITCH PRINCIPAL -->
     <div [ngSwitch]="activeTab">
-
       <!-- ========== PESTAÑA: TRABAJO ACTUAL ========== -->
       <div *ngSwitchCase="'current'" class="space-y-6">
         <div *ngIf="loading.current" class="text-center py-12">
-          <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
+          <div
+            class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"
+          ></div>
           <p class="theme-muted mt-3">Cargando información...</p>
         </div>
 
         <div *ngIf="!loading.current && currentJob" class="auth-card-full p-6">
           <div class="flex items-start gap-5">
-            <div class="w-16 h-16 rounded-xl overflow-hidden theme-panel flex items-center justify-center">
-              <img *ngIf="currentJob.companyLogo" [src]="currentJob.companyLogo" class="w-full h-full object-cover">
-              <span *ngIf="!currentJob.companyLogo" class="material-icons text-3xl theme-muted">business</span>
+            <div
+              class="w-16 h-16 rounded-xl overflow-hidden theme-panel flex items-center justify-center"
+            >
+              <img
+                *ngIf="currentJob.companyLogo"
+                [src]="currentJob.companyLogo"
+                class="w-full h-full object-cover"
+              />
+              <span
+                *ngIf="!currentJob.companyLogo"
+                class="material-icons text-3xl theme-muted"
+                >business</span
+              >
             </div>
             <div class="flex-1">
-              <h2 class="text-2xl font-bold theme-text">{{ currentJob.positionTitle }}</h2>
+              <h2 class="text-2xl font-bold theme-text">
+                {{ currentJob.positionTitle }}
+              </h2>
               <p class="text-lg text-blue-500">{{ currentJob.companyName }}</p>
               <div class="flex flex-wrap gap-2 mt-3">
-                <span class="px-2 py-1 text-xs rounded-full theme-status-info">{{ currentJob.contractType }}</span>
-                <span class="px-2 py-1 text-xs rounded-full theme-status-info">{{ currentJob.workModality }}</span>
-                <span class="px-2 py-1 text-xs rounded-full theme-status-good">{{ formatSalary(currentJob.salary) }}/año</span>
+                <span
+                  class="px-2 py-1 text-xs rounded-full theme-status-info"
+                  >{{ currentJob.contractType }}</span
+                >
+                <span
+                  class="px-2 py-1 text-xs rounded-full theme-status-info"
+                  >{{ currentJob.workModality }}</span
+                >
+                <span class="px-2 py-1 text-xs rounded-full theme-status-good"
+                  >{{ formatSalary(currentJob.salary) }}/año</span
+                >
               </div>
-              <p class="theme-muted mt-3 text-sm">{{ currentJob.description }}</p>
+              <p class="theme-muted mt-3 text-sm">
+                {{ currentJob.description }}
+              </p>
               <div *ngIf="currentJob.achievements?.length" class="mt-4">
-                <p class="text-sm font-medium theme-text mb-2">🏆 Logros destacados</p>
+                <p class="text-sm font-medium theme-text mb-2">
+                  🏆 Logros destacados
+                </p>
                 <ul class="list-disc list-inside space-y-1">
-                  <li *ngFor="let achievement of currentJob.achievements" class="theme-muted text-sm">
+                  <li
+                    *ngFor="let achievement of currentJob.achievements"
+                    class="theme-muted text-sm"
+                  >
                     {{ achievement }}
                   </li>
                 </ul>
@@ -81,11 +114,19 @@
           </div>
         </div>
 
-        <div *ngIf="!loading.current && !currentJob" class="theme-card rounded-2xl p-12 text-center">
+        <div
+          *ngIf="!loading.current && !currentJob"
+          class="theme-card rounded-2xl p-12 text-center"
+        >
           <span class="material-icons text-5xl theme-muted mb-4">work_off</span>
           <h3 class="text-xl font-bold theme-text mb-2">Sin empleo activo</h3>
-          <p class="theme-muted mb-6">Actualmente no tienes un trabajo. ¡Explora las ofertas disponibles!</p>
-          <button (click)="goToJobSearch()" class="theme-btn px-6 py-2 rounded-xl inline-flex items-center gap-2">
+          <p class="theme-muted mb-6">
+            Actualmente no tienes un trabajo. ¡Explora las ofertas disponibles!
+          </p>
+          <button
+            (click)="goToJobSearch()"
+            class="theme-btn px-6 py-2 rounded-xl inline-flex items-center gap-2"
+          >
             <span class="material-icons text-sm">search</span>
             Buscar empleo
           </button>
@@ -95,43 +136,68 @@
       <!-- ========== PESTAÑA: HISTORIAL LABORAL ========== -->
       <div *ngSwitchCase="'history'" class="space-y-4">
         <div *ngIf="loading.history" class="text-center py-12">
-          <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
+          <div
+            class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"
+          ></div>
           <p class="theme-muted mt-3">Cargando historial...</p>
         </div>
 
-        <div *ngIf="!loading.history && workHistory.length === 0" class="theme-card rounded-2xl p-12 text-center">
+        <div
+          *ngIf="!loading.history && workHistory.length === 0"
+          class="theme-card rounded-2xl p-12 text-center"
+        >
           <span class="material-icons text-5xl theme-muted mb-4">history</span>
-          <h3 class="text-xl font-bold theme-text mb-2">Sin experiencia previa</h3>
-          <p class="theme-muted">Aún no tienes experiencia laboral registrada.</p>
+          <h3 class="text-xl font-bold theme-text mb-2">
+            Sin experiencia previa
+          </h3>
+          <p class="theme-muted">
+            Aún no tienes experiencia laboral registrada.
+          </p>
         </div>
 
         <div *ngIf="workHistory.length > 0" class="space-y-3">
-          <div *ngFor="let job of workHistory" class="auth-card p-4 hover:shadow-md transition-all">
+          <div
+            *ngFor="let job of workHistory"
+            class="auth-card p-4 hover:shadow-md transition-all"
+          >
             <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg theme-panel flex items-center justify-center">
+              <div
+                class="w-10 h-10 rounded-lg theme-panel flex items-center justify-center"
+              >
                 <span class="material-icons text-xl theme-muted">work</span>
               </div>
               <div class="flex-1">
                 <div class="flex flex-wrap justify-between items-start gap-2">
                   <div>
-                    <h3 class="font-semibold theme-text">{{ job.positionTitle }}</h3>
+                    <h3 class="font-semibold theme-text">
+                      {{ job.positionTitle }}
+                    </h3>
                     <p class="text-sm text-blue-500">{{ job.companyName }}</p>
                   </div>
                   <span class="text-xs theme-muted">
-                    {{ formatDate(job.startDate) }} - {{ job.isCurrent ? 'Actualidad' : formatDate(job.endDate) }}
+                    {{ formatDate(job.startDate) }} -
+                    {{ job.isCurrent ? "Actualidad" : formatDate(job.endDate) }}
                   </span>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-2">
-                  <span class="text-xs px-2 py-0.5 rounded-full theme-status-info">{{ job.contractType }}</span>
-                  <span class="text-xs px-2 py-0.5 rounded-full theme-status-info">{{ job.workModality }}</span>
-                  <span class="text-xs px-2 py-0.5 rounded-full theme-status-good">{{ formatSalary(job.salary) }}</span>
+                  <span
+                    class="text-xs px-2 py-0.5 rounded-full theme-status-info"
+                    >{{ job.contractType }}</span
+                  >
+                  <span
+                    class="text-xs px-2 py-0.5 rounded-full theme-status-info"
+                    >{{ job.workModality }}</span
+                  >
+                  <span
+                    class="text-xs px-2 py-0.5 rounded-full theme-status-good"
+                    >{{ formatSalary(job.salary) }}</span
+                  >
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
     </div>
 
     <!-- Pie de página -->
@@ -147,54 +213,83 @@
         </div>
         <div>
           <p class="theme-muted text-xs mb-1">✅ Contratos aceptados</p>
-          <p class="theme-text font-medium">{{ getAcceptedContractsCount() }}</p>
+          <p class="theme-text font-medium">
+            {{ getAcceptedContractsCount() }}
+          </p>
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
 <!-- Modal de Contrato -->
-<div *ngIf="showContractModal && selectedContract" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeContractModal()">
-  <div class="auth-card-full max-w-2xl w-full max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
-    <div class="sticky top-0 bg-white dark:bg-gray-800 p-4 border-b theme-border flex justify-between items-center">
+<div
+  *ngIf="showContractModal && selectedContract"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+  (click)="closeContractModal()"
+>
+  <div
+    class="auth-card-full max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+    (click)="$event.stopPropagation()"
+  >
+    <div
+      class="sticky top-0 bg-white dark:bg-gray-800 p-4 border-b theme-border flex justify-between items-center"
+    >
       <h2 class="text-xl font-bold theme-text">📄 Contrato Laboral</h2>
-      <button (click)="closeContractModal()" class="theme-muted hover:theme-text transition-colors">
+      <button
+        (click)="closeContractModal()"
+        class="theme-muted hover:theme-text transition-colors"
+      >
         <span class="material-icons">close</span>
       </button>
     </div>
 
     <div class="p-6 space-y-5">
       <div class="text-center border-b pb-4">
-        <h3 class="text-xl font-bold theme-text">{{ selectedContract.positionTitle }}</h3>
+        <h3 class="text-xl font-bold theme-text">
+          {{ selectedContract.positionTitle }}
+        </h3>
         <p class="text-blue-500">{{ selectedContract.companyName }}</p>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
         <div>
           <p class="text-xs theme-muted">📄 Número de contrato</p>
-          <p class="font-medium theme-text text-sm">{{ selectedContract.contractNumber }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ selectedContract.contractNumber }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">📅 Fecha de emisión</p>
-          <p class="font-medium theme-text text-sm">{{ formatDate(selectedContract.issuedAt) }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ formatDate(selectedContract.issuedAt) }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">💰 Salario base anual</p>
-          <p class="font-bold text-green-500 text-xl">{{ formatSalary(selectedContract.baseSalary) }}</p>
+          <p class="font-bold text-green-500 text-xl">
+            {{ formatSalary(selectedContract.baseSalary) }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">🚀 Fecha de inicio</p>
-          <p class="font-medium theme-text text-sm">{{ formatDate(selectedContract.startDate) || 'Por definir' }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ formatDate(selectedContract.startDate) || "Por definir" }}
+          </p>
         </div>
       </div>
 
       <div class="pt-4 border-t theme-border flex justify-end gap-3">
-        <button (click)="rejectContract(selectedContract)" class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors">
+        <button
+          (click)="rejectContract(selectedContract)"
+          class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors"
+        >
           Rechazar
         </button>
-        <button (click)="acceptContract(selectedContract)" class="theme-btn px-6 py-2 rounded-lg flex items-center gap-2">
+        <button
+          (click)="acceptContract(selectedContract)"
+          class="theme-btn px-6 py-2 rounded-lg flex items-center gap-2"
+        >
           <span class="material-icons text-sm">check_circle</span>
           Aceptar contrato
         </button>

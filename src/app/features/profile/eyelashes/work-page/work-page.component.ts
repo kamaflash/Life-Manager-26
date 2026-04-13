@@ -35,7 +35,7 @@ export interface VacancyDetail {
   salary: number;
   payNumber: number;
   active: boolean;
-  openingDate: string;   // fecha ISO o string
+  openingDate: string; // fecha ISO o string
   closingDate: string;
   availableSlots: number;
   location: string;
@@ -55,39 +55,38 @@ export interface VacancyDetail {
   selector: 'app-work-page',
   imports: [CommonModule, TranslatePipe],
   templateUrl: './work-page.component.html',
-  styleUrl: './work-page.component.scss'
+  styleUrl: './work-page.component.scss',
 })
 export class WorkPageComponent implements OnInit {
   private destroy$ = new Subject<void>();
 
-
   @Input() character!: Character;
 
   // Entrada: array de vacantes
-  job: any =  {};
+  job: any = {};
 
   constructor(
-      private userService: UserService,
-      private baseService: BaseService,
-      private translateService: I18nService
-    ) {}
+    private userService: UserService,
+    private baseService: BaseService,
+    private translateService: I18nService,
+  ) {}
   ngOnInit(): void {
     this.userService.userChange
-          .pipe(takeUntil(this.destroy$))
-          .subscribe((user: any) => {
-            this.character = user?.persons || null;
-            this.job = this.character?.jobs[0]|| [];
-          });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user: any) => {
+        this.character = user?.persons || null;
+        this.job = this.character?.jobs[0] || [];
+      });
   }
 
   // Formateadores (igual que antes)
   formatContractType(type: string): string {
-    const labels: { [key: string]: string } = {
-      'FULL_TIME': this.translateService.translate('work.fullTime'),
-      'PART_TIME': this.translateService.translate('work.partTime'),
-      'CONTRACT': this.translateService.translate('work.contract'),
-      'INTERNSHIP': this.translateService.translate('work.internship'),
-      'FREELANCE': this.translateService.translate('work.freelance'),
+    const labels: Record<string, string> = {
+      FULL_TIME: this.translateService.translate('work.fullTime'),
+      PART_TIME: this.translateService.translate('work.partTime'),
+      CONTRACT: this.translateService.translate('work.contract'),
+      INTERNSHIP: this.translateService.translate('work.internship'),
+      FREELANCE: this.translateService.translate('work.freelance'),
     };
     return labels[type] || type.replace('_', ' ').toLowerCase();
   }
@@ -102,48 +101,48 @@ export class WorkPageComponent implements OnInit {
   }
 
   formatWorkModality(modality: string): string {
-    const labels: { [key: string]: string } = {
-      'REMOTE': this.translateService.translate('work.remote'),
-      'HYBRID': this.translateService.translate('work.hybrid'),
-      'ONSITE': this.translateService.translate('work.onsite'),
+    const labels: Record<string, string> = {
+      REMOTE: this.translateService.translate('work.remote'),
+      HYBRID: this.translateService.translate('work.hybrid'),
+      ONSITE: this.translateService.translate('work.onsite'),
     };
     return labels[modality] || modality;
   }
 
   formatEducationLevel(level: string): string {
-    const labels: { [key: string]: string } = {
-      'HIGH_SCHOOL': this.translateService.translate('work.highSchool'),
-      'BACHELOR': this.translateService.translate('work.bachelor'),
-      'MASTER': this.translateService.translate('work.master'),
-      'PHD': this.translateService.translate('work.phd'),
-      'NONE': this.translateService.translate('work.none'),
+    const labels: Record<string, string> = {
+      HIGH_SCHOOL: this.translateService.translate('work.highSchool'),
+      BACHELOR: this.translateService.translate('work.bachelor'),
+      MASTER: this.translateService.translate('work.master'),
+      PHD: this.translateService.translate('work.phd'),
+      NONE: this.translateService.translate('work.none'),
     };
     return labels[level] || level;
   }
 
   // Nuevo formateador para días laborables
   formatWorkingDays(days: string[]): string {
-    const labels: { [key: string]: string } = {
-      'MONDAY': this.translateService.translate('work.monday'),
-      'TUESDAY': this.translateService.translate('work.tuesday'),
-      'WEDNESDAY': this.translateService.translate('work.wednesday'),
-      'THURSDAY': this.translateService.translate('work.thursday'),
-      'FRIDAY': this.translateService.translate('work.friday'),
-      'SATURDAY': this.translateService.translate('work.saturday'),
-      'SUNDAY': this.translateService.translate('work.sunday'),
+    const labels: Record<string, string> = {
+      MONDAY: this.translateService.translate('work.monday'),
+      TUESDAY: this.translateService.translate('work.tuesday'),
+      WEDNESDAY: this.translateService.translate('work.wednesday'),
+      THURSDAY: this.translateService.translate('work.thursday'),
+      FRIDAY: this.translateService.translate('work.friday'),
+      SATURDAY: this.translateService.translate('work.saturday'),
+      SUNDAY: this.translateService.translate('work.sunday'),
     };
-    return days.map(day => labels[day] || day).join(', ');
+    return days.map((day) => labels[day] || day).join(', ');
   }
 
   getDayInitial(day: string): string {
-    const labels: { [key: string]: string } = {
-      'MONDAY': this.translateService.translate('work.mondayInitial'),
-      'TUESDAY': this.translateService.translate('work.tuesdayInitial'),
-      'WEDNESDAY': this.translateService.translate('work.wednesdayInitial'),
-      'THURSDAY': this.translateService.translate('work.thursdayInitial'),
-      'FRIDAY': this.translateService.translate('work.fridayInitial'),
-      'SATURDAY': this.translateService.translate('work.saturdayInitial'),
-      'SUNDAY': this.translateService.translate('work.sundayInitial'),
+    const labels: Record<string, string> = {
+      MONDAY: this.translateService.translate('work.mondayInitial'),
+      TUESDAY: this.translateService.translate('work.tuesdayInitial'),
+      WEDNESDAY: this.translateService.translate('work.wednesdayInitial'),
+      THURSDAY: this.translateService.translate('work.thursdayInitial'),
+      FRIDAY: this.translateService.translate('work.fridayInitial'),
+      SATURDAY: this.translateService.translate('work.saturdayInitial'),
+      SUNDAY: this.translateService.translate('work.sundayInitial'),
     };
     return labels[day] || day.substring(0, 1);
   }

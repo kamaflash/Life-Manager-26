@@ -174,14 +174,15 @@ export interface Character {
     stress: number;
     finances: number;
   };
-  skills: {
-    [key: string]: {
+  skills: Record<
+    string,
+    {
       keyValue: string;
       level: number;
       xp: number;
       locked: boolean;
-    };
-  };
+    }
+  >;
   interests: string[];
   education: Education[];
   createdAt: string;

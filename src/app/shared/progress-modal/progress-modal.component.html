@@ -15,7 +15,10 @@
       </div>
     </div>
 
-    <div *ngIf="!isProcessing && totalCount === completedCount" class="completion-message">
+    <div
+      *ngIf="!isProcessing && totalCount === completedCount"
+      class="completion-message"
+    >
       Proceso completado exitosamente.
     </div>
   </div>

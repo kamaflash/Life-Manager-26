@@ -120,7 +120,9 @@ describe('SummaryPageComponent', () => {
     const groups = component.getInterestGroups();
 
     expect(groups.length).toBeGreaterThan(0);
-    expect(groups.some(g => g.category === 'Intereses Profesionales')).toBeTrue();
+    expect(
+      groups.some((g) => g.category === 'Intereses Profesionales'),
+    ).toBeTrue();
   });
 
   // ------------------------------------------------------------
@@ -167,5 +169,4 @@ describe('SummaryPageComponent', () => {
     expect(component.showModal).toBeFalse();
     expect(userService.reloadData).toHaveBeenCalled();
   });
-
 });

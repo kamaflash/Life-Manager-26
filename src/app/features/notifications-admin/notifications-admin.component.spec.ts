@@ -14,26 +14,34 @@ describe('NotificationsAdminComponent', () => {
   let tableConfigService: jasmine.SpyObj<TableConfigService>;
 
   beforeEach(async () => {
-    const userServiceSpy = jasmine.createSpyObj('UserService', ['getUser', 'reloadData'], {
-      userChange: of(null),
-      user: { persons: { accounts: [{ balance: 100 }] } },
-      paChange: of(5)
-    });
+    const userServiceSpy = jasmine.createSpyObj(
+      'UserService',
+      ['getUser', 'reloadData'],
+      {
+        userChange: of(null),
+        user: { persons: { accounts: [{ balance: 100 }] } },
+        paChange: of(5),
+      },
+    );
     const baseServiceSpy = jasmine.createSpyObj('BaseService', ['getItems']);
-    const tableConfigServiceSpy = jasmine.createSpyObj('TableConfigService', ['getTableConfig']);
+    const tableConfigServiceSpy = jasmine.createSpyObj('TableConfigService', [
+      'getTableConfig',
+    ]);
 
     await TestBed.configureTestingModule({
       imports: [NotificationsAdminComponent],
       providers: [
         { provide: UserService, useValue: userServiceSpy },
         { provide: BaseService, useValue: baseServiceSpy },
-        { provide: TableConfigService, useValue: tableConfigServiceSpy }
-      ]
+        { provide: TableConfigService, useValue: tableConfigServiceSpy },
+      ],
     }).compileComponents();
 
     userService = TestBed.inject(UserService) as jasmine.SpyObj<UserService>;
     baseService = TestBed.inject(BaseService) as jasmine.SpyObj<BaseService>;
-    tableConfigService = TestBed.inject(TableConfigService) as jasmine.SpyObj<TableConfigService>;
+    tableConfigService = TestBed.inject(
+      TableConfigService,
+    ) as jasmine.SpyObj<TableConfigService>;
 
     fixture = TestBed.createComponent(NotificationsAdminComponent);
     component = fixture.componentInstance;
@@ -65,7 +73,7 @@ describe('NotificationsAdminComponent', () => {
   describe('Currency Formatting', () => {
     it('should format positive, negative, decimal, and zero values', () => {
       expect(component.formatCurrency(100)).toContain('100');
-      expect(component.formatCurrency(100.50)).toContain('100,50');
+      expect(component.formatCurrency(100.5)).toContain('100,50');
       expect(component.formatCurrency(-50)).toContain('50');
       expect(component.formatCurrency(0)).toContain('0');
     });
@@ -87,13 +95,15 @@ describe('NotificationsAdminComponent', () => {
         id: '1',
         username: 'testuser',
         email: 'test@example.com',
-        accounts: []
+        accounts: [],
       } as any;
 
       component.character = mockCharacter;
 
       // Simulamos respuesta con la propiedad esperada
-      const mockResponse = { notifications: [{ id: '1', title: 'Test Training' }] };
+      const mockResponse = {
+        notifications: [{ id: '1', title: 'Test Training' }],
+      };
       baseService.getItems.and.returnValue(of(mockResponse));
 
       const row = { trainingId: '1' };
@@ -113,7 +123,7 @@ describe('NotificationsAdminComponent', () => {
         id: '1',
         username: 'testuser',
         email: 'test@example.com',
-        accounts: []
+        accounts: [],
       } as any;
 
       component.character = mockCharacter;
@@ -135,7 +145,10 @@ describe('NotificationsAdminComponent', () => {
   describe('Table Event Handlers', () => {
     it('should handle action click, load more, selection change, bulk action, plus data', () => {
       expect(() => {
-        component.onActionClick({ action: { id: 'edit',label:'', icon:'' }, row: {} });
+        component.onActionClick({
+          action: { id: 'edit', label: '', icon: '' },
+          row: {},
+        });
         component.onLoadMore();
         component.onSelectionChange([]);
         component.onBulkAction([]);
@@ -150,7 +163,7 @@ describe('NotificationsAdminComponent', () => {
         id: '1',
         username: 'testuser',
         email: 'test@example.com',
-        accounts: []
+        accounts: [],
       } as any;
 
       component.character = mockCharacter;

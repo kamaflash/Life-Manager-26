@@ -29,7 +29,7 @@ export class UserService {
     private http: HttpClient,
     private router: Router,
     private baseService: BaseService,
-    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {
     if (this.isBrowser()) {
       const storedUser = this.getStoredUser();
@@ -184,7 +184,7 @@ export class UserService {
     });
   }
 
-  getUsers(desde: number = 0): Observable<{ Users: User[]; total: number }> {
+  getUsers(desde = 0): Observable<{ Users: User[]; total: number }> {
     return this.http
       .get(`${endpoint}/user`, {
         headers: this.authHeaders(),
@@ -264,12 +264,11 @@ export class UserService {
     this.baseService.getItems(urlS).subscribe({
       next: (resp: any) => {
         // Creamos un nuevo objeto usuario con los datos actualizados
-        const updatedSystem = {  systems: resp.systems[0] };
+        const updatedSystem = { systems: resp.systems[0] };
         this.system = updatedSystem.systems; // ✅ el setter emite el cambio
         this.pa = updatedSystem.systems.pa; // ✅ el setter emite el cambio
       },
       error: (err: any) => console.error('Error al recargar systems', err),
     });
-
   }
 }

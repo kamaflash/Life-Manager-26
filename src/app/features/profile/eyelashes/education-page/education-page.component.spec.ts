@@ -13,17 +13,12 @@ describe('EducationPageComponent', () => {
     age: 25,
     gender: 'male',
     avatar: '',
-    interests: [
-      'technology',
-      'stable_career',
-      'finish_studies',
-      'travel',
-    ],
+    interests: ['technology', 'stable_career', 'finish_studies', 'travel'],
     skills: {},
     stats: { energy: 100 },
     accounts: [],
     jobs: [],
-  }as any;
+  } as any;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -61,6 +56,8 @@ describe('EducationPageComponent', () => {
   });
 
   it('should return formatted label for unknown interest', () => {
-    expect(component.getInterestLabel('unknown_interest')).toBe('unknown interest');
+    expect(component.getInterestLabel('unknown_interest')).toBe(
+      'unknown interest',
+    );
   });
 });

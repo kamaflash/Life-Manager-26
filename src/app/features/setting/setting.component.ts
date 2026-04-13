@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SpinnerService } from '../../models/services/spinner/spinner.service';
-import { SpinnerComponent } from "../../shared/spinner/spinner.component";
-import { SnackbarComponent } from "../../shared/snackbar/snackbar.component";
+import { SpinnerComponent } from '../../shared/spinner/spinner.component';
+import { SnackbarComponent } from '../../shared/snackbar/snackbar.component';
 import { I18nService } from '../../core/services/i18n.service';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
@@ -33,16 +33,22 @@ type ActiveTab = 'theme' | 'general' | 'appearance' | 'account';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, SpinnerComponent, SnackbarComponent, TranslatePipe],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SpinnerComponent,
+    SnackbarComponent,
+    TranslatePipe,
+  ],
   templateUrl: './setting.component.html',
-  styleUrl: './setting.component.scss'
+  styleUrl: './setting.component.scss',
 })
 export class SettingsComponent implements OnInit {
   settingsTabs: { id: ActiveTab; label: string; icon: string }[] = [
     { id: 'theme', label: 'settings.theme', icon: 'palette' },
     { id: 'general', label: 'settings.general', icon: 'settings' },
     { id: 'appearance', label: 'settings.appearance', icon: 'visibility' },
-    { id: 'account', label: 'settings.account', icon: 'person' }
+    { id: 'account', label: 'settings.account', icon: 'person' },
   ];
 
   // Asegurar que activeTab y setActiveTab usen el mismo tipo
@@ -60,7 +66,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--light',
       gradient: 'linear-gradient(90deg,#eef2ff,#e9d5ff,#fee2e2)',
-      cssClass: 'light'
+      cssClass: 'light',
     },
     {
       id: 'dark',
@@ -69,7 +75,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--dark',
       gradient: 'linear-gradient(90deg, #4f46e5, #d946ef, #ec4899)',
-      cssClass: 'dark'
+      cssClass: 'dark',
     },
     {
       id: 'dark2',
@@ -78,7 +84,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--dark2',
       gradient: 'linear-gradient(90deg,#111827,#1f2933)',
-      cssClass: 'dark2'
+      cssClass: 'dark2',
     },
     {
       id: 'indigo',
@@ -87,7 +93,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--indigo',
       gradient: 'linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5)',
-      cssClass: 'theme-indigo'
+      cssClass: 'theme-indigo',
     },
     {
       id: 'indigo2',
@@ -96,7 +102,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--indigo2',
       gradient: 'linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5)',
-      cssClass: 'theme-indigo2'
+      cssClass: 'theme-indigo2',
     },
     {
       id: 'emerald',
@@ -105,7 +111,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--emerald',
       gradient: 'linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b)',
-      cssClass: 'theme-emerald'
+      cssClass: 'theme-emerald',
     },
     {
       id: 'emerald2',
@@ -114,7 +120,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--emerald2',
       gradient: 'linear-gradient(90deg, #6a994e, #8cc63f, #a5d600)',
-      cssClass: 'theme-emerald2'
+      cssClass: 'theme-emerald2',
     },
     {
       id: 'rose',
@@ -123,7 +129,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--rose',
       gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
-      cssClass: 'theme-rose'
+      cssClass: 'theme-rose',
     },
     {
       id: 'rose2',
@@ -132,7 +138,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--rose2',
       gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
-      cssClass: 'theme-rose2'
+      cssClass: 'theme-rose2',
     },
     {
       id: 'sapphire',
@@ -141,7 +147,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--sapphire',
       gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9',
-      cssClass: 'theme-sapphire'
+      cssClass: 'theme-sapphire',
     },
     {
       id: 'sapphire2',
@@ -150,7 +156,7 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--sapphire2',
       gradient: 'linear-gradient(90deg, #1da1f2, #1a91da, #0d8bd9)',
-      cssClass: 'theme-sapphire2'
+      cssClass: 'theme-sapphire2',
     },
     {
       id: 'teal',
@@ -159,7 +165,7 @@ export class SettingsComponent implements OnInit {
       icon: 'light_mode',
       swatchClass: 'swatch--teal',
       gradient: 'linear-gradient(90deg, #24292e, #2b3137, #333b41)',
-      cssClass: 'theme-teal'
+      cssClass: 'theme-teal',
     },
     {
       id: 'amber',
@@ -168,8 +174,8 @@ export class SettingsComponent implements OnInit {
       icon: 'dark_mode',
       swatchClass: 'swatch--amber',
       gradient: 'linear-gradient(90deg, #161b22, #21262d, #30363d)',
-      cssClass: 'theme-amber'
-    }
+      cssClass: 'theme-amber',
+    },
   ];
 
   // Configuración del usuario
@@ -180,7 +186,7 @@ export class SettingsComponent implements OnInit {
     soundEnabled: true,
     autoSave: true,
     language: 'es',
-    fontSize: 'medium'
+    fontSize: 'medium',
   };
 
   // Idiomas disponibles
@@ -188,14 +194,14 @@ export class SettingsComponent implements OnInit {
     { code: 'es', name: 'Español', flag: '🇪🇸' },
     { code: 'en', name: 'English', flag: '🇺🇸' },
     { code: 'fr', name: 'Français', flag: '🇫🇷' },
-    { code: 'de', name: 'Deutsch', flag: '🇩🇪' }
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
   ];
 
   // Tamaños de fuente
   fontSizes = [
     { id: 'small', name: 'Pequeño', description: 'Más contenido en pantalla' },
     { id: 'medium', name: 'Mediano', description: 'Tamaño por defecto' },
-    { id: 'large', name: 'Grande', description: 'Mejor legibilidad' }
+    { id: 'large', name: 'Grande', description: 'Mejor legibilidad' },
   ];
 
   showSaveNotification = false;
@@ -204,10 +210,8 @@ export class SettingsComponent implements OnInit {
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private spinner: SpinnerService,
-    private i18nService: I18nService
-  ) {
-
-  }
+    private i18nService: I18nService,
+  ) {}
 
   ngOnInit(): void {
     this.loadSettings();
@@ -256,7 +260,7 @@ export class SettingsComponent implements OnInit {
   // Aplicar tema al documento - Método mejorado
   applyTheme(themeId: string): void {
     // Encontrar el tema en el array
-    const theme = this.themes.find(t => t.id === themeId);
+    const theme = this.themes.find((t) => t.id === themeId);
     if (!theme) return;
 
     // Remover todas las clases de tema posibles
@@ -272,10 +276,10 @@ export class SettingsComponent implements OnInit {
       'theme-sapphire',
       'theme-sapphire2',
       'theme-teal',
-      'theme-amber'
+      'theme-amber',
     ];
 
-    themeClasses.forEach(cls => {
+    themeClasses.forEach((cls) => {
       document.documentElement.classList.remove(cls);
     });
 
@@ -292,16 +296,22 @@ export class SettingsComponent implements OnInit {
   applyThemeSimple(themeId: string): void {
     // Lista de todas las clases de tema
     const allThemeClasses = [
-      'dark', 'dark2',
-      'theme-indigo', 'theme-indigo2',
-      'theme-emerald', 'theme-emerald2',
-      'theme-rose', 'theme-rose2',
-      'theme-sapphire', 'theme-sapphire2',
-      'theme-teal', 'theme-amber'
+      'dark',
+      'dark2',
+      'theme-indigo',
+      'theme-indigo2',
+      'theme-emerald',
+      'theme-emerald2',
+      'theme-rose',
+      'theme-rose2',
+      'theme-sapphire',
+      'theme-sapphire2',
+      'theme-teal',
+      'theme-amber',
     ];
 
     // Remover todas las clases
-    allThemeClasses.forEach(cls => {
+    allThemeClasses.forEach((cls) => {
       document.documentElement.classList.remove(cls);
     });
 
@@ -345,10 +355,10 @@ export class SettingsComponent implements OnInit {
 
   // Aplicar tamaño de fuente
   private applyFontSize(size: string): void {
-    const sizes: { [key: string]: string } = {
+    const sizes: Record<string, string> = {
       small: '90%',
       medium: '100%',
-      large: '110%'
+      large: '110%',
     };
 
     const root = this.document.documentElement;
@@ -369,7 +379,11 @@ export class SettingsComponent implements OnInit {
 
   // Resetear configuración
   resetSettings(): void {
-    if (confirm('¿Estás seguro de que quieres resetear toda la configuración a los valores por defecto?')) {
+    if (
+      confirm(
+        '¿Estás seguro de que quieres resetear toda la configuración a los valores por defecto?',
+      )
+    ) {
       this.settings = {
         theme: 'light',
         notifications: true,
@@ -377,7 +391,7 @@ export class SettingsComponent implements OnInit {
         soundEnabled: true,
         autoSave: true,
         language: 'es',
-        fontSize: 'medium'
+        fontSize: 'medium',
       };
 
       this.applyTheme('light');
@@ -396,7 +410,8 @@ export class SettingsComponent implements OnInit {
   // Exportar configuración
   exportSettings(): void {
     const dataStr = JSON.stringify(this.settings, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+    const dataUri =
+      'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
 
     const exportFileDefaultName = `configuracion-juego-${new Date().toISOString().slice(0, 10)}.json`;
 
@@ -432,7 +447,9 @@ export class SettingsComponent implements OnInit {
 
         alert('Configuración importada correctamente');
       } catch (error) {
-        alert('Error al importar la configuración. Asegúrate de que el archivo es válido.');
+        alert(
+          'Error al importar la configuración. Asegúrate de que el archivo es válido.',
+        );
       }
 
       // Resetear input
@@ -444,6 +461,6 @@ export class SettingsComponent implements OnInit {
 
   // Método para obtener el tema actual
   getCurrentTheme(): ThemeOption | undefined {
-    return this.themes.find(t => t.id === this.settings.theme);
+    return this.themes.find((t) => t.id === this.settings.theme);
   }
 }

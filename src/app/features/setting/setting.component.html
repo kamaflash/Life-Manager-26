@@ -2,10 +2,14 @@
   <div class="max-w-6xl mx-auto">
     <!-- Header (igual que perfil) -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">{{ 'settings.title' | translate }}</h1>
-          <p class="theme-muted">{{ 'settings.subtitle' | translate }}</p>
+          <h1 class="text-3xl font-bold theme-text mb-2">
+            {{ "settings.title" | translate }}
+          </h1>
+          <p class="theme-muted">{{ "settings.subtitle" | translate }}</p>
         </div>
       </div>
     </div>
@@ -33,88 +37,147 @@
     <div class="theme-card theme-border rounded-2xl overflow-hidden">
       <div class="p-6">
         <!-- Notificación de guardado (snackbar local) -->
-        <div *ngIf="showSaveNotification"
-             class="mb-6 p-4 theme-tag-success rounded-lg flex items-center gap-3 animate-fade-in">
+        <div
+          *ngIf="showSaveNotification"
+          class="mb-6 p-4 theme-tag-success rounded-lg flex items-center gap-3 animate-fade-in"
+        >
           <span class="material-icons">check_circle</span>
-          <span>{{ 'settings.saveSuccess' | translate }}</span>
+          <span>{{ "settings.saveSuccess" | translate }}</span>
         </div>
 
         <!-- Pestaña: Tema -->
         <div *ngIf="activeTab === 'theme'" class="space-y-8">
           <div>
-            <h2 class="text-xl font-bold theme-text mb-4">{{ 'settings.themeTitle' | translate }}</h2>
-            <p class="theme-muted mb-6">{{ 'settings.themeDescription' | translate }}</p>
+            <h2 class="text-xl font-bold theme-text mb-4">
+              {{ "settings.themeTitle" | translate }}
+            </h2>
+            <p class="theme-muted mb-6">
+              {{ "settings.themeDescription" | translate }}
+            </p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-3">
-  <div *ngFor="let theme of themes"
-       class="theme-option cursor-pointer"
-       [class.theme-option-active]="settings.theme === theme.id"
-       (click)="changeTheme(theme.id)">
-    <div class="theme-option-preview rounded-lg p-2 mb-2"
-         [style.background]="theme.gradient">
-      <span class="material-icons text-white text-xl">{{ theme.icon }}</span>
-    </div>
+            <div
+              class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-3"
+            >
+              <div
+                *ngFor="let theme of themes"
+                class="theme-option cursor-pointer"
+                [class.theme-option-active]="settings.theme === theme.id"
+                (click)="changeTheme(theme.id)"
+              >
+                <div
+                  class="theme-option-preview rounded-lg p-2 mb-2"
+                  [style.background]="theme.gradient"
+                >
+                  <span class="material-icons text-white text-xl">{{
+                    theme.icon
+                  }}</span>
+                </div>
 
-    <div class="flex items-center gap-1.5 mb-0.5">
-      <div class="swatch w-2 h-2" [ngClass]="theme.swatchClass"></div>
-      <h3 class="font-medium text-sm theme-text">{{ theme.name }}</h3>
-    </div>
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <div
+                    class="swatch w-2 h-2"
+                    [ngClass]="theme.swatchClass"
+                  ></div>
+                  <h3 class="font-medium text-sm theme-text">
+                    {{ theme.name }}
+                  </h3>
+                </div>
 
-    <p class="text-xs theme-muted leading-tight">{{ theme.description }}</p>
-  </div>
-</div>
+                <p class="text-xs theme-muted leading-tight">
+                  {{ theme.description }}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Pestaña: General -->
         <div *ngIf="activeTab === 'general'" class="space-y-6">
-          <h2 class="text-xl font-bold theme-text mb-6">{{ 'settings.generalTitle' | translate }}</h2>
+          <h2 class="text-xl font-bold theme-text mb-6">
+            {{ "settings.generalTitle" | translate }}
+          </h2>
 
           <div class="space-y-4">
             <!-- Notificaciones -->
-            <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+            <div
+              class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl"
+            >
               <div class="flex-1">
-                <div class="font-medium theme-text mb-1">{{ 'settings.notifications' | translate }}</div>
-                <div class="text-sm theme-muted">{{ 'settings.notificationsDescription' | translate }}</div>
+                <div class="font-medium theme-text mb-1">
+                  {{ "settings.notifications" | translate }}
+                </div>
+                <div class="text-sm theme-muted">
+                  {{ "settings.notificationsDescription" | translate }}
+                </div>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" [(ngModel)]="settings.notifications" class="sr-only peer">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="settings.notifications"
+                  class="sr-only peer"
+                />
                 <div class="theme-toggle"></div>
               </label>
             </div>
 
             <!-- Sonido -->
-            <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+            <div
+              class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl"
+            >
               <div class="flex-1">
-                <div class="font-medium theme-text mb-1">{{ 'settings.sound' | translate }}</div>
-                <div class="text-sm theme-muted">{{ 'settings.soundDescription' | translate }}</div>
+                <div class="font-medium theme-text mb-1">
+                  {{ "settings.sound" | translate }}
+                </div>
+                <div class="text-sm theme-muted">
+                  {{ "settings.soundDescription" | translate }}
+                </div>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" [(ngModel)]="settings.soundEnabled" class="sr-only peer">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="settings.soundEnabled"
+                  class="sr-only peer"
+                />
                 <div class="theme-toggle"></div>
               </label>
             </div>
 
             <!-- Auto-guardado -->
-            <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl">
+            <div
+              class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl"
+            >
               <div class="flex-1">
-                <div class="font-medium theme-text mb-1">{{ 'settings.autoSave' | translate }}</div>
-                <div class="text-sm theme-muted">{{ 'settings.autoSaveDescription' | translate }}</div>
+                <div class="font-medium theme-text mb-1">
+                  {{ "settings.autoSave" | translate }}
+                </div>
+                <div class="text-sm theme-muted">
+                  {{ "settings.autoSaveDescription" | translate }}
+                </div>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" [(ngModel)]="settings.autoSave" class="sr-only peer">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="settings.autoSave"
+                  class="sr-only peer"
+                />
                 <div class="theme-toggle"></div>
               </label>
             </div>
 
             <!-- Idioma -->
             <div class="p-4 theme-panel theme-border rounded-xl">
-              <div class="font-medium theme-text mb-3">{{ 'settings.language' | translate }}</div>
+              <div class="font-medium theme-text mb-3">
+                {{ "settings.language" | translate }}
+              </div>
               <div class="grid grid-cols-2 gap-2">
-                <button *ngFor="let lang of languages"
-                        class="language-option"
-                        [class.language-option-active]="settings.language === lang.code"
-                        (click)="changeLanguage(lang.code)">
+                <button
+                  *ngFor="let lang of languages"
+                  class="language-option"
+                  [class.language-option-active]="
+                    settings.language === lang.code
+                  "
+                  (click)="changeLanguage(lang.code)"
+                >
                   <span class="text-xl mr-2">{{ lang.flag }}</span>
                   <span>{{ lang.name }}</span>
                 </button>
@@ -125,37 +188,54 @@
 
         <!-- Pestaña: Apariencia -->
         <div *ngIf="activeTab === 'appearance'" class="space-y-6">
-          <h2 class="text-xl font-bold theme-text mb-6">{{ 'settings.appearanceTitle' | translate }}</h2>
+          <h2 class="text-xl font-bold theme-text mb-6">
+            {{ "settings.appearanceTitle" | translate }}
+          </h2>
 
           <!-- Modo compacto -->
-          <div class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl mb-6">
+          <div
+            class="flex items-center justify-between p-4 theme-panel theme-border rounded-xl mb-6"
+          >
             <div class="flex-1">
-              <div class="font-medium theme-text mb-1">{{ 'settings.compactMode' | translate }}</div>
-              <div class="text-sm theme-muted">{{ 'settings.compactModeDescription' | translate }}</div>
+              <div class="font-medium theme-text mb-1">
+                {{ "settings.compactMode" | translate }}
+              </div>
+              <div class="text-sm theme-muted">
+                {{ "settings.compactModeDescription" | translate }}
+              </div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" [(ngModel)]="settings.compactMode"
-                     (change)="toggleCompactMode()" class="sr-only peer">
+              <input
+                type="checkbox"
+                [(ngModel)]="settings.compactMode"
+                (change)="toggleCompactMode()"
+                class="sr-only peer"
+              />
               <div class="theme-toggle"></div>
             </label>
           </div>
 
           <!-- Tamaño de fuente -->
           <div class="p-4 theme-panel theme-border rounded-xl">
-            <div class="font-medium theme-text mb-4">{{ 'settings.fontSize' | translate }}</div>
+            <div class="font-medium theme-text mb-4">
+              {{ "settings.fontSize" | translate }}
+            </div>
             <div class="grid grid-cols-3 gap-3">
-              <button *ngFor="let size of fontSizes"
-                      class="font-size-option"
-                      [class.font-size-option-active]="settings.fontSize === size.id"
-                      >
+              <button
+                *ngFor="let size of fontSizes"
+                class="font-size-option"
+                [class.font-size-option-active]="settings.fontSize === size.id"
+              >
                 <div class="text-center mb-2">
                   <div class="inline-block">
-                    <span class="material-icons text-3xl"
-                          [ngClass]="{
-                            'text-2xl': size.id === 'small',
-                            'text-3xl': size.id === 'medium',
-                            'text-4xl': size.id === 'large'
-                          }">
+                    <span
+                      class="material-icons text-3xl"
+                      [ngClass]="{
+                        'text-2xl': size.id === 'small',
+                        'text-3xl': size.id === 'medium',
+                        'text-4xl': size.id === 'large',
+                      }"
+                    >
                       title
                     </span>
                   </div>
@@ -169,57 +249,90 @@
 
         <!-- Pestaña: Cuenta -->
         <div *ngIf="activeTab === 'account'" class="space-y-6">
-          <h2 class="text-xl font-bold theme-text mb-6">{{ 'settings.accountTitle' | translate }}</h2>
+          <h2 class="text-xl font-bold theme-text mb-6">
+            {{ "settings.accountTitle" | translate }}
+          </h2>
 
           <div class="space-y-4">
             <!-- Exportar configuración -->
             <div class="p-4 theme-panel theme-border rounded-xl">
-              <div class="font-medium theme-text mb-2">{{ 'settings.exportTitle' | translate }}</div>
-              <p class="text-sm theme-muted mb-4">{{ 'settings.exportDescription' | translate }}</p>
+              <div class="font-medium theme-text mb-2">
+                {{ "settings.exportTitle" | translate }}
+              </div>
+              <p class="text-sm theme-muted mb-4">
+                {{ "settings.exportDescription" | translate }}
+              </p>
               <button class="header-btn" (click)="exportSettings()">
                 <span class="material-icons mr-2">download</span>
-                {{ 'settings.exportButton' | translate }}
+                {{ "settings.exportButton" | translate }}
               </button>
             </div>
 
             <!-- Importar configuración -->
             <div class="p-4 theme-panel theme-border rounded-xl">
-              <div class="font-medium theme-text mb-2">{{ 'settings.importTitle' | translate }}</div>
-              <p class="text-sm theme-muted mb-4">{{ 'settings.importDescription' | translate }}</p>
+              <div class="font-medium theme-text mb-2">
+                {{ "settings.importTitle" | translate }}
+              </div>
+              <p class="text-sm theme-muted mb-4">
+                {{ "settings.importDescription" | translate }}
+              </p>
               <div class="flex items-center gap-3">
-                <input type="file" #fileInput accept=".json"
-                       (change)="importSettings($event)" class="hidden">
+                <input
+                  type="file"
+                  #fileInput
+                  accept=".json"
+                  (change)="importSettings($event)"
+                  class="hidden"
+                />
                 <button class="header-btn" (click)="fileInput.click()">
                   <span class="material-icons mr-2">upload</span>
-                  {{ 'settings.selectFile' | translate }}
+                  {{ "settings.selectFile" | translate }}
                 </button>
-                <span class="text-sm theme-muted">{{ 'settings.jsonFormat' | translate }}</span>
+                <span class="text-sm theme-muted">{{
+                  "settings.jsonFormat" | translate
+                }}</span>
               </div>
             </div>
 
             <!-- Resetear configuración -->
             <div class="p-4 theme-panel theme-border rounded-xl">
-              <div class="font-medium theme-text mb-2">{{ 'settings.resetTitle' | translate }}</div>
-              <p class="text-sm theme-muted mb-4">{{ 'settings.resetDescription' | translate }}</p>
-              <button class="header-btn bg-red-500/10 text-red-500 hover:bg-red-500/20"
-                      (click)="resetSettings()">
+              <div class="font-medium theme-text mb-2">
+                {{ "settings.resetTitle" | translate }}
+              </div>
+              <p class="text-sm theme-muted mb-4">
+                {{ "settings.resetDescription" | translate }}
+              </p>
+              <button
+                class="header-btn bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                (click)="resetSettings()"
+              >
                 <span class="material-icons mr-2">restart_alt</span>
-                {{ 'settings.resetButton' | translate }}
+                {{ "settings.resetButton" | translate }}
               </button>
             </div>
           </div>
 
           <!-- Información de cuenta -->
           <div class="mt-8 pt-6 border-t theme-border">
-            <h3 class="text-lg font-bold theme-text mb-4">{{ 'settings.accountInfo' | translate }}</h3>
+            <h3 class="text-lg font-bold theme-text mb-4">
+              {{ "settings.accountInfo" | translate }}
+            </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 theme-panel theme-border rounded-xl">
-                <div class="text-sm theme-muted mb-1">{{ 'settings.lastUpdate' | translate }}</div>
-                <div class="font-medium theme-text">{{ 'settings.twoDaysAgo' | translate }}</div>
+                <div class="text-sm theme-muted mb-1">
+                  {{ "settings.lastUpdate" | translate }}
+                </div>
+                <div class="font-medium theme-text">
+                  {{ "settings.twoDaysAgo" | translate }}
+                </div>
               </div>
               <div class="p-4 theme-panel theme-border rounded-xl">
-                <div class="text-sm theme-muted mb-1">{{ 'settings.configVersion' | translate }}</div>
-                <div class="font-medium theme-text">{{ 'settings.version100' | translate }}</div>
+                <div class="text-sm theme-muted mb-1">
+                  {{ "settings.configVersion" | translate }}
+                </div>
+                <div class="font-medium theme-text">
+                  {{ "settings.version100" | translate }}
+                </div>
               </div>
             </div>
           </div>
@@ -227,18 +340,24 @@
       </div>
 
       <!-- Footer de configuración -->
-      <div class="p-6 theme-border border-t flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div
+        class="p-6 theme-border border-t flex flex-col sm:flex-row justify-between items-center gap-4"
+      >
         <div class="text-sm theme-muted">
-          {{ 'settings.autoSaveText' | translate }} <kbd class="px-2 py-1 theme-card rounded text-xs">Ctrl+S</kbd>
+          {{ "settings.autoSaveText" | translate }}
+          <kbd class="px-2 py-1 theme-card rounded text-xs">Ctrl+S</kbd>
         </div>
         <div class="flex gap-3">
           <button class="header-btn" (click)="resetSettings()">
             <span class="material-icons mr-2">restart_alt</span>
-            {{ 'settings.reset' | translate }}
+            {{ "settings.reset" | translate }}
           </button>
-          <button class="header-btn header-btn-primary" (click)="saveSettings()">
+          <button
+            class="header-btn header-btn-primary"
+            (click)="saveSettings()"
+          >
             <span class="material-icons mr-2">save</span>
-            {{ 'settings.saveChanges' | translate }}
+            {{ "settings.saveChanges" | translate }}
           </button>
         </div>
       </div>
@@ -253,7 +372,8 @@
   [text]="'settings.loading' | translate"
   [type]="'circle'"
   [size]="'xl'"
-  [color]="'theme'">
+  [color]="'theme'"
+>
 </app-spinner>
 
 <!-- Snackbar (componente externo) -->
@@ -264,5 +384,6 @@
   [type]="'success'"
   [duration]="3000"
   [position]="'top-right'"
-  [actionText]="'settings.undo' | translate">
+  [actionText]="'settings.undo' | translate"
+>
 </app-snackbar>

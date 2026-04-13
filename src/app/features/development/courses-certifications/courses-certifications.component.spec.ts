@@ -1,5 +1,14 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { CoursesCertificationsComponent, Course, Certification } from './courses-certifications.component';
+import {
+  ComponentFixture,
+  fakeAsync,
+  TestBed,
+  tick,
+} from '@angular/core/testing';
+import {
+  CoursesCertificationsComponent,
+  Course,
+  Certification,
+} from './courses-certifications.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { UserService } from '../../../models/services/users/users.service';
 import { FormsModule } from '@angular/forms';
@@ -10,24 +19,42 @@ import { BaseService } from '../../../models/services/base/base-service.service'
 // Mock de datos
 const mockCourses: Course[] = [
   {
-    id: '1', title: 'Angular Basics', provider: 'Udemy', platform: 'udemy',
-    category: 'web', level: 'beginner', duration: 5, progress: 100,
-    status: 'completed', favorite: false, tags: ['angular'], skills: ['Angular', 'TypeScript'],
-    description: 'Aprende Angular desde cero'
+    id: '1',
+    title: 'Angular Basics',
+    provider: 'Udemy',
+    platform: 'udemy',
+    category: 'web',
+    level: 'beginner',
+    duration: 5,
+    progress: 100,
+    status: 'completed',
+    favorite: false,
+    tags: ['angular'],
+    skills: ['Angular', 'TypeScript'],
+    description: 'Aprende Angular desde cero',
   },
   {
-    id: '2', title: 'React Advanced', provider: 'Coursera', platform: 'coursera',
-    category: 'web', level: 'advanced', duration: 8, progress: 50,
-    status: 'in-progress', favorite: true, tags: ['react'], skills: ['React', 'Hooks'],
-    description: 'React avanzado'
-  }
+    id: '2',
+    title: 'React Advanced',
+    provider: 'Coursera',
+    platform: 'coursera',
+    category: 'web',
+    level: 'advanced',
+    duration: 8,
+    progress: 50,
+    status: 'in-progress',
+    favorite: true,
+    tags: ['react'],
+    skills: ['React', 'Hooks'],
+    description: 'React avanzado',
+  },
 ];
 
 const mockCharacter = {
   id: '123',
   username: 'testuser',
   email: 'test@example.com',
-  accounts: []
+  accounts: [],
 };
 
 describe('CoursesCertificationsComponent', () => {
@@ -37,7 +64,9 @@ describe('CoursesCertificationsComponent', () => {
   let mockBaseService: jasmine.SpyObj<BaseService>;
 
   beforeEach(async () => {
-    mockUserService = jasmine.createSpyObj('UserService', [], { user: { persons: mockCharacter } });
+    mockUserService = jasmine.createSpyObj('UserService', [], {
+      user: { persons: mockCharacter },
+    });
     mockBaseService = jasmine.createSpyObj('BaseService', ['getItems']);
 
     // Simulamos la respuesta de getItems para courses
@@ -48,12 +77,12 @@ describe('CoursesCertificationsComponent', () => {
         CoursesCertificationsComponent, // standalone component
         HttpClientTestingModule,
         FormsModule,
-        SearchComponent
+        SearchComponent,
       ],
       providers: [
         { provide: UserService, useValue: mockUserService },
-        { provide: BaseService, useValue: mockBaseService }
-      ]
+        { provide: BaseService, useValue: mockBaseService },
+      ],
     }).compileComponents();
   });
 
@@ -74,7 +103,9 @@ describe('CoursesCertificationsComponent', () => {
   it('should load courses from baseService in calculateStats', fakeAsync(() => {
     // calculateStats se llama dentro de ngOnInit, ya se ejecutó en beforeEach
     tick(); // Esperar a que se resuelva la suscripción
-    expect(mockBaseService.getItems).toHaveBeenCalledWith(jasmine.stringMatching(/\/character\/123\/trainings$/));
+    expect(mockBaseService.getItems).toHaveBeenCalledWith(
+      jasmine.stringMatching(/\/character\/123\/trainings$/),
+    );
     expect(component.courses).toEqual(mockCourses);
     expect(component.totalCourses).toBe(2);
     expect(component.completedCourses).toBe(1);
@@ -173,7 +204,9 @@ describe('CoursesCertificationsComponent', () => {
     expect(course.favorite).toBeFalse();
     component.toggleFavoriteCourse(course.id);
     expect(course.favorite).toBeTrue();
-    expect(component.filteredCourses.find(c => c.id === course.id)?.favorite).toBeTrue();
+    expect(
+      component.filteredCourses.find((c) => c.id === course.id)?.favorite,
+    ).toBeTrue();
   }));
 
   it('should toggle favorite for certification', () => {
@@ -232,16 +265,25 @@ describe('CoursesCertificationsComponent', () => {
   it('should check if certification expires soon', () => {
     const cert = component.certifications[0];
     expect(component.isExpiringSoon(cert)).toBeFalse();
-    const soonCert = { ...cert, expirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) }; // 30 days
+    const soonCert = {
+      ...cert,
+      expirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    }; // 30 days
     expect(component.isExpiringSoon(soonCert)).toBeTrue();
   });
 
   it('should get certification status', () => {
     const validCert = component.certifications[0];
     expect(component.getCertStatus(validCert)).toBe('Válida');
-    const expiredCert = { ...validCert, expirationDate: new Date('2020-01-01') };
+    const expiredCert = {
+      ...validCert,
+      expirationDate: new Date('2020-01-01'),
+    };
     expect(component.getCertStatus(expiredCert)).toBe('Expirada');
-    const soonCert = { ...validCert, expirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) };
+    const soonCert = {
+      ...validCert,
+      expirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    };
     expect(component.getCertStatus(soonCert)).toBe('Por Expirar');
   });
 
@@ -324,22 +366,33 @@ describe('CoursesCertificationsComponent', () => {
   });
 
   it('should view certificate - open new tab if URL exists', () => {
-    const course = { ...component.courses[0], certificateUrl: 'http://example.com/cert' };
+    const course = {
+      ...component.courses[0],
+      certificateUrl: 'http://example.com/cert',
+    };
     spyOn(window, 'open');
     component.viewCertificate(course);
-    expect(window.open).toHaveBeenCalledWith('http://example.com/cert', '_blank');
+    expect(window.open).toHaveBeenCalledWith(
+      'http://example.com/cert',
+      '_blank',
+    );
   });
 
   it('should view certificate - alert if no URL', () => {
     spyOn(window, 'alert');
     component.viewCertificate(component.courses[0]);
-    expect(window.alert).toHaveBeenCalledWith('Este curso no tiene certificado disponible');
+    expect(window.alert).toHaveBeenCalledWith(
+      'Este curso no tiene certificado disponible',
+    );
   });
 
   it('should view credential', () => {
     spyOn(window, 'open');
     component.viewCredential(component.certifications[0]);
-    expect(window.open).toHaveBeenCalledWith(component.certifications[0].credentialUrl, '_blank');
+    expect(window.open).toHaveBeenCalledWith(
+      component.certifications[0].credentialUrl,
+      '_blank',
+    );
   });
 
   it('should share certification (alert)', () => {

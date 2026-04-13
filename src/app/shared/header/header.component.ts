@@ -1,4 +1,10 @@
-import { Component, HostListener, ElementRef, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  ElementRef,
+  OnInit,
+  OnDestroy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { CharacterService } from '../../models/services/character.service';
@@ -27,7 +33,9 @@ const endpoint = environment.baseUrlSpring;
         <!-- LOGO + NAV -->
 
         <div class="flex items-center gap-4 flex-1  text-color-button">
-          <div class="text-2xl font-bold tracking-tight">{{ 'header.title' | translate }}</div>
+          <div class="text-2xl font-bold tracking-tight">
+            {{ 'header.title' | translate }}
+          </div>
 
           <!-- NAV CENTRADO -->
           <div class="flex-1 flex justify-center" *ngIf="this.userService.user">
@@ -90,9 +98,10 @@ const endpoint = environment.baseUrlSpring;
                         <input
                           type="text"
                           (keyup.enter)="performSearch()"
-                          placeholder="{{ 'header.searchPlaceholder' | translate }}"
+                          placeholder="{{
+                            'header.searchPlaceholder' | translate
+                          }}"
                           class="w-full bg-transparent border-b border-gray-600 focus:outline-none focus:border-blue-500 text-sm py-1"
-                          autofocus
                         />
                         <button
                           (click)="performSearch()"
@@ -151,7 +160,9 @@ const endpoint = environment.baseUrlSpring;
                     class="absolute right-0 top-full mt-2 w-80 dropdown-menu p-4 z-50"
                   >
                     <div class="flex items-center justify-between mb-3">
-                      <h3 class="font-semibold text-sm">{{ 'header.calendar' | translate }}</h3>
+                      <h3 class="font-semibold text-sm">
+                        {{ 'header.calendar' | translate }}
+                      </h3>
                       <h3 class="font-semibold text-sm">
                         {{ today | fechaEs }}
                       </h3>
@@ -227,7 +238,9 @@ const endpoint = environment.baseUrlSpring;
                       class="p-4 border-b border-gray-200 dark:border-gray-700"
                     >
                       <div class="flex items-center justify-between">
-                        <h3 class="font-semibold text-sm">{{ 'header.notifications' | translate }}</h3>
+                        <h3 class="font-semibold text-sm">
+                          {{ 'header.notifications' | translate }}
+                        </h3>
                         <button
                           class="text-xs header-btn p-1"
                           (click)="markAllAsRead()"
@@ -362,7 +375,9 @@ const endpoint = environment.baseUrlSpring;
                           <span class="material-icons text-base">{{
                             navItem.icon
                           }}</span>
-                          <span class="flex-1">{{ navItem.name | translate }}</span>
+                          <span class="flex-1">{{
+                            navItem.name | translate
+                          }}</span>
                         </button>
                       }
                     </div>
@@ -434,10 +449,12 @@ const endpoint = environment.baseUrlSpring;
                 class="absolute right-0 mt-2 w-56 dropdown-menu rounded shadow-lg z-50"
               >
                 <button class="dropdown-item" (click)="setLight()">
-                  <span class="swatch swatch--amber"></span>{{ 'header.lightTheme' | translate }}
+                  <span class="swatch swatch--amber"></span
+                  >{{ 'header.lightTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="toggleDark()">
-                  <span class="swatch swatch--indigo"></span>{{ 'header.darkTheme' | translate }}
+                  <span class="swatch swatch--indigo"></span
+                  >{{ 'header.darkTheme' | translate }}
                 </button>
                 <div
                   class="border-t border-gray-200 dark:border-gray-700 my-2"
@@ -446,22 +463,28 @@ const endpoint = environment.baseUrlSpring;
                   {{ 'header.customThemes' | translate }}
                 </div>
                 <button class="dropdown-item" (click)="applyTheme('indigo')">
-                  <span class="swatch swatch--indigo"></span>{{ 'header.indigoTheme' | translate }}
+                  <span class="swatch swatch--indigo"></span
+                  >{{ 'header.indigoTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('emerald')">
-                  <span class="swatch swatch--emerald"></span>{{ 'header.emeraldTheme' | translate }}
+                  <span class="swatch swatch--emerald"></span
+                  >{{ 'header.emeraldTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('rose')">
-                  <span class="swatch swatch--rose"></span>{{ 'header.roseTheme' | translate }}
+                  <span class="swatch swatch--rose"></span
+                  >{{ 'header.roseTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('sapphire')">
-                  <span class="swatch swatch--sapphire"></span>{{ 'header.sapphireTheme' | translate }}
+                  <span class="swatch swatch--sapphire"></span
+                  >{{ 'header.sapphireTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('teal')">
-                  <span class="swatch swatch--teal"></span>{{ 'header.tealTheme' | translate }}
+                  <span class="swatch swatch--teal"></span
+                  >{{ 'header.tealTheme' | translate }}
                 </button>
                 <button class="dropdown-item" (click)="applyTheme('amber')">
-                  <span class="swatch swatch--amber"></span>{{ 'header.amberTheme' | translate }}
+                  <span class="swatch swatch--amber"></span
+                  >{{ 'header.amberTheme' | translate }}
                 </button>
               </div>
             </div>
@@ -469,8 +492,6 @@ const endpoint = environment.baseUrlSpring;
         </div>
       </div>
     </header>
-
-
   `,
 })
 export class HeaderComponent implements OnInit, OnDestroy {
@@ -650,7 +671,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
           color: 'red',
           link: '/health/nutrition',
         }, // 🥗 → restaurant
-        { name: 'header.nav.health.rest', icon: 'hotel', color: 'red', link: '/health/rest' }, // 😴 → hotel (o bed)
+        {
+          name: 'header.nav.health.rest',
+          icon: 'hotel',
+          color: 'red',
+          link: '/health/rest',
+        }, // 😴 → hotel (o bed)
         {
           name: 'header.nav.health.mental',
           icon: 'psychology',
@@ -675,7 +701,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   userNav = [
     { name: 'userNav.profile', icon: 'person', link: '/profile' },
-    { name: 'userNav.account', icon: 'settings', link: '/settings' }
+    { name: 'userNav.account', icon: 'settings', link: '/settings' },
   ];
   today: any;
 
@@ -714,7 +740,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   // Abrir el dropdown de un menú específico
   openMenuId: string | null = null;
   headerHover = false; // indica si el ratón está sobre el header
-notification:any
+  notification: any;
   openSection(id: string) {
     this.openMenuId = id;
     this.headerHover = true;
@@ -771,7 +797,7 @@ notification:any
       'theme-sapphire',
       'theme-sapphire2',
       'theme-teal',
-      'theme-amber'
+      'theme-amber',
     );
     if (theme === 'dark') document.documentElement.classList.add('dark');
     else if (theme !== 'light')
@@ -935,7 +961,7 @@ notification:any
     }
     this.showNotificationsDropdown = false;
     this.notification = notification;
-    this.router.navigate(['/notifications-admin'])
+    this.router.navigate(['/notifications-admin']);
   }
 
   viewAllNotifications(): void {
@@ -1009,7 +1035,8 @@ notification:any
 
   getData() {
     const url: string = endpoint + 'systems/uid/' + this.userService.user?.id;
-    this.baseService.getItems(url)
+    this.baseService
+      .getItems(url)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (resp: any) => {
@@ -1020,13 +1047,17 @@ notification:any
       });
   }
   getNotifications() {
-    const url: string = endpoint + 'notifications/unread/' + this.userService.user?.persons?.id;
-    this.baseService.getItems(url)
+    const url: string =
+      endpoint + 'notifications/unread/' + this.userService.user?.persons?.id;
+    this.baseService
+      .getItems(url)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (resp: any) => {
           this.notifications = resp.notifications;
-          this.unreadNotifications = this.notifications.filter((n) => !n.read).length;
+          this.unreadNotifications = this.notifications.filter(
+            (n) => !n.read,
+          ).length;
         },
         error: (error) => {},
       });

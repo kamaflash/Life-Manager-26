@@ -1,4 +1,8 @@
-import { CharacterExpenses, CharacterIncome, ProgressLevel } from "../../core/interfaces";
+import {
+  CharacterExpenses,
+  CharacterIncome,
+  ProgressLevel,
+} from '../../core/interfaces';
 
 export interface CharacterPreview {
   // ===== IDENTIDAD =====
@@ -15,8 +19,8 @@ export interface CharacterPreview {
 
   /** Indica si vive en su ciudad de origen ('si') o en otra ('no') */
   residentialCity: 'si' | 'no';
-newIncome: number;
-newExpense: number;
+  newIncome: number;
+  newExpense: number;
   /** Género con el que se identifica el personaje */
   gender: 'male' | 'female' | 'nonbinary' | 'unspecified';
 
@@ -107,7 +111,6 @@ newExpense: number;
   /** Fuentes de ingresos actuales */
   incomeSources: string[];
   incomes: CharacterIncome;
-
 
   /** Ahorros acumulados */
   savings: number;

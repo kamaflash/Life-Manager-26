@@ -8,9 +8,8 @@ describe('SkillDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SkillDetailComponent]
-    })
-    .compileComponents();
+      imports: [SkillDetailComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SkillDetailComponent);
     component = fixture.componentInstance;

@@ -8,9 +8,8 @@ describe('CalendarpageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CalendarpageComponent]
-    })
-    .compileComponents();
+      imports: [CalendarpageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CalendarpageComponent);
     component = fixture.componentInstance;

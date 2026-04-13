@@ -2,23 +2,39 @@
   <div class="max-w-4xl mx-auto">
     <!-- Header con gradiente -->
     <div class="theme-card rounded-xl p-6 mb-6 animate-fade-in">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+      >
         <div>
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center">
-              <span class="material-icons text-2xl text-white">{{ getSkillIcon(skill.keyValue) }}</span>
+            <div
+              class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center"
+            >
+              <span class="material-icons text-2xl text-white">{{
+                getSkillIcon(skill.keyValue)
+              }}</span>
             </div>
             <div>
-              <h1 class="text-2xl font-bold theme-text">{{ getSkillLabel(skill.keyValue) }}</h1>
+              <h1 class="text-2xl font-bold theme-text">
+                {{ getSkillLabel(skill.keyValue) }}
+              </h1>
               <p class="theme-muted text-sm mt-1">
-                {{ 'profile.level' | translate }} {{ skill.level }} | ID: {{ skill.keyValue }}
+                {{ "profile.level" | translate }} {{ skill.level }} | ID:
+                {{ skill.keyValue }}
               </p>
             </div>
           </div>
         </div>
         <div class="flex flex-col items-end gap-2">
-          <span class="status-badge" [ngClass]="skill.locked ? 'theme-status-bad' : 'theme-status-good'">
-            {{ skill.locked ? ('profile.locked' | translate) : ('profile.available' | translate) }}
+          <span
+            class="status-badge"
+            [ngClass]="skill.locked ? 'theme-status-bad' : 'theme-status-good'"
+          >
+            {{
+              skill.locked
+                ? ("profile.locked" | translate)
+                : ("profile.available" | translate)
+            }}
           </span>
         </div>
       </div>
@@ -32,26 +48,38 @@
         <div class="theme-card rounded-xl p-6 animate-fade-in-up">
           <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">trending_up</span>
-            {{ 'profile.experience' | translate }}
+            {{ "profile.experience" | translate }}
           </h3>
           <div class="space-y-4">
             <div>
               <div class="flex justify-between text-sm mb-1">
-                <span class="theme-muted">{{ 'profile.progress' | translate }}</span>
-                <span class="theme-text font-medium">{{ getSkillProgress() }}%</span>
+                <span class="theme-muted">{{
+                  "profile.progress" | translate
+                }}</span>
+                <span class="theme-text font-medium"
+                  >{{ getSkillProgress() }}%</span
+                >
               </div>
               <div class="theme-progress-bg rounded-full h-3 overflow-hidden">
-                <div class="theme-progress-good rounded-full h-3 transition-all duration-500"
-                     [style.width.%]="getSkillProgress()"></div>
+                <div
+                  class="theme-progress-good rounded-full h-3 transition-all duration-500"
+                  [style.width.%]="getSkillProgress()"
+                ></div>
               </div>
             </div>
             <div class="flex justify-between text-sm">
-              <span class="theme-muted">{{ 'profile.currentXp' | translate }}</span>
+              <span class="theme-muted">{{
+                "profile.currentXp" | translate
+              }}</span>
               <span class="theme-text font-medium">{{ skill.xp }} XP</span>
             </div>
             <div class="flex justify-between text-sm">
-              <span class="theme-muted">{{ 'profile.xpToNextLevel' | translate }}</span>
-              <span class="theme-text font-medium">{{ (skill.level * 100) - skill.xp }} XP</span>
+              <span class="theme-muted">{{
+                "profile.xpToNextLevel" | translate
+              }}</span>
+              <span class="theme-text font-medium"
+                >{{ skill.level * 100 - skill.xp }} XP</span
+              >
             </div>
           </div>
         </div>
@@ -60,25 +88,45 @@
         <div class="theme-card rounded-xl p-6 animate-fade-in-up">
           <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">info</span>
-            {{ 'profile.skillInfo' | translate }}
+            {{ "profile.skillInfo" | translate }}
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">ID Habilidad</p>
-              <p class="theme-text font-medium font-mono">{{ skill.keyValue }}</p>
+              <p class="text-xs theme-muted uppercase tracking-wide">
+                ID Habilidad
+              </p>
+              <p class="theme-text font-medium font-mono">
+                {{ skill.keyValue }}
+              </p>
             </div>
             <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">{{ 'profile.level' | translate }}</p>
+              <p class="text-xs theme-muted uppercase tracking-wide">
+                {{ "profile.level" | translate }}
+              </p>
               <p class="theme-text font-medium">Nivel {{ skill.level }}</p>
             </div>
             <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">XP Total</p>
-              <p class="theme-text font-medium">{{ skill.xp }} / {{ skill.level * 100 }} XP</p>
+              <p class="text-xs theme-muted uppercase tracking-wide">
+                XP Total
+              </p>
+              <p class="theme-text font-medium">
+                {{ skill.xp }} / {{ skill.level * 100 }} XP
+              </p>
             </div>
             <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">{{ 'profile.status' | translate }}</p>
-              <p class="theme-text font-medium" [class.theme-status-good-text]="!skill.locked" [class.theme-status-bad-text]="skill.locked">
-                {{ skill.locked ? ('profile.locked' | translate) : ('profile.available' | translate) }}
+              <p class="text-xs theme-muted uppercase tracking-wide">
+                {{ "profile.status" | translate }}
+              </p>
+              <p
+                class="theme-text font-medium"
+                [class.theme-status-good-text]="!skill.locked"
+                [class.theme-status-bad-text]="skill.locked"
+              >
+                {{
+                  skill.locked
+                    ? ("profile.locked" | translate)
+                    : ("profile.available" | translate)
+                }}
               </p>
             </div>
           </div>
@@ -88,7 +136,7 @@
         <div class="theme-card rounded-xl p-6 animate-fade-in-up">
           <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
             <span class="material-icons">description</span>
-            {{ 'common.description' | translate }}
+            {{ "common.description" | translate }}
           </h3>
           <p class="theme-text leading-relaxed">
             {{ getSkillDescription(skill.keyValue) }}
@@ -105,13 +153,21 @@
             Beneficios
           </h3>
           <div class="space-y-3">
-            <div class="flex justify-between items-center pb-2 border-b theme-border">
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
               <span class="theme-muted">Nivel actual</span>
-              <span class="font-semibold theme-status-good-text">+{{ skill.level * 5 }}% efectividad</span>
+              <span class="font-semibold theme-status-good-text"
+                >+{{ skill.level * 5 }}% efectividad</span
+              >
             </div>
-            <div class="flex justify-between items-center pb-2 border-b theme-border">
+            <div
+              class="flex justify-between items-center pb-2 border-b theme-border"
+            >
               <span class="theme-muted">Próximo nivel</span>
-              <span class="font-semibold theme-text">+5% efectividad adicional</span>
+              <span class="font-semibold theme-text"
+                >+5% efectividad adicional</span
+              >
             </div>
             <div class="flex justify-between items-center">
               <span class="theme-muted">Desbloquea</span>
@@ -129,10 +185,17 @@
           <div class="space-y-2">
             <div class="flex justify-between items-center text-sm">
               <span class="theme-muted">XP necesario</span>
-              <span class="theme-text">{{ (skill.level * 100) - skill.xp }} XP</span>
+              <span class="theme-text"
+                >{{ skill.level * 100 - skill.xp }} XP</span
+              >
             </div>
-            <div class="w-full theme-progress-bg rounded-full h-1.5 overflow-hidden mt-2">
-              <div class="h-full rounded-full theme-progress-good" [style.width.%]="getSkillProgress()"></div>
+            <div
+              class="w-full theme-progress-bg rounded-full h-1.5 overflow-hidden mt-2"
+            >
+              <div
+                class="h-full rounded-full theme-progress-good"
+                [style.width.%]="getSkillProgress()"
+              ></div>
             </div>
             <p class="text-xs theme-muted mt-3 text-center">
               Completa cursos y actividades para ganar XP en esta habilidad
@@ -149,20 +212,23 @@
           <div class="space-y-3">
             <button class="theme-btn w-full" (click)="onGoBack()">
               <span class="material-icons mr-2">arrow_back</span>
-              {{ 'common.back' | translate }}
+              {{ "common.back" | translate }}
             </button>
           </div>
         </div>
 
         <!-- Tip adicional -->
-        <div class="theme-gradient-light rounded-xl p-4 border border-theme-accent">
+        <div
+          class="theme-gradient-light rounded-xl p-4 border border-theme-accent"
+        >
           <div class="flex items-start gap-3">
             <span class="material-icons text-color">lightbulb</span>
             <div>
               <p class="text-sm theme-text font-medium">Consejo</p>
               <p class="text-xs theme-muted mt-1">
-                Esta habilidad te será útil para {{ getSkillAdvice(skill.keyValue) }}.
-                Sigue practicando para mejorar tu nivel.
+                Esta habilidad te será útil para
+                {{ getSkillAdvice(skill.keyValue) }}. Sigue practicando para
+                mejorar tu nivel.
               </p>
             </div>
           </div>
@@ -175,7 +241,9 @@
 <!-- Loading state -->
 <div *ngIf="!skill" class="flex items-center justify-center min-h-screen">
   <div class="text-center">
-    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"></div>
-    <p class="theme-muted">{{ 'common.loading' | translate }}</p>
+    <div
+      class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"
+    ></div>
+    <p class="theme-muted">{{ "common.loading" | translate }}</p>
   </div>
 </div>

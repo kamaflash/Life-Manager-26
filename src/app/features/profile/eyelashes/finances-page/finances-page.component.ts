@@ -28,8 +28,8 @@ export class FinancesPageComponent implements OnInit {
   config: TableConfig;
   transactions: any[] = [];
 
-  totalItems: number = 0;
-  pageSelect: number = 0;
+  totalItems = 0;
+  pageSelect = 0;
   financialSummary = {
     totalBalance: 0,
     totalMonthlyIncome: 0,
@@ -40,10 +40,10 @@ export class FinancesPageComponent implements OnInit {
     accountsCount: 0,
   };
   Math = Math;
-  incomes: number = 0;
-  expenses: number = 0;
-  balance: number = 0;
-  isTransactionsExpanded: boolean = false;
+  incomes = 0;
+  expenses = 0;
+  balance = 0;
+  isTransactionsExpanded = false;
   loading = false;
   isLoading = false;
   showModal = false;
@@ -124,101 +124,100 @@ export class FinancesPageComponent implements OnInit {
   onPlusData(selectedIds: any) {
     console.log('Acción masiva en:', selectedIds);
   }
-  loadCoursesJobs(page: number = 0): void {}
+  loadCoursesJobs(page = 0): void {}
   private generateColumnsFromCourseSearch(course: any): TableColumn[] {
     return [
-
       {
-  key: 'description',
-  label: this.i18nService.translate('profile.description'),
-  type: 'text',
-  sortable: true,
-  filterable: true,
-  width: '200px',
-  align: 'left',
-  render: (value: string, row: any) => {
-    // Mapa de palabras clave a iconos de Material Icons
-    const iconMap: Record<string, string> = {
-      // Vivienda
-      habitacion: 'bed',
-      habitación: 'bed',
-      cama: 'bed',
-      alquiler: 'home',
-      renta: 'home',
-      hipoteca: 'home',
+        key: 'description',
+        label: this.i18nService.translate('profile.description'),
+        type: 'text',
+        sortable: true,
+        filterable: true,
+        width: '200px',
+        align: 'left',
+        render: (value: string, row: any) => {
+          // Mapa de palabras clave a iconos de Material Icons
+          const iconMap: Record<string, string> = {
+            // Vivienda
+            habitacion: 'bed',
+            habitación: 'bed',
+            cama: 'bed',
+            alquiler: 'home',
+            renta: 'home',
+            hipoteca: 'home',
 
-      // Compras
-      supermercado: 'shopping_cart',
-      compra: 'shopping_cart',
-      mercado: 'shopping_cart',
+            // Compras
+            supermercado: 'shopping_cart',
+            compra: 'shopping_cart',
+            mercado: 'shopping_cart',
 
-      // Comida
-      restaurante: 'restaurant',
-      comida: 'restaurant',
-      cena: 'restaurant',
-      almuerzo: 'restaurant',
-      desayuno: 'restaurant',
-      // Nuevas entradas
-      alimentación: 'restaurant',
-      'formación profesional': 'school',
-      bachillerato: 'school',
+            // Comida
+            restaurante: 'restaurant',
+            comida: 'restaurant',
+            cena: 'restaurant',
+            almuerzo: 'restaurant',
+            desayuno: 'restaurant',
+            // Nuevas entradas
+            alimentación: 'restaurant',
+            'formación profesional': 'school',
+            bachillerato: 'school',
 
-      // Transporte
-      gasolina: 'local_gas_station',
-      combustible: 'local_gas_station',
-      transporte: 'directions_bus',
-      bus: 'directions_bus',
-      autobús: 'directions_bus',
-      metro: 'directions_subway',
-      taxi: 'local_taxi',
-      uber: 'local_taxi',
+            // Transporte
+            gasolina: 'local_gas_station',
+            combustible: 'local_gas_station',
+            transporte: 'directions_bus',
+            bus: 'directions_bus',
+            autobús: 'directions_bus',
+            metro: 'directions_subway',
+            taxi: 'local_taxi',
+            uber: 'local_taxi',
 
-      // Salud
-      gym: 'fitness_center',
-      deporte: 'sports_soccer',
-      salud: 'local_hospital',
-      médico: 'local_hospital',
-      farmacia: 'local_pharmacy',
+            // Salud
+            gym: 'fitness_center',
+            deporte: 'sports_soccer',
+            salud: 'local_hospital',
+            médico: 'local_hospital',
+            farmacia: 'local_pharmacy',
 
-      // Educación
-      escuela: 'school',
-      universidad: 'school',
-      curso: 'school',
-      libros: 'menu_book',
+            // Educación
+            escuela: 'school',
+            universidad: 'school',
+            curso: 'school',
+            libros: 'menu_book',
 
-      // Servicios
-      internet: 'wifi',
-      teléfono: 'phone',
-      móvil: 'smartphone',
-      electricidad: 'bolt',
-      agua: 'water_drop',
-      gas: 'local_fire_department',
+            // Servicios
+            internet: 'wifi',
+            teléfono: 'phone',
+            móvil: 'smartphone',
+            electricidad: 'bolt',
+            agua: 'water_drop',
+            gas: 'local_fire_department',
 
-      // Ingresos
-      salario: 'payments',
-      nómina: 'payments',
-      sueldo: 'payments',
-      bonus: 'redeem',
-      bono: 'redeem',
-      // Ayuda
-      ayuda:'payments'
-    };
+            // Ingresos
+            salario: 'payments',
+            nómina: 'payments',
+            sueldo: 'payments',
+            bonus: 'redeem',
+            bono: 'redeem',
+            // Ayuda
+            ayuda: 'payments',
+          };
 
-    // Buscar coincidencia en la descripción (minúsculas)
-    const lowerDesc = value.toLowerCase();
-    let icon = 'receipt'; // icono por defecto
+          // Buscar coincidencia en la descripción (minúsculas)
+          const lowerDesc = value.toLowerCase();
+          let icon = 'receipt'; // icono por defecto
 
-    for (const [keyword, iconName] of Object.entries(iconMap)) {
-      if (lowerDesc.includes(keyword)) {
-        icon = iconName;
-        break;
-      }
-    }
+          for (const [keyword, iconName] of Object.entries(iconMap)) {
+            if (lowerDesc.includes(keyword)) {
+              icon = iconName;
+              break;
+            }
+          }
 
-    // Devolver HTML con el icono y el texto
-    return `<span class="material-icons" style="font-size: 16px; margin-right: 4px; vertical-align: middle;">${icon}</span> <span>${value}</span>`;
-  }
-},
+          // Devolver HTML con el icono y el texto
+          return `<span class="material-icons" style="font-size: 16px; margin-right: 4px; vertical-align: middle;">${icon}</span> <span>${value}</span>`;
+        },
+      },
       {
         key: 'amount',
         label: this.i18nService.translate('profile.amount'),
@@ -233,26 +232,26 @@ export class FinancesPageComponent implements OnInit {
         },
       },
       {
-  key: 'type',
-  label: this.i18nService.translate('profile.type'),
-  type: 'badge',
-  sortable: true,
-  filterable: true,
-  width: '120px',
-  align: 'left',
-  render: (value, row) => {
-    let badgeClass = 'default';
-    let badgeText = row?.type || value;
-    if (row?.type === 'INCOME') {
-      badgeClass = 'income';
-      badgeText = this.i18nService.translate('profile.income');
-    } else if (row?.type === 'EXPENSE') {
-      badgeClass = 'expense';
-      badgeText = this.i18nService.translate('profile.expense');
-    }
-    return { text: badgeText, class: badgeClass };
-  }
-},
+        key: 'type',
+        label: this.i18nService.translate('profile.type'),
+        type: 'badge',
+        sortable: true,
+        filterable: true,
+        width: '120px',
+        align: 'left',
+        render: (value, row) => {
+          let badgeClass = 'default';
+          let badgeText = row?.type || value;
+          if (row?.type === 'INCOME') {
+            badgeClass = 'income';
+            badgeText = this.i18nService.translate('profile.income');
+          } else if (row?.type === 'EXPENSE') {
+            badgeClass = 'expense';
+            badgeText = this.i18nService.translate('profile.expense');
+          }
+          return { text: badgeText, class: badgeClass };
+        },
+      },
       {
         key: 'executedAt',
         label: this.i18nService.translate('profile.date'),

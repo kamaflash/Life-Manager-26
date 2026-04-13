@@ -8,9 +8,8 @@ describe('InventaryPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InventaryPageComponent]
-    })
-    .compileComponents();
+      imports: [InventaryPageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(InventaryPageComponent);
     component = fixture.componentInstance;

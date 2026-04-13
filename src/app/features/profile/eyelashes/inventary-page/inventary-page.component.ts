@@ -1,17 +1,29 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit,
+  OnDestroy,
+} from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../../../models/services/users/users.service';
 import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
 import { I18nService } from '../../../../core/services/i18n.service';
-import { TableAction, TableColumn, TableComponent, TableConfig } from '../../../../shared/table/table.component';
+import {
+  TableAction,
+  TableColumn,
+  TableComponent,
+  TableConfig,
+} from '../../../../shared/table/table.component';
 import { SnackbarComponent } from '../../../../shared/snackbar/snackbar.component';
 import { Router } from '@angular/router';
 import { InfoProductComponent } from '../../../../shared/sidebar/components/info-product/info-product.component';
 import { environment } from '../../../../../enviroments/environment';
 import { BaseService } from '../../../../models/services/base/base-service.service';
-import { ModalComponent } from "../../../../shared/modal/modal.component";
+import { ModalComponent } from '../../../../shared/modal/modal.component';
 const endpoint = environment.baseUrlSpring + 'systems';
 
 // Interfaz para el inventario
@@ -36,21 +48,35 @@ export interface InventoryEntry {
     stackable: boolean;
     cooldownHours: number;
     category: string;
-    effects: Array<{ category: string; value: number }>;
+    effects: { category: string; value: number }[];
   };
 }
 
 @Component({
   selector: 'app-inventory-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, TableComponent, SnackbarComponent, InfoProductComponent, ModalComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TranslatePipe,
+    TableComponent,
+    SnackbarComponent,
+    InfoProductComponent,
+    ModalComponent,
+  ],
   template: `
     <div class="inventory-container">
       <div *ngIf="!showDetails">
-        <div *ngIf="!items || items.length === 0" class="text-center theme-muted py-4 text-sm">
+        <div
+          *ngIf="!items || items.length === 0"
+          class="text-center theme-muted py-4 text-sm"
+        >
           {{ 'inventory.empty' | translate }}
         </div>
-        <div *ngIf="items && items.length > 0" class="space-y-2 overflow-y-auto pr-1">
+        <div
+          *ngIf="items && items.length > 0"
+          class="space-y-2 overflow-y-auto pr-1"
+        >
           <app-table
             [columns]="columns"
             [data]="items"
@@ -69,20 +95,19 @@ export interface InventoryEntry {
       </div>
 
       <div class="px-9">
-<app-info-product
-        *ngIf="showDetails"
-        [product]="selectedProduct"
-        [isOwned]="true"
-        [inventoryItemId]="selectedItem?.id!"
-        [quantity]="selectedItem?.quantity || 1"
-        (closed)="onModalClosed()"
-        (useProduct)="onProductUsed($event)"
-        (sellProduct)="onProductSold($event)"
-        (deleteProduct)="onProductDeleted($event)"
-      ></app-info-product>
+        <app-info-product
+          *ngIf="showDetails"
+          [product]="selectedProduct"
+          [isOwned]="true"
+          [inventoryItemId]="selectedItem?.id!"
+          [quantity]="selectedItem?.quantity || 1"
+          (closed)="onModalClosed()"
+          (useProduct)="onProductUsed($event)"
+          (sellProduct)="onProductSold($event)"
+          (deleteProduct)="onProductDeleted($event)"
+        ></app-info-product>
       </div>
       <!-- Modal de detalles del producto -->
-
     </div>
 
     <app-snackbar
@@ -92,28 +117,30 @@ export interface InventoryEntry {
       [type]="'success'"
       [duration]="3000"
       [position]="'top-right'"
-      [actionText]="('common.undo' | translate)"
+      [actionText]="'common.undo' | translate"
     ></app-snackbar>
     <app-modal
-  [open]="showModal"
-  [title]="actionTitle"
-  [size]="'auto'"
-  [showCloseButton]="true"
-  [footerActionsTemplate]="true"
-  [closeOnBackdropClick]="false">
-
-</app-modal>
+      [open]="showModal"
+      [title]="actionTitle"
+      [size]="'auto'"
+      [showCloseButton]="true"
+      [footerActionsTemplate]="true"
+      [closeOnBackdropClick]="false"
+    >
+    </app-modal>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-    .inventory-container {
-      background: var(--bg);
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+      .inventory-container {
+        background: var(--bg);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+    `,
+  ],
 })
 export class InventoryPageComponent implements OnInit, OnDestroy {
   @Input() items: InventoryEntry[] = [];
@@ -126,8 +153,8 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
   columns: TableColumn[] = [];
   actions: TableAction[] = [];
   config: TableConfig;
-  totalItems: number = 0;
-  pageSelect: number = 0;
+  totalItems = 0;
+  pageSelect = 0;
   showDetails = false;
   selectedProduct: any = null;
   selectedItem: InventoryEntry | null = null; // ✅ Item seleccionado
@@ -315,7 +342,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       DEPORTE: 'fitness_center',
       BIENESTAR: 'spa',
       CULTURA: 'theater_comedy',
-      OCIO: 'celebration'
+      OCIO: 'celebration',
     };
     return icons[category] || 'shopping_bag';
   }
@@ -329,15 +356,19 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       VIVIENDA: this.i18nService.translate('inventory.category_housing'),
       TRANSPORTE: this.i18nService.translate('inventory.category_transport'),
       SALUD: this.i18nService.translate('inventory.category_health'),
-      ENTRETENIMIENTO: this.i18nService.translate('inventory.category_entertainment'),
+      ENTRETENIMIENTO: this.i18nService.translate(
+        'inventory.category_entertainment',
+      ),
       TECNOLOGIA: this.i18nService.translate('inventory.category_technology'),
       SOCIAL: this.i18nService.translate('inventory.category_social'),
       EDUCACION: this.i18nService.translate('inventory.category_education'),
-      SUSCRIPCION: this.i18nService.translate('inventory.category_subscription'),
+      SUSCRIPCION: this.i18nService.translate(
+        'inventory.category_subscription',
+      ),
       DEPORTE: this.i18nService.translate('inventory.category_sports'),
       BIENESTAR: this.i18nService.translate('inventory.category_wellness'),
       CULTURA: this.i18nService.translate('inventory.category_culture'),
-      OCIO: this.i18nService.translate('inventory.category_leisure')
+      OCIO: this.i18nService.translate('inventory.category_leisure'),
     };
     return labels[category] || category;
   }
@@ -359,7 +390,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       DEPORTE: 'badge-success',
       BIENESTAR: 'badge-light',
       CULTURA: 'badge-warning',
-      OCIO: 'badge-danger'
+      OCIO: 'badge-danger',
     };
     return classes[category] || 'badge-default';
   }
@@ -373,7 +404,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       RARE: 'badge-info',
       EPIC: 'badge-purple',
       LEGENDARY: 'badge-warning',
-      MYTHIC: 'badge-danger'
+      MYTHIC: 'badge-danger',
     };
     return classes[rarity] || 'badge-default';
   }
@@ -388,7 +419,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       EQUIPABLE: 'badge-purple',
       SUBSCRIPTION: 'badge-success',
       UPGRADE: 'badge-danger',
-      DECORATION: 'badge-secondary'
+      DECORATION: 'badge-secondary',
     };
     return classes[usageType] || 'badge-default';
   }
@@ -402,7 +433,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       RARE: this.i18nService.translate('inventory.rare'),
       EPIC: this.i18nService.translate('inventory.epic'),
       LEGENDARY: this.i18nService.translate('inventory.legendary'),
-      MYTHIC: this.i18nService.translate('inventory.mythic')
+      MYTHIC: this.i18nService.translate('inventory.mythic'),
     };
     return labels[rarity] || rarity;
   }
@@ -417,7 +448,7 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
       EQUIPABLE: this.i18nService.translate('inventory.equipable'),
       SUBSCRIPTION: this.i18nService.translate('inventory.subscription'),
       UPGRADE: this.i18nService.translate('inventory.upgrade'),
-      DECORATION: this.i18nService.translate('inventory.decoration')
+      DECORATION: this.i18nService.translate('inventory.decoration'),
     };
     return labels[usageType] || usageType;
   }
@@ -448,12 +479,15 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
     console.log('Producto usado:', product);
     this.selectedProduct = product; // Actualizar el producto seleccionado
     this.showModal = true;
-    this.actionTitle = this.i18nService.translate('inventory.use_product', { name: product.name });
+    this.actionTitle = this.i18nService.translate('inventory.use_product', {
+      name: product.name,
+    });
     // Mostrar notificación
-    this.snack.message = this.i18nService.translate('inventory.product_used', { name: product.name });
+    this.snack.message = this.i18nService.translate('inventory.product_used', {
+      name: product.name,
+    });
     this.snack.title = this.i18nService.translate('inventory.use_success');
     this.showSaveNotification = true;
-
 
     setTimeout(() => {
       this.showSaveNotification = false;
@@ -470,7 +504,9 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
     console.log('Producto vendido:', product);
 
     // Mostrar notificación
-    this.snack.message = this.i18nService.translate('inventory.product_sold', { name: product.name });
+    this.snack.message = this.i18nService.translate('inventory.product_sold', {
+      name: product.name,
+    });
     this.snack.title = this.i18nService.translate('inventory.sell_success');
     this.showSaveNotification = true;
 
@@ -494,7 +530,10 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
     console.log('Producto eliminado:', product);
 
     // Mostrar notificación
-    this.snack.message = this.i18nService.translate('inventory.product_deleted', { name: product.name });
+    this.snack.message = this.i18nService.translate(
+      'inventory.product_deleted',
+      { name: product.name },
+    );
     this.snack.title = this.i18nService.translate('inventory.delete_success');
     this.showSaveNotification = true;
 
@@ -535,13 +574,13 @@ export class InventoryPageComponent implements OnInit, OnDestroy {
 
   onBulkAction(selectedIds: number[]): void {}
 
-  loadMoreItems(page: number = 0): void {}
+  loadMoreItems(page = 0): void {}
 
   loadInventory(): void {
     this.userService.reloadData();
   }
 
-  useProduct(product: any, hours:number): void {
+  useProduct(product: any, hours: number): void {
     if (!this.selectedItem) {
       console.error('No se puede usar el producto: no hay item seleccionado');
       return;

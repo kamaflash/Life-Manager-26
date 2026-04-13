@@ -16,358 +16,371 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
   imports: [CommonModule, DatePipe],
   template: `
     <div
-  class="course-detail"
-  [class.locked]="course.locked"
-  [class.inactive]="!course.active"
->
-  <!-- ========== CABECERA (fila única) ========== -->
-  <div class="header-section p-5 pt-0 border-b theme-border">
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div class="min-w-0 flex-1">
-        <h2 class="text-xl font-bold theme-text mb-1.5">
-          {{ course.name }}
-        </h2>
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Categoría -->
-          <span
-            class="theme-tag-info rounded-full px-3 py-1 text-xs font-medium"
-            [class]="'category-' + course.category"
-          >
-            {{ getCategoryLabel(course.category) }}
-          </span>
-          <!-- Dificultad -->
-          <span
-            class="theme-tag-success rounded-full px-3 py-1 text-xs font-medium"
-            [class]="'difficulty-' + course.difficulty.toLowerCase()"
-          >
-            {{ getDifficultyLabel(course.difficulty) }}
-          </span>
-          <!-- Estado -->
-          <span
-            class="rounded-full px-3 py-1 text-xs font-medium"
-            [ngClass]="
-              course.active && !course.locked
-                ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                : course.locked
-                ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
-                : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
-            "
-          >
-            <span class="material-icons text-xs align-text-bottom mr-0.5">
-              {{
-                course.active && !course.locked
-                  ? "check_circle"
-                  : course.locked
-                  ? "lock"
-                  : "pause"
-              }}
-            </span>
-            {{ getStatusText() }}
-          </span>
-          <!-- Tipo -->
-          <span
-            class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700"
-          >
-            {{ getTypeLabel(course.type) }}
-          </span>
-          <!-- Repetible -->
-          <span
-            *ngIf="course.repeatable"
-            class="rounded-full px-3 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200"
-          >
-            ↻ Repetible
-          </span>
-        </div>
-        <!-- Código e ID -->
-        <div class="flex flex-wrap items-center gap-2 mt-2">
-          <span
-            class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
-          >
-            {{ course.code }}
-          </span>
-          <span
-            class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
-          >
-            ID: {{ course.id }}
-          </span>
-        </div>
-      </div>
-      <!-- Badge de bloqueo/inactivo opcional -->
-      <div
-        *ngIf="course.locked || !course.active"
-        class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
-      >
-        {{ course.locked ? "Bloqueado" : "Inactivo" }}
-      </div>
-    </div>
-  </div>
-
-
-
-  <!-- ========== CONTENIDO PRINCIPAL (dos columnas) ========== -->
-  <div class="main-content two-columns">
-    <!-- COLUMNA IZQUIERDA -->
-    <div class="left-column">
-
-
-      <!-- Habilidades desbloqueadas -->
-      <div class="px-5 pb-3 p-5 ">
-        <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
-          <span class="material-icons text-base mr-1">auto_awesome</span>
-          Habilidades desbloqueadas
-        </h4>
-        <div class="flex flex-wrap gap-1.5">
-          <span
-            *ngFor="let skill of course.skillsUnlocked"
-            class="theme-tag-info rounded-full px-3 py-1 text-xs flex items-center gap-1"
-          >
-            <span class="material-icons text-xs">check_circle</span>
-            {{ skill }}
-          </span>
-          <span *ngIf="!course.skillsUnlocked?.length" class="theme-muted text-xs">
-            Ninguna
-          </span>
-        </div>
-      </div>
-
-      <!-- Carreras permitidas -->
-      <div *ngIf="course.allowedCareers?.length" class="px-5 pb-3">
-        <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
-          <span class="material-icons text-base mr-1">workspace_premium</span>
-          Carreras permitidas
-        </h4>
-        <div class="flex flex-wrap gap-1.5">
-          <span
-            *ngFor="let career of course.allowedCareers"
-            class="theme-tag-success rounded-full px-3 py-1 text-xs"
-          >
-            {{ getCareerLabel(career) }}
-          </span>
-        </div>
-      </div>
-
-      <!-- Requisitos -->
-      <div class="px-5 pb-3">
-        <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
-          <span class="material-icons text-base mr-1">assignment</span>
-          Requisitos
-        </h4>
-        <div class="theme-panel rounded-lg p-4 space-y-3">
-          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <span
-              ><span class="theme-muted">Nivel educativo:</span>
-              {{ getEducationLevelLabel(course.minEducationLevel) }}</span
-            >
-            <span
-              ><span class="theme-muted">Nivel académico:</span>
-              {{ course.minAcademicLevel }}</span
-            >
-            <span
-              ><span class="theme-muted">XP mínima:</span>
-              {{ course.minAcademicXp }}</span
-            >
-            <span
-              ><span class="theme-muted">XP máxima:</span>
-              {{ course.maxAcademicXp }}</span
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- COLUMNA DERECHA -->
-    <div class="right-column">
-      <!-- Métricas clave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-5">
-        <div class="theme-panel rounded-lg p-3 text-center">
-          <div class="text-xl font-bold theme-accent-text">
-            {{ course.durationHours }}
-          </div>
-          <div class="theme-muted text-xs mt-0.5">Horas</div>
-        </div>
-        <div class="theme-panel rounded-lg p-3 text-center">
-          <div class="text-xl font-bold theme-accent-text">
-            {{ course.cost | currency: "USD" : "symbol" : "1.0-0" }}
-          </div>
-          <div class="theme-muted text-xs mt-0.5">Costo</div>
-        </div>
-        <div class="theme-panel rounded-lg p-3 text-center">
-          <div class="text-xl font-bold theme-accent-text">
-            {{ course.academicXpReward }}
-          </div>
-          <div class="theme-muted text-xs mt-0.5">XP</div>
-        </div>
-        <div class="theme-panel rounded-lg p-3 text-center">
-          <div class="text-xl font-bold theme-accent-text">
-            {{ course.effort }}/100
-          </div>
-          <div class="theme-muted text-xs mt-0.5">Esfuerzo</div>
-        </div>
-      </div>
-
-      <!-- Descripción -->
-      <div class="px-5 pb-3">
-        <div class="theme-panel rounded-lg p-4">
-          <p class="text-sm theme-text leading-relaxed">
-            {{ course.description }}
-          </p>
-        </div>
-      </div>
-      <!-- Estado y progreso -->
-      <div class="px-5 pb-3">
-        <div class="theme-panel rounded-lg p-4">
-          <div class="grid grid-cols-1 gap-3 text-sm">
-            <div>
-              <span class="theme-muted block text-xs">Estado</span>
-              <span class="theme-text font-medium" [class]="getStatusClass()">
+      class="course-detail"
+      [class.locked]="course.locked"
+      [class.inactive]="!course.active"
+    >
+      <!-- ========== CABECERA (fila única) ========== -->
+      <div class="header-section p-5 pt-0 border-b theme-border">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold theme-text mb-1.5">
+              {{ course.name }}
+            </h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Categoría -->
+              <span
+                class="theme-tag-info rounded-full px-3 py-1 text-xs font-medium"
+                [class]="'category-' + course.category"
+              >
+                {{ getCategoryLabel(course.category) }}
+              </span>
+              <!-- Dificultad -->
+              <span
+                class="theme-tag-success rounded-full px-3 py-1 text-xs font-medium"
+                [class]="'difficulty-' + course.difficulty.toLowerCase()"
+              >
+                {{ getDifficultyLabel(course.difficulty) }}
+              </span>
+              <!-- Estado -->
+              <span
+                class="rounded-full px-3 py-1 text-xs font-medium"
+                [ngClass]="
+                  course.active && !course.locked
+                    ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
+                    : course.locked
+                      ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
+                      : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
+                "
+              >
+                <span class="material-icons text-xs align-text-bottom mr-0.5">
+                  {{
+                    course.active && !course.locked
+                      ? 'check_circle'
+                      : course.locked
+                        ? 'lock'
+                        : 'pause'
+                  }}
+                </span>
                 {{ getStatusText() }}
               </span>
-            </div>
-            <div>
-              <span class="theme-muted block text-xs">Repetible</span>
+              <!-- Tipo -->
               <span
-                class="theme-text font-medium"
-                [class.text-green-600]="course.repeatable"
-                [class.text-gray-400]="!course.repeatable"
+                class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700"
               >
-                {{ course.repeatable ? "Sí" : "No" }}
+                {{ getTypeLabel(course.type) }}
+              </span>
+              <!-- Repetible -->
+              <span
+                *ngIf="course.repeatable"
+                class="rounded-full px-3 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200"
+              >
+                ↻ Repetible
               </span>
             </div>
-            <div *ngIf="course.decayRate !== null">
-              <span class="theme-muted block text-xs">Decay Rate</span>
-              <span class="theme-text font-medium">{{ course.decayRate }}</span>
-            </div>
-            <div *ngIf="course.xp !== null">
-              <span class="theme-muted block text-xs">Progreso</span>
-              <span class="theme-text font-medium">
-                Nvl {{ course.level || 0 }} ({{ course.xp }} XP)
+            <!-- Código e ID -->
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span
+                class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
+              >
+                {{ course.code }}
+              </span>
+              <span
+                class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
+              >
+                ID: {{ course.id }}
               </span>
             </div>
-            <div *ngIf="course.lastPracticed">
-              <span class="theme-muted block text-xs">Última vez</span>
-              <span class="theme-text font-medium">{{
-                course.lastPracticed | date: "dd/MM/yy"
+          </div>
+          <!-- Badge de bloqueo/inactivo opcional -->
+          <div
+            *ngIf="course.locked || !course.active"
+            class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
+          >
+            {{ course.locked ? 'Bloqueado' : 'Inactivo' }}
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONTENIDO PRINCIPAL (dos columnas) ========== -->
+      <div class="main-content two-columns">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="left-column">
+          <!-- Habilidades desbloqueadas -->
+          <div class="px-5 pb-3 p-5 ">
+            <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
+              <span class="material-icons text-base mr-1">auto_awesome</span>
+              Habilidades desbloqueadas
+            </h4>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                *ngFor="let skill of course.skillsUnlocked"
+                class="theme-tag-info rounded-full px-3 py-1 text-xs flex items-center gap-1"
+              >
+                <span class="material-icons text-xs">check_circle</span>
+                {{ skill }}
+              </span>
+              <span
+                *ngIf="!course.skillsUnlocked?.length"
+                class="theme-muted text-xs"
+              >
+                Ninguna
+              </span>
+            </div>
+          </div>
+
+          <!-- Carreras permitidas -->
+          <div *ngIf="course.allowedCareers?.length" class="px-5 pb-3">
+            <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
+              <span class="material-icons text-base mr-1"
+                >workspace_premium</span
+              >
+              Carreras permitidas
+            </h4>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                *ngFor="let career of course.allowedCareers"
+                class="theme-tag-success rounded-full px-3 py-1 text-xs"
+              >
+                {{ getCareerLabel(career) }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Requisitos -->
+          <div class="px-5 pb-3">
+            <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
+              <span class="material-icons text-base mr-1">assignment</span>
+              Requisitos
+            </h4>
+            <div class="theme-panel rounded-lg p-4 space-y-3">
+              <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <span
+                  ><span class="theme-muted">Nivel educativo:</span>
+                  {{ getEducationLevelLabel(course.minEducationLevel) }}</span
+                >
+                <span
+                  ><span class="theme-muted">Nivel académico:</span>
+                  {{ course.minAcademicLevel }}</span
+                >
+                <span
+                  ><span class="theme-muted">XP mínima:</span>
+                  {{ course.minAcademicXp }}</span
+                >
+                <span
+                  ><span class="theme-muted">XP máxima:</span>
+                  {{ course.maxAcademicXp }}</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="right-column">
+          <!-- Métricas clave -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-5">
+            <div class="theme-panel rounded-lg p-3 text-center">
+              <div class="text-xl font-bold theme-accent-text">
+                {{ course.durationHours }}
+              </div>
+              <div class="theme-muted text-xs mt-0.5">Horas</div>
+            </div>
+            <div class="theme-panel rounded-lg p-3 text-center">
+              <div class="text-xl font-bold theme-accent-text">
+                {{ course.cost | currency: 'USD' : 'symbol' : '1.0-0' }}
+              </div>
+              <div class="theme-muted text-xs mt-0.5">Costo</div>
+            </div>
+            <div class="theme-panel rounded-lg p-3 text-center">
+              <div class="text-xl font-bold theme-accent-text">
+                {{ course.academicXpReward }}
+              </div>
+              <div class="theme-muted text-xs mt-0.5">XP</div>
+            </div>
+            <div class="theme-panel rounded-lg p-3 text-center">
+              <div class="text-xl font-bold theme-accent-text">
+                {{ course.effort }}/100
+              </div>
+              <div class="theme-muted text-xs mt-0.5">Esfuerzo</div>
+            </div>
+          </div>
+
+          <!-- Descripción -->
+          <div class="px-5 pb-3">
+            <div class="theme-panel rounded-lg p-4">
+              <p class="text-sm theme-text leading-relaxed">
+                {{ course.description }}
+              </p>
+            </div>
+          </div>
+          <!-- Estado y progreso -->
+          <div class="px-5 pb-3">
+            <div class="theme-panel rounded-lg p-4">
+              <div class="grid grid-cols-1 gap-3 text-sm">
+                <div>
+                  <span class="theme-muted block text-xs">Estado</span>
+                  <span
+                    class="theme-text font-medium"
+                    [class]="getStatusClass()"
+                  >
+                    {{ getStatusText() }}
+                  </span>
+                </div>
+                <div>
+                  <span class="theme-muted block text-xs">Repetible</span>
+                  <span
+                    class="theme-text font-medium"
+                    [class.text-green-600]="course.repeatable"
+                    [class.text-gray-400]="!course.repeatable"
+                  >
+                    {{ course.repeatable ? 'Sí' : 'No' }}
+                  </span>
+                </div>
+                <div *ngIf="course.decayRate !== null">
+                  <span class="theme-muted block text-xs">Decay Rate</span>
+                  <span class="theme-text font-medium">{{
+                    course.decayRate
+                  }}</span>
+                </div>
+                <div *ngIf="course.xp !== null">
+                  <span class="theme-muted block text-xs">Progreso</span>
+                  <span class="theme-text font-medium">
+                    Nvl {{ course.level || 0 }} ({{ course.xp }} XP)
+                  </span>
+                </div>
+                <div *ngIf="course.lastPracticed">
+                  <span class="theme-muted block text-xs">Última vez</span>
+                  <span class="theme-text font-medium">{{
+                    course.lastPracticed | date: 'dd/MM/yy'
+                  }}</span>
+                </div>
+                <div *ngIf="course.locked !== null">
+                  <span class="theme-muted block text-xs">Bloqueado</span>
+                  <span class="theme-text font-medium">
+                    {{ course.locked ? 'Sí' : 'No' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ========== ESTADÍSTICAS DEL PERSONAJE (fila completa) ========== -->
+      <div
+        *ngIf="course.stats"
+        class="stats-full-row p-5 border-b theme-border"
+      >
+        <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
+          <span class="material-icons text-base mr-1">analytics</span>
+          Estadísticas del personaje
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div
+            *ngFor="let stat of getStatsArray()"
+            class="theme-panel rounded-lg p-3"
+          >
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-icons text-base theme-muted">{{
+                getStatIcon(stat.key)
+              }}</span>
+              <span class="text-xs font-medium theme-text">{{
+                stat.label
               }}</span>
             </div>
-            <div *ngIf="course.locked !== null">
-              <span class="theme-muted block text-xs">Bloqueado</span>
-              <span class="theme-text font-medium">
-                {{ course.locked ? "Sí" : "No" }}
-              </span>
+            <div class="flex items-center gap-2">
+              <div
+                class="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+              >
+                <div
+                  class="h-full rounded-full"
+                  [style.width.%]="getStatPercentage(stat.value, stat.key)"
+                  style="background: var(--header-grad)"
+                ></div>
+              </div>
+              <span class="text-sm font-bold theme-text">{{ stat.value }}</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-<!-- ========== ESTADÍSTICAS DEL PERSONAJE (fila completa) ========== -->
-  <div *ngIf="course.stats" class="stats-full-row p-5 border-b theme-border">
-    <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
-      <span class="material-icons text-base mr-1">analytics</span>
-      Estadísticas del personaje
-    </h4>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-      <div
-        *ngFor="let stat of getStatsArray()"
-        class="theme-panel rounded-lg p-3"
-      >
-        <div class="flex items-center gap-2 mb-2">
-          <span class="material-icons text-base theme-muted">{{
-            getStatIcon(stat.key)
-          }}</span>
-          <span class="text-xs font-medium theme-text">{{
-            stat.label
-          }}</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-            <div
-              class="h-full rounded-full"
-              [style.width.%]="getStatPercentage(stat.value, stat.key)"
-              style="background: var(--header-grad)"
-            ></div>
-          </div>
-          <span class="text-sm font-bold theme-text">{{ stat.value }}</span>
+      <!-- ========== FOOTER (fila única) ========== -->
+      <div class="footer-section border-t theme-border p-5">
+        <div class="flex gap-3">
+          <button
+            class="flex-1 theme-btn-secondary text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            (click)="back()"
+          >
+            <span class="material-icons">arrow_back</span>
+            Atrás
+          </button>
+          <button
+            *ngIf="buttons === true"
+            class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md shadow-blue-200 dark:shadow-none disabled:opacity-50"
+            [disabled]="setDisabledButton(course)"
+            (click)="onSubscribeClick()"
+          >
+            <span
+              *ngIf="isLoading"
+              class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"
+            ></span>
+            <span class="material-icons" *ngIf="!isLoading">{{
+              getButtonIcon()
+            }}</span>
+            {{ getButtonText() }}
+          </button>
         </div>
       </div>
     </div>
-  </div>
-  <!-- ========== FOOTER (fila única) ========== -->
-  <div class="footer-section border-t theme-border p-5">
-    <div class="flex gap-3">
-      <button
-        class="flex-1 theme-btn-secondary text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-        (click)="back()"
-      >
-        <span class="material-icons">arrow_back</span>
-        Atrás
-      </button>
-      <button
-        *ngIf="buttons === true"
-        class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md shadow-blue-200 dark:shadow-none disabled:opacity-50"
-        [disabled]="setDisabledButton(course)"
-        (click)="onSubscribeClick()"
-      >
-        <span
-          *ngIf="isLoading"
-          class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"
-        ></span>
-        <span class="material-icons" *ngIf="!isLoading">{{ getButtonIcon() }}</span>
-        {{ getButtonText() }}
-      </button>
-    </div>
-  </div>
-</div>
 
-<!-- Mensaje de error si no hay curso (opcional) -->
-<ng-template #noCourse>
-  <div class="rounded-xl overflow-hidden p-6 text-center theme-muted">
-    No hay datos del curso disponibles.
-  </div>
-</ng-template>
+    <!-- Mensaje de error si no hay curso (opcional) -->
+    <ng-template #noCourse>
+      <div class="rounded-xl overflow-hidden p-6 text-center theme-muted">
+        No hay datos del curso disponibles.
+      </div>
+    </ng-template>
   `,
   styles: [
     `
       :host {
         display: block;
       }
-/* Layout principal */
-.course-detail {
-  background-color: var(--bg);
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
+      /* Layout principal */
+      .course-detail {
+        background-color: var(--bg);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
 
-/* Contenedor de dos columnas para el contenido principal */
-.two-columns {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
+      /* Contenedor de dos columnas para el contenido principal */
+      .two-columns {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
 
-@media (min-width: 768px) {
-  .two-columns {
-    grid-template-columns: 1fr 1fr;
-  }
-  .left-column {
-  }
-}
+      @media (min-width: 768px) {
+        .two-columns {
+          grid-template-columns: 1fr 1fr;
+        }
+        .left-column {
+        }
+      }
 
-/* Fila completa de estadísticas */
-.stats-full-row {
-  background: color-mix(in srgb, var(--bg) 98%, var(--text) 2%);
-}
+      /* Fila completa de estadísticas */
+      .stats-full-row {
+        background: color-mix(in srgb, var(--bg) 98%, var(--text) 2%);
+      }
 
-/* Ajustes responsivos */
-@media (max-width: 767px) {
-  .stats-full-row .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .left-column,
-  .right-column {
-    padding-bottom: 0.5rem;
-  }
-}
+      /* Ajustes responsivos */
+      @media (max-width: 767px) {
+        .stats-full-row .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .left-column,
+        .right-column {
+          padding-bottom: 0.5rem;
+        }
+      }
       .course-card.compact {
         border-radius: 10px;
         padding: 1rem;
@@ -899,14 +912,14 @@ import { SpinnerComponent } from '../../../../spinner/spinner.component';
 })
 export class CourseCardComponent implements OnChanges {
   @Input({ required: true }) course!: Course;
-  @Input() isLoading: boolean = false;
-  @Input() balance: number = 0;
+  @Input() isLoading = false;
+  @Input() balance = 0;
   @Output() subscribe = new EventEmitter<Course>();
   @Output() viewDetails = new EventEmitter<Course>();
   @Output() backDetails = new EventEmitter<boolean>();
 
   // Mapeo de categorías
-  private categoryLabels: { [key: string]: string } = {
+  private categoryLabels: Record<string, string> = {
     technology: 'Tecnología',
     science: 'Ciencia',
     business: 'Negocios',
@@ -916,7 +929,7 @@ export class CourseCardComponent implements OnChanges {
   };
 
   // Mapeo de dificultades
-  private difficultyLabels: { [key: string]: string } = {
+  private difficultyLabels: Record<string, string> = {
     BASIC: 'Básico',
     INTERMEDIATE: 'Intermedio',
     ADVANCED: 'Avanzado',
@@ -924,7 +937,7 @@ export class CourseCardComponent implements OnChanges {
   };
 
   // Mapeo de carreras
-  private careerLabels: { [key: string]: string } = {
+  private careerLabels: Record<string, string> = {
     technology: 'Tecnología',
     science: 'Ciencia',
     engineering: 'Ingeniería',
@@ -934,7 +947,7 @@ export class CourseCardComponent implements OnChanges {
   };
 
   // Mapeo de tipos
-  private typeLabels: { [key: string]: string } = {
+  private typeLabels: Record<string, string> = {
     COURSE: 'Curso',
     WORKSHOP: 'Taller',
     SEMINAR: 'Seminario',
@@ -942,7 +955,7 @@ export class CourseCardComponent implements OnChanges {
   };
 
   // Mapeo de niveles educativos
-  private educationLevelLabels: { [key: string]: string } = {
+  private educationLevelLabels: Record<string, string> = {
     highschool: 'Bachillerato',
     bachelor: 'Licenciatura',
     master: 'Maestría',
@@ -951,7 +964,7 @@ export class CourseCardComponent implements OnChanges {
   };
 
   // Mapeo de estadísticas
-  private statLabels: { [key: string]: string } = {
+  private statLabels: Record<string, string> = {
     intelligence: 'Inteligencia',
     charisma: 'Carisma',
     creativity: 'Creatividad',
@@ -963,7 +976,7 @@ export class CourseCardComponent implements OnChanges {
     finances: 'Finanzas',
   };
 
-  @Input() buttons: boolean = true;
+  @Input() buttons = true;
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['balance']) {
@@ -1053,7 +1066,7 @@ export class CourseCardComponent implements OnChanges {
   }
 
   getStatIcon(statKey: string): string {
-    const icons: { [key: string]: string } = {
+    const icons: Record<string, string> = {
       intelligence: 'psychology',
       charisma: 'people',
       creativity: 'palette',
@@ -1069,7 +1082,7 @@ export class CourseCardComponent implements OnChanges {
 
   getStatPercentage(value: number, statKey: string): number {
     // Valores máximos para cada estadística
-    const maxValues: { [key: string]: number } = {
+    const maxValues: Record<string, number> = {
       intelligence: 100,
       charisma: 100,
       creativity: 100,

@@ -1,15 +1,15 @@
 export enum SkillCategory {
-  Cognitive = "cognitive",
-  Technical = "technical",
-  Creative = "creative",
-  Social = "social",
-  Emotional = "emotional",
-  Physical = "physical",
-  Life = "life",
-  Financial = "financial",
-  Digital = "digital",
-  Relationship = "relationship",
-  Health = "health",
+  Cognitive = 'cognitive',
+  Technical = 'technical',
+  Creative = 'creative',
+  Social = 'social',
+  Emotional = 'emotional',
+  Physical = 'physical',
+  Life = 'life',
+  Financial = 'financial',
+  Digital = 'digital',
+  Relationship = 'relationship',
+  Health = 'health',
 }
 
 export interface Skill {

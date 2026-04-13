@@ -40,7 +40,14 @@ interface FinancialGoal {
   deadline: Date;
   priority: 'low' | 'medium' | 'high' | 'critical';
   progress: number;
-  category: 'emergency' | 'vacation' | 'car' | 'house' | 'education' | 'retirement' | 'other';
+  category:
+    | 'emergency'
+    | 'vacation'
+    | 'car'
+    | 'house'
+    | 'education'
+    | 'retirement'
+    | 'other';
 }
 
 interface Tab {
@@ -103,9 +110,12 @@ interface CategoryAnalysis {
           <div class="summary-icon">💰</div>
           <div class="summary-content">
             <div class="summary-label">Ingresos</div>
-            <div class="summary-value">{{ totalIncome | number:'1.2-2' }}</div>
+            <div class="summary-value">{{ totalIncome | number: '1.2-2' }}</div>
             <div class="summary-change" *ngIf="incomeChange !== 0">
-              <span [class.positive]="incomeChange > 0" [class.negative]="incomeChange < 0">
+              <span
+                [class.positive]="incomeChange > 0"
+                [class.negative]="incomeChange < 0"
+              >
                 {{ incomeChange > 0 ? '↑' : '↓' }} {{ Math.abs(incomeChange) }}%
               </span>
               vs período anterior
@@ -117,10 +127,16 @@ interface CategoryAnalysis {
           <div class="summary-icon">💸</div>
           <div class="summary-content">
             <div class="summary-label">Gastos</div>
-            <div class="summary-value">{{ totalExpenses | number:'1.2-2' }}</div>
+            <div class="summary-value">
+              {{ totalExpenses | number: '1.2-2' }}
+            </div>
             <div class="summary-change" *ngIf="expenseChange !== 0">
-              <span [class.positive]="expenseChange < 0" [class.negative]="expenseChange > 0">
-                {{ expenseChange > 0 ? '↑' : '↓' }} {{ Math.abs(expenseChange) }}%
+              <span
+                [class.positive]="expenseChange < 0"
+                [class.negative]="expenseChange > 0"
+              >
+                {{ expenseChange > 0 ? '↑' : '↓' }}
+                {{ Math.abs(expenseChange) }}%
               </span>
               vs período anterior
             </div>
@@ -131,12 +147,14 @@ interface CategoryAnalysis {
           <div class="summary-icon">⚖️</div>
           <div class="summary-content">
             <div class="summary-label">Balance</div>
-            <div class="summary-value" [class.positive]="balance >= 0" [class.negative]="balance < 0">
-              {{ balance | number:'1.2-2' }}
+            <div
+              class="summary-value"
+              [class.positive]="balance >= 0"
+              [class.negative]="balance < 0"
+            >
+              {{ balance | number: '1.2-2' }}
             </div>
-            <div class="summary-change">
-              {{ savingsRate }}% tasa de ahorro
-            </div>
+            <div class="summary-change">{{ savingsRate }}% tasa de ahorro</div>
           </div>
         </div>
 
@@ -144,10 +162,10 @@ interface CategoryAnalysis {
           <div class="summary-icon">🏦</div>
           <div class="summary-content">
             <div class="summary-label">Ahorro Objetivo</div>
-            <div class="summary-value">{{ savingsTarget | number:'1.2-2' }}</div>
-            <div class="summary-change">
-              {{ savingsProgress }}% completado
+            <div class="summary-value">
+              {{ savingsTarget | number: '1.2-2' }}
             </div>
+            <div class="summary-change">{{ savingsProgress }}% completado</div>
           </div>
         </div>
       </div>
@@ -163,21 +181,32 @@ interface CategoryAnalysis {
           <div class="budget-overview">
             <div class="overview-item">
               <div class="overview-label">Total Presupuestado</div>
-              <div class="overview-value">{{ totalBudgeted | number:'1.2-2' }}</div>
+              <div class="overview-value">
+                {{ totalBudgeted | number: '1.2-2' }}
+              </div>
             </div>
             <div class="overview-item">
               <div class="overview-label">Total Gastado</div>
-              <div class="overview-value">{{ totalActual | number:'1.2-2' }}</div>
+              <div class="overview-value">
+                {{ totalActual | number: '1.2-2' }}
+              </div>
             </div>
             <div class="overview-item">
               <div class="overview-label">Disponible</div>
-              <div class="overview-value" [class.positive]="totalRemaining >= 0" [class.negative]="totalRemaining < 0">
-                {{ totalRemaining | number:'1.2-2' }}
+              <div
+                class="overview-value"
+                [class.positive]="totalRemaining >= 0"
+                [class.negative]="totalRemaining < 0"
+              >
+                {{ totalRemaining | number: '1.2-2' }}
               </div>
             </div>
             <div class="overview-progress">
               <div class="progress-bar">
-                <div class="progress-fill" [style.width.%]="budgetUsagePercentage"></div>
+                <div
+                  class="progress-fill"
+                  [style.width.%]="budgetUsagePercentage"
+                ></div>
               </div>
               <div class="progress-labels">
                 <span>0%</span>
@@ -259,11 +288,15 @@ interface CategoryAnalysis {
             </div>
             <div class="stat-item">
               <div class="stat-label">Gasto Promedio</div>
-              <div class="stat-value">{{ averageExpense | number:'1.2-2' }}</div>
+              <div class="stat-value">
+                {{ averageExpense | number: '1.2-2' }}
+              </div>
             </div>
             <div class="stat-item">
               <div class="stat-label">Mayor Gasto</div>
-              <div class="stat-value">{{ largestExpense | number:'1.2-2' }}</div>
+              <div class="stat-value">
+                {{ largestExpense | number: '1.2-2' }}
+              </div>
             </div>
             <div class="stat-item">
               <div class="stat-label">Días Restantes</div>
@@ -287,24 +320,43 @@ interface CategoryAnalysis {
             </button>
           </div>
           <div class="view-controls">
-            <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
-            <button [class.active]="viewMode === 'chart'" (click)="viewMode = 'chart'">📊</button>
+            <button
+              [class.active]="viewMode === 'list'"
+              (click)="viewMode = 'list'"
+            >
+              ☰
+            </button>
+            <button
+              [class.active]="viewMode === 'chart'"
+              (click)="viewMode = 'chart'"
+            >
+              📊
+            </button>
           </div>
         </div>
 
         <!-- Dashboard Tab -->
-        <div *ngIf="activeTab === 'dashboard'" class="tab-content dashboard-tab">
+        <div
+          *ngIf="activeTab === 'dashboard'"
+          class="tab-content dashboard-tab"
+        >
           <!-- Budget Categories -->
           <div class="dashboard-card">
             <div class="card-header">
               <h3>Categorías de Presupuesto</h3>
-              <button class="btn-small" (click)="editBudget()">Editar Presupuesto</button>
+              <button class="btn-small" (click)="editBudget()">
+                Editar Presupuesto
+              </button>
             </div>
             <div class="budget-categories">
               <div *ngFor="let category of categories" class="category-card">
                 <div class="category-header">
                   <div class="category-info">
-                    <span class="category-icon" [style.color]="category.color">{{ category.icon }}</span>
+                    <span
+                      class="category-icon"
+                      [style.color]="category.color"
+                      >{{ category.icon }}</span
+                    >
                     <div>
                       <strong>{{ category.name }}</strong>
                       <small>{{ getCategoryTypeLabel(category.type) }}</small>
@@ -317,8 +369,12 @@ interface CategoryAnalysis {
 
                 <div class="category-progress">
                   <div class="progress-info">
-                    <span class="amount">{{ category.actual | number:'1.2-2' }}</span>
-                    <span class="total">/ {{ category.budgeted | number:'1.2-2' }}</span>
+                    <span class="amount">{{
+                      category.actual | number: '1.2-2'
+                    }}</span>
+                    <span class="total"
+                      >/ {{ category.budgeted | number: '1.2-2' }}</span
+                    >
                   </div>
                   <div class="progress-bar">
                     <div
@@ -328,13 +384,26 @@ interface CategoryAnalysis {
                     ></div>
                   </div>
                   <div class="progress-details">
-                    <span class="remaining">{{ category.remaining | number:'1.2-2' }} restantes</span>
-                    <span class="percentage">{{ category.percentage | number:'1.0-0' }}%</span>
+                    <span class="remaining"
+                      >{{
+                        category.remaining | number: '1.2-2'
+                      }}
+                      restantes</span
+                    >
+                    <span class="percentage"
+                      >{{ category.percentage | number: '1.0-0' }}%</span
+                    >
                   </div>
                 </div>
 
-                <div class="category-subcategories" *ngIf="category.subcategories.length > 0">
-                  <span *ngFor="let sub of category.subcategories" class="subcategory-tag">
+                <div
+                  class="category-subcategories"
+                  *ngIf="category.subcategories.length > 0"
+                >
+                  <span
+                    *ngFor="let sub of category.subcategories"
+                    class="subcategory-tag"
+                  >
                     {{ sub }}
                   </span>
                 </div>
@@ -347,8 +416,14 @@ interface CategoryAnalysis {
             <div class="card-header">
               <h3>Distribución de Gastos</h3>
               <div class="chart-legend">
-                <div *ngFor="let category of expenseCategories" class="legend-item">
-                  <span class="legend-color" [style.background]="category.color"></span>
+                <div
+                  *ngFor="let category of expenseCategories"
+                  class="legend-item"
+                >
+                  <span
+                    class="legend-color"
+                    [style.background]="category.color"
+                  ></span>
                   {{ category.name }}
                 </div>
               </div>
@@ -363,13 +438,19 @@ interface CategoryAnalysis {
                   (mouseenter)="setHoverCategory(category)"
                   (mouseleave)="clearHoverCategory()"
                 >
-                  <div class="bar-value" *ngIf="hoverCategory?.id === category.id">
-                    {{ category.actual | number:'1.2-2' }}
+                  <div
+                    class="bar-value"
+                    *ngIf="hoverCategory?.id === category.id"
+                  >
+                    {{ category.actual | number: '1.2-2' }}
                   </div>
                 </div>
               </div>
               <div class="chart-labels">
-                <span *ngFor="let category of expenseCategories" class="chart-label">
+                <span
+                  *ngFor="let category of expenseCategories"
+                  class="chart-label"
+                >
                   {{ category.name }}
                 </span>
               </div>
@@ -380,10 +461,15 @@ interface CategoryAnalysis {
           <div class="dashboard-card">
             <div class="card-header">
               <h3>Transacciones Recientes</h3>
-              <button class="btn-small" (click)="setActiveTab('transactions')">Ver Todas</button>
+              <button class="btn-small" (click)="setActiveTab('transactions')">
+                Ver Todas
+              </button>
             </div>
             <div class="recent-transactions">
-              <div *ngFor="let transaction of recentTransactions" class="transaction-item">
+              <div
+                *ngFor="let transaction of recentTransactions"
+                class="transaction-item"
+              >
                 <div class="transaction-icon" [class]="transaction.type">
                   {{ transaction.type === 'income' ? '💰' : '💸' }}
                 </div>
@@ -391,16 +477,25 @@ interface CategoryAnalysis {
                   <div class="transaction-header">
                     <strong>{{ transaction.description }}</strong>
                     <span class="transaction-amount" [class]="transaction.type">
-                      {{ transaction.type === 'income' ? '+' : '-' }}{{ transaction.amount | number:'1.2-2' }}
+                      {{ transaction.type === 'income' ? '+' : '-'
+                      }}{{ transaction.amount | number: '1.2-2' }}
                     </span>
                   </div>
                   <div class="transaction-details">
-                    <span class="category">{{ transaction.category }} • {{ transaction.subcategory }}</span>
+                    <span class="category"
+                      >{{ transaction.category }} •
+                      {{ transaction.subcategory }}</span
+                    >
                     <span class="date">{{ formatDate(transaction.date) }}</span>
                   </div>
                 </div>
                 <div class="transaction-actions">
-                  <button class="icon-btn-small" (click)="editTransaction(transaction)">✏️</button>
+                  <button
+                    class="icon-btn-small"
+                    (click)="editTransaction(transaction)"
+                  >
+                    ✏️
+                  </button>
                 </div>
               </div>
             </div>
@@ -410,7 +505,9 @@ interface CategoryAnalysis {
           <div class="dashboard-card">
             <div class="card-header">
               <h3>Metas Financieras</h3>
-              <button class="btn-small" (click)="addGoal()">+ Nueva Meta</button>
+              <button class="btn-small" (click)="addGoal()">
+                + Nueva Meta
+              </button>
             </div>
             <div class="financial-goals">
               <div *ngFor="let goal of financialGoals" class="goal-card">
@@ -422,21 +519,34 @@ interface CategoryAnalysis {
                 </div>
                 <div class="goal-progress">
                   <div class="progress-bar">
-                    <div class="progress-fill" [style.width.%]="goal.progress"></div>
+                    <div
+                      class="progress-fill"
+                      [style.width.%]="goal.progress"
+                    ></div>
                   </div>
                   <div class="progress-info">
-                    <span>{{ goal.currentAmount | number:'1.2-2' }}</span>
-                    <span>/ {{ goal.targetAmount | number:'1.2-2' }}</span>
-                    <span class="percentage">{{ goal.progress | number:'1.0-0' }}%</span>
+                    <span>{{ goal.currentAmount | number: '1.2-2' }}</span>
+                    <span>/ {{ goal.targetAmount | number: '1.2-2' }}</span>
+                    <span class="percentage"
+                      >{{ goal.progress | number: '1.0-0' }}%</span
+                    >
                   </div>
                 </div>
                 <div class="goal-details">
-                  <div class="goal-category">{{ getGoalCategoryLabel(goal.category) }}</div>
-                  <div class="goal-deadline">{{ formatDate(goal.deadline) }}</div>
+                  <div class="goal-category">
+                    {{ getGoalCategoryLabel(goal.category) }}
+                  </div>
+                  <div class="goal-deadline">
+                    {{ formatDate(goal.deadline) }}
+                  </div>
                 </div>
                 <div class="goal-actions">
-                  <button class="btn-small" (click)="addToGoal(goal)">+ Añadir</button>
-                  <button class="btn-small" (click)="viewGoal(goal)">Ver</button>
+                  <button class="btn-small" (click)="addToGoal(goal)">
+                    + Añadir
+                  </button>
+                  <button class="btn-small" (click)="viewGoal(goal)">
+                    Ver
+                  </button>
                 </div>
               </div>
             </div>
@@ -444,7 +554,10 @@ interface CategoryAnalysis {
         </div>
 
         <!-- Transactions Tab -->
-        <div *ngIf="activeTab === 'transactions'" class="tab-content transactions-tab">
+        <div
+          *ngIf="activeTab === 'transactions'"
+          class="tab-content transactions-tab"
+        >
           <!-- Transactions List -->
           <div class="transactions-list">
             <div class="list-header">
@@ -456,10 +569,12 @@ interface CategoryAnalysis {
                     [(ngModel)]="searchQuery"
                     (ngModelChange)="onSearchChange()"
                     placeholder="Buscar transacciones..."
-                  >
+                  />
                   <span class="search-icon">🔍</span>
                 </div>
-                <button class="btn-small" (click)="exportTransactions()">Exportar</button>
+                <button class="btn-small" (click)="exportTransactions()">
+                  Exportar
+                </button>
               </div>
             </div>
 
@@ -481,15 +596,27 @@ interface CategoryAnalysis {
                     <td>{{ formatDate(transaction.date) }}</td>
                     <td>
                       <div class="transaction-cell">
-                        <span class="transaction-icon-small" [class]="transaction.type">
+                        <span
+                          class="transaction-icon-small"
+                          [class]="transaction.type"
+                        >
                           {{ transaction.type === 'income' ? '💰' : '💸' }}
                         </span>
                         {{ transaction.description }}
-                        <span class="recurring-badge" *ngIf="transaction.recurring">🔄</span>
+                        <span
+                          class="recurring-badge"
+                          *ngIf="transaction.recurring"
+                          >🔄</span
+                        >
                       </div>
                     </td>
                     <td>
-                      <span class="category-badge" [style.background]="getCategoryColor(transaction.category)">
+                      <span
+                        class="category-badge"
+                        [style.background]="
+                          getCategoryColor(transaction.category)
+                        "
+                      >
                         {{ transaction.category }}
                       </span>
                     </td>
@@ -497,18 +624,31 @@ interface CategoryAnalysis {
                     <td>{{ transaction.account }}</td>
                     <td>
                       <span class="amount-cell" [class]="transaction.type">
-                        {{ transaction.type === 'income' ? '+' : '-' }}{{ transaction.amount | number:'1.2-2' }}
+                        {{ transaction.type === 'income' ? '+' : '-'
+                        }}{{ transaction.amount | number: '1.2-2' }}
                       </span>
                     </td>
                     <td>
                       <div class="action-buttons">
-                        <button class="icon-btn-small" (click)="editTransaction(transaction)" title="Editar">
+                        <button
+                          class="icon-btn-small"
+                          (click)="editTransaction(transaction)"
+                          title="Editar"
+                        >
                           ✏️
                         </button>
-                        <button class="icon-btn-small" (click)="deleteTransaction(transaction)" title="Eliminar">
+                        <button
+                          class="icon-btn-small"
+                          (click)="deleteTransaction(transaction)"
+                          title="Eliminar"
+                        >
                           🗑️
                         </button>
-                        <button class="icon-btn-small" (click)="duplicateTransaction(transaction)" title="Duplicar">
+                        <button
+                          class="icon-btn-small"
+                          (click)="duplicateTransaction(transaction)"
+                          title="Duplicar"
+                        >
                           📋
                         </button>
                       </div>
@@ -521,16 +661,25 @@ interface CategoryAnalysis {
             <div class="transactions-summary">
               <div class="summary-item">
                 <span class="summary-label">Total Ingresos:</span>
-                <span class="summary-value positive">+{{ filteredIncome | number:'1.2-2' }}</span>
+                <span class="summary-value positive"
+                  >+{{ filteredIncome | number: '1.2-2' }}</span
+                >
               </div>
               <div class="summary-item">
                 <span class="summary-label">Total Gastos:</span>
-                <span class="summary-value negative">-{{ filteredExpenses | number:'1.2-2' }}</span>
+                <span class="summary-value negative"
+                  >-{{ filteredExpenses | number: '1.2-2' }}</span
+                >
               </div>
               <div class="summary-item">
                 <span class="summary-label">Balance Neto:</span>
-                <span class="summary-value" [class.positive]="filteredBalance >= 0" [class.negative]="filteredBalance < 0">
-                  {{ filteredBalance >= 0 ? '+' : '' }}{{ filteredBalance | number:'1.2-2' }}
+                <span
+                  class="summary-value"
+                  [class.positive]="filteredBalance >= 0"
+                  [class.negative]="filteredBalance < 0"
+                >
+                  {{ filteredBalance >= 0 ? '+' : ''
+                  }}{{ filteredBalance | number: '1.2-2' }}
                 </span>
               </div>
             </div>
@@ -544,16 +693,23 @@ interface CategoryAnalysis {
             <div class="report-card">
               <div class="report-header">
                 <h3>Tendencias de Gasto</h3>
-                <button class="btn-small" (click)="generateSpendingReport()">Generar Reporte</button>
+                <button class="btn-small" (click)="generateSpendingReport()">
+                  Generar Reporte
+                </button>
               </div>
               <div class="report-content">
                 <div class="trend-chart">
                   <div class="trend-bars">
                     <div *ngFor="let month of spendingTrends" class="trend-bar">
                       <div class="trend-label">{{ month.label }}</div>
-                      <div class="trend-value">{{ month.value | number:'1.2-2' }}</div>
+                      <div class="trend-value">
+                        {{ month.value | number: '1.2-2' }}
+                      </div>
                       <div class="trend-indicator">
-                        <div class="indicator-bar" [style.height.%]="(month.value / maxTrendValue) * 100"></div>
+                        <div
+                          class="indicator-bar"
+                          [style.height.%]="(month.value / maxTrendValue) * 100"
+                        ></div>
                       </div>
                     </div>
                   </div>
@@ -565,20 +721,32 @@ interface CategoryAnalysis {
             <div class="report-card">
               <div class="report-header">
                 <h3>Análisis por Categoría</h3>
-                <button class="btn-small" (click)="exportCategoryReport()">Exportar</button>
+                <button class="btn-small" (click)="exportCategoryReport()">
+                  Exportar
+                </button>
               </div>
               <div class="report-content">
                 <div class="category-analysis">
-                  <div *ngFor="let analysis of categoryAnalysis" class="analysis-item">
+                  <div
+                    *ngFor="let analysis of categoryAnalysis"
+                    class="analysis-item"
+                  >
                     <div class="analysis-header">
-                      <span class="analysis-category">{{ analysis.category }}</span>
-                      <span class="analysis-percentage">{{ analysis.percentage }}%</span>
+                      <span class="analysis-category">{{
+                        analysis.category
+                      }}</span>
+                      <span class="analysis-percentage"
+                        >{{ analysis.percentage }}%</span
+                      >
                     </div>
                     <div class="progress-bar">
-                      <div class="progress-fill" [style.width.%]="analysis.percentage"></div>
+                      <div
+                        class="progress-fill"
+                        [style.width.%]="analysis.percentage"
+                      ></div>
                     </div>
                     <div class="analysis-details">
-                      <span>{{ analysis.amount | number:'1.2-2' }}</span>
+                      <span>{{ analysis.amount | number: '1.2-2' }}</span>
                       <small>{{ analysis.trend }} vs período anterior</small>
                     </div>
                   </div>
@@ -590,13 +758,22 @@ interface CategoryAnalysis {
             <div class="report-card">
               <div class="report-header">
                 <h3>Progreso de Ahorro</h3>
-                <button class="btn-small" (click)="adjustSavingsGoal()">Ajustar Meta</button>
+                <button class="btn-small" (click)="adjustSavingsGoal()">
+                  Ajustar Meta
+                </button>
               </div>
               <div class="report-content">
                 <div class="savings-progress">
                   <div class="savings-circle">
                     <svg width="120" height="120" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--btn-primary-border)" stroke-width="8"/>
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        fill="none"
+                        stroke="var(--btn-primary-border)"
+                        stroke-width="8"
+                      />
                       <circle
                         cx="50"
                         cy="50"
@@ -606,10 +783,19 @@ interface CategoryAnalysis {
                         stroke-width="8"
                         stroke-linecap="round"
                         [attr.stroke-dasharray]="283"
-                        [attr.stroke-dashoffset]="283 - (283 * savingsProgress) / 100"
+                        [attr.stroke-dashoffset]="
+                          283 - (283 * savingsProgress) / 100
+                        "
                         transform="rotate(-90 50 50)"
                       />
-                      <text x="50" y="55" text-anchor="middle" font-size="20" font-weight="bold" fill="var(--text)">
+                      <text
+                        x="50"
+                        y="55"
+                        text-anchor="middle"
+                        font-size="20"
+                        font-weight="bold"
+                        fill="var(--text)"
+                      >
                         {{ savingsProgress }}%
                       </text>
                     </svg>
@@ -617,15 +803,21 @@ interface CategoryAnalysis {
                   <div class="savings-details">
                     <div class="savings-item">
                       <span class="savings-label">Meta:</span>
-                      <span class="savings-value">{{ savingsTarget | number:'1.2-2' }}</span>
+                      <span class="savings-value">{{
+                        savingsTarget | number: '1.2-2'
+                      }}</span>
                     </div>
                     <div class="savings-item">
                       <span class="savings-label">Actual:</span>
-                      <span class="savings-value">{{ totalSavings | number:'1.2-2' }}</span>
+                      <span class="savings-value">{{
+                        totalSavings | number: '1.2-2'
+                      }}</span>
                     </div>
                     <div class="savings-item">
                       <span class="savings-label">Faltante:</span>
-                      <span class="savings-value">{{ remainingSavings | number:'1.2-2' }}</span>
+                      <span class="savings-value">{{
+                        remainingSavings | number: '1.2-2'
+                      }}</span>
                     </div>
                     <div class="savings-item">
                       <span class="savings-label">Proyección:</span>
@@ -650,21 +842,34 @@ interface CategoryAnalysis {
                     <div class="indicator-label">Tasa de Ahorro</div>
                     <div class="indicator-value">{{ savingsRate }}%</div>
                     <div class="indicator-bar">
-                      <div class="indicator-fill" [style.width.%]="savingsRate"></div>
+                      <div
+                        class="indicator-fill"
+                        [style.width.%]="savingsRate"
+                      ></div>
                     </div>
                   </div>
                   <div class="indicator">
                     <div class="indicator-label">Uso Presupuesto</div>
-                    <div class="indicator-value">{{ budgetUsagePercentage }}%</div>
+                    <div class="indicator-value">
+                      {{ budgetUsagePercentage }}%
+                    </div>
                     <div class="indicator-bar">
-                      <div class="indicator-fill" [class]="budgetUsageClass" [style.width.%]="budgetUsagePercentage"></div>
+                      <div
+                        class="indicator-fill"
+                        [class]="budgetUsageClass"
+                        [style.width.%]="budgetUsagePercentage"
+                      ></div>
                     </div>
                   </div>
                   <div class="indicator">
                     <div class="indicator-label">Deuda/Ingreso</div>
                     <div class="indicator-value">{{ debtToIncomeRatio }}%</div>
                     <div class="indicator-bar">
-                      <div class="indicator-fill" [class]="debtRatioClass" [style.width.%]="debtToIncomeRatio"></div>
+                      <div
+                        class="indicator-fill"
+                        [class]="debtRatioClass"
+                        [style.width.%]="debtToIncomeRatio"
+                      ></div>
                     </div>
                   </div>
                 </div>
@@ -682,12 +887,20 @@ interface CategoryAnalysis {
     </div>
 
     <!-- Transaction Form Panel -->
-    <div *ngIf="showTransactionForm" class="detail-panel-overlay" (click)="closeTransactionForm()">
+    <div
+      *ngIf="showTransactionForm"
+      class="detail-panel-overlay"
+      (click)="closeTransactionForm()"
+    >
       <div class="detail-panel transaction-form" (click)="handleClick($event)">
         <button class="close-btn" (click)="closeTransactionForm()">×</button>
 
         <div class="transaction-form-content">
-          <h2>{{ editingTransaction ? 'Editar Transacción' : 'Nueva Transacción' }}</h2>
+          <h2>
+            {{
+              editingTransaction ? 'Editar Transacción' : 'Nueva Transacción'
+            }}
+          </h2>
 
           <form (ngSubmit)="saveTransaction()">
             <div class="form-group">
@@ -713,7 +926,12 @@ interface CategoryAnalysis {
             <div class="form-row">
               <div class="form-group">
                 <label>Fecha</label>
-                <input type="date" [(ngModel)]="transactionForm.date" name="date" required>
+                <input
+                  type="date"
+                  [(ngModel)]="transactionForm.date"
+                  name="date"
+                  required
+                />
               </div>
 
               <div class="form-group">
@@ -726,7 +944,7 @@ interface CategoryAnalysis {
                   min="0"
                   required
                   placeholder="0.00"
-                >
+                />
               </div>
             </div>
 
@@ -738,15 +956,22 @@ interface CategoryAnalysis {
                 name="description"
                 required
                 placeholder="Ej: Compra en supermercado"
-              >
+              />
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label>Categoría</label>
-                <select [(ngModel)]="transactionForm.category" name="category" required>
+                <select
+                  [(ngModel)]="transactionForm.category"
+                  name="category"
+                  required
+                >
                   <option value="">Seleccionar categoría</option>
-                  <option *ngFor="let category of categories" [value]="category.name">
+                  <option
+                    *ngFor="let category of categories"
+                    [value]="category.name"
+                  >
                     {{ category.icon }} {{ category.name }}
                   </option>
                 </select>
@@ -759,14 +984,18 @@ interface CategoryAnalysis {
                   [(ngModel)]="transactionForm.subcategory"
                   name="subcategory"
                   placeholder="Opcional"
-                >
+                />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label>Cuenta</label>
-                <select [(ngModel)]="transactionForm.account" name="account" required>
+                <select
+                  [(ngModel)]="transactionForm.account"
+                  name="account"
+                  required
+                >
                   <option value="Efectivo">Efectivo</option>
                   <option value="Banco A">Banco A</option>
                   <option value="Banco B">Banco B</option>
@@ -781,7 +1010,7 @@ interface CategoryAnalysis {
                     type="checkbox"
                     [(ngModel)]="transactionForm.recurring"
                     name="recurring"
-                  >
+                  />
                   <span class="toggle-slider"></span>
                   Transacción recurrente
                 </label>
@@ -790,7 +1019,10 @@ interface CategoryAnalysis {
 
             <div class="form-group" *ngIf="transactionForm.recurring">
               <label>Frecuencia</label>
-              <select [(ngModel)]="transactionForm.recurringType" name="recurringType">
+              <select
+                [(ngModel)]="transactionForm.recurringType"
+                name="recurringType"
+              >
                 <option value="monthly">Mensual</option>
                 <option value="weekly">Semanal</option>
                 <option value="yearly">Anual</option>
@@ -808,7 +1040,11 @@ interface CategoryAnalysis {
             </div>
 
             <div class="form-actions">
-              <button type="button" class="btn" (click)="closeTransactionForm()">
+              <button
+                type="button"
+                class="btn"
+                (click)="closeTransactionForm()"
+              >
                 Cancelar
               </button>
               <button type="submit" class="btn-primary">
@@ -822,1119 +1058,1207 @@ interface CategoryAnalysis {
 
     <!-- Quick Actions -->
     <div class="quick-actions-panel">
-      <button class="action-btn" (click)="addTransaction()" title="Nueva Transacción">
+      <button
+        class="action-btn"
+        (click)="addTransaction()"
+        title="Nueva Transacción"
+      >
         <span>+</span>
       </button>
-      <button class="action-btn" (click)="quickBudget()" title="Presupuesto Rápido">
+      <button
+        class="action-btn"
+        (click)="quickBudget()"
+        title="Presupuesto Rápido"
+      >
         <span>💸</span>
       </button>
-      <button class="action-btn" (click)="generateReport()" title="Generar Reporte">
+      <button
+        class="action-btn"
+        (click)="generateReport()"
+        title="Generar Reporte"
+      >
         <span>📊</span>
       </button>
     </div>
   `,
-  styles: [`
-    :host {
-      display: block;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    /* Header */
-    .budget-header {
-      background: var(--dropdown-bg);
-      border-bottom: 1px solid var(--btn-primary-border);
-      padding: 1rem 2rem;
-    }
-
-    .header-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .header-left h1 {
-      margin: 0 0 0.25rem 0;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    .header-left p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .period-selector {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .period-selector select {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-    }
-
-    .date-navigation {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 0.25rem;
-    }
-
-    .date-navigation button {
-      padding: 0.25rem 0.5rem;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.25rem;
-    }
-
-    .date-navigation button:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .date-navigation span {
-      padding: 0 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-
-    /* Summary Cards */
-    .summary-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-
-    .summary-card {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .summary-card.income { border-left: 4px solid #10b981; }
-    .summary-card.expense { border-left: 4px solid #ef4444; }
-    .summary-card.balance { border-left: 4px solid #3b82f6; }
-    .summary-card.savings { border-left: 4px solid #8b5cf6; }
-
-    .summary-icon {
-      font-size: 2rem;
-    }
-
-    .summary-content {
-      flex: 1;
-    }
-
-    .summary-label {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .summary-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .summary-value.positive { color: #10b981; }
-    .summary-value.negative { color: #ef4444; }
-
-    .summary-change {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .summary-change span.positive { color: #10b981; }
-    .summary-change span.negative { color: #ef4444; }
-
-    /* Main Container */
-    .budget-container {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      min-height: calc(100vh - 250px);
-    }
-
-    @media (max-width: 1024px) {
-      .budget-container {
-        grid-template-columns: 1fr;
+  styles: [
+    `
+      :host {
+        display: block;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
       }
-    }
 
-    /* Sidebar */
-    .budget-sidebar {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1rem;
-      height: fit-content;
-    }
-
-    .sidebar-section {
-      margin-bottom: 2rem;
-    }
-
-    .sidebar-section h3 {
-      margin: 0 0 1rem 0;
-      font-size: 1rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Budget Overview */
-    .budget-overview {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 1rem;
-    }
-
-    .overview-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
-    .overview-label {
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .overview-value {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .overview-value.positive { color: #10b981; }
-    .overview-value.negative { color: #ef4444; }
-
-    .overview-progress {
-      margin-top: 1rem;
-    }
-
-    /* Filters */
-    .filter-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .filter-options,
-    .category-filters,
-    .period-filters {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .filter-options button,
-    .category-filters button,
-    .period-filters button {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .category-filters button {
-      border-left-width: 4px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .filter-options button:hover,
-    .filter-options button.active,
-    .category-filters button:hover,
-    .category-filters button.active,
-    .period-filters button:hover,
-    .period-filters button.active {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-    }
-
-    .clear-btn {
-      width: 100%;
-      margin-top: 0.5rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-    }
-
-    .clear-btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    /* Quick Stats */
-    .quick-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .stat-item {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 0.75rem;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-value {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Main Area */
-    .budget-main {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
-
-    /* Tabs */
-    .tabs-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--btn-primary-border);
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-    }
-
-    .tabs button {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .tabs button.active {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-    }
-
-    .view-controls {
-      display: flex;
-      gap: 0.25rem;
-      background: var(--btn-bg);
-      padding: 0.25rem;
-      border-radius: 0.5rem;
-    }
-
-    .view-controls button {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.375rem;
-    }
-
-    .view-controls button.active {
-      background: var(--header-grad);
-      color: white;
-    }
-
-    /* Tab Content */
-    .tab-content {
-      padding: 1.5rem;
-    }
-
-    /* Dashboard Tab */
-    .dashboard-tab {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .dashboard-card {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .card-header h3 {
-      margin: 0;
-      font-size: 1.125rem;
-      color: var(--text);
-    }
-
-    /* Budget Categories */
-    .budget-categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1rem;
-    }
-
-    .category-card {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 1rem;
-    }
-
-    .category-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .category-info {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .category-info strong {
-      display: block;
-      font-size: 0.875rem;
-    }
-
-    .category-info small {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .status-badge {
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .status-badge.under { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-    .status-badge.over { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-    .status-badge.on-track { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-
-    .category-progress {
-      margin-bottom: 1rem;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .progress-info .amount {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .progress-info .total {
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .progress-details {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.5rem;
-      font-size: 0.75rem;
-    }
-
-    .remaining {
-      color: var(--muted);
-    }
-
-    .percentage {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .category-subcategories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .subcategory-tag {
-      padding: 0.125rem 0.375rem;
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      font-size: 0.625rem;
-    }
-
-    /* Expense Chart */
-    .expense-chart {
-      height: 200px;
-      position: relative;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.75rem;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--muted);
-    }
-
-    .legend-color {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-    }
-
-    .chart-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 1rem;
-      height: 120px;
-      padding: 1rem;
-      border-bottom: 1px solid var(--btn-primary-border);
-    }
-
-    .chart-bar {
-      flex: 1;
-      border-radius: 0.25rem 0.25rem 0 0;
-      position: relative;
-      transition: height 0.3s ease;
-      min-height: 10px;
-    }
-
-    .bar-value {
-      position: absolute;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.75rem;
-      color: var(--text);
-      background: var(--dropdown-bg);
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.25rem;
-      border: 1px solid var(--btn-primary-border);
-      white-space: nowrap;
-    }
-
-    .chart-labels {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.5rem 0;
-    }
-
-    .chart-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-      flex: 1;
-    }
-
-    /* Recent Transactions */
-    .recent-transactions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .transaction-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.75rem;
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-    }
-
-    .transaction-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-    }
-
-    .transaction-icon.income { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-    .transaction-icon.expense { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-
-    .transaction-info {
-      flex: 1;
-    }
-
-    .transaction-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.25rem;
-    }
-
-    .transaction-amount {
-      font-weight: 600;
-    }
-
-    .transaction-amount.income { color: #10b981; }
-    .transaction-amount.expense { color: #ef4444; }
-
-    .transaction-details {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .transaction-actions {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    /* Financial Goals */
-    .financial-goals {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-
-    .goal-card {
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      padding: 1rem;
-    }
-
-    .goal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .goal-header h4 {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--text);
-    }
-
-    .priority-badge {
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .priority-badge.low { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-    .priority-badge.medium { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-    .priority-badge.high { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-    .priority-badge.critical { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-
-    .goal-progress {
-      margin-bottom: 1rem;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.5rem;
-      font-size: 0.75rem;
-    }
-
-    .goal-details {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .goal-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    /* Transactions Tab */
-    .transactions-tab {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .list-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .list-header h3 {
-      margin: 0;
-      font-size: 1.125rem;
-      color: var(--text);
-    }
-
-    .list-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .search-box {
-      position: relative;
-    }
-
-    .search-box input {
-      padding: 0.5rem 1rem 0.5rem 2rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      width: 200px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-    }
-
-    .transactions-table {
-      overflow-x: auto;
-    }
-
-    .transactions-table table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .transactions-table th {
-      padding: 0.75rem 1rem;
-      text-align: left;
-      font-weight: 600;
-      color: var(--text);
-      border-bottom: 2px solid var(--btn-primary-border);
-      font-size: 0.875rem;
-      white-space: nowrap;
-    }
-
-    .transactions-table td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--btn-primary-border);
-    }
-
-    .transaction-cell {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .transaction-icon-small {
-      font-size: 1rem;
-    }
-
-    .recurring-badge {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .category-badge {
-      padding: 0.25rem 0.5rem;
-      color: white;
-      border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .amount-cell {
-      font-weight: 600;
-    }
-
-    .amount-cell.income { color: #10b981; }
-    .amount-cell.expense { color: #ef4444; }
-
-    .action-buttons {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .icon-btn-small {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      border-radius: 0.375rem;
-      font-size: 0.875rem;
-    }
-
-    .icon-btn-small:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .transactions-summary {
-      display: flex;
-      justify-content: flex-end;
-      gap: 2rem;
-      padding: 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-    }
-
-    .summary-item {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .summary-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .summary-value {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .summary-value.positive { color: #10b981; }
-    .summary-value.negative { color: #ef4444; }
-
-    /* Reports Tab */
-    .reports-tab {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .reports-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .report-card {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-    }
-
-    .report-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .report-header h3 {
-      margin: 0;
-      font-size: 1.125rem;
-      color: var(--text);
-    }
-
-    .health-score {
-      padding: 0.25rem 0.75rem;
-      border-radius: 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .health-score.good { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-    .health-score.warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-    .health-score.poor { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-
-    /* Transaction Form */
-    .transaction-form {
-      max-width: 500px;
-    }
-
-    .transaction-form-content {
-      padding: 2rem;
-    }
-
-    .transaction-form-content h2 {
-      margin: 0 0 1.5rem 0;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      font-size: 0.875rem;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .type-selector {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .type-selector button {
-      flex: 1;
-      padding: 0.75rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .type-selector button.active {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      margin-top: 2rem;
-    }
-
-    /* Quick Actions */
-    .quick-actions-panel {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      z-index: 100;
-    }
-
-    .action-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--header-grad);
-      color: white;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-      transition: all 0.3s ease;
-    }
-
-    .action-btn:hover {
-      transform: scale(1.1);
-    }
-
-    /* Buttons */
-    .btn {
-      padding: 0.5rem 1rem;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-primary-border);
-      border-radius: 0.5rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .btn-primary {
-      background: var(--header-grad);
-      color: white;
-      border: none;
-      padding: 0.5rem 1.5rem;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .btn-small {
-      padding: 0.375rem 0.75rem;
-      font-size: 0.75rem;
-      border-radius: 0.5rem;
-      border: none;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .budget-container {
-        padding: 1rem;
+      /* Header */
+      .budget-header {
+        background: var(--dropdown-bg);
+        border-bottom: 1px solid var(--btn-primary-border);
+        padding: 1rem 2rem;
       }
 
       .header-main {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .header-left h1 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.5rem;
+        color: var(--text);
+      }
+
+      .header-left p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
       }
 
       .header-right {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
       }
 
       .period-selector {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
       }
 
+      .period-selector select {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+      }
+
+      .date-navigation {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 0.25rem;
+      }
+
+      .date-navigation button {
+        padding: 0.25rem 0.5rem;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.25rem;
+      }
+
+      .date-navigation button:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      .date-navigation span {
+        padding: 0 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      /* Summary Cards */
       .summary-cards {
-        grid-template-columns: 1fr 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
       }
 
+      .summary-card {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .summary-card.income {
+        border-left: 4px solid #10b981;
+      }
+      .summary-card.expense {
+        border-left: 4px solid #ef4444;
+      }
+      .summary-card.balance {
+        border-left: 4px solid #3b82f6;
+      }
+      .summary-card.savings {
+        border-left: 4px solid #8b5cf6;
+      }
+
+      .summary-icon {
+        font-size: 2rem;
+      }
+
+      .summary-content {
+        flex: 1;
+      }
+
+      .summary-label {
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .summary-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .summary-value.positive {
+        color: #10b981;
+      }
+      .summary-value.negative {
+        color: #ef4444;
+      }
+
+      .summary-change {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .summary-change span.positive {
+        color: #10b981;
+      }
+      .summary-change span.negative {
+        color: #ef4444;
+      }
+
+      /* Main Container */
+      .budget-container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        min-height: calc(100vh - 250px);
+      }
+
+      @media (max-width: 1024px) {
+        .budget-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Sidebar */
+      .budget-sidebar {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        height: fit-content;
+      }
+
+      .sidebar-section {
+        margin-bottom: 2rem;
+      }
+
+      .sidebar-section h3 {
+        margin: 0 0 1rem 0;
+        font-size: 1rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Budget Overview */
+      .budget-overview {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+
+      .overview-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+      }
+
+      .overview-label {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .overview-value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .overview-value.positive {
+        color: #10b981;
+      }
+      .overview-value.negative {
+        color: #ef4444;
+      }
+
+      .overview-progress {
+        margin-top: 1rem;
+      }
+
+      /* Filters */
+      .filter-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .filter-options,
+      .category-filters,
+      .period-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .filter-options button,
+      .category-filters button,
+      .period-filters button {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .category-filters button {
+        border-left-width: 4px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .filter-options button:hover,
+      .filter-options button.active,
+      .category-filters button:hover,
+      .category-filters button.active,
+      .period-filters button:hover,
+      .period-filters button.active {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+      }
+
+      .clear-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+      }
+
+      .clear-btn:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      /* Quick Stats */
+      .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-item {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-value {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* Main Area */
+      .budget-main {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+
+      /* Tabs */
+      .tabs-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--btn-primary-border);
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+      }
+
+      .tabs button {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .tabs button.active {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+      }
+
+      .view-controls {
+        display: flex;
+        gap: 0.25rem;
+        background: var(--btn-bg);
+        padding: 0.25rem;
+        border-radius: 0.5rem;
+      }
+
+      .view-controls button {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.375rem;
+      }
+
+      .view-controls button.active {
+        background: var(--header-grad);
+        color: white;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        padding: 1.5rem;
+      }
+
+      /* Dashboard Tab */
+      .dashboard-tab {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .dashboard-card {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        color: var(--text);
+      }
+
+      /* Budget Categories */
       .budget-categories {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
       }
 
+      .category-card {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+
+      .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .category-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .category-info strong {
+        display: block;
+        font-size: 0.875rem;
+      }
+
+      .category-info small {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .status-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .status-badge.under {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .status-badge.over {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+      .status-badge.on-track {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .category-progress {
+        margin-bottom: 1rem;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-info .amount {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .progress-info .total {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .progress-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+      }
+
+      .remaining {
+        color: var(--muted);
+      }
+
+      .percentage {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .category-subcategories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .subcategory-tag {
+        padding: 0.125rem 0.375rem;
+        background: var(--btn-bg);
+        color: var(--text);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        font-size: 0.625rem;
+      }
+
+      /* Expense Chart */
+      .expense-chart {
+        height: 200px;
+        position: relative;
+      }
+
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.75rem;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+      }
+
+      .legend-color {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+      }
+
+      .chart-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        height: 120px;
+        padding: 1rem;
+        border-bottom: 1px solid var(--btn-primary-border);
+      }
+
+      .chart-bar {
+        flex: 1;
+        border-radius: 0.25rem 0.25rem 0 0;
+        position: relative;
+        transition: height 0.3s ease;
+        min-height: 10px;
+      }
+
+      .bar-value {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        color: var(--text);
+        background: var(--dropdown-bg);
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--btn-primary-border);
+        white-space: nowrap;
+      }
+
+      .chart-labels {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+      }
+
+      .chart-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-align: center;
+        flex: 1;
+      }
+
+      /* Recent Transactions */
+      .recent-transactions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .transaction-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem;
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+      }
+
+      .transaction-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+      }
+
+      .transaction-icon.income {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .transaction-icon.expense {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .transaction-info {
+        flex: 1;
+      }
+
+      .transaction-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.25rem;
+      }
+
+      .transaction-amount {
+        font-weight: 600;
+      }
+
+      .transaction-amount.income {
+        color: #10b981;
+      }
+      .transaction-amount.expense {
+        color: #ef4444;
+      }
+
+      .transaction-details {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .transaction-actions {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      /* Financial Goals */
       .financial-goals {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
       }
 
-      .reports-grid {
-        grid-template-columns: 1fr;
+      .goal-card {
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+
+      .goal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .goal-header h4 {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--text);
+      }
+
+      .priority-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .priority-badge.low {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .priority-badge.medium {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+      .priority-badge.high {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+      }
+      .priority-badge.critical {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .goal-progress {
+        margin-bottom: 1rem;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+      }
+
+      .goal-details {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .goal-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      /* Transactions Tab */
+      .transactions-tab {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .list-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        color: var(--text);
+      }
+
+      .list-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .search-box {
+        position: relative;
+      }
+
+      .search-box input {
+        padding: 0.5rem 1rem 0.5rem 2rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        width: 200px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+
+      .transactions-table {
+        overflow-x: auto;
+      }
+
+      .transactions-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .transactions-table th {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text);
+        border-bottom: 2px solid var(--btn-primary-border);
+        font-size: 0.875rem;
+        white-space: nowrap;
+      }
+
+      .transactions-table td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--btn-primary-border);
+      }
+
+      .transaction-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .transaction-icon-small {
+        font-size: 1rem;
+      }
+
+      .recurring-badge {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .category-badge {
+        padding: 0.25rem 0.5rem;
+        color: white;
+        border-radius: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .amount-cell {
+        font-weight: 600;
+      }
+
+      .amount-cell.income {
+        color: #10b981;
+      }
+      .amount-cell.expense {
+        color: #ef4444;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .icon-btn-small {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+      }
+
+      .icon-btn-small:hover {
+        background: var(--btn-bg-hover);
       }
 
       .transactions-summary {
-        flex-direction: column;
-        gap: 1rem;
-        align-items: stretch;
+        display: flex;
+        justify-content: flex-end;
+        gap: 2rem;
+        padding: 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
       }
 
       .summary-item {
-        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .summary-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .summary-value {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .summary-value.positive {
+        color: #10b981;
+      }
+      .summary-value.negative {
+        color: #ef4444;
+      }
+
+      /* Reports Tab */
+      .reports-tab {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .report-card {
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+      }
+
+      .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .report-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        color: var(--text);
+      }
+
+      .health-score {
+        padding: 0.25rem 0.75rem;
+        border-radius: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .health-score.good {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+      .health-score.warning {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+      }
+      .health-score.poor {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      /* Transaction Form */
+      .transaction-form {
+        max-width: 500px;
+      }
+
+      .transaction-form-content {
+        padding: 2rem;
+      }
+
+      .transaction-form-content h2 {
+        margin: 0 0 1.5rem 0;
+        font-size: 1.5rem;
+        color: var(--text);
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        font-size: 0.875rem;
+      }
+
+      .form-group textarea {
+        resize: vertical;
       }
 
       .form-row {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
       }
 
+      .type-selector {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .type-selector button {
+        flex: 1;
+        padding: 0.75rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .type-selector button.active {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      /* Quick Actions */
       .quick-actions-panel {
-        bottom: 1rem;
-        right: 1rem;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        z-index: 100;
       }
-    }
 
-    /* Utility Classes */
-    .positive { color: #10b981; }
-    .negative { color: #ef4444; }
-    .warning { color: #f59e0b; }
-  `]
+      .action-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--header-grad);
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .action-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 0.5rem 1rem;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-primary-border);
+        border-radius: 0.5rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn:hover {
+        background: var(--btn-bg-hover);
+      }
+
+      .btn-primary {
+        background: var(--header-grad);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .btn-small {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .btn-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .budget-container {
+          padding: 1rem;
+        }
+
+        .header-main {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .header-right {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .period-selector {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .summary-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .budget-categories {
+          grid-template-columns: 1fr;
+        }
+
+        .financial-goals {
+          grid-template-columns: 1fr;
+        }
+
+        .reports-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .transactions-summary {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: stretch;
+        }
+
+        .summary-item {
+          align-items: stretch;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .quick-actions-panel {
+          bottom: 1rem;
+          right: 1rem;
+        }
+      }
+
+      /* Utility Classes */
+      .positive {
+        color: #10b981;
+      }
+      .negative {
+        color: #ef4444;
+      }
+      .warning {
+        color: #f59e0b;
+      }
+    `,
+  ],
 })
 export class BudgetComponent implements OnInit, OnDestroy {
   // Datos de ejemplo - Categorías de presupuesto
@@ -1950,7 +2274,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: 50,
       percentage: 96,
       status: 'under',
-      subcategories: ['Alquiler', 'Hipoteca', 'Mantenimiento', 'Seguro']
+      subcategories: ['Alquiler', 'Hipoteca', 'Mantenimiento', 'Seguro'],
     },
     {
       id: '2',
@@ -1963,7 +2287,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: -50,
       percentage: 108,
       status: 'over',
-      subcategories: ['Supermercado', 'Restaurantes', 'Delivery']
+      subcategories: ['Supermercado', 'Restaurantes', 'Delivery'],
     },
     {
       id: '3',
@@ -1976,7 +2300,12 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: 20,
       percentage: 95,
       status: 'under',
-      subcategories: ['Gasolina', 'Mantenimiento', 'Transporte público', 'Parking']
+      subcategories: [
+        'Gasolina',
+        'Mantenimiento',
+        'Transporte público',
+        'Parking',
+      ],
     },
     {
       id: '4',
@@ -1989,7 +2318,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: 50,
       percentage: 83,
       status: 'under',
-      subcategories: ['Seguro médico', 'Medicamentos', 'Consultas']
+      subcategories: ['Seguro médico', 'Medicamentos', 'Consultas'],
     },
     {
       id: '5',
@@ -2002,7 +2331,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: -20,
       percentage: 110,
       status: 'over',
-      subcategories: ['Cine', 'Streaming', 'Eventos', 'Hobbies']
+      subcategories: ['Cine', 'Streaming', 'Eventos', 'Hobbies'],
     },
     {
       id: '6',
@@ -2015,7 +2344,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: 0,
       percentage: 100,
       status: 'on-track',
-      subcategories: ['Nómina', 'Bonus', 'Comisiones']
+      subcategories: ['Nómina', 'Bonus', 'Comisiones'],
     },
     {
       id: '7',
@@ -2028,8 +2357,8 @@ export class BudgetComponent implements OnInit, OnDestroy {
       remaining: 50,
       percentage: 92,
       status: 'under',
-      subcategories: ['Fondo emergencia', 'Vacaciones', 'Inversiones']
-    }
+      subcategories: ['Fondo emergencia', 'Vacaciones', 'Inversiones'],
+    },
   ];
 
   // Datos de ejemplo - Transacciones
@@ -2045,7 +2374,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurring: true,
       recurringType: 'monthly',
       tags: ['necesario', 'fijo'],
-      account: 'Banco A'
+      account: 'Banco A',
     },
     {
       id: '2',
@@ -2058,7 +2387,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurring: true,
       recurringType: 'weekly',
       tags: ['necesario'],
-      account: 'Tarjeta Crédito'
+      account: 'Tarjeta Crédito',
     },
     {
       id: '3',
@@ -2071,7 +2400,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurring: true,
       recurringType: 'monthly',
       tags: ['ingreso', 'principal'],
-      account: 'Banco A'
+      account: 'Banco A',
     },
     {
       id: '4',
@@ -2083,7 +2412,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       type: 'expense',
       recurring: true,
       tags: ['necesario'],
-      account: 'Efectivo'
+      account: 'Efectivo',
     },
     {
       id: '5',
@@ -2095,7 +2424,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       type: 'expense',
       recurring: false,
       tags: ['ocio'],
-      account: 'Tarjeta Crédito'
+      account: 'Tarjeta Crédito',
     },
     {
       id: '6',
@@ -2108,7 +2437,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurring: true,
       recurringType: 'monthly',
       tags: ['necesario', 'fijo'],
-      account: 'Banco A'
+      account: 'Banco A',
     },
     {
       id: '7',
@@ -2121,8 +2450,8 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurring: true,
       recurringType: 'monthly',
       tags: ['ahorro'],
-      account: 'Banco B'
-    }
+      account: 'Banco B',
+    },
   ];
 
   // Datos de ejemplo - Metas financieras
@@ -2135,7 +2464,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       deadline: new Date('2024-12-31'),
       priority: 'high',
       progress: 65,
-      category: 'emergency'
+      category: 'emergency',
     },
     {
       id: '2',
@@ -2145,7 +2474,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       deadline: new Date('2024-08-31'),
       priority: 'medium',
       progress: 24,
-      category: 'vacation'
+      category: 'vacation',
     },
     {
       id: '3',
@@ -2155,8 +2484,8 @@ export class BudgetComponent implements OnInit, OnDestroy {
       deadline: new Date('2025-06-30'),
       priority: 'medium',
       progress: 32,
-      category: 'car'
-    }
+      category: 'car',
+    },
   ];
 
   // Estado del componente
@@ -2185,14 +2514,14 @@ export class BudgetComponent implements OnInit, OnDestroy {
     recurringType: 'monthly' as 'daily' | 'weekly' | 'monthly' | 'yearly',
     tags: [] as string[],
     notes: '',
-    account: 'Efectivo'
+    account: 'Efectivo',
   };
 
   // Tabs
   tabs: Tab[] = [
     { id: 'dashboard', label: 'Dashboard', icon: '📊' },
     { id: 'transactions', label: 'Transacciones', icon: '📝' },
-    { id: 'reports', label: 'Reportes', icon: '📈' }
+    { id: 'reports', label: 'Reportes', icon: '📈' },
   ];
 
   // Period filters
@@ -2201,7 +2530,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
     { id: 'week', label: 'Esta semana' },
     { id: 'month', label: 'Este mes' },
     { id: 'quarter', label: 'Este trimestre' },
-    { id: 'year', label: 'Este año' }
+    { id: 'year', label: 'Este año' },
   ];
 
   // Spending trends data
@@ -2211,7 +2540,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
     { label: 'Mar', value: 1900 },
     { label: 'Abr', value: 2200 },
     { label: 'May', value: 2050 },
-    { label: 'Jun', value: 2350 }
+    { label: 'Jun', value: 2350 },
   ];
 
   // Category analysis data
@@ -2220,14 +2549,14 @@ export class BudgetComponent implements OnInit, OnDestroy {
     { category: 'Alimentación', amount: 650, percentage: 20, trend: '+5%' },
     { category: 'Transporte', amount: 380, percentage: 12, trend: '-3%' },
     { category: 'Salud', amount: 250, percentage: 8, trend: '-10%' },
-    { category: 'Entretenimiento', amount: 220, percentage: 7, trend: '+15%' }
+    { category: 'Entretenimiento', amount: 220, percentage: 7, trend: '+15%' },
   ];
 
   // Health recommendations
   healthRecommendations: string[] = [
     'Reduce gastos en entretenimiento en un 15%',
     'Aumenta tu tasa de ahorro al 20%',
-    'Considera refinanciar tu deuda'
+    'Considera refinanciar tu deuda',
   ];
 
   // Estadísticas
@@ -2278,21 +2607,21 @@ export class BudgetComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.calculateStatistics();
     this.filteredTransactions = [...this.transactions];
-    this.expenseCategories = this.categories.filter(c => c.type === 'expense');
+    this.expenseCategories = this.categories.filter(
+      (c) => c.type === 'expense',
+    );
     this.recentTransactions = [...this.transactions]
       .sort((a, b) => b.date.getTime() - a.date.getTime())
       .slice(0, 5);
 
-    this.maxExpense = Math.max(...this.expenseCategories.map(c => c.actual));
-    this.maxTrendValue = Math.max(...this.spendingTrends.map(t => t.value));
+    this.maxExpense = Math.max(...this.expenseCategories.map((c) => c.actual));
+    this.maxTrendValue = Math.max(...this.spendingTrends.map((t) => t.value));
 
-    this.searchSubject.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      takeUntil(this.destroy)
-    ).subscribe(() => {
-      this.filterTransactions();
-    });
+    this.searchSubject
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy))
+      .subscribe(() => {
+        this.filterTransactions();
+      });
   }
 
   ngOnDestroy() {
@@ -2322,38 +2651,47 @@ export class BudgetComponent implements OnInit, OnDestroy {
   calculateStatistics() {
     // Totales por categoría
     this.totalIncome = this.categories
-      .filter(c => c.type === 'income')
+      .filter((c) => c.type === 'income')
       .reduce((sum, c) => sum + c.actual, 0);
 
     this.totalExpenses = this.categories
-      .filter(c => c.type === 'expense' || c.type === 'savings')
+      .filter((c) => c.type === 'expense' || c.type === 'savings')
       .reduce((sum, c) => sum + c.actual, 0);
 
     this.balance = this.totalIncome - this.totalExpenses;
-    this.savingsRate = this.totalIncome > 0 ? Math.round((this.totalSavings / this.totalIncome) * 100) : 0;
-    this.savingsProgress = Math.round((this.totalSavings / this.savingsTarget) * 100);
+    this.savingsRate =
+      this.totalIncome > 0
+        ? Math.round((this.totalSavings / this.totalIncome) * 100)
+        : 0;
+    this.savingsProgress = Math.round(
+      (this.totalSavings / this.savingsTarget) * 100,
+    );
     this.remainingSavings = this.savingsTarget - this.totalSavings;
 
     // Totales presupuestados
     this.totalBudgeted = this.categories
-      .filter(c => c.type === 'expense')
+      .filter((c) => c.type === 'expense')
       .reduce((sum, c) => sum + c.budgeted, 0);
 
     this.totalActual = this.categories
-      .filter(c => c.type === 'expense')
+      .filter((c) => c.type === 'expense')
       .reduce((sum, c) => sum + c.actual, 0);
 
     this.totalRemaining = this.totalBudgeted - this.totalActual;
-    this.budgetUsagePercentage = this.totalBudgeted > 0 ?
-      Math.round((this.totalActual / this.totalBudgeted) * 100) : 0;
+    this.budgetUsagePercentage =
+      this.totalBudgeted > 0
+        ? Math.round((this.totalActual / this.totalBudgeted) * 100)
+        : 0;
 
     // Estadísticas de transacciones
-    const expenses = this.transactions.filter(t => t.type === 'expense');
-    this.averageExpense = expenses.length > 0 ?
-      expenses.reduce((sum, t) => sum + t.amount, 0) / expenses.length : 0;
+    const expenses = this.transactions.filter((t) => t.type === 'expense');
+    this.averageExpense =
+      expenses.length > 0
+        ? expenses.reduce((sum, t) => sum + t.amount, 0) / expenses.length
+        : 0;
 
-    this.largestExpense = expenses.length > 0 ?
-      Math.max(...expenses.map(t => t.amount)) : 0;
+    this.largestExpense =
+      expenses.length > 0 ? Math.max(...expenses.map((t) => t.amount)) : 0;
   }
 
   filterTransactions() {
@@ -2362,24 +2700,31 @@ export class BudgetComponent implements OnInit, OnDestroy {
     // Filtro por búsqueda
     if (this.searchQuery) {
       const query = this.searchQuery.toLowerCase();
-      filtered = filtered.filter(transaction =>
-        transaction.description.toLowerCase().includes(query) ||
-        transaction.category.toLowerCase().includes(query) ||
-        transaction.subcategory.toLowerCase().includes(query) ||
-        transaction.tags.some(tag => tag.toLowerCase().includes(query))
+      filtered = filtered.filter(
+        (transaction) =>
+          transaction.description.toLowerCase().includes(query) ||
+          transaction.category.toLowerCase().includes(query) ||
+          transaction.subcategory.toLowerCase().includes(query) ||
+          transaction.tags.some((tag) => tag.toLowerCase().includes(query)),
       );
     }
 
     // Filtro por tipo
     if (this.activeTransactionType !== 'all') {
-      filtered = filtered.filter(transaction => transaction.type === this.activeTransactionType);
+      filtered = filtered.filter(
+        (transaction) => transaction.type === this.activeTransactionType,
+      );
     }
 
     // Filtro por categoría
     if (this.selectedCategory) {
-      const categoryName = this.categories.find(c => c.id === this.selectedCategory)?.name;
+      const categoryName = this.categories.find(
+        (c) => c.id === this.selectedCategory,
+      )?.name;
       if (categoryName) {
-        filtered = filtered.filter(transaction => transaction.category === categoryName);
+        filtered = filtered.filter(
+          (transaction) => transaction.category === categoryName,
+        );
       }
     }
 
@@ -2387,21 +2732,25 @@ export class BudgetComponent implements OnInit, OnDestroy {
     const now = new Date();
     const startOfWeek = new Date(now.setDate(now.getDate() - now.getDay()));
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    const startOfQuarter = new Date(now.getFullYear(), Math.floor(now.getMonth() / 3) * 3, 1);
+    const startOfQuarter = new Date(
+      now.getFullYear(),
+      Math.floor(now.getMonth() / 3) * 3,
+      1,
+    );
     const startOfYear = new Date(now.getFullYear(), 0, 1);
 
     switch (this.activePeriodFilter) {
       case 'week':
-        filtered = filtered.filter(t => t.date >= startOfWeek);
+        filtered = filtered.filter((t) => t.date >= startOfWeek);
         break;
       case 'month':
-        filtered = filtered.filter(t => t.date >= startOfMonth);
+        filtered = filtered.filter((t) => t.date >= startOfMonth);
         break;
       case 'quarter':
-        filtered = filtered.filter(t => t.date >= startOfQuarter);
+        filtered = filtered.filter((t) => t.date >= startOfQuarter);
         break;
       case 'year':
-        filtered = filtered.filter(t => t.date >= startOfYear);
+        filtered = filtered.filter((t) => t.date >= startOfYear);
         break;
     }
 
@@ -2411,11 +2760,11 @@ export class BudgetComponent implements OnInit, OnDestroy {
 
   calculateFilteredTotals() {
     this.filteredIncome = this.filteredTransactions
-      .filter(t => t.type === 'income')
+      .filter((t) => t.type === 'income')
       .reduce((sum, t) => sum + t.amount, 0);
 
     this.filteredExpenses = this.filteredTransactions
-      .filter(t => t.type === 'expense')
+      .filter((t) => t.type === 'expense')
       .reduce((sum, t) => sum + t.amount, 0);
 
     this.filteredBalance = this.filteredIncome - this.filteredExpenses;
@@ -2427,7 +2776,8 @@ export class BudgetComponent implements OnInit, OnDestroy {
   }
 
   filterByCategory(categoryId: string) {
-    this.selectedCategory = this.selectedCategory === categoryId ? null : categoryId;
+    this.selectedCategory =
+      this.selectedCategory === categoryId ? null : categoryId;
     this.filterTransactions();
   }
 
@@ -2446,49 +2796,49 @@ export class BudgetComponent implements OnInit, OnDestroy {
 
   // Métodos de utilidad
   getCategoryTypeLabel(type: string): string {
-    const labels: { [key: string]: string } = {
-      'income': 'Ingreso',
-      'expense': 'Gasto',
-      'savings': 'Ahorro',
-      'investment': 'Inversión'
+    const labels: Record<string, string> = {
+      income: 'Ingreso',
+      expense: 'Gasto',
+      savings: 'Ahorro',
+      investment: 'Inversión',
     };
     return labels[type] || type;
   }
 
   getStatusLabel(status: string): string {
-    const labels: { [key: string]: string } = {
-      'under': 'Por debajo',
-      'over': 'Por encima',
-      'on-track': 'En objetivo'
+    const labels: Record<string, string> = {
+      under: 'Por debajo',
+      over: 'Por encima',
+      'on-track': 'En objetivo',
     };
     return labels[status] || status;
   }
 
   getPriorityLabel(priority: string): string {
-    const labels: { [key: string]: string } = {
-      'low': 'Baja',
-      'medium': 'Media',
-      'high': 'Alta',
-      'critical': 'Crítica'
+    const labels: Record<string, string> = {
+      low: 'Baja',
+      medium: 'Media',
+      high: 'Alta',
+      critical: 'Crítica',
     };
     return labels[priority] || priority;
   }
 
   getGoalCategoryLabel(category: string): string {
-    const labels: { [key: string]: string } = {
-      'emergency': 'Emergencia',
-      'vacation': 'Vacaciones',
-      'car': 'Automóvil',
-      'house': 'Casa',
-      'education': 'Educación',
-      'retirement': 'Jubilación',
-      'other': 'Otro'
+    const labels: Record<string, string> = {
+      emergency: 'Emergencia',
+      vacation: 'Vacaciones',
+      car: 'Automóvil',
+      house: 'Casa',
+      education: 'Educación',
+      retirement: 'Jubilación',
+      other: 'Otro',
     };
     return labels[category] || category;
   }
 
   getCategoryColor(categoryName: string): string {
-    const category = this.categories.find(c => c.name === categoryName);
+    const category = this.categories.find((c) => c.name === categoryName);
     return category?.color || '#6366F1';
   }
 
@@ -2496,12 +2846,14 @@ export class BudgetComponent implements OnInit, OnDestroy {
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
+      year: 'numeric',
     });
   }
 
   get currentPeriodLabel(): string {
-    const month = this.currentPeriod.toLocaleDateString('es-ES', { month: 'long' });
+    const month = this.currentPeriod.toLocaleDateString('es-ES', {
+      month: 'long',
+    });
     const year = this.currentPeriod.getFullYear();
     return `${month.charAt(0).toUpperCase() + month.slice(1)} ${year}`;
   }
@@ -2533,7 +2885,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurringType: 'monthly',
       tags: [],
       notes: '',
-      account: 'Efectivo'
+      account: 'Efectivo',
     };
     this.showTransactionForm = true;
   }
@@ -2551,7 +2903,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       recurringType: transaction.recurringType || 'monthly',
       tags: [...transaction.tags],
       notes: transaction.notes || '',
-      account: transaction.account
+      account: transaction.account,
     };
     this.showTransactionForm = true;
   }
@@ -2559,12 +2911,14 @@ export class BudgetComponent implements OnInit, OnDestroy {
   saveTransaction() {
     if (this.editingTransaction) {
       // Actualizar transacción existente
-      const index = this.transactions.findIndex(t => t.id === this.editingTransaction!.id);
+      const index = this.transactions.findIndex(
+        (t) => t.id === this.editingTransaction!.id,
+      );
       if (index !== -1) {
         this.transactions[index] = {
           ...this.transactions[index],
           ...this.transactionForm,
-          date: new Date(this.transactionForm.date)
+          date: new Date(this.transactionForm.date),
         };
       }
     } else {
@@ -2573,7 +2927,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
         id: Date.now().toString(),
         ...this.transactionForm,
         date: new Date(this.transactionForm.date),
-        tags: this.transactionForm.tags
+        tags: this.transactionForm.tags,
       };
       this.transactions.unshift(newTransaction);
     }
@@ -2588,7 +2942,9 @@ export class BudgetComponent implements OnInit, OnDestroy {
 
   deleteTransaction(transaction: Transaction) {
     if (confirm(`¿Eliminar la transacción "${transaction.description}"?`)) {
-      this.transactions = this.transactions.filter(t => t.id !== transaction.id);
+      this.transactions = this.transactions.filter(
+        (t) => t.id !== transaction.id,
+      );
       this.calculateStatistics();
       this.filterTransactions();
       this.recentTransactions = [...this.transactions]
@@ -2602,7 +2958,7 @@ export class BudgetComponent implements OnInit, OnDestroy {
       ...transaction,
       id: Date.now().toString(),
       date: new Date(),
-      description: `${transaction.description} (copia)`
+      description: `${transaction.description} (copia)`,
     };
     this.transactions.unshift(duplicate);
     this.filterTransactions();
@@ -2656,7 +3012,9 @@ export class BudgetComponent implements OnInit, OnDestroy {
     const amount = prompt(`¿Cuánto quieres añadir a "${goal.name}"?`, '100');
     if (amount) {
       goal.currentAmount += parseFloat(amount);
-      goal.progress = Math.round((goal.currentAmount / goal.targetAmount) * 100);
+      goal.progress = Math.round(
+        (goal.currentAmount / goal.targetAmount) * 100,
+      );
     }
   }
 
@@ -2674,10 +3032,15 @@ export class BudgetComponent implements OnInit, OnDestroy {
   }
 
   adjustSavingsGoal() {
-    const newTarget = prompt('Nuevo objetivo de ahorro:', this.savingsTarget.toString());
+    const newTarget = prompt(
+      'Nuevo objetivo de ahorro:',
+      this.savingsTarget.toString(),
+    );
     if (newTarget) {
       this.savingsTarget = parseFloat(newTarget);
-      this.savingsProgress = Math.round((this.totalSavings / this.savingsTarget) * 100);
+      this.savingsProgress = Math.round(
+        (this.totalSavings / this.savingsTarget) * 100,
+      );
     }
   }
 
@@ -2697,5 +3060,4 @@ export class BudgetComponent implements OnInit, OnDestroy {
   exportTransactions() {
     alert('Exportando transacciones...');
   }
-
 }

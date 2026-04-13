@@ -2,12 +2,22 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'fechaEs',
-  standalone: true
+  standalone: true,
 })
 export class FechaEsPipe implements PipeTransform {
   private meses: string[] = [
-    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+    'enero',
+    'febrero',
+    'marzo',
+    'abril',
+    'mayo',
+    'junio',
+    'julio',
+    'agosto',
+    'septiembre',
+    'octubre',
+    'noviembre',
+    'diciembre',
   ];
 
   transform(value: Date | string | number | null): string {

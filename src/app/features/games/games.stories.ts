@@ -1,7 +1,7 @@
-import GamesComponent from "./games.component";
+import GamesComponent from './games.component';
 
 export default {
-  title: "Features/Games",
+  title: 'Features/Games',
   component: GamesComponent,
 };
 

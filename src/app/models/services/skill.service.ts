@@ -1,6 +1,6 @@
-import { Character } from "../entities/character.entity";
-import { SkillState } from "../entities/skill.entity";
-import { SKILL_KEY_SET } from "../data/skills-catalog";
+import { Character } from '../entities/character.entity';
+import { SkillState } from '../entities/skill.entity';
+import { SKILL_KEY_SET } from '../data/skills-catalog';
 
 /**
  * Añade XP a una habilidad del personaje; actualiza level y lastPracticed.
@@ -21,7 +21,12 @@ export function addSkillXp(
   const totalXp = Math.round(xp * multiplier);
   const newXp = Math.max(0, prev.xp + totalXp);
   const newLevel = Math.max(1, Math.floor(newXp / 100) + 1);
-  const next: SkillState = { ...prev, xp: newXp, level: newLevel, lastPracticed: now };
+  const next: SkillState = {
+    ...prev,
+    xp: newXp,
+    level: newLevel,
+    lastPracticed: now,
+  };
   character.skills[skillKey] = next;
   character.updatedAt = now;
   return next;
@@ -31,8 +36,8 @@ export function addSkillXp(
  * Aplica una acción que otorga/retira XP a un conjunto de habilidades.
  * tradeoffs: array de { key, deltaXp } que también se aplican (pueden ser negativos).
  */
-import { applyStatDelta } from "./stats.service";
-import { computeXpMultiplier } from "./progression.service";
+import { applyStatDelta } from './stats.service';
+import { computeXpMultiplier } from './progression.service';
 
 export function applyActionWithTradeoffs(
   character: Character,
@@ -76,35 +81,35 @@ export function applyActionWithTradeoffs(
 export const ACTIONS = {
   studyCourse: (subjectKey: string, hours = 4) => ({
     gains: [
-      { key: "learning", xp: 10 * (hours / 2) },
+      { key: 'learning', xp: 10 * (hours / 2) },
       { key: subjectKey, xp: 12 * (hours / 2) },
-      { key: "memory", xp: 6 * (hours / 2) },
+      { key: 'memory', xp: 6 * (hours / 2) },
     ],
-    tradeoffs: [{ key: "energy", xp: -5 * Math.ceil(hours / 2) }],
+    tradeoffs: [{ key: 'energy', xp: -5 * Math.ceil(hours / 2) }],
   }),
 
   attendNetworking: (hours = 3) => ({
     gains: [
-      { key: "networking_skill", xp: 8 * (hours / 2) },
-      { key: "communication", xp: 6 * (hours / 2) },
+      { key: 'networking_skill', xp: 8 * (hours / 2) },
+      { key: 'communication', xp: 6 * (hours / 2) },
     ],
-    tradeoffs: [{ key: "time_management", xp: -3 * (hours / 2) }],
+    tradeoffs: [{ key: 'time_management', xp: -3 * (hours / 2) }],
   }),
 
   workOvertime: (hours = 4) => ({
     gains: [
-      { key: "project_management", xp: 10 * (hours / 2) },
-      { key: "financial_management", xp: 6 * (hours / 2) },
+      { key: 'project_management', xp: 10 * (hours / 2) },
+      { key: 'financial_management', xp: 6 * (hours / 2) },
     ],
     tradeoffs: [
-      { key: "stress_management", xp: -8 * (hours / 2) },
-      { key: "energy", xp: -10 * (hours / 2) },
+      { key: 'stress_management', xp: -8 * (hours / 2) },
+      { key: 'energy', xp: -10 * (hours / 2) },
     ],
   }),
 
   cookMeal: (quality = 1) => ({
-    gains: [{ key: "cooking", xp: 5 * quality }],
-    tradeoffs: [{ key: "time_management", xp: -2 }],
+    gains: [{ key: 'cooking', xp: 5 * quality }],
+    tradeoffs: [{ key: 'time_management', xp: -2 }],
   }),
 };
 

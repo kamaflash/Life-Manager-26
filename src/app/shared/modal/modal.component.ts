@@ -6,6 +6,8 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
+  OnInit,
+  OnDestroy,
 } from '@angular/core';
 
 export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
@@ -284,7 +286,7 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
     `,
   ],
 })
-export class ModalComponent implements OnChanges {
+export class ModalComponent implements OnChanges, OnInit, OnDestroy {
   // Estado
   @Input() open = false;
   @Input() loading = false;

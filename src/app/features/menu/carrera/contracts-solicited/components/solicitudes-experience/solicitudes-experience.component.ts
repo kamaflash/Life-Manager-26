@@ -36,7 +36,7 @@ interface JobApplication {
   styleUrls: ['./solicitudes-experience.component.scss'],
 })
 export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
-  @Input() characterId: string = '';
+  @Input() characterId = '';
 
   private destroy$ = new Subject<void>();
 
@@ -44,14 +44,14 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
   applications: JobApplication[] = [];
   loading = false;
   totalItems = 0;
-  pageSelect: number = 0;
-  pageSize: number = 10;
-  totalPages: number = 0;
+  pageSelect = 0;
+  pageSize = 10;
+  totalPages = 0;
 
   // Variables de backend
-  sortBy: string = 'appliedAt';
-  sortDir: string = 'desc';
-  searchKeyword: string = '';
+  sortBy = 'appliedAt';
+  sortDir = 'desc';
+  searchKeyword = '';
   backendFilters: any = {};
 
   // Configuración de la tabla
@@ -183,7 +183,7 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
 
   // ==================== CARGA DE DATOS ====================
 
-  loadApplications(page: number = 0): void {
+  loadApplications(page = 0): void {
     if (!this.characterId) return;
 
     this.loading = true;
@@ -319,7 +319,7 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
     const processedFilters: any = {};
 
     // 🔥 Mapeo completo de campos
-    const fieldMapping: { [key: string]: string } = {
+    const fieldMapping: Record<string, string> = {
       positionTitle: 'positionTitle',
       companyName: 'companyName',
       status: 'status',
@@ -330,7 +330,7 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
     };
 
     Object.keys(event).forEach((key) => {
-      let values = event[key];
+      const values = event[key];
 
       if (values && values.length > 0 && values[0] !== '') {
         const mappedKey = fieldMapping[key] || key;

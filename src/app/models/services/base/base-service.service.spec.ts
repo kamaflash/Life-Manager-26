@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import {
   HttpClientTestingModule,
-  HttpTestingController
+  HttpTestingController,
 } from '@angular/common/http/testing';
 
 import { BaseService } from './base-service.service';
@@ -13,7 +13,7 @@ describe('BaseServiceService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [BaseService]
+      providers: [BaseService],
     });
 
     service = TestBed.inject(BaseService);
@@ -45,7 +45,7 @@ describe('BaseServiceService', () => {
     const url = '/api/test';
     const body = { test: true };
 
-    service.postItem(url, body).subscribe(response => {
+    service.postItem(url, body).subscribe((response) => {
       expect(response).toEqual(body);
     });
 
@@ -59,7 +59,7 @@ describe('BaseServiceService', () => {
     const url = '/api/public';
     const body = { test: true };
 
-    service.postItemSinToken(url, body).subscribe(response => {
+    service.postItemSinToken(url, body).subscribe((response) => {
       expect(response).toEqual(body);
     });
 
@@ -73,7 +73,7 @@ describe('BaseServiceService', () => {
     const url = '/api/put';
     const body = { updated: true };
 
-    service.putItem(url, body).subscribe(response => {
+    service.putItem(url, body).subscribe((response) => {
       expect(response).toEqual(body);
     });
 
@@ -86,7 +86,7 @@ describe('BaseServiceService', () => {
   it('should DELETE item with token', () => {
     const url = '/api/delete';
 
-    service.delItem(url).subscribe(response => {
+    service.delItem(url).subscribe((response) => {
       expect(response).toBeTruthy();
     });
 
@@ -100,7 +100,7 @@ describe('BaseServiceService', () => {
     const url = '/api/items';
     const mockResponse = [{ id: 1 }];
 
-    service.getItems(url).subscribe(response => {
+    service.getItems(url).subscribe((response) => {
       expect(response).toEqual(mockResponse);
     });
 
@@ -114,15 +114,15 @@ describe('BaseServiceService', () => {
     const url = '/api/login';
     const loginUser = { email: 'test@mail.com', password: '1234' };
 
-    service.getItemsWithParams(url, loginUser).subscribe(response => {
+    service.getItemsWithParams(url, loginUser).subscribe((response) => {
       expect(response).toBeTruthy();
     });
 
     const req = httpMock.expectOne(
-      r =>
+      (r) =>
         r.url === url &&
         r.params.get('username') === 'test@mail.com' &&
-        r.params.get('password') === '1234'
+        r.params.get('password') === '1234',
     );
 
     expect(req.request.method).toBe('GET');
@@ -134,7 +134,7 @@ describe('BaseServiceService', () => {
     const formData = new FormData();
     formData.append('file', 'test');
 
-    service.postItemImage(url, formData).subscribe(response => {
+    service.postItemImage(url, formData).subscribe((response) => {
       expect(response).toBeTruthy();
     });
 

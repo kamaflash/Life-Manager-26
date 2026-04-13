@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+  fakeAsync,
+  tick,
+} from '@angular/core/testing';
 import { UserService } from '../../models/services/users/users.service';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { of, Subject } from 'rxjs';

@@ -35,7 +35,7 @@ export interface Vacancy {
   weeklyHours?: number;
   startTime?: string | null; // formato "HH:mm"
   endTime?: string | null; // formato "HH:mm"
-  workingDays?: Array<
+  workingDays?: (
     | 'MONDAY'
     | 'TUESDAY'
     | 'WEDNESDAY'
@@ -43,7 +43,7 @@ export interface Vacancy {
     | 'FRIDAY'
     | 'SATURDAY'
     | 'SUNDAY'
-  >;
+  )[];
 }
 
 export interface JobOffer {
@@ -78,7 +78,7 @@ export interface JobOffer {
 })
 export class JobOfferCardComponent {
   @Input() jobOffer?: JobOffer;
-  @Input() isLoading: boolean = false;
+  @Input() isLoading = false;
 
   @Output() apply = new EventEmitter<number>();
   @Output() backDetails = new EventEmitter<void>();

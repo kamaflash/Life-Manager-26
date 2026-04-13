@@ -8,9 +8,8 @@ describe('ContractExperienceComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContractExperienceComponent]
-    })
-    .compileComponents();
+      imports: [ContractExperienceComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ContractExperienceComponent);
     component = fixture.componentInstance;

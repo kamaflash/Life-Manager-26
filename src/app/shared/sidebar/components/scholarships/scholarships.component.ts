@@ -4,12 +4,17 @@ import { UserService } from '../../../../models/services/users/users.service';
 import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../../../enviroments/environment';
 import { Character } from '../../../../core/interfaces';
-import { TableAction, TableColumn, TableConfig, TableComponent } from '../../../table/table.component';
+import {
+  TableAction,
+  TableColumn,
+  TableConfig,
+  TableComponent,
+} from '../../../table/table.component';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { Router } from '@angular/router';
-import { SnackbarComponent } from "../../../snackbar/snackbar.component";
-import { AdminScholarshipsComponent } from "../../../../features/profile/eyelashes/education-page/admin-scholarships/admin-scholarships.component";
+import { SnackbarComponent } from '../../../snackbar/snackbar.component';
+import { AdminScholarshipsComponent } from '../../../../features/profile/eyelashes/education-page/admin-scholarships/admin-scholarships.component';
 
 const endpoint = environment.baseUrlSpring;
 
@@ -45,27 +50,32 @@ interface ScholarshipApplication {
 @Component({
   selector: 'app-scholarships',
   standalone: true,
-  imports: [CommonModule, TableComponent, SnackbarComponent, AdminScholarshipsComponent],
+  imports: [
+    CommonModule,
+    TableComponent,
+    SnackbarComponent,
+    AdminScholarshipsComponent,
+  ],
   templateUrl: './scholarships.component.html',
-  styleUrls: ['./scholarships.component.scss']
+  styleUrls: ['./scholarships.component.scss'],
 })
 export class ScholarshipsComponent implements OnInit, OnDestroy {
   character!: Character;
   columns: TableColumn[] = [];
   actions: TableAction[] = [];
   config: TableConfig;
-  totalItems: number = 0;
-  pageSelect: number = 0;
+  totalItems = 0;
+  pageSelect = 0;
   scholarshipId: number | null = null;
   showSaveNotification = false;
   showDetails = false;
-  isLoading: boolean = false;
+  isLoading = false;
   snack: any = {
     message: '',
     title: '',
   };
   scholarships: Scholarship[] = [];
-  appliedScholarshipIds: Set<number> = new Set(); // ✅ Set para almacenar IDs de becas solicitadas
+  appliedScholarshipIds = new Set<number>(); // ✅ Set para almacenar IDs de becas solicitadas
 
   private destroy$ = new Subject<void>();
 
@@ -118,7 +128,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
       },
       (error) => {
         console.error('Error al cargar becas', error);
-      }
+      },
     );
   }
 
@@ -140,7 +150,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
       (response: ScholarshipApplication[]) => {
         // ✅ Guardar los IDs de las becas solicitadas
         this.appliedScholarshipIds = new Set(
-          response.map(app => app.scholarshipId)
+          response.map((app) => app.scholarshipId),
         );
 
         // ✅ Refrescar la tabla para actualizar los botones
@@ -149,7 +159,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
       (error) => {
         console.error('Error al cargar solicitudes:', error);
         this.appliedScholarshipIds = new Set();
-      }
+      },
     );
   }
 
@@ -229,7 +239,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         render: (value: number) => {
           return `${value} XP`;
         },
-      }
+      },
     ];
   }
 
@@ -246,8 +256,8 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         disabled: (row: Scholarship) =>
           this.isLoading ||
           !this.isEligible(row) ||
-          this.hasAppliedForScholarship(row.id) // ✅ Verificar por ID específico
-      }
+          this.hasAppliedForScholarship(row.id), // ✅ Verificar por ID específico
+      },
     ];
   }
 
@@ -338,15 +348,19 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
 
   onBulkAction(selectedIds: number[]): void {}
 
-  loadMoreScholarships(page: number = 0): void {}
+  loadMoreScholarships(page = 0): void {}
 
   /**
    * Solicitar una beca
    */
   applyForScholarship(scholarship: Scholarship): void {
     if (!this.isEligible(scholarship)) {
-      this.snack.message = this.i18nService.translate('scholarships.notEligible');
-      this.snack.title = this.i18nService.translate('scholarships.applicationFailed');
+      this.snack.message = this.i18nService.translate(
+        'scholarships.notEligible',
+      );
+      this.snack.title = this.i18nService.translate(
+        'scholarships.applicationFailed',
+      );
       this.showSaveNotification = true;
       setTimeout(() => {
         this.showSaveNotification = false;
@@ -357,8 +371,12 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
     const characterId = this.userService.user?.persons?.id;
 
     if (!characterId) {
-      this.snack.message = this.i18nService.translate('scholarships.noCharacter');
-      this.snack.title = this.i18nService.translate('scholarships.applicationFailed');
+      this.snack.message = this.i18nService.translate(
+        'scholarships.noCharacter',
+      );
+      this.snack.title = this.i18nService.translate(
+        'scholarships.applicationFailed',
+      );
       this.showSaveNotification = true;
       setTimeout(() => {
         this.showSaveNotification = false;
@@ -381,8 +399,13 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         // ✅ Refrescar acciones
         this.actions = this.generateTableActions();
 
-        this.snack.message = this.i18nService.translate('scholarships.applicationSentFor', { title: scholarship.title });
-        this.snack.title = this.i18nService.translate('scholarships.applicationSuccess');
+        this.snack.message = this.i18nService.translate(
+          'scholarships.applicationSentFor',
+          { title: scholarship.title },
+        );
+        this.snack.title = this.i18nService.translate(
+          'scholarships.applicationSuccess',
+        );
         this.userService.reloadData();
         this.showSaveNotification = true;
         setTimeout(() => {
@@ -392,8 +415,12 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
       },
       (error) => {
         console.error('Error al solicitar beca', error);
-        this.snack.message = error.error?.message || this.i18nService.translate('scholarships.applicationError');
-        this.snack.title = this.i18nService.translate('scholarships.applicationFailed');
+        this.snack.message =
+          error.error?.message ||
+          this.i18nService.translate('scholarships.applicationError');
+        this.snack.title = this.i18nService.translate(
+          'scholarships.applicationFailed',
+        );
         this.showSaveNotification = true;
         setTimeout(() => {
           this.showSaveNotification = false;

@@ -3,10 +3,9 @@ import { Injectable } from '@angular/core';
 import { TableColumn, TableConfig } from '../../shared/table/table.component';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TableConfigService {
-
   // Configuración base que puedes reutilizar
   private baseConfig: Partial<TableConfig> = {
     viewMode: 'table',
@@ -15,7 +14,7 @@ export class TableConfigService {
     showSearch: true,
     showActions: true,
     selectable: true,
-    stickyHeader: true
+    stickyHeader: true,
   };
 
   // Mapeo para tu objeto de ejemplo
@@ -27,14 +26,14 @@ export class TableConfigService {
         type: 'text',
         sortable: true,
         filterable: true,
-        width: '200px'
+        width: '200px',
       },
       {
         key: 'description',
         label: 'Descripción',
         type: 'text',
         width: '300px',
-        hideInCardView: true
+        hideInCardView: true,
       },
       {
         key: 'category',
@@ -44,17 +43,17 @@ export class TableConfigService {
         filterable: true,
         width: '120px',
         render: (value) => {
-          const categories: {[key: string]: string} = {
-            'technology': 'Tecnología',
-            'science': 'Ciencia',
-            'arts': 'Artes',
-            'business': 'Negocios'
+          const categories: Record<string, string> = {
+            technology: 'Tecnología',
+            science: 'Ciencia',
+            arts: 'Artes',
+            business: 'Negocios',
           };
           return {
             label: categories[value] || value,
-            type: 'primary'
+            type: 'primary',
           };
-        }
+        },
       },
       // {
       //   key: 'difficulty',
@@ -83,13 +82,13 @@ export class TableConfigService {
         filterable: true,
         width: '150px',
         render: (value) => {
-          const levels: {[key: string]: string} = {
-            'highschool': 'Secundaria',
-            'undergraduate': 'Pregrado',
-            'graduate': 'Posgrado'
+          const levels: Record<string, string> = {
+            highschool: 'Secundaria',
+            undergraduate: 'Pregrado',
+            graduate: 'Posgrado',
           };
           return levels[value] || value;
-        }
+        },
       },
       {
         key: 'durationHours',
@@ -97,7 +96,7 @@ export class TableConfigService {
         type: 'number',
         sortable: true,
         width: '100px',
-        align: 'center'
+        align: 'center',
       },
       {
         key: 'cost',
@@ -106,7 +105,7 @@ export class TableConfigService {
         sortable: true,
         width: '100px',
         align: 'center',
-        render: (value) => `$${value.toFixed(2)}`
+        render: (value) => `$${value.toFixed(2)}`,
       },
       {
         key: 'academicXpReward',
@@ -114,7 +113,7 @@ export class TableConfigService {
         type: 'number',
         sortable: true,
         width: '100px',
-        align: 'center'
+        align: 'center',
       },
       {
         key: 'skillsUnlocked',
@@ -124,14 +123,19 @@ export class TableConfigService {
         hideInCardView: false,
         render: (value) => {
           if (Array.isArray(value)) {
-            return value.map(skill =>
-              skill.split('_').map((word:any) =>
-                word.charAt(0).toUpperCase() + word.slice(1)
-              ).join(' ')
-            ).join(', ');
+            return value
+              .map((skill) =>
+                skill
+                  .split('_')
+                  .map(
+                    (word: any) => word.charAt(0).toUpperCase() + word.slice(1),
+                  )
+                  .join(' '),
+              )
+              .join(', ');
           }
           return value;
-        }
+        },
       },
       // {
       //   key: 'repeatable',
@@ -183,34 +187,37 @@ export class TableConfigService {
   getCourseConfig(): TableConfig {
     return {
       ...this.baseConfig,
-      viewMode: 'table'
+      viewMode: 'table',
     } as TableConfig;
   }
 
   // Método genérico para mapear cualquier objeto
-  generateColumnsFromObject(obj: any, options?: {
-    excludeKeys?: string[];
-    customLabels?: {[key: string]: string};
-    customTypes?: {[key: string]: TableColumn['type']};
-    customWidths?: {[key: string]: string};
-  }): TableColumn[] {
+  generateColumnsFromObject(
+    obj: any,
+    options?: {
+      excludeKeys?: string[];
+      customLabels?: Record<string, string>;
+      customTypes?: Record<string, TableColumn['type']>;
+      customWidths?: Record<string, string>;
+    },
+  ): TableColumn[] {
     const {
       excludeKeys = [],
       customLabels = {},
       customTypes = {},
-      customWidths = {}
+      customWidths = {},
     } = options || {};
 
     const columns: TableColumn[] = [];
 
-    Object.keys(obj).forEach(key => {
+    Object.keys(obj).forEach((key) => {
       if (excludeKeys.includes(key)) return;
 
       const value = obj[key];
       let type: TableColumn['type'] = 'text';
       let width = '150px';
       let sortable = true;
-      let filterable = true;
+      const filterable = true;
 
       // Determinar tipo basado en el valor
       if (typeof value === 'number') {
@@ -219,14 +226,20 @@ export class TableConfigService {
       } else if (typeof value === 'boolean') {
         type = 'boolean';
         width = '100px';
-      } else if (value instanceof Date || (typeof value === 'string' && !isNaN(Date.parse(value)))) {
+      } else if (
+        value instanceof Date ||
+        (typeof value === 'string' && !isNaN(Date.parse(value)))
+      ) {
         type = 'date';
         width = '150px';
       } else if (Array.isArray(value)) {
         type = 'text';
         width = '200px';
         sortable = false;
-      } else if (key.toLowerCase().includes('status') || key.toLowerCase().includes('state')) {
+      } else if (
+        key.toLowerCase().includes('status') ||
+        key.toLowerCase().includes('state')
+      ) {
         type = 'status';
         width = '120px';
       }
@@ -236,10 +249,12 @@ export class TableConfigService {
       if (customWidths[key]) width = customWidths[key];
 
       // Crear label
-      let label = customLabels[key] ||
-                 key.replace(/([A-Z])/g, ' $1')
-                    .replace(/^./, str => str.toUpperCase())
-                    .replace(/_/g, ' ');
+      const label =
+        customLabels[key] ||
+        key
+          .replace(/([A-Z])/g, ' $1')
+          .replace(/^./, (str) => str.toUpperCase())
+          .replace(/_/g, ' ');
 
       columns.push({
         key,
@@ -248,8 +263,8 @@ export class TableConfigService {
         width,
         sortable,
         filterable: filterable && type !== 'text' && !Array.isArray(value),
-        align:  'center',
-        render: this.getDefaultRenderer(key, type)
+        align: 'center',
+        render: this.getDefaultRenderer(key, type),
       });
     });
 
@@ -284,6 +299,4 @@ export class TableConfigService {
         return undefined;
     }
   }
-
-
 }

@@ -14,9 +14,9 @@ describe('FinancesPageComponent', () => {
     accounts: [
       {
         id: 1,
-        transactions: []
-      }
-    ]
+        transactions: [],
+      },
+    ],
   } as any;
 
   beforeEach(async () => {
@@ -27,8 +27,8 @@ describe('FinancesPageComponent', () => {
       providers: [
         { provide: BaseService, useValue: baseServiceSpy },
         { provide: UserService, useValue: {} },
-        { provide: TableConfigService, useValue: {} }
-      ]
+        { provide: TableConfigService, useValue: {} },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FinancesPageComponent);
@@ -41,8 +41,8 @@ describe('FinancesPageComponent', () => {
         trasactions: [],
         balance: 1000,
         incomes: 2000,
-        expenses: 1000
-      })
+        expenses: 1000,
+      }),
     );
 
     fixture.detectChanges();
@@ -146,7 +146,7 @@ describe('FinancesPageComponent', () => {
 
   it('should render description column with icon', () => {
     const columns = component['generateColumnsFromCourseSearch']([]);
-    const descriptionColumn = columns.find(c => c.key === 'description');
+    const descriptionColumn = columns.find((c) => c.key === 'description');
 
     const html = descriptionColumn?.render?.('Compra supermercado', {});
     expect(html).toContain('shopping_cart');
@@ -154,7 +154,7 @@ describe('FinancesPageComponent', () => {
 
   it('should render amount column correctly', () => {
     const columns = component['generateColumnsFromCourseSearch']([]);
-    const amountColumn = columns.find(c => c.key === 'amount');
+    const amountColumn = columns.find((c) => c.key === 'amount');
 
     const result = amountColumn?.render?.(100, {});
     expect(result).toContain('€');
@@ -162,7 +162,7 @@ describe('FinancesPageComponent', () => {
 
   it('should render type column correctly', () => {
     const columns = component['generateColumnsFromCourseSearch']([]);
-    const typeColumn = columns.find(c => c.key === 'type');
+    const typeColumn = columns.find((c) => c.key === 'type');
 
     const result = typeColumn?.render?.('INCOME', { type: 'INCOME' });
     expect(result.text).toBe('Ingreso');
@@ -170,7 +170,7 @@ describe('FinancesPageComponent', () => {
 
   it('should render date column correctly', () => {
     const columns = component['generateColumnsFromCourseSearch']([]);
-    const dateColumn = columns.find(c => c.key === 'executedAt');
+    const dateColumn = columns.find((c) => c.key === 'executedAt');
 
     const result = dateColumn?.render?.(new Date().toISOString(), {});
     expect(result).toContain('/');

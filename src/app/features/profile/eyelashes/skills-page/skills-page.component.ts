@@ -11,7 +11,7 @@ import {
   TableConfig,
 } from '../../../../shared/table/table.component';
 import { Router } from '@angular/router';
-import { SkillDetailComponent } from "./skill-detail/skill-detail.component";
+import { SkillDetailComponent } from './skill-detail/skill-detail.component';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { environment } from '../../../../../enviroments/environment';
 
@@ -51,9 +51,9 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
   pageSize = 10;
 
   // Variables de backend (filtros y ordenamiento)
-  sortBy: string = 'keyValue';
-  sortDir: string = 'asc';
-  searchKeyword: string = '';
+  sortBy = 'keyValue';
+  sortDir = 'asc';
+  searchKeyword = '';
   backendFilters: any = {};
 
   // Configuración de la tabla
@@ -149,10 +149,9 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
     ];
   }
 
-
   // ==================== CARGA DE DATOS CON FILTROS ====================
 
-  loadSkills(page: number = 0): void {
+  loadSkills(page = 0): void {
     if (!this.character?.id) return;
 
     this.loading = true;
@@ -208,7 +207,8 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
 
     const url = `${environment.baseUrlSpring}characters/skills/search`;
 
-    this.baseService.postItem(url, filters)
+    this.baseService
+      .postItem(url, filters)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (resp: SkillPaginatedResponse) => {
@@ -218,14 +218,16 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
           this.totalPages = resp.totalPages || 0;
 
           const mappedSkills = skills.map((skill: any) => ({
-  keyValue: skill.keyValue,
-  name: skill.name || this.getSkillLabel(skill.keyValue),
-  level: skill.level,
-  xp: skill.xp,
-  locked: skill.locked,
-  progress: skill.progress || Math.min(100, Math.round((skill.xp / (skill.level * 100)) * 100)),
-  xpToNextLevel: skill.xpToNextLevel || (skill.level * 100)
-}));
+            keyValue: skill.keyValue,
+            name: skill.name || this.getSkillLabel(skill.keyValue),
+            level: skill.level,
+            xp: skill.xp,
+            locked: skill.locked,
+            progress:
+              skill.progress ||
+              Math.min(100, Math.round((skill.xp / (skill.level * 100)) * 100)),
+            xpToNextLevel: skill.xpToNextLevel || skill.level * 100,
+          }));
 
           if (page === 0) {
             this.skills = mappedSkills;
@@ -268,10 +270,15 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
     const allowedFields = ['keyValue', 'level', 'locked'];
 
     Object.keys(event).forEach((key) => {
-      let values = event[key];
+      const values = event[key];
 
       // Verificar si es un campo permitido y tiene valores
-      if (allowedFields.includes(key) && values && values.length > 0 && values[0] !== '') {
+      if (
+        allowedFields.includes(key) &&
+        values &&
+        values.length > 0 &&
+        values[0] !== ''
+      ) {
         const valuesArray = Array.isArray(values) ? values : [values];
         processedFilters[key] = valuesArray;
       }
@@ -348,7 +355,7 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
   // ==================== UTILIDADES ====================
 
   getSkillIcon(skillKey: string): string {
-    const icons: { [key: string]: string } = {
+    const icons: Record<string, string> = {
       math_logic: 'calculate',
       creativity: 'palette',
       responsibility: 'assignment_turned_in',
@@ -372,16 +379,26 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
   getSkillLabel(skillKey: string | null | undefined): string {
     if (!skillKey) return '—';
 
-    const labels: { [key: string]: string } = {
-      basic_programming: this.i18nService.translate('profile.skills.basic_programming'),
-      logic_thinking: this.i18nService.translate('profile.skills.logic_thinking'),
+    const labels: Record<string, string> = {
+      basic_programming: this.i18nService.translate(
+        'profile.skills.basic_programming',
+      ),
+      logic_thinking: this.i18nService.translate(
+        'profile.skills.logic_thinking',
+      ),
       web_design: this.i18nService.translate('profile.skills.web_design'),
-      frontend_development: this.i18nService.translate('profile.skills.frontend_development'),
+      frontend_development: this.i18nService.translate(
+        'profile.skills.frontend_development',
+      ),
       data_analysis: this.i18nService.translate('profile.skills.data_analysis'),
       statistics: this.i18nService.translate('profile.skills.statistics'),
       python_basics: this.i18nService.translate('profile.skills.python_basics'),
-      cybersecurity_basics: this.i18nService.translate('profile.skills.cybersecurity_basics'),
-      network_safety: this.i18nService.translate('profile.skills.network_safety'),
+      cybersecurity_basics: this.i18nService.translate(
+        'profile.skills.cybersecurity_basics',
+      ),
+      network_safety: this.i18nService.translate(
+        'profile.skills.network_safety',
+      ),
       react: this.i18nService.translate('profile.skills.react'),
       angular: this.i18nService.translate('profile.skills.angular'),
       devops_basics: this.i18nService.translate('profile.skills.devops_basics'),
@@ -392,23 +409,35 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
       azure: this.i18nService.translate('profile.skills.azure'),
       google_cloud: this.i18nService.translate('profile.skills.google_cloud'),
       ai_basics: this.i18nService.translate('profile.skills.ai_basics'),
-      machine_learning: this.i18nService.translate('profile.skills.machine_learning'),
-      python_advanced: this.i18nService.translate('profile.skills.python_advanced'),
+      machine_learning: this.i18nService.translate(
+        'profile.skills.machine_learning',
+      ),
+      python_advanced: this.i18nService.translate(
+        'profile.skills.python_advanced',
+      ),
       java_advanced: this.i18nService.translate('profile.skills.java_advanced'),
-      object_oriented_design: this.i18nService.translate('profile.skills.object_oriented_design'),
+      object_oriented_design: this.i18nService.translate(
+        'profile.skills.object_oriented_design',
+      ),
       web_security: this.i18nService.translate('profile.skills.web_security'),
       big_data: this.i18nService.translate('profile.skills.big_data'),
       sql: this.i18nService.translate('profile.skills.sql'),
-      mobile_development: this.i18nService.translate('profile.skills.mobile_development'),
+      mobile_development: this.i18nService.translate(
+        'profile.skills.mobile_development',
+      ),
       react_native: this.i18nService.translate('profile.skills.react_native'),
       flutter: this.i18nService.translate('profile.skills.flutter'),
       robotics: this.i18nService.translate('profile.skills.robotics'),
-      physics_applied: this.i18nService.translate('profile.skills.physics_applied'),
+      physics_applied: this.i18nService.translate(
+        'profile.skills.physics_applied',
+      ),
       math_logic: this.i18nService.translate('profile.mathLogic'),
       creativity: this.i18nService.translate('profile.creativity'),
       responsibility: this.i18nService.translate('profile.responsibility'),
       basic_computer: this.i18nService.translate('profile.basicComputer'),
-      verbal_communication: this.i18nService.translate('profile.verbalCommunication'),
+      verbal_communication: this.i18nService.translate(
+        'profile.verbalCommunication',
+      ),
       teamwork: this.i18nService.translate('profile.teamwork'),
       adaptability: this.i18nService.translate('profile.adaptability'),
       leadership: this.i18nService.translate('profile.leadership'),
@@ -420,6 +449,9 @@ export class SkillsPageComponent implements OnInit, OnDestroy {
       cooking: this.i18nService.translate('profile.cooking'),
       languages: this.i18nService.translate('profile.languages'),
     };
-    return labels[skillKey] || skillKey.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+    return (
+      labels[skillKey] ||
+      skillKey.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
+    );
   }
 }

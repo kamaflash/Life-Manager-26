@@ -8,10 +8,14 @@
             {{ jobOffer.title }}
           </h2>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="theme-tag-info rounded-full px-3 py-1 text-xs font-medium">
+            <span
+              class="theme-tag-info rounded-full px-3 py-1 text-xs font-medium"
+            >
               {{ jobOffer.companyName || "Empresa #" + jobOffer.companyId }}
             </span>
-            <span class="theme-tag-success rounded-full px-3 py-1 text-xs font-medium">
+            <span
+              class="theme-tag-success rounded-full px-3 py-1 text-xs font-medium"
+            >
               {{ getCategoryLabel(jobOffer.category || "") }}
             </span>
             <span
@@ -33,21 +37,33 @@
             </span>
           </div>
           <div class="flex flex-wrap items-center gap-2 mt-2">
-            <span class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700">
+            <span
+              class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700"
+            >
               {{ getContractTypeLabel(jobOffer.contractType || "") }}
             </span>
-            <span class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700">
+            <span
+              class="theme-tag-default rounded-full px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700"
+            >
               {{ getWorkModalityLabel(jobOffer.workModality || "") }}
             </span>
-            <span *ngIf="jobOffer.remoteFriendly" class="rounded-full px-3 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">
+            <span
+              *ngIf="jobOffer.remoteFriendly"
+              class="rounded-full px-3 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200"
+            >
               🌍 Remoto
             </span>
-            <span *ngIf="jobOffer.visaSponsorship" class="rounded-full px-3 py-1 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
+            <span
+              *ngIf="jobOffer.visaSponsorship"
+              class="rounded-full px-3 py-1 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200"
+            >
               🛂 Visa
             </span>
           </div>
         </div>
-        <div class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md">
+        <div
+          class="theme-muted text-xs font-mono px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md"
+        >
           #{{ jobOffer.id }}
         </div>
       </div>
@@ -59,7 +75,9 @@
         <!-- Descripción y habilidades -->
         <div class="px-5 pb-3">
           <div class="theme-panel rounded-lg p-4">
-            <p class="text-sm theme-text leading-relaxed">{{ jobOffer.description }}</p>
+            <p class="text-sm theme-text leading-relaxed">
+              {{ jobOffer.description }}
+            </p>
           </div>
         </div>
 
@@ -69,7 +87,10 @@
             Habilidades técnicas
           </h4>
           <div class="flex flex-wrap gap-1.5">
-            <span *ngFor="let skill of jobOffer.requiredSkills" class="theme-tag-info rounded-full px-3 py-1 text-xs flex items-center gap-1">
+            <span
+              *ngFor="let skill of jobOffer.requiredSkills"
+              class="theme-tag-info rounded-full px-3 py-1 text-xs flex items-center gap-1"
+            >
               <span class="material-icons text-xs">check_circle</span>
               {{ getSkillLabel(skill) }}
             </span>
@@ -85,25 +106,52 @@
               <span class="material-icons text-base mr-1">groups</span>
               Vacantes ({{ jobOffer.vacancies.length }})
             </h4>
-            <span *ngIf="getAvailableSlotsCount() > 0" class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-xs font-medium px-2.5 py-1 rounded-full">
+            <span
+              *ngIf="getAvailableSlotsCount() > 0"
+              class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-xs font-medium px-2.5 py-1 rounded-full"
+            >
               {{ getAvailableSlotsCount() }} plazas disponibles
             </span>
           </div>
 
-          <div class="vacancies-container max-h-96 overflow-y-auto space-y-3 pr-1">
-            <div *ngFor="let vacancy of jobOffer.vacancies" class="theme-panel rounded-lg p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div
+            class="vacancies-container max-h-96 overflow-y-auto space-y-3 pr-1"
+          >
+            <div
+              *ngFor="let vacancy of jobOffer.vacancies"
+              class="theme-panel rounded-lg p-4"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-2"
+              >
                 <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-                    <span class="material-icons text-sm text-blue-600 dark:text-blue-400">work</span>
+                  <span
+                    class="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center"
+                  >
+                    <span
+                      class="material-icons text-sm text-blue-600 dark:text-blue-400"
+                      >work</span
+                    >
                   </span>
-                  <span class="font-medium theme-text">Vacante #{{ vacancy.id }}</span>
+                  <span class="font-medium theme-text"
+                    >Vacante #{{ vacancy.id }}</span
+                  >
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" [ngClass]="vacancy.active ? 'theme-tag-info' : 'bg-gray-200 dark:bg-gray-700'">
+                  <span
+                    class="rounded-full px-2.5 py-0.5 text-xs font-medium"
+                    [ngClass]="
+                      vacancy.active
+                        ? 'theme-tag-info'
+                        : 'bg-gray-200 dark:bg-gray-700'
+                    "
+                  >
                     {{ vacancy.active ? "Disponible" : "Cubierta" }}
                   </span>
-                  <span *ngIf="vacancy.availableSlots! > 1" class="text-xs theme-muted">
+                  <span
+                    *ngIf="vacancy.availableSlots! > 1"
+                    class="text-xs theme-muted"
+                  >
                     {{ vacancy.availableSlots }} plazas
                   </span>
                 </div>
@@ -112,39 +160,85 @@
               <!-- Salario y fechas -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                 <div class="flex items-center gap-1 theme-text">
-                  <span class="material-icons text-base theme-muted">payments</span>
+                  <span class="material-icons text-base theme-muted"
+                    >payments</span
+                  >
                   {{ formatCurrency(vacancy.salary) }}/mes
-                  <span class="text-xs theme-muted">({{ vacancy.payNumber }}p)</span>
+                  <span class="text-xs theme-muted"
+                    >({{ vacancy.payNumber }}p)</span
+                  >
                 </div>
-                <div *ngIf="vacancy.openingDate" class="flex items-center gap-1 theme-text">
-                  <span class="material-icons text-base theme-muted">event</span>
-                  {{ vacancy.openingDate | date: "dd/MM/yyyy" }} – {{ vacancy.closingDate | date: "dd/MM/yyyy" }}
+                <div
+                  *ngIf="vacancy.openingDate"
+                  class="flex items-center gap-1 theme-text"
+                >
+                  <span class="material-icons text-base theme-muted"
+                    >event</span
+                  >
+                  {{ vacancy.openingDate | date: "dd/MM/yyyy" }} –
+                  {{ vacancy.closingDate | date: "dd/MM/yyyy" }}
                 </div>
               </div>
 
               <!-- Horario y días de trabajo -->
-              <div *ngIf="vacancy.weeklyHours || vacancy.workingDays?.length" class="flex flex-wrap gap-2 mt-2 text-xs theme-text-subtle">
-                <span *ngIf="vacancy.weeklyHours">⏱ {{ vacancy.weeklyHours }}h/semana</span>
-                <span *ngIf="vacancy.startTime && vacancy.endTime">🕘 {{ vacancy.startTime }} – {{ vacancy.endTime }}</span>
-                <span *ngIf="vacancy.workingDays?.length">📅 {{ vacancy.workingDays }}</span>
+              <div
+                *ngIf="vacancy.weeklyHours || vacancy.workingDays?.length"
+                class="flex flex-wrap gap-2 mt-2 text-xs theme-text-subtle"
+              >
+                <span *ngIf="vacancy.weeklyHours"
+                  >⏱ {{ vacancy.weeklyHours }}h/semana</span
+                >
+                <span *ngIf="vacancy.startTime && vacancy.endTime"
+                  >🕘 {{ vacancy.startTime }} – {{ vacancy.endTime }}</span
+                >
+                <span *ngIf="vacancy.workingDays?.length"
+                  >📅 {{ vacancy.workingDays }}</span
+                >
               </div>
 
               <!-- Extras -->
               <div class="flex flex-wrap gap-2 mt-2">
-                <span *ngIf="vacancy.location && vacancy.location !== jobOffer.location" class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs flex items-center gap-1">
+                <span
+                  *ngIf="
+                    vacancy.location && vacancy.location !== jobOffer.location
+                  "
+                  class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs flex items-center gap-1"
+                >
                   <span class="material-icons text-xs">location_on</span>
                   {{ vacancy.location }}
                 </span>
-                <span *ngIf="vacancy.contractType && vacancy.contractType !== jobOffer.contractType" class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs">
+                <span
+                  *ngIf="
+                    vacancy.contractType &&
+                    vacancy.contractType !== jobOffer.contractType
+                  "
+                  class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs"
+                >
                   {{ getContractTypeLabel(vacancy.contractType) }}
                 </span>
-                <span *ngIf="vacancy.remoteFriendly !== undefined && vacancy.remoteFriendly !== jobOffer.remoteFriendly" class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs">
+                <span
+                  *ngIf="
+                    vacancy.remoteFriendly !== undefined &&
+                    vacancy.remoteFriendly !== jobOffer.remoteFriendly
+                  "
+                  class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs"
+                >
                   {{ vacancy.remoteFriendly ? "🌍 Remoto" : "🏢 Presencial" }}
                 </span>
-                <span *ngIf="vacancy.visaSponsorship !== undefined && vacancy.visaSponsorship !== jobOffer.visaSponsorship" class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs">
+                <span
+                  *ngIf="
+                    vacancy.visaSponsorship !== undefined &&
+                    vacancy.visaSponsorship !== jobOffer.visaSponsorship
+                  "
+                  class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs"
+                >
                   {{ vacancy.visaSponsorship ? "🛂 Visa" : "🚫 Sin visa" }}
                 </span>
-                <span *ngIf="vacancy.perks && vacancy.perks !== jobOffer.perks" class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs truncate max-w-[200px]" [title]="vacancy.perks">
+                <span
+                  *ngIf="vacancy.perks && vacancy.perks !== jobOffer.perks"
+                  class="bg-gray-100 dark:bg-gray-800 rounded-full px-2.5 py-1 text-xs truncate max-w-[200px]"
+                  [title]="vacancy.perks"
+                >
                   🎁 {{ vacancy.perks }}
                 </span>
               </div>
@@ -156,12 +250,22 @@
 
     <!-- FOOTER -->
     <div class="footer-section border-t theme-border p-5 flex gap-3">
-      <button class="flex-1 theme-btn-secondary text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" (click)="saveJobOffer()">
+      <button
+        class="flex-1 theme-btn-secondary text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+        (click)="saveJobOffer()"
+      >
         <span class="material-icons">arrow_back</span>
         Volver
       </button>
-      <button class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md shadow-blue-200 dark:shadow-none disabled:opacity-50" [disabled]="isLoading" (click)="shareJobOffer()">
-        <span *ngIf="isLoading" class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
+      <button
+        class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-md shadow-blue-200 dark:shadow-none disabled:opacity-50"
+        [disabled]="isLoading"
+        (click)="shareJobOffer()"
+      >
+        <span
+          *ngIf="isLoading"
+          class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"
+        ></span>
         <span class="material-icons" *ngIf="!isLoading">send</span>
         Solicitar
       </button>

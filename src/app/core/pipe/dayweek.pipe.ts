@@ -2,12 +2,17 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'daysweek',
-  standalone: true
+  standalone: true,
 })
 export class DaysweekPipe implements PipeTransform {
-
   private dias: string[] = [
-    'days.sunday', 'days.monday', 'days.tuesday', 'days.wednesday', 'days.thursday', 'days.friday', 'days.saturday'
+    'days.sunday',
+    'days.monday',
+    'days.tuesday',
+    'days.wednesday',
+    'days.thursday',
+    'days.friday',
+    'days.saturday',
   ];
 
   transform(value: Date | string | number | null): string {

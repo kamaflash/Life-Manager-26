@@ -33,7 +33,7 @@ export interface TableColumn {
   align?: 'left' | 'center' | 'right';
   render?: (value: any, row: any) => any;
   hideInCardView?: boolean;
-  skillColors?: { [key: string]: string }; // Colores personalizados para habilidades
+  skillColors?: Record<string, string>; // Colores personalizados para habilidades
 }
 
 export interface TableAction {
@@ -43,7 +43,7 @@ export interface TableAction {
   color?: 'primary' | 'danger' | 'warning' | 'success' | 'info';
   condition?: (row: any) => boolean;
   disabled?: (row: any) => boolean;
-  onClick?: (row: any) => void;  // O callback?
+  onClick?: (row: any) => void; // O callback?
 }
 
 export interface TableConfig {
@@ -533,137 +533,158 @@ export interface TableConfig {
     }
 
     <!-- Vista tarjetas -->
-@if (config.viewMode === 'cards') {
-  <div class="cards-view" #cardsContainer>
-    <div class="cards-grid">
-      @for (row of filteredData; track row.id || $index; let i = $index) {
-        <div
-          class="auth-card"
-          [class.selected]="selectedRows.has(row.id || i)"
-          (click)="onCardClick(row, $event)"
-        >
-          <!-- Cabecera de la tarjeta -->
-          <div class="card-header">
-            @if (config.selectable) {
-              <label class="checkbox-wrapper" (click)="$event.stopPropagation()">
-                <input
-                  type="checkbox"
-                  [checked]="selectedRows.has(row.id || i)"
-                  (change)="toggleRowSelection(row, i, $event)"
-                />
-                <span class="checkbox-visual"></span>
-              </label>
-            }
-            <h3 class="card-title">{{ getCardTitle(row) }}</h3>
-          </div>
+    @if (config.viewMode === 'cards') {
+      <div class="cards-view" #cardsContainer>
+        <div class="cards-grid">
+          @for (row of filteredData; track row.id || $index; let i = $index) {
+            <div
+              class="auth-card"
+              [class.selected]="selectedRows.has(row.id || i)"
+              (click)="onCardClick(row, $event)"
+            >
+              <!-- Cabecera de la tarjeta -->
+              <div class="card-header">
+                @if (config.selectable) {
+                  <label
+                    class="checkbox-wrapper"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <input
+                      type="checkbox"
+                      [checked]="selectedRows.has(row.id || i)"
+                      (change)="toggleRowSelection(row, i, $event)"
+                    />
+                    <span class="checkbox-visual"></span>
+                  </label>
+                }
+                <h3 class="card-title">{{ getCardTitle(row) }}</h3>
+              </div>
 
-          <!-- Contenido de la tarjeta -->
-          <div class="card-content">
-            <div class="card-fields">
-              @for (column of visibleColumns; track column.key) {
-                @if (!column.hideInCardView) {
-                  <div class="card-field">
-                    <span class="field-label">{{ column.label }}:</span>
-                    <span class="field-value">
-                      <!-- Skills -->
-                      @if (column.type === 'skills') {
-                        <div class="skills-container">
-                          @if (isArray(row[column.key])) {
-                            @for (skill of row[column.key]; track skill) {
-                              <span
-                                class="skill-badge"
-                                [style.background-color]="getSkillColor(skill, column)"
+              <!-- Contenido de la tarjeta -->
+              <div class="card-content">
+                <div class="card-fields">
+                  @for (column of visibleColumns; track column.key) {
+                    @if (!column.hideInCardView) {
+                      <div class="card-field">
+                        <span class="field-label">{{ column.label }}:</span>
+                        <span class="field-value">
+                          <!-- Skills -->
+                          @if (column.type === 'skills') {
+                            <div class="skills-container">
+                              @if (isArray(row[column.key])) {
+                                @for (skill of row[column.key]; track skill) {
+                                  <span
+                                    class="skill-badge"
+                                    [style.background-color]="
+                                      getSkillColor(skill, column)
+                                    "
+                                  >
+                                    {{ skill }}
+                                  </span>
+                                }
+                              } @else if (row[column.key]) {
+                                <span
+                                  class="skill-badge"
+                                  [style.background-color]="
+                                    getSkillColor(row[column.key], column)
+                                  "
+                                >
+                                  {{ row[column.key] }}
+                                </span>
+                              }
+                            </div>
+                          }
+
+                          <!-- Badge con render (envuelto en badge-cell) -->
+                          @else if (column.type === 'badge' && column.render) {
+                            <span class="badge-cell">
+                              <ng-container
+                                *ngIf="
+                                  column.render(
+                                    row[column.key],
+                                    row
+                                  ) as badgeData
+                                "
                               >
-                                {{ skill }}
-                              </span>
-                            }
-                          } @else if (row[column.key]) {
-                            <span
-                              class="skill-badge"
-                              [style.background-color]="getSkillColor(row[column.key], column)"
-                            >
-                              {{ row[column.key] }}
+                                <span class="badge" [ngClass]="badgeData.class">
+                                  {{ badgeData.text }}
+                                </span>
+                              </ng-container>
                             </span>
                           }
-                        </div>
-                      }
 
-                      <!-- Badge con render (envuelto en badge-cell) -->
-                      @else if (column.type === 'badge' && column.render) {
-                        <span class="badge-cell">
-                          <ng-container *ngIf="column.render(row[column.key], row) as badgeData">
-                            <span class="badge" [ngClass]="badgeData.class">
-                              {{ badgeData.text }}
-                            </span>
-                          </ng-container>
+                          <!-- Texto con render (para iconos) -->
+                          @else if (column.type === 'text' && column.render) {
+                            <span
+                              class="icon-text"
+                              [innerHTML]="column.render(row[column.key], row)"
+                            ></span>
+                          }
+
+                          <!-- Resto de casos: render por defecto o valor directo -->
+                          @else {
+                            {{
+                              column.render
+                                ? column.render(row[column.key], row)
+                                : formatCellValue(row[column.key], column)
+                            }}
+                          }
                         </span>
-                      }
+                      </div>
+                    }
+                  }
+                </div>
+              </div>
 
-                      <!-- Texto con render (para iconos) -->
-                      @else if (column.type === 'text' && column.render) {
-                        <span class="icon-text" [innerHTML]="column.render(row[column.key], row)"></span>
-                      }
-
-                      <!-- Resto de casos: render por defecto o valor directo -->
-                      @else {
-                        {{ column.render ? column.render(row[column.key], row) : formatCellValue(row[column.key], column) }}
-                      }
-                    </span>
+              <!-- Pie de tarjeta con acciones -->
+              @if (config.showActions && actions.length > 0) {
+                <div class="card-footer">
+                  <div class="card-actions">
+                    @for (action of getRowActions(row); track action.id) {
+                      <button
+                        class="card-action-btn"
+                        [class]="'action-' + (action.color || 'primary')"
+                        [title]="action.label"
+                        [disabled]="action.disabled && action.disabled(row)"
+                        (click)="onActionClick(action, row, $event)"
+                      >
+                        <span class="material-icons">{{ action.icon }}</span>
+                        @if (action.label.length < 15) {
+                          <span>{{ action.label }}</span>
+                        }
+                      </button>
+                    }
                   </div>
-                }
+                </div>
               }
             </div>
-          </div>
+          }
 
-          <!-- Pie de tarjeta con acciones -->
-          @if (config.showActions && actions.length > 0) {
-            <div class="card-footer">
-              <div class="card-actions">
-                @for (action of getRowActions(row); track action.id) {
-                  <button
-                    class="card-action-btn"
-                    [class]="'action-' + (action.color || 'primary')"
-                    [title]="action.label"
-                    [disabled]="action.disabled && action.disabled(row)"
-                    (click)="onActionClick(action, row, $event)"
-                  >
-                    <span class="material-icons">{{ action.icon }}</span>
-                    @if (action.label.length < 15) {
-                      <span>{{ action.label }}</span>
-                    }
+          <!-- Sin datos -->
+          @if (filteredData.length === 0) {
+            <div class="no-data-cards">
+              <div class="no-data-content">
+                <span class="material-icons">search_off</span>
+                <p>No se encontraron resultados</p>
+                @if (searchQuery || hasActiveFilters) {
+                  <button class="clear-all-btn" (click)="clearAllFilters()">
+                    Limpiar filtros
                   </button>
                 }
               </div>
             </div>
           }
         </div>
-      }
 
-      <!-- Sin datos -->
-      @if (filteredData.length === 0) {
-        <div class="no-data-cards">
-          <div class="no-data-content">
-            <span class="material-icons">search_off</span>
-            <p>No se encontraron resultados</p>
-            @if (searchQuery || hasActiveFilters) {
-              <button class="clear-all-btn" (click)="clearAllFilters()">
-                Limpiar filtros
-              </button>
-            }
+        <!-- Indicador de carga -->
+        @if (loading) {
+          <div class="loading-indicator">
+            <div class="spinner"></div>
+            <span>Cargando más datos...</span>
           </div>
-        </div>
-      }
-    </div>
-
-    <!-- Indicador de carga -->
-    @if (loading) {
-      <div class="loading-indicator">
-        <div class="spinner"></div>
-        <span>Cargando más datos...</span>
+        }
       </div>
     }
-  </div>
-}
 
     <!-- Resumen y estadísticas -->
     @if (filteredData.length > 0) {
@@ -1784,9 +1805,11 @@ export interface TableConfig {
     `,
   ],
 })
-export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChanges {
+export class TableComponent
+  implements OnInit, AfterViewInit, OnDestroy, OnChanges
+{
   @Input() columns: TableColumn[] = [];
-  @Input() pageSelect: number = 0;
+  @Input() pageSelect = 0;
   @Input() data: any[] = [];
   @Input() actions: TableAction[] = [];
   @Input() config: TableConfig = {
@@ -1798,7 +1821,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
     selectable: true,
     stickyHeader: true,
   };
-  @Input() totalItems: number = 0;
+  @Input() totalItems = 0;
   @Input() dataType?: string;
 
   // Eventos para backend
@@ -1810,8 +1833,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   @Output() onPlusData = new EventEmitter<number>();
 
   // 🔥 NUEVOS: Eventos para backend
-  @Output() sortChange = new EventEmitter<{ sortBy: string; sortDir: string }>();
-  @Output() filterChange = new EventEmitter<{ [key: string]: any }>();
+  @Output() sortChange = new EventEmitter<{
+    sortBy: string;
+    sortDir: string;
+  }>();
+  @Output() filterChange = new EventEmitter<Record<string, any>>();
   @Output() searchChange = new EventEmitter<string>();
   @Output() pageChange = new EventEmitter<number>();
 
@@ -1819,22 +1845,22 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   @ViewChild('cardsContainer') cardsContainer!: ElementRef;
 
   // Filtros y búsqueda
-  searchQuery: string = '';
-  columnFilters: { [key: string]: string } = {};
-  activeFilters: { [key: string]: boolean } = {};
-  selectedFilterValues: { [key: string]: Set<any> } = {};
+  searchQuery = '';
+  columnFilters: Record<string, string> = {};
+  activeFilters: Record<string, boolean> = {};
+  selectedFilterValues: Record<string, Set<any>> = {};
 
   // Ordenamiento
-  sortColumn: string = '';
+  sortColumn = '';
   sortDirection: 'asc' | 'desc' = 'asc';
 
   // Estado UI
-  openFilter: string = '';
-  showSortDropdown: boolean = false;
-  showColumnDropdown: boolean = false;
+  openFilter = '';
+  showSortDropdown = false;
+  showColumnDropdown = false;
   hiddenColumns: string[] = [];
-  loading: boolean = false;
-  allSelected: boolean = false;
+  loading = false;
+  allSelected = false;
 
   // Selección
   selectedRows = new Set<string | number>();
@@ -1842,14 +1868,14 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   // Datos procesados
   originalData: any[] = [];
   filteredData: any[] = [];
-  totalItemsData: number = 0;
+  totalItemsData = 0;
 
   // Observables
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
   private observer?: IntersectionObserver;
 
-  private defaultSkillColors: { [key: string]: string } = {
+  private defaultSkillColors: Record<string, string> = {
     Angular: 'linear-gradient(135deg, #dd0031, #c3002f)',
     React: 'linear-gradient(135deg, #61dafb, #21a1f1)',
     'Vue.js': 'linear-gradient(135deg, #42b883, #35495e)',
@@ -1902,7 +1928,9 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
     this.originalData = [...this.data];
     this.filteredData = [...this.data];
     this.totalItemsData = this.data.length;
-    this.hiddenColumns = this.columns.filter((col) => col.hideInCardView).map((col) => col.key);
+    this.hiddenColumns = this.columns
+      .filter((col) => col.hideInCardView)
+      .map((col) => col.key);
     this.columns.forEach((col) => {
       if (col.filterable) {
         this.selectedFilterValues[col.key] = new Set();
@@ -1948,9 +1976,10 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
     setTimeout(() => {
       const observerTarget = document.createElement('div');
       observerTarget.className = 'scroll-observer';
-      const container = this.config.viewMode === 'table'
-        ? this.tableContainer?.nativeElement
-        : this.cardsContainer?.nativeElement;
+      const container =
+        this.config.viewMode === 'table'
+          ? this.tableContainer?.nativeElement
+          : this.cardsContainer?.nativeElement;
       if (container) {
         container.appendChild(observerTarget);
         this.observer?.observe(observerTarget);
@@ -1963,7 +1992,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   get columnCount(): number {
-    return this.visibleColumns.length + (this.config.selectable ? 1 : 0) + (this.config.showActions && this.actions.length > 0 ? 1 : 0);
+    return (
+      this.visibleColumns.length +
+      (this.config.selectable ? 1 : 0) +
+      (this.config.showActions && this.actions.length > 0 ? 1 : 0)
+    );
   }
 
   get sortableColumns(): TableColumn[] {
@@ -1975,7 +2008,10 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   get hasActiveFilters(): boolean {
-    return Object.keys(this.activeFilters).length > 0 || Object.values(this.selectedFilterValues).some((set) => set.size > 0);
+    return (
+      Object.keys(this.activeFilters).length > 0 ||
+      Object.values(this.selectedFilterValues).some((set) => set.size > 0)
+    );
   }
 
   private applySearch(query: string) {
@@ -2016,7 +2052,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   private emitFiltersToBackend() {
-    const filters: { [key: string]: any } = {};
+    const filters: Record<string, any> = {};
     Object.keys(this.columnFilters).forEach((key) => {
       if (this.columnFilters[key]) {
         filters[key] = this.columnFilters[key];
@@ -2082,7 +2118,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
     // Emitir evento para backend
     this.sortChange.emit({
       sortBy: this.sortColumn,
-      sortDir: this.sortDirection
+      sortDir: this.sortDirection,
     });
     this.filteredData = this.applyFilters(this.filteredData);
     this.showSortDropdown = false;
@@ -2149,7 +2185,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
 
   private emitSelectionChange() {
     const selectedData = this.filteredData.filter((row, index) =>
-      this.selectedRows.has(row.id || index)
+      this.selectedRows.has(row.id || index),
     );
     this.selectionChange.emit(selectedData);
   }
@@ -2157,10 +2193,14 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   formatValue(value: any, column: TableColumn): string {
     if (value == null) return '-';
     switch (column.type) {
-      case 'date': return this.formatDate(value);
-      case 'number': return this.formatNumber(value);
-      case 'boolean': return value ? 'Sí' : 'No';
-      default: return String(value);
+      case 'date':
+        return this.formatDate(value);
+      case 'number':
+        return this.formatNumber(value);
+      case 'boolean':
+        return value ? 'Sí' : 'No';
+      default:
+        return String(value);
     }
   }
 
@@ -2183,7 +2223,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   getStatusLabel(status: string): string {
-    const labels: { [key: string]: string } = {
+    const labels: Record<string, string> = {
       active: 'Activo',
       inactive: 'Inactivo',
       pending: 'Pendiente',
@@ -2249,7 +2289,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
 
   getCardTitle(row: any): string {
     const titleColumn = this.columns.find(
-      (col) => col.type === 'text' && !col.hideInCardView
+      (col) => col.type === 'text' && !col.hideInCardView,
     );
     return titleColumn ? row[titleColumn.key] : 'Elemento';
   }
@@ -2259,7 +2299,8 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   onRowClick(row: any, event?: MouseEvent) {
-    if (event && (event.target as HTMLElement).closest('.checkbox-wrapper')) return;
+    if (event && (event.target as HTMLElement).closest('.checkbox-wrapper'))
+      return;
     if (event && (event.target as HTMLElement).closest('.action-btn')) return;
     if (event && (event.target as HTMLElement).closest('.skill-badge')) return;
     this.rowClick.emit(row);
@@ -2306,7 +2347,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   private loadConfiguration() {
-    if ((!this.columns || this.columns.length === 0) && this.dataType && this.data.length > 0) {
+    if (
+      (!this.columns || this.columns.length === 0) &&
+      this.dataType &&
+      this.data.length > 0
+    ) {
       switch (this.dataType) {
         case 'courses':
           this.loadCourseConfiguration();
@@ -2320,7 +2365,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
       const sample = this.data[0];
       this.columns = this.generateDynamicColumns(sample, {
         excludeKeys: ['xp', 'level', 'decayRate'],
-        customLabels: { code: 'Código del Curso', name: 'Nombre Completo', active: 'Estado Activo' },
+        customLabels: {
+          code: 'Código del Curso',
+          name: 'Nombre Completo',
+          active: 'Estado Activo',
+        },
         customTypes: { difficulty: 'badge', category: 'badge' },
       });
     }
@@ -2328,14 +2377,24 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
 
   generateDynamicColumns(
     sampleObject: any,
-    options?: { excludeKeys?: string[]; customLabels?: { [key: string]: string }; customTypes?: { [key: string]: TableColumn['type'] }; customWidths?: { [key: string]: string } }
+    options?: {
+      excludeKeys?: string[];
+      customLabels?: Record<string, string>;
+      customTypes?: Record<string, TableColumn['type']>;
+      customWidths?: Record<string, string>;
+    },
   ): TableColumn[] {
-    const { excludeKeys = [], customLabels = {}, customTypes = {}, customWidths = {} } = options || {};
+    const {
+      excludeKeys = [],
+      customLabels = {},
+      customTypes = {},
+      customWidths = {},
+    } = options || {};
     const columns: TableColumn[] = [];
     Object.keys(sampleObject).forEach((key) => {
       if (excludeKeys.includes(key)) return;
       const value = sampleObject[key];
-      let column: TableColumn = {
+      const column: TableColumn = {
         key,
         label: customLabels[key] || this.formatKeyToLabel(key),
         type: customTypes[key] || this.inferType(value, key),
@@ -2354,14 +2413,26 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
   }
 
   private formatKeyToLabel(key: string): string {
-    return key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').replace(/^./, (str) => str.toUpperCase()).trim();
+    return key
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/_/g, ' ')
+      .replace(/^./, (str) => str.toUpperCase())
+      .trim();
   }
 
   private inferType(value: any, key: string): TableColumn['type'] {
     if (key.toLowerCase().includes('status')) return 'status';
-    if (key.toLowerCase().includes('active') || key.toLowerCase().includes('enabled')) return 'boolean';
+    if (
+      key.toLowerCase().includes('active') ||
+      key.toLowerCase().includes('enabled')
+    )
+      return 'boolean';
     if (typeof value === 'number') {
-      if (key.toLowerCase().includes('date') || key.toLowerCase().includes('time')) return 'date';
+      if (
+        key.toLowerCase().includes('date') ||
+        key.toLowerCase().includes('time')
+      )
+        return 'date';
       return 'number';
     }
     if (typeof value === 'boolean') return 'boolean';
@@ -2412,7 +2483,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
 
   private shouldHideInCardView(key: string, value: any): boolean {
     const hiddenKeys = ['id', 'description', 'details', 'content'];
-    return hiddenKeys.includes(key) || (typeof value === 'string' && value.length > 100) || Array.isArray(value);
+    return (
+      hiddenKeys.includes(key) ||
+      (typeof value === 'string' && value.length > 100) ||
+      Array.isArray(value)
+    );
   }
 
   private getDefaultRenderer(key: string, type: TableColumn['type']) {
@@ -2421,7 +2496,11 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
         return (value: any) => {
           if (!value) return '-';
           try {
-            return new Date(value).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' });
+            return new Date(value).toLocaleDateString('es-ES', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            });
           } catch {
             return value;
           }
@@ -2429,10 +2508,16 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
       case 'number':
         return (value: any) => {
           if (value === null || value === undefined) return '-';
-          if (key.toLowerCase().includes('cost') || key.toLowerCase().includes('price')) {
+          if (
+            key.toLowerCase().includes('cost') ||
+            key.toLowerCase().includes('price')
+          ) {
             return `$${parseFloat(value).toFixed(2)}`;
           }
-          if (key.toLowerCase().includes('percent') || key.toLowerCase().includes('rate')) {
+          if (
+            key.toLowerCase().includes('percent') ||
+            key.toLowerCase().includes('rate')
+          ) {
             return `${value}%`;
           }
           return new Intl.NumberFormat('es-ES').format(value);
@@ -2444,7 +2529,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
         };
       case 'status':
         return (value: any) => {
-          const statusMap: { [key: string]: string } = {
+          const statusMap: Record<string, string> = {
             active: 'Activo',
             inactive: 'Inactivo',
             pending: 'Pendiente',
@@ -2456,14 +2541,18 @@ export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChang
       case 'skills':
         return (value: any) => {
           if (Array.isArray(value)) {
-            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
+            return (
+              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
+            );
           }
           return value;
         };
       default:
         return (value: any) => {
           if (Array.isArray(value)) {
-            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
+            return (
+              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
+            );
           }
           return value;
         };

@@ -30,7 +30,7 @@ describe('ProfileComponent', () => {
 
   beforeEach(async () => {
     userServiceMock = {
-      userChange: userChange$.asObservable()
+      userChange: userChange$.asObservable(),
     };
 
     baseServiceMock = {};
@@ -39,9 +39,9 @@ describe('ProfileComponent', () => {
       imports: [ProfileComponent],
       providers: [
         { provide: UserService, useValue: userServiceMock },
-        { provide: BaseService, useValue: baseServiceMock }
+        { provide: BaseService, useValue: baseServiceMock },
       ],
-      schemas: [NO_ERRORS_SCHEMA] // 👈 ignora hijos standalone (clave)
+      schemas: [NO_ERRORS_SCHEMA], // 👈 ignora hijos standalone (clave)
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProfileComponent);
@@ -79,19 +79,19 @@ describe('ProfileComponent', () => {
     expect(result).toContain('2024');
   });
 
-//   it('should load character from userService on init if not provided', () => {
-//   component.character = undefined as any;
+  //   it('should load character from userService on init if not provided', () => {
+  //   component.character = undefined as any;
 
-//   fixture.detectChanges(); // 👈 dispara ngOnInit
+  //   fixture.detectChanges(); // 👈 dispara ngOnInit
 
-//   userChange$.next({
-//     persons: mockCharacter
-//   });
+  //   userChange$.next({
+  //     persons: mockCharacter
+  //   });
 
-//   fixture.detectChanges();
+  //   fixture.detectChanges();
 
-//   expect(component.character).toEqual(mockCharacter);
-// });
+  //   expect(component.character).toEqual(mockCharacter);
+  // });
 
   it('should clean up on destroy', () => {
     spyOn(component['destroy$'], 'next');
@@ -102,5 +102,4 @@ describe('ProfileComponent', () => {
     expect(component['destroy$'].next).toHaveBeenCalled();
     expect(component['destroy$'].complete).toHaveBeenCalled();
   });
-
 });

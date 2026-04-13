@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { environment } from '../../../../../../enviroments/environment';
 import { BaseService } from '../../../../../models/services/base/base-service.service';
@@ -67,7 +74,8 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
       });
 
     // Suscribirse a cambios de idioma
-    this.translateService.getCurrentLanguage$()
+    this.translateService
+      .getCurrentLanguage$()
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         if (this.showSaveNotification) {
@@ -83,11 +91,22 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
 
   private updateSnackMessages(): void {
     if (this.snack.message?.includes('Solicitud enviada para')) {
-      this.snack.message = this.translateService.translate('scholarships.applicationSentFor', { title: this.scholarship?.title });
-      this.snack.title = this.translateService.translate('scholarships.applicationSuccess');
-    } else if (this.snack.message === 'No cumples los requisitos para esta beca') {
-      this.snack.message = this.translateService.translate('scholarships.notEligible');
-      this.snack.title = this.translateService.translate('scholarships.applicationFailed');
+      this.snack.message = this.translateService.translate(
+        'scholarships.applicationSentFor',
+        { title: this.scholarship?.title },
+      );
+      this.snack.title = this.translateService.translate(
+        'scholarships.applicationSuccess',
+      );
+    } else if (
+      this.snack.message === 'No cumples los requisitos para esta beca'
+    ) {
+      this.snack.message = this.translateService.translate(
+        'scholarships.notEligible',
+      );
+      this.snack.title = this.translateService.translate(
+        'scholarships.applicationFailed',
+      );
     }
   }
 
@@ -107,30 +126,30 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
   }
 
   checkIfApplied(): void {
-  if (!this.scholarship || !this.character) return;
+    if (!this.scholarship || !this.character) return;
 
-  // Obtener el characterId
-  const characterId = this.userService.user?.persons?.id;
+    // Obtener el characterId
+    const characterId = this.userService.user?.persons?.id;
 
-  if (!characterId) {
-    console.error('No se encontró el characterId');
-    this.hasAppliedFlag = false;
-    return;
-  }
-
-  // Construir URL con ambos parámetros
-  const url = `${endpoint}scholarships/check-application?scholarshipId=${this.scholarshipId}&characterId=${characterId}`;
-
-  this.baseService.getItems(url).subscribe(
-    (response: any) => {
-      this.hasAppliedFlag = response.applied || false;
-    },
-    (error) => {
-      console.error('Error al verificar solicitud:', error);
+    if (!characterId) {
+      console.error('No se encontró el characterId');
       this.hasAppliedFlag = false;
-    },
-  );
-}
+      return;
+    }
+
+    // Construir URL con ambos parámetros
+    const url = `${endpoint}scholarships/check-application?scholarshipId=${this.scholarshipId}&characterId=${characterId}`;
+
+    this.baseService.getItems(url).subscribe(
+      (response: any) => {
+        this.hasAppliedFlag = response.applied || false;
+      },
+      (error) => {
+        console.error('Error al verificar solicitud:', error);
+        this.hasAppliedFlag = false;
+      },
+    );
+  }
 
   hasApplied(): boolean {
     return this.hasAppliedFlag;
@@ -153,12 +172,16 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
 
   meetsGradeRequirement(): boolean {
     if (!this.character) return false;
-    return (this.character.stats?.grade || 0) >= (this.scholarship?.minGrade || 0);
+    return (
+      (this.character.stats?.grade || 0) >= (this.scholarship?.minGrade || 0)
+    );
   }
 
   meetsXpRequirement(): boolean {
     if (!this.character) return false;
-    return (this.character.stats?.xp || 0) >= (this.scholarship?.minXpRequired || 0);
+    return (
+      (this.character.stats?.xp || 0) >= (this.scholarship?.minXpRequired || 0)
+    );
   }
 
   meetsEducationLevelRequirement(): boolean {
@@ -172,7 +195,8 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
       doctorate: 5,
     };
 
-    const characterLevel = educationLevels[this.character.educationLevel?.toLowerCase()] || 0;
+    const characterLevel =
+      educationLevels[this.character.educationLevel?.toLowerCase()] || 0;
     const requiredLevel = educationLevels[this.scholarship.educationLevel] || 0;
 
     return characterLevel >= requiredLevel;
@@ -185,7 +209,9 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
 
   meetsIncomeRequirement(): boolean {
     if (!this.scholarship?.maxFamilyIncome) return true;
-    return (this.character?.familyIncome || 0) <= this.scholarship.maxFamilyIncome;
+    return (
+      (this.character?.familyIncome || 0) <= this.scholarship.maxFamilyIncome
+    );
   }
 
   meetsAllRequirements(): boolean {
@@ -265,59 +291,76 @@ export class AdminScholarshipsComponent implements OnInit, OnDestroy {
   }
 
   applyForScholarship(): void {
-  if (!this.isAvailable() || !this.meetsAllRequirements()) {
-    this.snack.message = this.translateService.translate('scholarships.notEligible');
-    this.snack.title = this.translateService.translate('scholarships.applicationFailed');
-    this.showSaveNotification = true;
-    setTimeout(() => {
-      this.showSaveNotification = false;
-    }, 3000);
-    return;
-  }
-
-  this.isLoading = true;
-
-  // Obtener el characterId del usuario actual
-  const characterId = this.userService.user?.persons?.id;
-
-  if (!characterId) {
-    this.snack.message = this.translateService.translate('scholarships.noCharacter');
-    this.snack.title = this.translateService.translate('scholarships.applicationFailed');
-    this.showSaveNotification = true;
-    this.isLoading = false;
-    setTimeout(() => {
-      this.showSaveNotification = false;
-    }, 3000);
-    return;
-  }
-
-  // Construir URL con query parameters
-  const url = `${endpoint}scholarships/apply?scholarshipId=${this.scholarshipId}&characterId=${characterId}`;
-
-  this.baseService.postItem(url, {}).subscribe(
-    (response: any) => {
-      this.snack.message = this.translateService.translate('scholarships.applicationSentFor', { title: this.scholarship?.title });
-      this.snack.title = this.translateService.translate('scholarships.applicationSuccess');
-      this.hasAppliedFlag = true;
-      this.userService.reloadData();
+    if (!this.isAvailable() || !this.meetsAllRequirements()) {
+      this.snack.message = this.translateService.translate(
+        'scholarships.notEligible',
+      );
+      this.snack.title = this.translateService.translate(
+        'scholarships.applicationFailed',
+      );
       this.showSaveNotification = true;
       setTimeout(() => {
         this.showSaveNotification = false;
       }, 3000);
-      this.isLoading = false;
-    },
-    (error) => {
-      console.error('Error al solicitar beca:', error);
-      this.snack.message = error.error?.message || this.translateService.translate('scholarships.applicationError');
-      this.snack.title = this.translateService.translate('scholarships.applicationFailed');
+      return;
+    }
+
+    this.isLoading = true;
+
+    // Obtener el characterId del usuario actual
+    const characterId = this.userService.user?.persons?.id;
+
+    if (!characterId) {
+      this.snack.message = this.translateService.translate(
+        'scholarships.noCharacter',
+      );
+      this.snack.title = this.translateService.translate(
+        'scholarships.applicationFailed',
+      );
       this.showSaveNotification = true;
+      this.isLoading = false;
       setTimeout(() => {
         this.showSaveNotification = false;
       }, 3000);
-      this.isLoading = false;
-    },
-  );
-}
+      return;
+    }
+
+    // Construir URL con query parameters
+    const url = `${endpoint}scholarships/apply?scholarshipId=${this.scholarshipId}&characterId=${characterId}`;
+
+    this.baseService.postItem(url, {}).subscribe(
+      (response: any) => {
+        this.snack.message = this.translateService.translate(
+          'scholarships.applicationSentFor',
+          { title: this.scholarship?.title },
+        );
+        this.snack.title = this.translateService.translate(
+          'scholarships.applicationSuccess',
+        );
+        this.hasAppliedFlag = true;
+        this.userService.reloadData();
+        this.showSaveNotification = true;
+        setTimeout(() => {
+          this.showSaveNotification = false;
+        }, 3000);
+        this.isLoading = false;
+      },
+      (error) => {
+        console.error('Error al solicitar beca:', error);
+        this.snack.message =
+          error.error?.message ||
+          this.translateService.translate('scholarships.applicationError');
+        this.snack.title = this.translateService.translate(
+          'scholarships.applicationFailed',
+        );
+        this.showSaveNotification = true;
+        setTimeout(() => {
+          this.showSaveNotification = false;
+        }, 3000);
+        this.isLoading = false;
+      },
+    );
+  }
 
   onGoBack(): void {
     this.back.emit(false);

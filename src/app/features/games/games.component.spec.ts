@@ -7,7 +7,7 @@ describe('GamesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GamesComponent]
+      imports: [GamesComponent],
     }).compileComponents();
     fixture = TestBed.createComponent(GamesComponent);
     component = fixture.componentInstance;
@@ -29,7 +29,7 @@ describe('GamesComponent', () => {
       fixture.detectChanges();
       const pElement = fixture.nativeElement.querySelector('p');
       expect(pElement).toBeTruthy();
-      expect(pElement.textContent).toContain('Esta es la feature \'games\'');
+      expect(pElement.textContent).toContain("Esta es la feature 'games'");
       expect(pElement.textContent).toContain('lazy-loadable');
     });
   });

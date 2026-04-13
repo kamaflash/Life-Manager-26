@@ -1,67 +1,64 @@
 <!-- Estadísticas Secundarias / Estado Vital -->
-        <div class="theme-card rounded-2xl p-6 m-6">
-          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-            <span class="material-icons">monitor_heart</span>
-            {{ 'profile.vitalStatus' | translate }}
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div
-              *ngFor="let stat of getSecondaryStats()"
-              class="theme-panel rounded-xl p-4"
-            >
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-medium theme-text">{{ stat.label }}</span>
-                <span
-                  class="text-lg font-bold"
-                  [ngClass]="getStatColorClass(stat.value)"
-                  >{{ stat.value }}</span
-                >
-              </div>
-              <div class="w-full theme-progress-bg rounded-full h-2">
-                <div
-                  class="h-2 rounded-full theme-progress-good"
-                  [style.width.%]="stat.value"
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Estadísticas Principales -->
-        <div class="theme-card rounded-2xl p-6 m-6">
-          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-            <span class="material-icons">fitness_center</span>
-            {{ 'profile.workStats' | translate }}
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div
-              *ngFor="let stat of getMainStats()"
-              class="theme-panel rounded-xl p-4"
-            >
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-medium theme-text">{{ stat.label }}</span>
-                <span
-                  class="text-lg font-bold"
-                  [ngClass]="getStatColorClass(stat.value)"
-                  >{{ stat.value }}</span
-                >
-              </div>
-              <div class="w-full theme-progress-bg rounded-full h-2">
-                <div
-                  class="h-2 rounded-full theme-progress-good"
-                  [style.width.%]="stat.value"
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
+<div class="theme-card rounded-2xl p-6 m-6">
+  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+    <span class="material-icons">monitor_heart</span>
+    {{ "profile.vitalStatus" | translate }}
+  </h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div
+      *ngFor="let stat of getSecondaryStats()"
+      class="theme-panel rounded-xl p-4"
+    >
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-medium theme-text">{{ stat.label }}</span>
+        <span
+          class="text-lg font-bold"
+          [ngClass]="getStatColorClass(stat.value)"
+          >{{ stat.value }}</span
+        >
+      </div>
+      <div class="w-full theme-progress-bg rounded-full h-2">
+        <div
+          class="h-2 rounded-full theme-progress-good"
+          [style.width.%]="stat.value"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Estadísticas Principales -->
+<div class="theme-card rounded-2xl p-6 m-6">
+  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+    <span class="material-icons">fitness_center</span>
+    {{ "profile.workStats" | translate }}
+  </h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div *ngFor="let stat of getMainStats()" class="theme-panel rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-medium theme-text">{{ stat.label }}</span>
+        <span
+          class="text-lg font-bold"
+          [ngClass]="getStatColorClass(stat.value)"
+          >{{ stat.value }}</span
+        >
+      </div>
+      <div class="w-full theme-progress-bg rounded-full h-2">
+        <div
+          class="h-2 rounded-full theme-progress-good"
+          [style.width.%]="stat.value"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-        <!-- Bloque informativo opcional -->
-        <div class="theme-card rounded-2xl p-6 m-6">
-          <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-            <span class="material-icons">info</span>
-            {{ 'profile.aboutStats' | translate }}
-          </h3>
-          <p class="theme-muted text-sm">
-            {{ 'profile.statsDescription' | translate }}
-          </p>
-        </div>
+<!-- Bloque informativo opcional -->
+<div class="theme-card rounded-2xl p-6 m-6">
+  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+    <span class="material-icons">info</span>
+    {{ "profile.aboutStats" | translate }}
+  </h3>
+  <p class="theme-muted text-sm">
+    {{ "profile.statsDescription" | translate }}
+  </p>
+</div>

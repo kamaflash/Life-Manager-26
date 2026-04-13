@@ -1,5 +1,12 @@
 import { Character } from './../../core/interfaces';
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
@@ -10,7 +17,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { I18nService } from '../../core/services/i18n.service';
-import { ProgressModalComponent } from "../progress-modal/progress-modal.component";
+import { ProgressModalComponent } from '../progress-modal/progress-modal.component';
 import { Router } from '@angular/router';
 import { DaysweekPipe } from '../../core/pipe/dayweek.pipe';
 const endpoint = environment.baseUrlSpring;
@@ -35,16 +42,22 @@ interface StatCard {
 @Component({
   selector: 'app-right-sidebar',
   standalone: true,
-  imports: [CommonModule, FechaEsPipe, DaysweekPipe, TranslatePipe, ProgressModalComponent],
+  imports: [
+    CommonModule,
+    FechaEsPipe,
+    DaysweekPipe,
+    TranslatePipe,
+    ProgressModalComponent,
+  ],
   providers: [DatePipe],
   templateUrl: './right-sidebar.component.html',
   styleUrls: ['./right-sidebar.component.scss'],
 })
 export class RightSidebarComponent implements OnInit, OnDestroy {
-  @Input() rightPanelOpen: boolean = true; // Estado recibido del padre
+  @Input() rightPanelOpen = true; // Estado recibido del padre
   @Output() toggleRightPanel = new EventEmitter<void>(); // Evento para cambiar estado
   private destroy$ = new Subject<void>();
-  pa: number = 5;
+  pa = 5;
   toDay: Date = new Date();
   // Estadísticas del jugador
   playerStats: StatCard[] = [];
@@ -53,7 +66,7 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
   activeQuests: Quest[] = [];
 
   // Próximos eventos
-  upcomingEvents: Array<{time: string, title: string, type: string}> = [];
+  upcomingEvents: { time: string; title: string; type: string }[] = [];
 
   // Recursos disponibles
   resources = {
@@ -62,21 +75,21 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     dailyActions: 2,
     weeklyGoals: 4,
   };
-  isLoading: boolean = false;
+  isLoading = false;
   character: Character | null = null;
-  progress: boolean = false;
+  progress = false;
   constructor(
     private baseService: BaseService,
     private userService: UserService,
     private translateService: I18nService,
     private datePipe: DatePipe,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
     if (this.userService.system?.actualityAt) {
-    this.toDay = new Date(this.userService.system.actualityAt);
-  }
+      this.toDay = new Date(this.userService.system.actualityAt);
+    }
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user) => {
@@ -89,13 +102,13 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       this.updateStats(); // 👈 también aquí
     });
     this.userService.systemChange
-  .pipe(takeUntil(this.destroy$))
-  .subscribe(() => {
-    if (this.userService.system?.actualityAt) {
-      this.toDay = new Date(this.userService.system.actualityAt);
-      this.updateStats(); // 👈 importante para refrescar UI
-    }
-  });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        if (this.userService.system?.actualityAt) {
+          this.toDay = new Date(this.userService.system.actualityAt);
+          this.updateStats(); // 👈 importante para refrescar UI
+        }
+      });
     this.initializeTranslations();
 
     // Suscribirse a cambios de idioma para actualizar traducciones
@@ -148,7 +161,9 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       {
         id: 'q1',
         title: this.translateService.translate('rightSidebar.firstJob'),
-        description: this.translateService.translate('rightSidebar.firstJobDesc'),
+        description: this.translateService.translate(
+          'rightSidebar.firstJobDesc',
+        ),
         progress: 60,
         reward: '€1,000',
         status: 'active',
@@ -156,7 +171,9 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       {
         id: 'q2',
         title: this.translateService.translate('rightSidebar.basicEducation'),
-        description: this.translateService.translate('rightSidebar.basicEducationDesc'),
+        description: this.translateService.translate(
+          'rightSidebar.basicEducationDesc',
+        ),
         progress: 40,
         reward: 'XP +500',
         status: 'active',
@@ -164,7 +181,9 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       {
         id: 'q3',
         title: this.translateService.translate('rightSidebar.initialSavings'),
-        description: this.translateService.translate('rightSidebar.initialSavingsDesc'),
+        description: this.translateService.translate(
+          'rightSidebar.initialSavingsDesc',
+        ),
         progress: 25,
         reward: 'Bono +10%',
         status: 'active',
@@ -172,7 +191,9 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       {
         id: 'q4',
         title: this.translateService.translate('rightSidebar.socialNetwork'),
-        description: this.translateService.translate('rightSidebar.socialNetworkDesc'),
+        description: this.translateService.translate(
+          'rightSidebar.socialNetworkDesc',
+        ),
         progress: 80,
         reward: 'Habilidad +1',
         status: 'active',
@@ -183,24 +204,24 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       {
         time: this.translateService.translate('rightSidebar.in2Hours'),
         title: this.translateService.translate('rightSidebar.jobInterview'),
-        type: 'empleo'
+        type: 'empleo',
       },
       {
         time: this.translateService.translate('rightSidebar.tomorrow'),
         title: this.translateService.translate('rightSidebar.finalExam'),
-        type: 'educacion'
+        type: 'educacion',
       },
       {
         time: this.translateService.translate('rightSidebar.in3Days'),
         title: this.translateService.translate('rightSidebar.familyMeeting'),
-        type: 'social'
+        type: 'social',
       },
     ];
   }
   // Método para comenzar juego
   advance(): void {
     this.isLoading = true;
-    this.progress=true;
+    this.progress = true;
     // const uid = this.userService.user?.id;
     // const url: string = endpoint + 'systems/' + uid;
     // const system: any = {
@@ -242,7 +263,7 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
 
   // Obtener clase CSS para el color
   getColorClass(color: string): string {
-    const colorMap: { [key: string]: string } = {
+    const colorMap: Record<string, string> = {
       blue: 'text-blue-500 bg-blue-500/10',
       emerald: 'text-emerald-500 bg-emerald-500/10',
       amber: 'text-amber-500 bg-amber-500/10',
@@ -255,7 +276,7 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
 
   // Obtener clase para el tipo de evento
   getEventTypeClass(type: string): string {
-    const typeMap: { [key: string]: string } = {
+    const typeMap: Record<string, string> = {
       empleo: 'bg-blue-500/20 text-blue-300',
       educacion: 'bg-purple-500/20 text-purple-300',
       social: 'bg-amber-500/20 text-amber-300',
@@ -266,7 +287,7 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
 
   // Obtener ícono para el tipo de evento
   getEventIcon(type: string): string {
-    const iconMap: { [key: string]: string } = {
+    const iconMap: Record<string, string> = {
       empleo: 'work',
       educacion: 'school',
       social: 'groups',
@@ -274,7 +295,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     };
     return iconMap[type] || 'event';
   }
-
 
   private updateStats(): void {
     this.playerStats = [
@@ -310,12 +330,10 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
   }
 
   closeProgress(): void {
-
     this.userService.reloadData();
     setTimeout(() => {
       this.progress = false;
     }, 1000);
-
   }
 
   getPa(): number {

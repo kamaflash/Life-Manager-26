@@ -1,231 +1,241 @@
 <!-- Cabecera con métricas rápidas (tipo dashboard) -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <!-- Balance total -->
-          <div class="theme-card rounded-2xl p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="material-icons text-3xl theme-text-subtle"
-                >account_balance</span
-              >
-              <div>
-                <p class="text-sm theme-text-subtle">{{ 'profile.totalBalance' | translate }}</p>
-                <p
-                  class="text-2xl font-bold"
-                  [class.theme-status-good-text]="
-                    financialSummary.totalBalance >= 0
-                  "
-                  [class.theme-status-bad-text]="
-                    financialSummary.totalBalance < 0
-                  "
-                >
-                  {{ formatCurrency(balance) }}
-                </p>
-              </div>
-            </div>
-            <div class="w-full theme-progress-bg rounded-full h-1.5">
-              <div
-                class="h-1.5 rounded-full theme-progress-good"
-                [style.width.%]="
-                  Math.min(
-                    (Math.abs(balance) / 2000) * 100,
-                    100
-                  )
-                "
-              ></div>
-            </div>
-            <p class="text-xs theme-muted mt-2">{{ 'profile.referenceLimit' | translate }}: 2.000</p>
-          </div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+  <!-- Balance total -->
+  <div class="theme-card rounded-2xl p-5">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="material-icons text-3xl theme-text-subtle"
+        >account_balance</span
+      >
+      <div>
+        <p class="text-sm theme-text-subtle">
+          {{ "profile.totalBalance" | translate }}
+        </p>
+        <p
+          class="text-2xl font-bold"
+          [class.theme-status-good-text]="financialSummary.totalBalance >= 0"
+          [class.theme-status-bad-text]="financialSummary.totalBalance < 0"
+        >
+          {{ formatCurrency(balance) }}
+        </p>
+      </div>
+    </div>
+    <div class="w-full theme-progress-bg rounded-full h-1.5">
+      <div
+        class="h-1.5 rounded-full theme-progress-good"
+        [style.width.%]="Math.min((Math.abs(balance) / 2000) * 100, 100)"
+      ></div>
+    </div>
+    <p class="text-xs theme-muted mt-2">
+      {{ "profile.referenceLimit" | translate }}: 2.000
+    </p>
+  </div>
 
-          <!-- Ingresos este mes -->
-          <div class="theme-card rounded-2xl p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="material-icons text-3xl text-green-400"
-                >arrow_downward</span
-              >
-              <div>
-                <p class="text-sm theme-text-subtle">{{ 'profile.monthlyIncome' | translate }}</p>
-                <p class="text-2xl font-bold text-green-400">{{ formatCurrency(incomes) }}</p>
-              </div>
-            </div>
-            <p class="text-xs theme-muted flex items-center gap-1">
-              <span class="material-icons text-sm">trending_up</span> +8% {{ 'profile.vsLastMonth' | translate }}
+  <!-- Ingresos este mes -->
+  <div class="theme-card rounded-2xl p-5">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="material-icons text-3xl text-green-400">arrow_downward</span>
+      <div>
+        <p class="text-sm theme-text-subtle">
+          {{ "profile.monthlyIncome" | translate }}
+        </p>
+        <p class="text-2xl font-bold text-green-400">
+          {{ formatCurrency(incomes) }}
+        </p>
+      </div>
+    </div>
+    <p class="text-xs theme-muted flex items-center gap-1">
+      <span class="material-icons text-sm">trending_up</span> +8%
+      {{ "profile.vsLastMonth" | translate }}
+    </p>
+  </div>
+
+  <!-- Gastos este mes -->
+  <div class="theme-card rounded-2xl p-5">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="material-icons text-3xl text-red-400">arrow_upward</span>
+      <div>
+        <p class="text-sm theme-text-subtle">
+          {{ "profile.monthlyExpenses" | translate }}
+        </p>
+        <p class="text-2xl font-bold text-red-400">
+          {{ formatCurrency(expenses) }}
+        </p>
+      </div>
+    </div>
+    <p class="text-xs theme-muted flex items-center gap-1">
+      <span class="material-icons text-sm">trending_down</span> -3%
+      {{ "profile.vsLastMonth" | translate }}
+    </p>
+  </div>
+
+  <!-- Tasa de ahorro -->
+  <div class="theme-card rounded-2xl p-5">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="material-icons text-3xl theme-text-subtle">savings</span>
+      <div>
+        <p class="text-sm theme-text-subtle">
+          {{ "profile.monthlySavings" | translate }}
+        </p>
+        <p class="text-2xl font-bold theme-text">{{ 10 }}%</p>
+      </div>
+    </div>
+    <p class="text-xs theme-muted">
+      {{ "profile.goal" | translate }}: 50% ·
+      {{ "profile.youHave" | translate }}
+      {{
+        10 > 10
+          ? ("profile.achieved" | translate)
+          : ("profile.progress" | translate)
+      }}
+    </p>
+  </div>
+</div>
+
+<!-- Segunda fila: Gastos por categoría + Próximos pagos -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
+  <!-- Tarjeta de gastos por categoría (simulación con barras) -->
+  <div class="theme-card rounded-2xl p-6">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">pie_chart</span>
+      {{ "profile.expensesByCategory" | translate }}
+    </h3>
+    <div class="space-y-3">
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="theme-text">{{ "profile.food" | translate }}</span>
+          <span class="theme-text font-medium">450 € (24%)</span>
+        </div>
+        <div class="w-full theme-progress-bg rounded-full h-2">
+          <div class="h-2 rounded-full bg-blue-500" style="width: 24%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="theme-text">{{ "profile.transport" | translate }}</span>
+          <span class="theme-text font-medium">320 € (17%)</span>
+        </div>
+        <div class="w-full theme-progress-bg rounded-full h-2">
+          <div class="h-2 rounded-full bg-green-500" style="width: 17%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="theme-text">{{ "profile.leisure" | translate }}</span>
+          <span class="theme-text font-medium">280 € (15%)</span>
+        </div>
+        <div class="w-full theme-progress-bg rounded-full h-2">
+          <div class="h-2 rounded-full bg-purple-500" style="width: 15%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="theme-text">{{ "profile.services" | translate }}</span>
+          <span class="theme-text font-medium">410 € (22%)</span>
+        </div>
+        <div class="w-full theme-progress-bg rounded-full h-2">
+          <div class="h-2 rounded-full bg-yellow-500" style="width: 22%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="theme-text">{{ "profile.others" | translate }}</span>
+          <span class="theme-text font-medium">415 € (22%)</span>
+        </div>
+        <div class="w-full theme-progress-bg rounded-full h-2">
+          <div class="h-2 rounded-full bg-gray-500" style="width: 22%"></div>
+        </div>
+      </div>
+    </div>
+    <button class="w-full header-btn-primary text-sm py-2 mt-4 rounded-xl">
+      {{ "profile.viewFullBreakdown" | translate }}
+    </button>
+  </div>
+
+  <!-- Próximos pagos / recordatorios -->
+  <div class="theme-card rounded-2xl p-6">
+    <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
+      <span class="material-icons">event_upcoming</span>
+      {{ "profile.upcomingPayments" | translate }}
+    </h3>
+    <div class="space-y-3">
+      <div
+        class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
+      >
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-red-400">electric_bolt</span>
+          <div>
+            <p class="font-medium theme-text">
+              {{ "profile.electricityBill" | translate }}
             </p>
-          </div>
-
-          <!-- Gastos este mes -->
-          <div class="theme-card rounded-2xl p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="material-icons text-3xl text-red-400"
-                >arrow_upward</span
-              >
-              <div>
-                <p class="text-sm theme-text-subtle">{{ 'profile.monthlyExpenses' | translate }}</p>
-                <p class="text-2xl font-bold text-red-400">{{ formatCurrency(expenses)  }}</p>
-              </div>
-            </div>
-            <p class="text-xs theme-muted flex items-center gap-1">
-              <span class="material-icons text-sm">trending_down</span> -3% {{ 'profile.vsLastMonth' | translate }}
-            </p>
-          </div>
-
-          <!-- Tasa de ahorro -->
-          <div class="theme-card rounded-2xl p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="material-icons text-3xl theme-text-subtle"
-                >savings</span
-              >
-              <div>
-                <p class="text-sm theme-text-subtle">{{ 'profile.monthlySavings' | translate }}</p>
-                <p class="text-2xl font-bold theme-text">{{ 10 }}%</p>
-              </div>
-            </div>
             <p class="text-xs theme-muted">
-              {{ 'profile.goal' | translate }}: 50% · {{ 'profile.youHave' | translate }} {{ 10 > 10 ? ('profile.achieved' | translate) : ('profile.progress' | translate) }}
+              {{ "profile.dueIn" | translate }} 3
+              {{ "profile.days" | translate }}
             </p>
           </div>
         </div>
-
-        <!-- Segunda fila: Gastos por categoría + Próximos pagos -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
-          <!-- Tarjeta de gastos por categoría (simulación con barras) -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">pie_chart</span> {{ 'profile.expensesByCategory' | translate }}
-            </h3>
-            <div class="space-y-3">
-              <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <span class="theme-text">{{ 'profile.food' | translate }}</span>
-                  <span class="theme-text font-medium">450 € (24%)</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-2">
-                  <div
-                    class="h-2 rounded-full bg-blue-500"
-                    style="width: 24%"
-                  ></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <span class="theme-text">{{ 'profile.transport' | translate }}</span>
-                  <span class="theme-text font-medium">320 € (17%)</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-2">
-                  <div
-                    class="h-2 rounded-full bg-green-500"
-                    style="width: 17%"
-                  ></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <span class="theme-text">{{ 'profile.leisure' | translate }}</span>
-                  <span class="theme-text font-medium">280 € (15%)</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-2">
-                  <div
-                    class="h-2 rounded-full bg-purple-500"
-                    style="width: 15%"
-                  ></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <span class="theme-text">{{ 'profile.services' | translate }}</span>
-                  <span class="theme-text font-medium">410 € (22%)</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-2">
-                  <div
-                    class="h-2 rounded-full bg-yellow-500"
-                    style="width: 22%"
-                  ></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <span class="theme-text">{{ 'profile.others' | translate }}</span>
-                  <span class="theme-text font-medium">415 € (22%)</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-2">
-                  <div
-                    class="h-2 rounded-full bg-gray-500"
-                    style="width: 22%"
-                  ></div>
-                </div>
-              </div>
-            </div>
-            <button
-              class="w-full header-btn-primary text-sm py-2 mt-4 rounded-xl"
-            >
-              {{ 'profile.viewFullBreakdown' | translate }}
-            </button>
-          </div>
-
-          <!-- Próximos pagos / recordatorios -->
-          <div class="theme-card rounded-2xl p-6">
-            <h3
-              class="text-lg font-bold theme-text mb-4 flex items-center gap-2"
-            >
-              <span class="material-icons">event_upcoming</span> {{ 'profile.upcomingPayments' | translate }}
-            </h3>
-            <div class="space-y-3">
-              <div
-                class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
-              >
-                <div class="flex items-center gap-3">
-                  <span class="material-icons text-red-400">electric_bolt</span>
-                  <div>
-                    <p class="font-medium theme-text">{{ 'profile.electricityBill' | translate }}</p>
-                    <p class="text-xs theme-muted">{{ 'profile.dueIn' | translate }} 3 {{ 'profile.days' | translate }}</p>
-                  </div>
-                </div>
-                <span class="font-bold theme-text">85 €</span>
-              </div>
-              <div
-                class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
-              >
-                <div class="flex items-center gap-3">
-                  <span class="material-icons text-blue-400">wifi</span>
-                  <div>
-                    <p class="font-medium theme-text">{{ 'profile.internet' | translate }}</p>
-                    <p class="text-xs theme-muted">{{ 'profile.dueIn' | translate }} 5 {{ 'profile.days' | translate }}</p>
-                  </div>
-                </div>
-                <span class="font-bold theme-text">52 €</span>
-              </div>
-              <div
-                class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
-              >
-                <div class="flex items-center gap-3">
-                  <span class="material-icons text-green-400"
-                    >subscriptions</span
-                  >
-                  <div>
-                    <p class="font-medium theme-text">{{ 'profile.netflix' | translate }}</p>
-                    <p class="text-xs theme-muted">{{ 'profile.dueIn' | translate }} 7 {{ 'profile.days' | translate }}</p>
-                  </div>
-                </div>
-                <span class="font-bold theme-text">15 €</span>
-              </div>
-            </div>
-            <p class="text-sm theme-text-subtle mt-3 flex items-center gap-1">
-              <span class="material-icons text-base">info</span> {{ 'profile.totalUpcoming' | translate }}:
-              152 €
+        <span class="font-bold theme-text">85 €</span>
+      </div>
+      <div
+        class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
+      >
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-blue-400">wifi</span>
+          <div>
+            <p class="font-medium theme-text">
+              {{ "profile.internet" | translate }}
+            </p>
+            <p class="text-xs theme-muted">
+              {{ "profile.dueIn" | translate }} 5
+              {{ "profile.days" | translate }}
             </p>
           </div>
         </div>
+        <span class="font-bold theme-text">52 €</span>
+      </div>
+      <div
+        class="flex items-center justify-between p-3 theme-panel-secondary rounded-xl"
+      >
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-green-400">subscriptions</span>
+          <div>
+            <p class="font-medium theme-text">
+              {{ "profile.netflix" | translate }}
+            </p>
+            <p class="text-xs theme-muted">
+              {{ "profile.dueIn" | translate }} 7
+              {{ "profile.days" | translate }}
+            </p>
+          </div>
+        </div>
+        <span class="font-bold theme-text">15 €</span>
+      </div>
+    </div>
+    <p class="text-sm theme-text-subtle mt-3 flex items-center gap-1">
+      <span class="material-icons text-base">info</span>
+      {{ "profile.totalUpcoming" | translate }}: 152 €
+    </p>
+  </div>
+</div>
 
-        <!-- Transacciones recientes (global) -->
-        <div class="theme-card rounded-2xl p-6 mb-5">
+<!-- Transacciones recientes (global) -->
+<div class="theme-card rounded-2xl p-6 mb-5">
   <!-- Cabecera clickeable -->
-  <div class="flex items-center justify-between mb-4 cursor-pointer" (click)="toggleTransactions()">
+  <div
+    class="flex items-center justify-between mb-4 cursor-pointer"
+    (click)="toggleTransactions()"
+  >
     <h3 class="text-lg font-bold theme-text flex items-center gap-2">
-      <span class="material-icons">history</span> {{ 'profile.recentMovements' | translate }}
+      <span class="material-icons">history</span>
+      {{ "profile.recentMovements" | translate }}
     </h3>
     <div class="flex items-center gap-2">
-      <span class="text-sm theme-muted">{{ 'profile.last7Days' | translate }}</span>
-      <span class="material-icons transition-transform" [class.rotate-180]="isTransactionsExpanded">
+      <span class="text-sm theme-muted">{{
+        "profile.last7Days" | translate
+      }}</span>
+      <span
+        class="material-icons transition-transform"
+        [class.rotate-180]="isTransactionsExpanded"
+      >
         expand_more
       </span>
     </div>
@@ -234,7 +244,7 @@
   <!-- Contenido expandible -->
   <div *ngIf="isTransactionsExpanded" class="mt-5 border-t theme-border pt-5">
     <div *ngIf="!transactions" class="text-center theme-muted py-4 text-sm">
-      {{ 'profile.noTransactions' | translate }}
+      {{ "profile.noTransactions" | translate }}
     </div>
     <div *ngIf="transactions" class="space-y-2 overflow-y-auto pr-1">
       <app-table
@@ -255,16 +265,19 @@
   </div>
 </div>
 
-        <!-- Consejo financiero del día (toque 2026) -->
-        <div class="theme-panel rounded-2xl p-5 flex items-start gap-4">
-          <span class="material-icons text-4xl theme-text-subtle"
-            >lightbulb</span
-          >
-          <div>
-            <p class="text-sm font-medium theme-text">{{ 'profile.financialAssistant' | translate }}</p>
-            <p class="theme-text-subtle text-sm mt-1">
-              {{ 'profile.reducedSpending' | translate }} 8% {{ 'profile.thisMonth' | translate }}. {{ 'profile.goodWork' | translate }}
-              {{ 'profile.considerIncrease' | translate }} 50 € {{ 'profile.toReachGoal' | translate }}.
-            </p>
-          </div>
-        </div>
+<!-- Consejo financiero del día (toque 2026) -->
+<div class="theme-panel rounded-2xl p-5 flex items-start gap-4">
+  <span class="material-icons text-4xl theme-text-subtle">lightbulb</span>
+  <div>
+    <p class="text-sm font-medium theme-text">
+      {{ "profile.financialAssistant" | translate }}
+    </p>
+    <p class="theme-text-subtle text-sm mt-1">
+      {{ "profile.reducedSpending" | translate }} 8%
+      {{ "profile.thisMonth" | translate }}.
+      {{ "profile.goodWork" | translate }}
+      {{ "profile.considerIncrease" | translate }} 50 €
+      {{ "profile.toReachGoal" | translate }}.
+    </p>
+  </div>
+</div>

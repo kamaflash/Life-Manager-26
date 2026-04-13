@@ -32,8 +32,12 @@
     <div *ngIf="section.title" class="mb-8 pb-4 theme-border border-b">
       <div class="flex items-start gap-3 mb-3">
         <div *ngIf="section.icon" class="flex-shrink-0">
-          <div class="w-10 h-10 rounded-xl theme-gradient flex items-center justify-center">
-            <span class="material-icons text-lg text-white">{{ section.icon }}</span>
+          <div
+            class="w-10 h-10 rounded-xl theme-gradient flex items-center justify-center"
+          >
+            <span class="material-icons text-lg text-white">{{
+              section.icon
+            }}</span>
           </div>
         </div>
         <div class="flex-1">
@@ -56,7 +60,6 @@
       [class.grid-cols-3]="config.columns === 3"
     >
       <ng-container *ngFor="let field of getVisibleFields(section.fields)">
-
         <!-- Campo de texto/email/number/password -->
         <div
           *ngIf="['text', 'email', 'number', 'password'].includes(field.type)"
@@ -72,7 +75,9 @@
             <input
               [type]="getInputType(field)"
               [formControlName]="field.name"
-              [placeholder]="field.placeholder ? (field.placeholder | translate) : ''"
+              [placeholder]="
+                field.placeholder ? (field.placeholder | translate) : ''
+              "
               [attr.min]="field.min"
               [attr.max]="field.max"
               class="theme-form-input"
@@ -81,10 +86,7 @@
               (input)="onFieldChange(field)"
             />
 
-            <span
-              *ngIf="field.icon"
-              class="material-icons theme-input-icon"
-            >
+            <span *ngIf="field.icon" class="material-icons theme-input-icon">
               {{ field.icon }}
             </span>
           </div>
@@ -101,16 +103,16 @@
                 [ngClass]="getStrengthBarClass(i)"
               ></div>
             </div>
-            <div class="text-xs theme-status-text" [ngClass]="passwordStrength.color">
+            <div
+              class="text-xs theme-status-text"
+              [ngClass]="passwordStrength.color"
+            >
               {{ passwordStrength.text }}
             </div>
           </div>
 
           <!-- Mensajes de error -->
-          <div
-            *ngIf="showFieldError(field.name)"
-            class="theme-error-message"
-          >
+          <div *ngIf="showFieldError(field.name)" class="theme-error-message">
             <span *ngIf="form.get(field.name)?.errors?.['required']">
               Este campo es requerido
             </span>
@@ -149,7 +151,11 @@
               (change)="onFieldChange(field)"
             >
               <option value="" disabled selected class="theme-placeholder">
-                {{ field.placeholder ? (field.placeholder | translate) : ("Seleccionar..." | translate) }}
+                {{
+                  field.placeholder
+                    ? (field.placeholder | translate)
+                    : ("Seleccionar..." | translate)
+                }}
               </option>
               <option
                 *ngFor="let option of field.options || []"
@@ -159,20 +165,14 @@
                 {{ option.label }}
               </option>
             </select>
-            <span
-              *ngIf="field.icon"
-              class="material-icons theme-input-icon"
-            >
+            <span *ngIf="field.icon" class="material-icons theme-input-icon">
               {{ field.icon }}
             </span>
             <span class="theme-select-arrow">▼</span>
           </div>
 
           <!-- Mensajes de error -->
-          <div
-            *ngIf="showFieldError(field.name)"
-            class="theme-error-message"
-          >
+          <div *ngIf="showFieldError(field.name)" class="theme-error-message">
             <span *ngIf="form.get(field.name)?.errors?.['required']">
               Este campo es requerido
             </span>
@@ -193,7 +193,9 @@
           <div class="relative">
             <textarea
               [formControlName]="field.name"
-              [placeholder]="field.placeholder ? (field.placeholder | translate) : ''"
+              [placeholder]="
+                field.placeholder ? (field.placeholder | translate) : ''
+              "
               rows="4"
               class="theme-form-textarea"
               [class.theme-input-error]="isFieldInvalid(field.name)"
@@ -203,10 +205,7 @@
           </div>
 
           <!-- Mensajes de error -->
-          <div
-            *ngIf="showFieldError(field.name)"
-            class="theme-error-message"
-          >
+          <div *ngIf="showFieldError(field.name)" class="theme-error-message">
             <span *ngIf="form.get(field.name)?.errors?.['required']">
               Este campo es requerido
             </span>
@@ -218,36 +217,44 @@
             </span>
           </div>
         </div>
-<!-- Image Selector -->
-<!-- Image Selector (similar a difficulty-selector) -->
-<div
-  *ngIf="field.type === 'image-selector'"
-  [ngClass]="getFieldContainerClasses(field)"
-  class="theme-field-group"
->
+        <!-- Image Selector -->
+        <!-- Image Selector (similar a difficulty-selector) -->
+        <div
+          *ngIf="field.type === 'image-selector'"
+          [ngClass]="getFieldContainerClasses(field)"
+          class="theme-field-group"
+        >
           <label class="theme-form-label">
             {{ field.label | translate }}
             <span *ngIf="field.required" class="theme-required">*</span>
           </label>
 
-  <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-    <button
-      *ngFor="let button of field.buttons || []"
-      type="button"
-      class="theme-image-btn w-full h-full"
-      [class.theme-image-btn-active]="form.get(field.name)?.value === button.value"
-      [class.theme-image-btn-inactive]="form.get(field.name)?.value !== button.value"
-      [disabled]="isFieldDisabled(field.name)"
-      (click)="selectImage(field.name, button.value)"
-    >
-      <div class="flex flex-col items-center p-2">
-        <div class="rounded-lg overflow-hidden mb-2">
-          <img [src]="button.image" [alt]="button.label" class="w-full h-full object-cover">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <button
+              *ngFor="let button of field.buttons || []"
+              type="button"
+              class="theme-image-btn w-full h-full"
+              [class.theme-image-btn-active]="
+                form.get(field.name)?.value === button.value
+              "
+              [class.theme-image-btn-inactive]="
+                form.get(field.name)?.value !== button.value
+              "
+              [disabled]="isFieldDisabled(field.name)"
+              (click)="selectImage(field.name, button.value)"
+            >
+              <div class="flex flex-col items-center p-2">
+                <div class="rounded-lg overflow-hidden mb-2">
+                  <img
+                    [src]="button.image"
+                    [alt]="button.label"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
-      </div>
-    </button>
-  </div>
-</div>
         <!-- Selector de dificultad (botones) -->
         <div
           *ngIf="field.type === 'difficulty-selector'"
@@ -264,8 +271,12 @@
               *ngFor="let button of field.buttons || []"
               type="button"
               class="theme-difficulty-btn"
-              [class.theme-difficulty-btn-active]="form.get(field.name)?.value === button.value"
-              [class.theme-difficulty-btn-inactive]="form.get(field.name)?.value !== button.value"
+              [class.theme-difficulty-btn-active]="
+                form.get(field.name)?.value === button.value
+              "
+              [class.theme-difficulty-btn-inactive]="
+                form.get(field.name)?.value !== button.value
+              "
               [disabled]="isFieldDisabled(field.name)"
               (click)="selectDifficulty(field.name, button.value)"
             >
@@ -278,7 +289,10 @@
                 <div class="font-medium theme-text mt-3 mb-1">
                   {{ button.label }}
                 </div>
-                <div *ngIf="button.description" class="theme-muted text-xs text-center">
+                <div
+                  *ngIf="button.description"
+                  class="theme-muted text-xs text-center"
+                >
                   {{ button.description }}
                 </div>
               </div>
@@ -301,7 +315,11 @@
             <input
               type="date"
               [formControlName]="field.name"
-              [placeholder]="field.placeholder ? (field.placeholder | translate) : ('Selecciona una fecha' | translate)"
+              [placeholder]="
+                field.placeholder
+                  ? (field.placeholder | translate)
+                  : ('Selecciona una fecha' | translate)
+              "
               [min]="field.minDate"
               [max]="field.maxDate"
               class="theme-form-input"
@@ -309,27 +327,23 @@
               [class.theme-input-disabled]="isFieldDisabled(field.name)"
               (change)="onFieldChange(field)"
             />
-            <span
-              *ngIf="field.icon"
-              class="material-icons theme-input-icon"
-            >
+            <span *ngIf="field.icon" class="material-icons theme-input-icon">
               {{ field.icon }}
             </span>
           </div>
 
           <!-- Mensajes de error -->
-          <div
-            *ngIf="showFieldError(field.name)"
-            class="theme-error-message"
-          >
+          <div *ngIf="showFieldError(field.name)" class="theme-error-message">
             <span *ngIf="form.get(field.name)?.errors?.['required']">
               Este campo es requerido
             </span>
             <span *ngIf="form.get(field.name)?.errors?.['min']">
-              La fecha no puede ser anterior a {{ field.minDate | date: "dd/MM/yyyy" }}
+              La fecha no puede ser anterior a
+              {{ field.minDate | date: "dd/MM/yyyy" }}
             </span>
             <span *ngIf="form.get(field.name)?.errors?.['max']">
-              La fecha no puede ser posterior a {{ field.maxDate | date: "dd/MM/yyyy" }}
+              La fecha no puede ser posterior a
+              {{ field.maxDate | date: "dd/MM/yyyy" }}
             </span>
           </div>
         </div>
@@ -399,7 +413,12 @@
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   </div>
 
@@ -408,14 +427,20 @@
                     <span class="theme-checkbox-option-label">
                       {{ option.label }}
                     </span>
-                    <span *ngIf="option.description" class="theme-checkbox-option-description">
+                    <span
+                      *ngIf="option.description"
+                      class="theme-checkbox-option-description"
+                    >
                       {{ option.description }}
                     </span>
                   </div>
                 </div>
 
                 <!-- Ícono opcional -->
-                <span *ngIf="option.icon" class="material-icons theme-checkbox-option-icon">
+                <span
+                  *ngIf="option.icon"
+                  class="material-icons theme-checkbox-option-icon"
+                >
                   {{ option.icon }}
                 </span>
               </label>
@@ -426,9 +451,15 @@
           <div *ngIf="field.maxSelections" class="theme-checkbox-counter">
             <div class="flex items-center gap-2">
               <span class="theme-checkbox-count">
-                <span class="theme-accent-text">{{ getSelectedCount(field.name) }}</span>/{{ field.maxSelections }} seleccionados
+                <span class="theme-accent-text">{{
+                  getSelectedCount(field.name)
+                }}</span
+                >/{{ field.maxSelections }} seleccionados
               </span>
-              <div *ngIf="getSelectedCount(field.name) >= field.maxSelections" class="theme-checkbox-limit">
+              <div
+                *ngIf="getSelectedCount(field.name) >= field.maxSelections"
+                class="theme-checkbox-limit"
+              >
                 <span class="material-icons text-xs">info</span>
                 <span>Límite alcanzado</span>
               </div>
@@ -470,9 +501,24 @@
           >
             <span class="flex items-center justify-center gap-3">
               <span *ngIf="isLoading" class="theme-loading-spinner">
-                <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                <svg
+                  class="animate-spin h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
               </span>
               <span *ngIf="!isLoading && field.icon" class="material-icons">
@@ -513,42 +559,66 @@
   </ng-container>
 
   <!-- Login social -->
-  <div *ngIf="config.showSocialLogin" >
+  <div *ngIf="config.showSocialLogin">
     <div class="theme-social-divider">
-      <span class="theme-social-divider-text">{{ 'form.social.divider' | translate }}</span>
+      <span class="theme-social-divider-text">{{
+        "form.social.divider" | translate
+      }}</span>
     </div>
 
     <div class="grid grid-cols-3 gap-3">
-      <button type="button" class="theme-social-btn" (click)="onSocialLogin('google')">
+      <button
+        type="button"
+        class="theme-social-btn"
+        (click)="onSocialLogin('google')"
+      >
         <span class="flex items-center justify-center gap-2">
           <span class="theme-social-icon">🔵</span>
-          <span class="theme-social-label">{{ 'form.social.google' | translate }}</span>
+          <span class="theme-social-label">{{
+            "form.social.google" | translate
+          }}</span>
         </span>
       </button>
 
-      <button type="button" class="theme-social-btn" (click)="onSocialLogin('linkedin')">
+      <button
+        type="button"
+        class="theme-social-btn"
+        (click)="onSocialLogin('linkedin')"
+      >
         <span class="flex items-center justify-center gap-2">
           <span class="theme-social-icon">💼</span>
-          <span class="theme-social-label">{{ 'form.social.linkedin' | translate }}</span>
+          <span class="theme-social-label">{{
+            "form.social.linkedin" | translate
+          }}</span>
         </span>
       </button>
 
-      <button type="button" class="theme-social-btn" (click)="onSocialLogin('github')">
+      <button
+        type="button"
+        class="theme-social-btn"
+        (click)="onSocialLogin('github')"
+      >
         <span class="flex items-center justify-center gap-2">
           <span class="theme-social-icon">🐙</span>
-          <span class="theme-social-label">{{ 'form.social.github' | translate }}</span>
+          <span class="theme-social-label">{{
+            "form.social.github" | translate
+          }}</span>
         </span>
       </button>
     </div>
 
     <div class="theme-social-footer">
       <p *ngIf="isRegister" class="theme-social-text">
-        {{ 'form.social.login_text' | translate }}
-        <a routerLink="/login" class="theme-social-link">{{ 'form.social.login_link' | translate }}</a>
+        {{ "form.social.login_text" | translate }}
+        <a routerLink="/login" class="theme-social-link">{{
+          "form.social.login_link" | translate
+        }}</a>
       </p>
       <p *ngIf="isLogin" class="theme-social-text">
-        {{ 'form.social.register_text' | translate }}
-        <a routerLink="/login" class="theme-social-link">{{ 'form.social.register_link' | translate }}</a>
+        {{ "form.social.register_text" | translate }}
+        <a routerLink="/login" class="theme-social-link">{{
+          "form.social.register_link" | translate
+        }}</a>
       </p>
     </div>
   </div>

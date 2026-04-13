@@ -1,11 +1,14 @@
-import { Component } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { SAMPLE_CHAR_ALEX } from "../../models/data/sample-characters";
-import { ACTIONS } from "../../models/services/skill.service";
-import { performAction, advanceTime } from "../../models/services/simulator.service";
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SAMPLE_CHAR_ALEX } from '../../models/data/sample-characters';
+import { ACTIONS } from '../../models/services/skill.service';
+import {
+  performAction,
+  advanceTime,
+} from '../../models/services/simulator.service';
 
 @Component({
-  selector: "app-simulator",
+  selector: 'app-simulator',
   standalone: true,
   imports: [CommonModule],
   template: `
@@ -30,7 +33,7 @@ export class SimulatorComponent {
   }
 
   doStudy() {
-    performAction(this.char, ACTIONS.studyCourse("programming", 4));
+    performAction(this.char, ACTIONS.studyCourse('programming', 4));
   }
   doNetwork() {
     performAction(this.char, ACTIONS.attendNetworking(3));

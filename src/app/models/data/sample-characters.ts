@@ -1,13 +1,13 @@
-import { Character } from "../entities/character.entity";
+import { Character } from '../entities/character.entity';
 
 export const SAMPLE_CHAR_ALEX: Character = {
-  name: "Alex",
+  name: 'Alex',
   age: 25,
   uid: 1,
-  birthDate: new Date("1999-04-15").toISOString(),
-  city: "New York",
-  residentialCity: "Brooklyn",
-  gender: "non-binary",
+  birthDate: new Date('1999-04-15').toISOString(),
+  city: 'New York',
+  residentialCity: 'Brooklyn',
+  gender: 'non-binary',
   stats: {
     intelligence: 60,
     charisma: 55,
@@ -20,14 +20,24 @@ export const SAMPLE_CHAR_ALEX: Character = {
     finances: 1500,
   },
   skills: {
-    programming: { keyValue: "programming", xp: 250, level: 3, lastPracticed: new Date().toISOString() },
-    learning: { keyValue: "learning", xp: 120, level: 2, lastPracticed: new Date().toISOString() },
-    communication: { keyValue: "communication", xp: 80, level: 1 },
+    programming: {
+      keyValue: 'programming',
+      xp: 250,
+      level: 3,
+      lastPracticed: new Date().toISOString(),
+    },
+    learning: {
+      keyValue: 'learning',
+      xp: 120,
+      level: 2,
+      lastPracticed: new Date().toISOString(),
+    },
+    communication: { keyValue: 'communication', xp: 80, level: 1 },
   },
   education: [],
   jobs: [],
   social: [],
-  interests: ["games", "music", "coding"],
+  interests: ['games', 'music', 'coding'],
   friends: [],
   relationships: [],
   inventory: [],
@@ -49,12 +59,17 @@ export const SAMPLE_CHAR_BETH: Character = {
     energy: 65,
     happiness: 68,
     stress: 30,
-    finances: 3200
+    finances: 3200,
   },
   skills: {
-    marketing: { keyValue: 'marketing', xp: 400, level: 5, lastPracticed: new Date().toISOString() },
+    marketing: {
+      keyValue: 'marketing',
+      xp: 400,
+      level: 5,
+      lastPracticed: new Date().toISOString(),
+    },
     communication: { keyValue: 'communication', xp: 200, level: 3 },
-    leadership: { keyValue: 'leadership', xp: 150, level: 2 }
+    leadership: { keyValue: 'leadership', xp: 150, level: 2 },
   },
   education: [],
   jobs: [],
@@ -63,7 +78,7 @@ export const SAMPLE_CHAR_BETH: Character = {
   friends: [],
   relationships: [],
   inventory: [],
-  createdAt: new Date().toISOString()
-}
+  createdAt: new Date().toISOString(),
+};
 
-export const SAMPLE_CHARACTERS = [SAMPLE_CHAR_ALEX, SAMPLE_CHAR_BETH]
+export const SAMPLE_CHARACTERS = [SAMPLE_CHAR_ALEX, SAMPLE_CHAR_BETH];

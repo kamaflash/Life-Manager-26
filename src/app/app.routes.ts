@@ -1,6 +1,5 @@
 import { WorkexperienceComponent } from './features/menu/carrera/workexperience/workexperience.component';
 
-
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 
@@ -15,7 +14,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/pages/pages.component').then((m) => m.PagesComponent),
     children: [
-
       {
         path: 'notifications-admin',
         loadComponent: () =>
@@ -30,7 +28,7 @@ export const routes: Routes = [
             (m) => m.CalendarpageComponent,
           ),
       },
-{
+      {
         path: 'profile',
         loadComponent: () =>
           import('./features/profile/profile.component').then(
@@ -43,7 +41,7 @@ export const routes: Routes = [
           import('./shared/sidebar/components/scholarships/scholarships.component').then(
             (m) => m.ScholarshipsComponent,
           ),
-        },
+      },
       {
         path: 'settings',
         loadComponent: () =>
@@ -178,7 +176,6 @@ export const routes: Routes = [
                 (m) => m.ContractsSolicitedComponent,
               ),
           },
-
         ],
       },
 
@@ -234,7 +231,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/pages/pages.component').then((m) => m.PagesComponent),
     children: [
-
       {
         path: 'search-courses',
         loadComponent: () =>
@@ -263,7 +259,7 @@ export const routes: Routes = [
             (m) => m.FormationidComponent,
           ),
       },
-    ]
+    ],
   },
   {
     path: 'create-person',
@@ -273,10 +269,10 @@ export const routes: Routes = [
       ),
   },
   {
-        path: 'index',
-        loadComponent: () =>
-          import('./features/home/home.component').then((m) => m.HomeComponent),
-      },
+    path: 'index',
+    loadComponent: () =>
+      import('./features/home/home.component').then((m) => m.HomeComponent),
+  },
   {
     path: 'login',
     component: LoginComponent,

@@ -58,21 +58,33 @@ describe('AuthService', () => {
 
   describe('Register', () => {
     it('should register new user', async () => {
-      const payload = { username: 'newuser', email: 'new@example.com', password: 'password123' };
+      const payload = {
+        username: 'newuser',
+        email: 'new@example.com',
+        password: 'password123',
+      };
       const result = await service.register(payload);
       expect(result.ok).toBe(true);
       expect(result.userId).toBeDefined();
     });
 
     it('should set currentUser after register', async () => {
-      const payload = { username: 'newuser', email: 'new@example.com', password: 'password123' };
+      const payload = {
+        username: 'newuser',
+        email: 'new@example.com',
+        password: 'password123',
+      };
       await service.register(payload);
       expect(service.currentUser).toBeTruthy();
       expect(service.currentUser?.username).toBe('newuser');
     });
 
     it('should set isLoggedIn to true after register', async () => {
-      const payload = { username: 'newuser', email: 'new@example.com', password: 'password123' };
+      const payload = {
+        username: 'newuser',
+        email: 'new@example.com',
+        password: 'password123',
+      };
       await service.register(payload);
       expect(service.isLoggedIn).toBe(true);
     });

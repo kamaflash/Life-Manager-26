@@ -25,7 +25,7 @@ interface JobApplicationDetail {
   selector: 'app-job-application-detail',
   imports: [CommonModule],
   templateUrl: './job-application-detail.component.html',
-  styleUrls: ['./job-application-detail.component.scss']
+  styleUrls: ['./job-application-detail.component.scss'],
 })
 export class JobApplicationDetailComponent implements OnInit {
   @Input() application!: JobApplicationDetail;
@@ -37,65 +37,65 @@ export class JobApplicationDetailComponent implements OnInit {
 
   getStatusIcon(status: string): string {
     const icons: Record<string, string> = {
-      'PENDING': 'schedule',
-      'REVIEWING': 'visibility',
-      'INTERVIEW_SCHEDULED': 'event',
-      'OFFERED': 'description',
-      'HIRED': 'celebration',
-      'REJECTED': 'cancel',
-      'WITHDRAWN': 'block'
+      PENDING: 'schedule',
+      REVIEWING: 'visibility',
+      INTERVIEW_SCHEDULED: 'event',
+      OFFERED: 'description',
+      HIRED: 'celebration',
+      REJECTED: 'cancel',
+      WITHDRAWN: 'block',
     };
     return icons[status] || 'info';
   }
 
   getStatusClass(status: string): string {
     const classes: Record<string, string> = {
-      'PENDING': 'theme-status-warning',
-      'REVIEWING': 'theme-status-info',
-      'INTERVIEW_SCHEDULED': 'theme-status-info',
-      'OFFERED': 'theme-status-success',
-      'HIRED': 'theme-status-success',
-      'REJECTED': 'theme-status-bad',
-      'WITHDRAWN': 'theme-muted'
+      PENDING: 'theme-status-warning',
+      REVIEWING: 'theme-status-info',
+      INTERVIEW_SCHEDULED: 'theme-status-info',
+      OFFERED: 'theme-status-success',
+      HIRED: 'theme-status-success',
+      REJECTED: 'theme-status-bad',
+      WITHDRAWN: 'theme-muted',
     };
     return classes[status] || 'theme-muted';
   }
 
   getStatusText(status: string): string {
     const texts: Record<string, string> = {
-      'PENDING': 'Pendiente',
-      'REVIEWING': 'En revisión',
-      'INTERVIEW_SCHEDULED': 'Entrevista programada',
-      'OFFERED': 'Oferta recibida',
-      'HIRED': 'Contratado',
-      'REJECTED': 'Rechazado',
-      'WITHDRAWN': 'Retirado'
+      PENDING: 'Pendiente',
+      REVIEWING: 'En revisión',
+      INTERVIEW_SCHEDULED: 'Entrevista programada',
+      OFFERED: 'Oferta recibida',
+      HIRED: 'Contratado',
+      REJECTED: 'Rechazado',
+      WITHDRAWN: 'Retirado',
     };
     return texts[status] || status;
   }
 
   getStageText(stage: string): string {
     const texts: Record<string, string> = {
-      'APPLICATION': 'Aplicación enviada',
-      'CV_REVIEW': 'Revisión de CV',
-      'PHONE_SCREEN': 'Entrevista telefónica',
-      'TECHNICAL': 'Prueba técnica',
-      'HR_INTERVIEW': 'Entrevista RRHH',
-      'OFFER': 'Oferta',
-      'HIRED': 'Contratado'
+      APPLICATION: 'Aplicación enviada',
+      CV_REVIEW: 'Revisión de CV',
+      PHONE_SCREEN: 'Entrevista telefónica',
+      TECHNICAL: 'Prueba técnica',
+      HR_INTERVIEW: 'Entrevista RRHH',
+      OFFER: 'Oferta',
+      HIRED: 'Contratado',
     };
     return texts[stage] || stage || 'Inicio';
   }
 
   getStageIcon(stage: string): string {
     const icons: Record<string, string> = {
-      'APPLICATION': 'send',
-      'CV_REVIEW': 'description',
-      'PHONE_SCREEN': 'call',
-      'TECHNICAL': 'code',
-      'HR_INTERVIEW': 'people',
-      'OFFER': 'description',
-      'HIRED': 'celebration'
+      APPLICATION: 'send',
+      CV_REVIEW: 'description',
+      PHONE_SCREEN: 'call',
+      TECHNICAL: 'code',
+      HR_INTERVIEW: 'people',
+      OFFER: 'description',
+      HIRED: 'celebration',
     };
     return icons[stage] || 'timeline';
   }
@@ -107,7 +107,7 @@ export class JobApplicationDetailComponent implements OnInit {
       month: '2-digit',
       year: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   }
 
@@ -132,9 +132,13 @@ export class JobApplicationDetailComponent implements OnInit {
   }
 
   getSkillLabel(skillKey: string): string {
-    const labels: { [key: string]: string } = {
-      basic_programming: this.i18nService.translate('profile.skills.basic_programming'),
-      logic_thinking: this.i18nService.translate('profile.skills.logic_thinking'),
+    const labels: Record<string, string> = {
+      basic_programming: this.i18nService.translate(
+        'profile.skills.basic_programming',
+      ),
+      logic_thinking: this.i18nService.translate(
+        'profile.skills.logic_thinking',
+      ),
       data_analysis: this.i18nService.translate('profile.skills.data_analysis'),
       statistics: this.i18nService.translate('profile.skills.statistics'),
       teamwork: this.i18nService.translate('profile.teamwork'),

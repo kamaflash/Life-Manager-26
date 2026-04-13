@@ -8,9 +8,8 @@ describe('FormDynamicComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormDynamicComponent]
-    })
-    .compileComponents();
+      imports: [FormDynamicComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FormDynamicComponent);
     component = fixture.componentInstance;

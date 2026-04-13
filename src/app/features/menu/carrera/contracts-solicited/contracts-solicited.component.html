@@ -1,15 +1,19 @@
 <!-- work-experience.component.html -->
 <div class="min-h-screen theme-bg p-4 md:p-6">
   <div class="max-w-7xl mx-auto">
-
     <!-- Header -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">Solicitudes y Contratos</h1>
-          <p class="theme-muted">Comprueba tus solicitudes y contratos laboreles</p>
+          <h1 class="text-3xl font-bold theme-text mb-2">
+            Solicitudes y Contratos
+          </h1>
+          <p class="theme-muted">
+            Comprueba tus solicitudes y contratos laboreles
+          </p>
         </div>
-
       </div>
     </div>
 
@@ -41,15 +45,18 @@
     <!-- Contenido de pestañas - SWITCH PRINCIPAL -->
     <div [ngSwitch]="activeTab">
       <!-- ========== PESTAÑA: SOLICITUDES ========== -->
-<div *ngSwitchCase="'applications'" class="space-y-4">
-  <app-solicitudes-experience [characterId]="character?.id "></app-solicitudes-experience>
-</div>
+      <div *ngSwitchCase="'applications'" class="space-y-4">
+        <app-solicitudes-experience
+          [characterId]="character?.id"
+        ></app-solicitudes-experience>
+      </div>
 
       <!-- ========== PESTAÑA: CONTRATOS ========== -->
       <div *ngSwitchCase="'contracts'" class="space-y-6">
-  <app-contract-experience [characterId]="character?.id ?? 0"></app-contract-experience>
-</div>
-
+        <app-contract-experience
+          [characterId]="character?.id ?? 0"
+        ></app-contract-experience>
+      </div>
     </div>
 
     <!-- Pie de página -->
@@ -65,54 +72,83 @@
         </div>
         <div>
           <p class="theme-muted text-xs mb-1">✅ Contratos aceptados</p>
-          <p class="theme-text font-medium">{{ getAcceptedContractsCount() }}</p>
+          <p class="theme-text font-medium">
+            {{ getAcceptedContractsCount() }}
+          </p>
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
 <!-- Modal de Contrato -->
-<div *ngIf="showContractModal && selectedContract" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeContractModal()">
-  <div class="auth-card-full max-w-2xl w-full max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
-    <div class="sticky top-0 bg-white dark:bg-gray-800 p-4 border-b theme-border flex justify-between items-center">
+<div
+  *ngIf="showContractModal && selectedContract"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+  (click)="closeContractModal()"
+>
+  <div
+    class="auth-card-full max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+    (click)="$event.stopPropagation()"
+  >
+    <div
+      class="sticky top-0 bg-white dark:bg-gray-800 p-4 border-b theme-border flex justify-between items-center"
+    >
       <h2 class="text-xl font-bold theme-text">📄 Contrato Laboral</h2>
-      <button (click)="closeContractModal()" class="theme-muted hover:theme-text transition-colors">
+      <button
+        (click)="closeContractModal()"
+        class="theme-muted hover:theme-text transition-colors"
+      >
         <span class="material-icons">close</span>
       </button>
     </div>
 
     <div class="p-6 space-y-5">
       <div class="text-center border-b pb-4">
-        <h3 class="text-xl font-bold theme-text">{{ selectedContract.positionTitle }}</h3>
+        <h3 class="text-xl font-bold theme-text">
+          {{ selectedContract.positionTitle }}
+        </h3>
         <p class="text-blue-500">{{ selectedContract.companyName }}</p>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
         <div>
           <p class="text-xs theme-muted">📄 Número de contrato</p>
-          <p class="font-medium theme-text text-sm">{{ selectedContract.contractNumber }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ selectedContract.contractNumber }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">📅 Fecha de emisión</p>
-          <p class="font-medium theme-text text-sm">{{ formatDate(selectedContract.issuedAt) }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ formatDate(selectedContract.issuedAt) }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">💰 Salario base anual</p>
-          <p class="font-bold text-green-500 text-xl">{{ formatSalary(selectedContract.baseSalary) }}</p>
+          <p class="font-bold text-green-500 text-xl">
+            {{ formatSalary(selectedContract.baseSalary) }}
+          </p>
         </div>
         <div>
           <p class="text-xs theme-muted">🚀 Fecha de inicio</p>
-          <p class="font-medium theme-text text-sm">{{ formatDate(selectedContract.startDate) || 'Por definir' }}</p>
+          <p class="font-medium theme-text text-sm">
+            {{ formatDate(selectedContract.startDate) || "Por definir" }}
+          </p>
         </div>
       </div>
 
       <div class="pt-4 border-t theme-border flex justify-end gap-3">
-        <button (click)="rejectContract(selectedContract)" class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors">
+        <button
+          (click)="rejectContract(selectedContract)"
+          class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors"
+        >
           Rechazar
         </button>
-        <button (click)="acceptContract(selectedContract)" class="theme-btn px-6 py-2 rounded-lg flex items-center gap-2">
+        <button
+          (click)="acceptContract(selectedContract)"
+          class="theme-btn px-6 py-2 rounded-lg flex items-center gap-2"
+        >
           <span class="material-icons text-sm">check_circle</span>
           Aceptar contrato
         </button>

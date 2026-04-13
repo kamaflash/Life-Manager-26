@@ -13,7 +13,10 @@ class MockBaseService {
 }
 
 class MockUserService {
-  user = { id: 1, persons: { accounts: [{ balance: 1000 }], stats: { energy: 80 } } };
+  user = {
+    id: 1,
+    persons: { accounts: [{ balance: 1000 }], stats: { energy: 80 } },
+  };
   system = { actualityAt: new Date() };
 
   pa = 5;
@@ -57,13 +60,13 @@ describe('RightSidebarComponent', () => {
   // ------------------------------------------------------------
   it('should update character on userChange', () => {
     const mockCharacter: any = {
-  accounts: [{ balance: 2000 }],
-  stats: { energy: 90 },
-};
+      accounts: [{ balance: 2000 }],
+      stats: { energy: 90 },
+    };
 
-userService.userChange.next({ persons: mockCharacter });
+    userService.userChange.next({ persons: mockCharacter });
 
-expect(component.character).toEqual(mockCharacter);
+    expect(component.character).toEqual(mockCharacter);
   });
 
   it('should update pa on paChange', () => {
@@ -98,7 +101,7 @@ expect(component.character).toEqual(mockCharacter);
   // ------------------------------------------------------------
   it('should complete quest correctly', () => {
     component.completeQuest('q1');
-    const quest = component.activeQuests.find(q => q.id === 'q1');
+    const quest = component.activeQuests.find((q) => q.id === 'q1');
 
     expect(quest?.status).toBe('completed');
     expect(quest?.progress).toBe(100);
@@ -122,5 +125,4 @@ expect(component.character).toEqual(mockCharacter);
 
     expect(component.isLoading).toBeTrue();
   });
-
 });

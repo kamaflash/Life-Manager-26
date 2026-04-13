@@ -8,9 +8,8 @@ describe('LanguagesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LanguagesComponent]
-    })
-    .compileComponents();
+      imports: [LanguagesComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LanguagesComponent);
     component = fixture.componentInstance;

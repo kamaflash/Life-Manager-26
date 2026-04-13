@@ -1,5 +1,4 @@
-<div class=" space-y-6">
-
+<div class="space-y-6">
   <!-- ================= HEADER PRINCIPAL ================= -->
   <div class="header-main flex justify-between items-center">
     <div class="header-left">
@@ -10,37 +9,44 @@
 
   <!-- ================= BECAS DISPONIBLES ================= -->
   <div *ngIf="!showDetails">
-  <div
-    *ngIf="!scholarships || scholarships.length === 0"
-    class="text-center theme-muted py-4 text-sm"
-  >
-    {{ "profile.noScholarships" }}
+    <div
+      *ngIf="!scholarships || scholarships.length === 0"
+      class="text-center theme-muted py-4 text-sm"
+    >
+      {{ "profile.noScholarships" }}
+    </div>
+    <div
+      *ngIf="scholarships && scholarships.length > 0"
+      class="space-y-2 overflow-y-auto pr-1"
+    >
+      <app-table
+        [columns]="columns"
+        [data]="scholarships"
+        [actions]="actions"
+        [config]="config"
+        [totalItems]="totalItems"
+        [pageSelect]="pageSelect"
+        (rowClick)="onRowClick($event)"
+        (actionClick)="onActionClick($event)"
+        (loadMore)="onLoadMore()"
+        (selectionChange)="onSelectionChange($event)"
+        (onBulkAction)="onBulkAction($event)"
+        (onPlusData)="loadMoreScholarships($event)"
+      ></app-table>
+    </div>
   </div>
-  <div *ngIf="scholarships && scholarships.length > 0" class="space-y-2 overflow-y-auto pr-1">
-    <app-table
-      [columns]="columns"
-      [data]="scholarships"
-      [actions]="actions"
-      [config]="config"
-      [totalItems]="totalItems"
-      [pageSelect]="pageSelect"
-      (rowClick)="onRowClick($event)"
-      (actionClick)="onActionClick($event)"
-      (loadMore)="onLoadMore()"
-      (selectionChange)="onSelectionChange($event)"
-      (onBulkAction)="onBulkAction($event)"
-      (onPlusData)="loadMoreScholarships($event)"
-    ></app-table>
-  </div>
-</div>
-<app-admin-scholarships *ngIf="showDetails" [scholarshipId]="scholarshipId" (back)="showDetails=false"></app-admin-scholarships>
-<app-snackbar
-  *ngIf="showSaveNotification"
-  [message]="snack.message"
-  [title]="snack.title"
-  [type]="'success'"
-  [duration]="3000"
-  [position]="'top-right'"
-  [actionText]="'Deshacer'"
-></app-snackbar>
+  <app-admin-scholarships
+    *ngIf="showDetails"
+    [scholarshipId]="scholarshipId"
+    (back)="showDetails = false"
+  ></app-admin-scholarships>
+  <app-snackbar
+    *ngIf="showSaveNotification"
+    [message]="snack.message"
+    [title]="snack.title"
+    [type]="'success'"
+    [duration]="3000"
+    [position]="'top-right'"
+    [actionText]="'Deshacer'"
+  ></app-snackbar>
 </div>

@@ -8,8 +8,8 @@ import { BaseService } from '../../../../models/services/base/base-service.servi
 class MockUserService {
   user = {
     persons: {
-      id: 1
-    }
+      id: 1,
+    },
   };
 
   reloadData = jasmine.createSpy('reloadData');
@@ -36,25 +36,25 @@ describe('InfoProductComponent', () => {
   };
 
   beforeEach(async () => {
-  await TestBed.configureTestingModule({
-    imports: [InfoProductComponent],
-    providers: [
-      { provide: UserService, useClass: MockUserService },
-      { provide: BaseService, useClass: MockBaseService },
-    ],
-  }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [InfoProductComponent],
+      providers: [
+        { provide: UserService, useClass: MockUserService },
+        { provide: BaseService, useClass: MockBaseService },
+      ],
+    }).compileComponents();
 
-  fixture = TestBed.createComponent(InfoProductComponent);
-  component = fixture.componentInstance;
+    fixture = TestBed.createComponent(InfoProductComponent);
+    component = fixture.componentInstance;
 
-  // ❌ No usar la clase del mock, usar el token real
-  userService = TestBed.inject(UserService) as unknown as MockUserService;
-baseService = TestBed.inject(BaseService) as unknown as MockBaseService;
+    // ❌ No usar la clase del mock, usar el token real
+    userService = TestBed.inject(UserService) as unknown as MockUserService;
+    baseService = TestBed.inject(BaseService) as unknown as MockBaseService;
 
-  component.product = mockProduct;
+    component.product = mockProduct;
 
-  fixture.detectChanges();
-});
+    fixture.detectChanges();
+  });
 
   // --------------------------------------------------
   // BASIC

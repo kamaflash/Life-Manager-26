@@ -35,18 +35,18 @@ export class InfoProductComponent implements OnInit {
     effects: [
       { category: 'ENERGY', value: -5 },
       { category: 'STRESS', value: -10 },
-      { category: 'HAPPINESS', value: 10 }
+      { category: 'HAPPINESS', value: 10 },
     ],
   };
 
   // 🔥 NUEVO: Indica si el producto ya está en el inventario
-  @Input() isOwned: boolean = false;
+  @Input() isOwned = false;
 
   // 🔥 NUEVO: ID del item en inventario (para usar/vender/eliminar)
   @Input() inventoryItemId: number | null = null;
 
   // 🔥 NUEVO: Cantidad en inventario
-  @Input() quantity: number = 1;
+  @Input() quantity = 1;
 
   constructor(
     private userService: UserService,
@@ -64,7 +64,7 @@ export class InfoProductComponent implements OnInit {
   // ========== ACCIONES PARA PRODUCTO NO ADQUIRIDO (TIENDA) ==========
   solicitarProducto(product: any): void {
     const characterId = this.userService.user?.persons?.id;
-    const url: string = `${endpoint}/buy/${characterId}/${product.id}/${product.pa}`;
+    const url = `${endpoint}/buy/${characterId}/${product.id}/${product.pa}`;
 
     this.isLoading = true;
     this.baseService.postItem(url, {}).subscribe({
@@ -175,7 +175,7 @@ export class InfoProductComponent implements OnInit {
   // ========== MÉTODOS AUXILIARES ==========
 
   getCategoryLabel(category: string): string {
-    const labels: { [key: string]: string } = {
+    const labels: Record<string, string> = {
       ALIMENTACION: 'Alimentación',
       RESTAURANTE: 'Restaurante',
       COMIDA_RAPIDA: 'Comida Rápida',
@@ -201,7 +201,7 @@ export class InfoProductComponent implements OnInit {
       LIBRO: 'Libro',
       CURSO: 'Curso',
       SUSCRIPCION: 'Suscripción',
-      SERVICIO: 'Servicio'
+      SERVICIO: 'Servicio',
     };
     return labels[category] || category;
   }
@@ -217,7 +217,7 @@ export class InfoProductComponent implements OnInit {
   }
 
   getEffectLabel(category: string): string {
-    const labels: { [key: string]: string } = {
+    const labels: Record<string, string> = {
       ENERGY: 'Energía',
       HEALTH: 'Salud',
       HAPPINESS: 'Felicidad',
@@ -226,80 +226,89 @@ export class InfoProductComponent implements OnInit {
       CHARISMA: 'Carisma',
       CREATIVITY: 'Creatividad',
       RESILIENCE: 'Resiliencia',
-      FINANCES: 'Finanzas'
+      FINANCES: 'Finanzas',
     };
     return labels[category] || category;
   }
 
   getRarityClass(rarity: string): string {
     const classes: Record<string, string> = {
-      'COMMON': 'bg-gray-500 text-white',
-      'RARE': 'bg-blue-500 text-white',
-      'EPIC': 'bg-purple-500 text-white',
-      'LEGENDARY': 'bg-orange-500 text-white',
-      'MYTHIC': 'bg-red-500 text-white'
+      COMMON: 'bg-gray-500 text-white',
+      RARE: 'bg-blue-500 text-white',
+      EPIC: 'bg-purple-500 text-white',
+      LEGENDARY: 'bg-orange-500 text-white',
+      MYTHIC: 'bg-red-500 text-white',
     };
     return classes[rarity] || 'bg-gray-500 text-white';
   }
 
   getRarityLabel(rarity: string): string {
     const labels: Record<string, string> = {
-      'COMMON': 'Común',
-      'RARE': 'Raro',
-      'EPIC': 'Épico',
-      'LEGENDARY': 'Legendario',
-      'MYTHIC': 'Mítico'
+      COMMON: 'Común',
+      RARE: 'Raro',
+      EPIC: 'Épico',
+      LEGENDARY: 'Legendario',
+      MYTHIC: 'Mítico',
     };
     return labels[rarity] || rarity;
   }
 
   getUsageTypeClass(usageType: string): string {
     const classes: Record<string, string> = {
-      'CONSUMABLE': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
-      'REUSABLE': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-      'EQUIPABLE': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
-      'SUBSCRIPTION': 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-      'UPGRADE': 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
-      'DECORATION': 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300'
+      CONSUMABLE:
+        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
+      REUSABLE:
+        'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
+      EQUIPABLE:
+        'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
+      SUBSCRIPTION:
+        'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
+      UPGRADE:
+        'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
+      DECORATION:
+        'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300',
     };
-    return classes[usageType] || 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300';
+    return (
+      classes[usageType] ||
+      'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300'
+    );
   }
 
   getUsageTypeIcon(usageType: string): string {
     const icons: Record<string, string> = {
-      'CONSUMABLE': 'inventory',
-      'REUSABLE': 'autorenew',
-      'EQUIPABLE': 'settings',
-      'SUBSCRIPTION': 'subscriptions',
-      'UPGRADE': 'upgrade',
-      'DECORATION': 'brush'
+      CONSUMABLE: 'inventory',
+      REUSABLE: 'autorenew',
+      EQUIPABLE: 'settings',
+      SUBSCRIPTION: 'subscriptions',
+      UPGRADE: 'upgrade',
+      DECORATION: 'brush',
     };
     return icons[usageType] || 'shopping_cart';
   }
 
   getUsageTypeLabel(usageType: string): string {
     const labels: Record<string, string> = {
-      'CONSUMABLE': 'Consumible',
-      'REUSABLE': 'Reutilizable',
-      'EQUIPABLE': 'Equipable',
-      'SUBSCRIPTION': 'Suscripción',
-      'UPGRADE': 'Mejora',
-      'DECORATION': 'Decoración'
+      CONSUMABLE: 'Consumible',
+      REUSABLE: 'Reutilizable',
+      EQUIPABLE: 'Equipable',
+      SUBSCRIPTION: 'Suscripción',
+      UPGRADE: 'Mejora',
+      DECORATION: 'Decoración',
     };
     return labels[usageType] || usageType;
   }
 
   getEffectIcon(category: string): string {
     const icons: Record<string, string> = {
-      'ENERGY': 'bolt',
-      'HEALTH': 'favorite',
-      'HAPPINESS': 'sentiment_satisfied',
-      'STRESS': 'psychology',
-      'INTELLIGENCE': 'psychology',
-      'CHARISMA': 'group',
-      'CREATIVITY': 'palette',
-      'RESILIENCE': 'shield',
-      'FINANCES': 'payments'
+      ENERGY: 'bolt',
+      HEALTH: 'favorite',
+      HAPPINESS: 'sentiment_satisfied',
+      STRESS: 'psychology',
+      INTELLIGENCE: 'psychology',
+      CHARISMA: 'group',
+      CREATIVITY: 'palette',
+      RESILIENCE: 'shield',
+      FINANCES: 'payments',
     };
     return icons[category] || 'tune';
   }

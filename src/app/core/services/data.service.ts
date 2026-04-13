@@ -29,7 +29,7 @@ export class DayProgressService {
   totalSteps = 0; // 👈 añadimos esto
 
   advanceDay(character: Character): Observable<DayEvent> {
-    let currentDate = new Date(this.userService.system.actualityAt);
+    const currentDate = new Date(this.userService.system.actualityAt);
     currentDate.setDate(currentDate.getDate() + 1);
     const dayOfWeek = currentDate.getDay(); // 0 = domingo, 6 = sábado
 
@@ -69,15 +69,15 @@ export class DayProgressService {
             result: response,
           })),
         );
-        const processedData$ = this.baseService
-      .getItems(endpoint + '/processed-data?characterId=' + character.id)
-      .pipe(
-        map((response: any) => ({
-          description: '📊 Procesando datos del personaje',
-          action: 'data_processed',
-          result: response,
-        })),
-      );
+      const processedData$ = this.baseService
+        .getItems(endpoint + '/processed-data?characterId=' + character.id)
+        .pipe(
+          map((response: any) => ({
+            description: '📊 Procesando datos del personaje',
+            action: 'data_processed',
+            result: response,
+          })),
+        );
       const steps = [wakeup$, processedData$];
 
       return concat(...steps.map((step) => step.pipe(delay(1000))));
@@ -120,7 +120,7 @@ export class DayProgressService {
           result: response,
         })),
       );
-const processedData$ = this.baseService
+    const processedData$ = this.baseService
       .getItems(endpoint + '/processed-data?characterId=' + character.id)
       .pipe(
         map((response: any) => ({
@@ -136,7 +136,13 @@ const processedData$ = this.baseService
     };
 
     // Array dinámico de pasos
-    const steps = [wakeup$, education$, educationExit$,  of(end), processedData$];
+    const steps = [
+      wakeup$,
+      education$,
+      educationExit$,
+      of(end),
+      processedData$,
+    ];
 
     // Total dinámico
     this.totalSteps = steps.length;

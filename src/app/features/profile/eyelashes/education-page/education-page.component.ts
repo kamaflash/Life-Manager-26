@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { Character } from '../../../../core/interfaces';
 import {
   DIFFICULTY_LABEL,
@@ -57,7 +57,7 @@ interface TrainingProgress {
   templateUrl: './education-page.component.html',
   styleUrl: './education-page.component.scss',
 })
-export class EducationPageComponent implements OnInit {
+export class EducationPageComponent implements OnInit, OnDestroy {
   character!: Character;
   TRAINING_TYPE_LABEL = TRAINING_TYPE_LABEL;
   DIFFICULTY_LABEL = DIFFICULTY_LABEL;
@@ -66,18 +66,18 @@ export class EducationPageComponent implements OnInit {
   columns: TableColumn[] = [];
   actions: TableAction[] = [];
   config: TableConfig;
-  totalItems: number = 0;
-  pageSelect: number = 0;
+  totalItems = 0;
+  pageSelect = 0;
   trainingId: number | null = null;
   showSaveNotification = false;
   showDetails = false;
-  isLoading: boolean = false;
+  isLoading = false;
   snack: any = {
     message: '',
     title: '',
   };
   isLoadingStudy = false;
-  pa: number = 0;
+  pa = 0;
   isProcessable = true;
   private destroy$ = new Subject<void>();
 
@@ -276,7 +276,7 @@ export class EducationPageComponent implements OnInit {
   }
 
   getTrainingTypeIcon(type: string): string {
-    const icons: { [key: string]: string } = {
+    const icons: Record<string, string> = {
       HIGH_SCHOOL: 'school',
       VOCATIONAL_TRAINING: 'build',
       UNIVERSITY_DEGREE: 'account_balance',
@@ -342,7 +342,7 @@ export class EducationPageComponent implements OnInit {
 
   onBulkAction(selectedIds: number[]) {}
 
-  loadCoursesJobs(page: number = 0) {}
+  loadCoursesJobs(page = 0) {}
 
   asistir(training: any): void {
     this.isLoading = true;

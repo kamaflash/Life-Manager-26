@@ -1,5 +1,15 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { TableComponent, TableColumn, TableAction, TableConfig } from './table.component';
+import {
+  ComponentFixture,
+  fakeAsync,
+  TestBed,
+  tick,
+} from '@angular/core/testing';
+import {
+  TableComponent,
+  TableColumn,
+  TableAction,
+  TableConfig,
+} from './table.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -9,25 +19,88 @@ fdescribe('TableComponent', () => {
 
   // Datos de ejemplo
   const mockColumns: TableColumn[] = [
-    { key: 'id', label: 'ID', sortable: true, filterable: true, width: '80px', type: 'number' },
-    { key: 'name', label: 'Nombre', sortable: true, filterable: true, type: 'text' },
-    { key: 'email', label: 'Email', sortable: true, filterable: true, type: 'text' },
-    { key: 'status', label: 'Estado', sortable: true, filterable: true, type: 'status' },
+    {
+      key: 'id',
+      label: 'ID',
+      sortable: true,
+      filterable: true,
+      width: '80px',
+      type: 'number',
+    },
+    {
+      key: 'name',
+      label: 'Nombre',
+      sortable: true,
+      filterable: true,
+      type: 'text',
+    },
+    {
+      key: 'email',
+      label: 'Email',
+      sortable: true,
+      filterable: true,
+      type: 'text',
+    },
+    {
+      key: 'status',
+      label: 'Estado',
+      sortable: true,
+      filterable: true,
+      type: 'status',
+    },
     { key: 'skills', label: 'Habilidades', type: 'skills', filterable: false },
     { key: 'active', label: 'Activo', type: 'boolean', sortable: true },
     { key: 'createdAt', label: 'Fecha', type: 'date', sortable: true },
   ];
 
   const mockData = [
-    { id: 1, name: 'Juan Pérez', email: 'juan@example.com', status: 'active', skills: ['Angular', 'TypeScript'], active: true, createdAt: new Date('2024-01-15') },
-    { id: 2, name: 'María López', email: 'maria@example.com', status: 'inactive', skills: ['React', 'JavaScript'], active: false, createdAt: new Date('2024-02-20') },
-    { id: 3, name: 'Carlos Ruiz', email: 'carlos@example.com', status: 'pending', skills: ['Vue', 'CSS'], active: true, createdAt: new Date('2024-03-10') },
-    { id: 4, name: 'Ana García', email: 'ana@example.com', status: 'active', skills: ['Node', 'Express'], active: true, createdAt: new Date('2024-04-05') },
+    {
+      id: 1,
+      name: 'Juan Pérez',
+      email: 'juan@example.com',
+      status: 'active',
+      skills: ['Angular', 'TypeScript'],
+      active: true,
+      createdAt: new Date('2024-01-15'),
+    },
+    {
+      id: 2,
+      name: 'María López',
+      email: 'maria@example.com',
+      status: 'inactive',
+      skills: ['React', 'JavaScript'],
+      active: false,
+      createdAt: new Date('2024-02-20'),
+    },
+    {
+      id: 3,
+      name: 'Carlos Ruiz',
+      email: 'carlos@example.com',
+      status: 'pending',
+      skills: ['Vue', 'CSS'],
+      active: true,
+      createdAt: new Date('2024-03-10'),
+    },
+    {
+      id: 4,
+      name: 'Ana García',
+      email: 'ana@example.com',
+      status: 'active',
+      skills: ['Node', 'Express'],
+      active: true,
+      createdAt: new Date('2024-04-05'),
+    },
   ];
 
   const mockActions: TableAction[] = [
     { id: 'edit', label: 'Editar', icon: 'edit', color: 'primary' },
-    { id: 'delete', label: 'Eliminar', icon: 'delete', color: 'danger', condition: (row) => row.active },
+    {
+      id: 'delete',
+      label: 'Eliminar',
+      icon: 'delete',
+      color: 'danger',
+      condition: (row) => row.active,
+    },
   ];
 
   const defaultConfig: TableConfig = {
@@ -73,7 +146,7 @@ fdescribe('TableComponent', () => {
   it('should have visible columns based on hiddenColumns', () => {
     component.hiddenColumns = ['email'];
     fixture.detectChanges();
-    const visibleKeys = component.visibleColumns.map(c => c.key);
+    const visibleKeys = component.visibleColumns.map((c) => c.key);
     expect(visibleKeys).not.toContain('email');
     expect(visibleKeys).toContain('id');
     expect(visibleKeys).toContain('name');
@@ -116,7 +189,9 @@ fdescribe('TableComponent', () => {
       expect(component.filteredData.length).toBe(2); // Juan y Ana
 
       component.toggleFilterValue('status', 'active');
-      expect(component.selectedFilterValues['status'].has('active')).toBeFalse();
+      expect(
+        component.selectedFilterValues['status'].has('active'),
+      ).toBeFalse();
       expect(component.filteredData.length).toBe(mockData.length);
     });
 
@@ -237,11 +312,11 @@ fdescribe('TableComponent', () => {
     it('should toggle column visibility', () => {
       component.toggleColumnVisibility('email');
       expect(component.hiddenColumns).toContain('email');
-      expect(component.visibleColumns.map(c => c.key)).not.toContain('email');
+      expect(component.visibleColumns.map((c) => c.key)).not.toContain('email');
 
       component.toggleColumnVisibility('email');
       expect(component.hiddenColumns).not.toContain('email');
-      expect(component.visibleColumns.map(c => c.key)).toContain('email');
+      expect(component.visibleColumns.map((c) => c.key)).toContain('email');
     });
   });
 
@@ -258,12 +333,16 @@ fdescribe('TableComponent', () => {
       const row = mockData[0];
 
       // Simular click en checkbox
-      const checkboxEvent = { target: { closest: () => ({ className: 'checkbox-wrapper' }) } } as any;
+      const checkboxEvent = {
+        target: { closest: () => ({ className: 'checkbox-wrapper' }) },
+      } as any;
       component.onRowClick(row, checkboxEvent);
       expect(component.rowClick.emit).not.toHaveBeenCalled();
 
       // Simular click en acción
-      const actionEvent = { target: { closest: () => ({ className: 'action-btn' }) } } as any;
+      const actionEvent = {
+        target: { closest: () => ({ className: 'action-btn' }) },
+      } as any;
       component.onRowClick(row, actionEvent);
       expect(component.rowClick.emit).not.toHaveBeenCalled();
     });
@@ -287,7 +366,7 @@ fdescribe('TableComponent', () => {
 
     it('should get skill color', () => {
       const skill = 'Angular';
-      const column = mockColumns.find(c => c.key === 'skills')!;
+      const column = mockColumns.find((c) => c.key === 'skills')!;
       const color = component.getSkillColor(skill, column);
       expect(color).toContain('linear-gradient'); // por defecto
     });
@@ -307,24 +386,34 @@ fdescribe('TableComponent', () => {
 
     it('should exclude specified keys', () => {
       const sample = { id: 1, name: 'test', secret: 'hidden' };
-      const columns = component.generateDynamicColumns(sample, { excludeKeys: ['secret'] });
-      expect(columns.map(c => c.key)).toEqual(['id', 'name']);
+      const columns = component.generateDynamicColumns(sample, {
+        excludeKeys: ['secret'],
+      });
+      expect(columns.map((c) => c.key)).toEqual(['id', 'name']);
     });
 
     it('should apply custom labels', () => {
       const sample = { code: 'A1' };
-      const columns = component.generateDynamicColumns(sample, { customLabels: { code: 'Código' } });
+      const columns = component.generateDynamicColumns(sample, {
+        customLabels: { code: 'Código' },
+      });
       expect(columns[0].label).toBe('Código');
     });
 
     it('should infer types correctly', () => {
-      const sample = { age: 25, active: true, birth: new Date(), tags: ['js'], status: 'active' };
+      const sample = {
+        age: 25,
+        active: true,
+        birth: new Date(),
+        tags: ['js'],
+        status: 'active',
+      };
       const columns = component.generateDynamicColumns(sample);
-      expect(columns.find(c => c.key === 'age')?.type).toBe('number');
-      expect(columns.find(c => c.key === 'active')?.type).toBe('boolean');
-      expect(columns.find(c => c.key === 'birth')?.type).toBe('date');
-      expect(columns.find(c => c.key === 'tags')?.type).toBe('skills');
-      expect(columns.find(c => c.key === 'status')?.type).toBe('status');
+      expect(columns.find((c) => c.key === 'age')?.type).toBe('number');
+      expect(columns.find((c) => c.key === 'active')?.type).toBe('boolean');
+      expect(columns.find((c) => c.key === 'birth')?.type).toBe('date');
+      expect(columns.find((c) => c.key === 'tags')?.type).toBe('skills');
+      expect(columns.find((c) => c.key === 'status')?.type).toBe('status');
     });
   });
 
@@ -442,7 +531,5 @@ fdescribe('TableComponent', () => {
       expect(component['destroy$'].next).toHaveBeenCalled();
       expect(component['destroy$'].complete).toHaveBeenCalled();
     });
-
-
   });
 });

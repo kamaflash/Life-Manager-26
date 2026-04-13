@@ -1,6 +1,10 @@
 <div [class]="containerClass">
   <div class="spinner-container">
-    <div [class]="spinnerClasses" [style.width.px]="sizeInPixels" [style.height.px]="sizeInPixels">
+    <div
+      [class]="spinnerClasses"
+      [style.width.px]="sizeInPixels"
+      [style.height.px]="sizeInPixels"
+    >
       <!-- Spinner tipo círculo -->
       <div *ngIf="type === 'circle'" class="spinner-circle">
         <div class="spinner-circle-inner"></div>

@@ -1,4 +1,4 @@
-import { createAction, createReducer, on } from "@ngrx/store";
+import { createAction, createReducer, on } from '@ngrx/store';
 
 export interface GamesState {
   loaded: boolean;
@@ -8,7 +8,7 @@ export const initialState: GamesState = {
   loaded: false,
 };
 
-export const loadGames = createAction("[Games] Load Games");
+export const loadGames = createAction('[Games] Load Games');
 
 export const gamesReducer = createReducer(
   initialState,

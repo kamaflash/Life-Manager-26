@@ -91,8 +91,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'basic_computer',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -101,8 +101,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'office',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -111,8 +111,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'basic_programming',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -121,8 +121,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'graphic_design',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -131,8 +131,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'mechanics',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -141,8 +141,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'electricity',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -151,8 +151,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'cooking',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 
@@ -161,8 +161,8 @@ export const TECHNICAL_SKILLS_DATA = [
     keyValue: 'languages',
     xp: 0,
     level: 1,
-    lastPracticed: "",
-    decayRate: "",
+    lastPracticed: '',
+    decayRate: '',
     locked: false,
   },
 ];
@@ -339,48 +339,48 @@ export const LIFE_GOALS_DATA = [
 ];
 
 export const LIFE_GOAL_DATA_2 = [
-              {
-                label: 'Terminar mis estudios actuales',
-                keyValue: 'finish_studies',
-                checked: false,
-              },
-              {
-                label: 'Aprender una nueva habilidad',
-                keyValue: 'learn_skill',
-                checked: false,
-              },
-              {
-                label: 'Conseguir mi primer trabajo',
-                keyValue: 'first_job',
-                checked: false,
-              },
-              { label: 'Ahorrar dinero', keyValue: 'save_money', checked: false },
-              {
-                label: 'Mejorar mis notas',
-                keyValue: 'improve_grades',
-                checked: false,
-              },
-              {
-                label: 'Hacer nuevos amigos',
-                keyValue: 'new_friends',
-                checked: false,
-              },
-              {
-                label: 'Participar en actividades extraescolares',
-                keyValue: 'extracurricular',
-                checked: false,
-              },
-              {
-                label: 'Tomar decisiones sobre mi futuro',
-                keyValue: 'future_decisions',
-                checked: false,
-              },
-            ]
+  {
+    label: 'Terminar mis estudios actuales',
+    keyValue: 'finish_studies',
+    checked: false,
+  },
+  {
+    label: 'Aprender una nueva habilidad',
+    keyValue: 'learn_skill',
+    checked: false,
+  },
+  {
+    label: 'Conseguir mi primer trabajo',
+    keyValue: 'first_job',
+    checked: false,
+  },
+  { label: 'Ahorrar dinero', keyValue: 'save_money', checked: false },
+  {
+    label: 'Mejorar mis notas',
+    keyValue: 'improve_grades',
+    checked: false,
+  },
+  {
+    label: 'Hacer nuevos amigos',
+    keyValue: 'new_friends',
+    checked: false,
+  },
+  {
+    label: 'Participar en actividades extraescolares',
+    keyValue: 'extracurricular',
+    checked: false,
+  },
+  {
+    label: 'Tomar decisiones sobre mi futuro',
+    keyValue: 'future_decisions',
+    checked: false,
+  },
+];
 export const TRAINING_STATUS_LABEL = {
   AVAILABLE: 'Disponible',
   IN_PROGRESS: 'En curso',
   COMPLETED: 'Completado',
-  FAILED: 'Fallido'
+  FAILED: 'Fallido',
 };
 
 export const TRAINING_TYPE_LABEL = {
@@ -390,83 +390,69 @@ export const TRAINING_TYPE_LABEL = {
   CERTIFICATION: 'Certificación',
   WORKSHOP: 'Taller',
   VOCATIONAL_TRAINING: 'Formación Profesional',
-  HIGH_SCHOOL: 'Bachillerato'
+  HIGH_SCHOOL: 'Bachillerato',
 };
 
 export const DIFFICULTY_LABEL = {
   BASIC: 'Básico',
   INTERMEDIATE: 'Intermedio',
   ADVANCED: 'Avanzado',
-  EXPERT: 'Experto'
+  EXPERT: 'Experto',
 };
 
 export const HIGH_SCHOOL = {
-  "id": 105,
-  "code": "HIGH_SCHOOL_01",
-  "name": "Estudios Secundaria",
-  "description": "Estudiando Bachillerato",
-  "category": "education",
-  "type": "HIGH_SCHOOL",
-  "difficulty": "BASIC",
-  "minEducationLevel": "none",
-  "minAcademicLevel": 0,
-  "minAcademicXp": 0,
-  "maxAcademicXp": 100,
-  "allowedCareers": [
-    "other"
-  ],
-  "durationHours": 300,
-  "cost": 0,
-  "effort": 30,
-  "academicXpReward": 180,
-  "skillsUnlocked": [
-    "reading",
-    "writing",
-    "basic_math"
-  ],
-  "repeatable": false,
-  "active": true,
-  "xp": 180,
-  "level": 1,
-  "lastPracticed": "2026-02-07T23:25:08.819Z",
-  "decayRate": 0.03,
-  "locked": false
+  id: 105,
+  code: 'HIGH_SCHOOL_01',
+  name: 'Estudios Secundaria',
+  description: 'Estudiando Bachillerato',
+  category: 'education',
+  type: 'HIGH_SCHOOL',
+  difficulty: 'BASIC',
+  minEducationLevel: 'none',
+  minAcademicLevel: 0,
+  minAcademicXp: 0,
+  maxAcademicXp: 100,
+  allowedCareers: ['other'],
+  durationHours: 300,
+  cost: 0,
+  effort: 30,
+  academicXpReward: 180,
+  skillsUnlocked: ['reading', 'writing', 'basic_math'],
+  repeatable: false,
+  active: true,
+  xp: 180,
+  level: 1,
+  lastPracticed: '2026-02-07T23:25:08.819Z',
+  decayRate: 0.03,
+  locked: false,
 };
 
 export const FORMACION_PROFESIONAL = {
-  "id": 104,
-  "code": "FORMACION_PROFESIONAL_01",
-  "name": "Formación Profesional",
-  "description": "Curso de formación profesional orientado a habilidades prácticas y desarrollo académico.",
-  "category": "education",
-  "type": "VOCATIONAL_TRAINING",
-  "difficulty": "BASIC",
-  "minEducationLevel": "technical",
-  "minAcademicLevel": 0,
-  "minAcademicXp": 0,
-  "maxAcademicXp": 100,
-  "allowedCareers": [
-    "technology",
-    "science",
-    "other"
-  ],
-  "durationHours": 300,
-  "cost": 0,
-  "effort": 50,
-  "academicXpReward": 180,
-  "skillsUnlocked": [
-    "basic_skills",
-    "logic_thinking",
-    "communication"
-  ],
-  "repeatable": false,
-  "active": true,
-  "xp": 80,
-  "level": 1,
-  "lastPracticed": "2026-02-07T23:25:08.819Z",
-  "decayRate": 0.05,
-  "locked": false
-
+  id: 104,
+  code: 'FORMACION_PROFESIONAL_01',
+  name: 'Formación Profesional',
+  description:
+    'Curso de formación profesional orientado a habilidades prácticas y desarrollo académico.',
+  category: 'education',
+  type: 'VOCATIONAL_TRAINING',
+  difficulty: 'BASIC',
+  minEducationLevel: 'technical',
+  minAcademicLevel: 0,
+  minAcademicXp: 0,
+  maxAcademicXp: 100,
+  allowedCareers: ['technology', 'science', 'other'],
+  durationHours: 300,
+  cost: 0,
+  effort: 50,
+  academicXpReward: 180,
+  skillsUnlocked: ['basic_skills', 'logic_thinking', 'communication'],
+  repeatable: false,
+  active: true,
+  xp: 80,
+  level: 1,
+  lastPracticed: '2026-02-07T23:25:08.819Z',
+  decayRate: 0.05,
+  locked: false,
 };
 export const SKILL_LABELS: Record<any, string> = {
   basic_programming: 'Programación básica',
@@ -541,7 +527,7 @@ export const SKILL_LABELS: Record<any, string> = {
   typing: 'Mecanografía',
   teamwork: 'Trabajo en equipo',
   punctuality: 'Puntualidad',
-  basic_computer: 'Informática básica'
+  basic_computer: 'Informática básica',
 };
 export enum Category {
   TECHNOLOGY = 'TECHNOLOGY',
@@ -554,7 +540,7 @@ export enum Category {
   HOSPITALITY = 'HOSPITALITY',
   ARTS = 'ARTS',
   EDUCATION = 'EDUCATION',
-  OTHER = 'OTHER'
+  OTHER = 'OTHER',
 }
 export const CATEGORY_LABELS: Record<any, string> = {
   [Category.TECHNOLOGY]: 'Tecnología',
@@ -567,7 +553,7 @@ export const CATEGORY_LABELS: Record<any, string> = {
   [Category.HOSPITALITY]: 'Hostelería',
   [Category.ARTS]: 'Arte',
   [Category.EDUCATION]: 'Educación',
-  [Category.OTHER]: 'Otros'
+  [Category.OTHER]: 'Otros',
 };
 
 export const EDUCATION_LABELS = {
