@@ -569,10 +569,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
           link: '/career/experience',
         }, // 🏢 → business
         {
-          name: 'header.nav.career.portfolio',
+          name: 'header.nav.career.contracts',
           icon: 'description',
           color: 'amber',
-          link: '/career/portfolio',
+          link: '/career/contracts',
         }, // 📄 → description
         {
           name: 'header.nav.career.networking',
@@ -586,18 +586,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
           color: 'amber',
           link: '/career/plan',
         }, // 🎯 → timeline
-        {
-          name: 'header.nav.career.interviews',
-          icon: 'forum',
-          color: 'amber',
-          link: '/career/interviews',
-        }, // 💬 → forum
-        {
-          name: 'header.nav.career.recommendations',
-          icon: 'star',
-          color: 'amber',
-          link: '/career/recommendations',
-        }, // ⭐ → star
       ],
     },
     {
@@ -1032,7 +1020,7 @@ notification:any
       });
   }
   getNotifications() {
-    const url: string = endpoint + 'notifications/user/' + this.userService.user?.persons?.id;
+    const url: string = endpoint + 'notifications/unread/' + this.userService.user?.persons?.id;
     this.baseService.getItems(url)
       .pipe(takeUntil(this.destroy$))
       .subscribe({

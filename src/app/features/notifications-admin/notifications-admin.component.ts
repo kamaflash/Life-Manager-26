@@ -149,20 +149,31 @@ getNotifications(): void {
     }
   }
 
-  private mapperResourceTypeToEndpoint(resourceType: string, data:any) {
+  private mapperResourceTypeToEndpoint(resourceType: string, data: any) {
     switch (resourceType) {
       case 'USER':
         return data.persons;
       case 'COURSE':
-        return data.persons.education[data.persons.education.length - 1];
+        return data.persons?.education?.[data.persons.education.length - 1];
       case 'PRODUCT':
         return data;
       case 'JOBS':
-        return data.persons.jobs[0];
+        // Para JOBS, data es la aplicación (JobApplicationDTO)
+        return {
+          id: data.id,
+          title: data.positionTitle,
+          companyName: data.companyName,
+          matchScore: data.matchScore,
+          status: data.status,
+          stage: data.stage,
+          appliedAt: data.appliedAt,
+          salary: data.salary,
+          location: data.location
+        };
       default:
         return data;
     }
-  }
+}
   private loadResourceData(resourceType: string, resourceId: number) {
     let url = '';
     switch (resourceType) {
@@ -176,19 +187,25 @@ getNotifications(): void {
         url = `${environment.baseUrlSpring}products/${resourceId}`;
         break;
       case 'JOBS':
-        url = `${environment.baseUrlSpring}users/fulluser/${resourceId}`;
+        // Cargar los datos de la aplicación/vacante
+        url = `${environment.baseUrlSpring}job-applications/${resourceId}`;
         break;
       default:
         throw new Error(`Unsupported resource type: ${resourceType}`);
     }
+
+    // Marcar como leída
     const urlNotification = `${endpoint}read/${this.selectedNotification.id}`;
     this.baseService.putItem(urlNotification, {}).subscribe({
-      next: () => { },
+      next: () => {
+        // Actualizar la lista para que refleje que está leída
+        this.getNotifications();
+      },
       error: (err) => console.error('Error marking notification as read', err),
     });
-    this.getNotifications();
+
     return this.baseService.getItems(url);
-  }
+}
 
   // ==================== MÉTODOS AUXILIARES ====================
   formatDate(date: string): string {
@@ -449,5 +466,79 @@ detectDarkMode(): void {
   this.isDarkMode = document.documentElement.classList.contains('dark');
   // O si usas un servicio:
   // this.isDarkMode = this.themeService.isDarkMode();
+}
+
+// Obtener icono según el estado del trabajo
+getIconForJobStatus(notification: any): string {
+  const title = notification.title || '';
+  if (title.includes('aceptada') || title.includes('Buenas')) {
+    return 'check_circle';
+  }
+  if (title.includes('seleccionada') || title.includes('Actualización')) {
+    return 'cancel';
+  }
+  return 'work';
+}
+
+// Obtener icono según el status
+getStatusIcon(status: string): string {
+  const icons: Record<string, string> = {
+    'PENDING': 'pending',
+    'INTERVIEW_SCHEDULED': 'event',
+    'ACCEPTED': 'check_circle',
+    'REJECTED': 'cancel'
+  };
+  return icons[status] || 'info';
+}
+
+// Traducir status
+translateStatus(status: string): string {
+  const translations: Record<string, string> = {
+    'PENDING': 'Pendiente',
+    'INTERVIEW_SCHEDULED': 'Entrevista programada',
+    'ACCEPTED': 'Aceptada',
+    'REJECTED': 'Rechazada'
+  };
+  return translations[status] || status;
+}
+
+// Obtener metadata como objeto
+getMetadataObject(): any {
+  if (this.selectedNotification?.metadata) {
+    try {
+      return JSON.parse(this.selectedNotification.metadata);
+    } catch (e) {
+      return null;
+    }
+  }
+  return null;
+}
+
+// Obtener salario desde metadata (si está disponible)
+getSalaryFromMetadata(): number | null {
+  // Aquí puedes obtener el salario desde el resourceData si tu API lo devuelve
+  return this.selectedResourceData?.salary || null;
+}
+
+// Obtener ubicación desde metadata
+getLocationFromMetadata(): string | null {
+  return this.selectedResourceData?.location || null;
+}
+
+// Navegar a la aplicación de trabajo
+goToJobApplication(): void {
+  const metadata = this.getMetadataObject();
+  if (metadata?.applicationId) {
+    this.router.navigate(['/jobsearch', metadata.vacancyId]);
+  } else if (this.selectedResourceData?.id) {
+    this.router.navigate(['/jobsearch', this.selectedResourceData.id]);
+  } else {
+    this.router.navigate(['/jsearch-jobsbs']);
+  }
+}
+
+// Navegar a búsqueda de empleos
+goToJobSearch(): void {
+  this.router.navigate(['/search-jobs']);
 }
 }

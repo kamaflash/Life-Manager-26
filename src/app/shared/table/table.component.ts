@@ -43,6 +43,7 @@ export interface TableAction {
   color?: 'primary' | 'danger' | 'warning' | 'success' | 'info';
   condition?: (row: any) => boolean;
   disabled?: (row: any) => boolean;
+  onClick?: (row: any) => void;  // O callback?
 }
 
 export interface TableConfig {
@@ -1783,19 +1784,7 @@ export interface TableConfig {
     `,
   ],
 })
-export class TableComponent
-  implements OnInit, AfterViewInit, OnDestroy, OnChanges
-{
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['data']) {
-      this.data = changes['data'].currentValue;
-      this.filteredData = this.data;
-      this.loading = false;
-    }
-    if (changes['pageSelect']) {
-      this.pageSelect = changes['pageSelect'].currentValue;
-    }
-  }
+export class TableComponent implements OnInit, AfterViewInit, OnDestroy, OnChanges {
   @Input() columns: TableColumn[] = [];
   @Input() pageSelect: number = 0;
   @Input() data: any[] = [];
@@ -1809,13 +1798,22 @@ export class TableComponent
     selectable: true,
     stickyHeader: true,
   };
+  @Input() totalItems: number = 0;
+  @Input() dataType?: string;
 
+  // Eventos para backend
   @Output() rowClick = new EventEmitter<any>();
   @Output() actionClick = new EventEmitter<{ action: TableAction; row: any }>();
   @Output() loadMore = new EventEmitter<void>();
   @Output() selectionChange = new EventEmitter<any[]>();
   @Output() onBulkAction = new EventEmitter<any[]>();
   @Output() onPlusData = new EventEmitter<number>();
+
+  // 🔥 NUEVOS: Eventos para backend
+  @Output() sortChange = new EventEmitter<{ sortBy: string; sortDir: string }>();
+  @Output() filterChange = new EventEmitter<{ [key: string]: any }>();
+  @Output() searchChange = new EventEmitter<string>();
+  @Output() pageChange = new EventEmitter<number>();
 
   @ViewChild('tableContainer') tableContainer!: ElementRef;
   @ViewChild('cardsContainer') cardsContainer!: ElementRef;
@@ -1844,16 +1842,14 @@ export class TableComponent
   // Datos procesados
   originalData: any[] = [];
   filteredData: any[] = [];
-  @Input() totalItems: number = 0;
   totalItemsData: number = 0;
+
   // Observables
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
   private observer?: IntersectionObserver;
 
-  // Mapeo de colores para habilidades comunes
   private defaultSkillColors: { [key: string]: string } = {
-    // Frontend
     Angular: 'linear-gradient(135deg, #dd0031, #c3002f)',
     React: 'linear-gradient(135deg, #61dafb, #21a1f1)',
     'Vue.js': 'linear-gradient(135deg, #42b883, #35495e)',
@@ -1862,48 +1858,14 @@ export class TableComponent
     TypeScript: 'linear-gradient(135deg, #3178c6, #235a97)',
     HTML: 'linear-gradient(135deg, #e34c26, #c44121)',
     CSS: 'linear-gradient(135deg, #264de4, #1d3bb8)',
-    SASS: 'linear-gradient(135deg, #cc6699, #b35989)',
-    Bootstrap: 'linear-gradient(135deg, #7952b3, #65479d)',
-    'Tailwind CSS': 'linear-gradient(135deg, #38b2ac, #319795)',
-
-    // Backend
     'Node.js': 'linear-gradient(135deg, #339933, #267326)',
     Node: 'linear-gradient(135deg, #339933, #267326)',
     Python: 'linear-gradient(135deg, #3776ab, #2d618d)',
     Java: 'linear-gradient(135deg, #007396, #005a75)',
-    'C#': 'linear-gradient(135deg, #239120, #1c7a1a)',
-    PHP: 'linear-gradient(135deg, #777bb4, #65699c)',
-    Ruby: 'linear-gradient(135deg, #cc342d, #b32c26)',
-    Go: 'linear-gradient(135deg, #00add8, #0093b8)',
-    Rust: 'linear-gradient(135deg, #dea584, #c99470)',
-
-    // Bases de datos
     SQL: 'linear-gradient(135deg, #336791, #2a577a)',
-    MySQL: 'linear-gradient(135deg, #4479a1, #38678a)',
-    PostgreSQL: 'linear-gradient(135deg, #336791, #2a577a)',
-    MongoDB: 'linear-gradient(135deg, #47a248, #3d8b3e)',
-    Redis: 'linear-gradient(135deg, #d82c20, #c2261b)',
-
-    // DevOps
     Git: 'linear-gradient(135deg, #f1502f, #d14023)',
     Docker: 'linear-gradient(135deg, #2496ed, #1d7bc4)',
-    Kubernetes: 'linear-gradient(135deg, #326ce5, #2a5bc4)',
     AWS: 'linear-gradient(135deg, #ff9900, #e68900)',
-    Azure: 'linear-gradient(135deg, #0089d6, #0074b8)',
-    GCP: 'linear-gradient(135deg, #4285f4, #3367d6)',
-
-    // Testing
-    Jest: 'linear-gradient(135deg, #c21325, #a81020)',
-    Cypress: 'linear-gradient(135deg, #17202c, #0f151f)',
-    Testing: 'linear-gradient(135deg, #8a4182, #74376d)',
-
-    // Otros
-    Agile: 'linear-gradient(135deg, #0d9d57, #0b874a)',
-    Scrum: 'linear-gradient(135deg, #0d9d57, #0b874a)',
-    'CI/CD': 'linear-gradient(135deg, #2496ed, #1d7bc4)',
-    Microservicios: 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
-    'REST API': 'linear-gradient(135deg, #ff6b6b, #e55a5a)',
-    GraphQL: 'linear-gradient(135deg, #e10098, #c80086)',
   };
 
   ngOnInit() {
@@ -1919,24 +1881,28 @@ export class TableComponent
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
-
     if (this.observer) {
       this.observer.disconnect();
     }
-
     this.searchSubject.complete();
   }
 
-  // Inicialización
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['data']) {
+      this.data = changes['data'].currentValue;
+      this.filteredData = this.data;
+      this.loading = false;
+    }
+    if (changes['pageSelect']) {
+      this.pageSelect = changes['pageSelect'].currentValue;
+    }
+  }
+
   private initializeTable() {
     this.originalData = [...this.data];
     this.filteredData = [...this.data];
     this.totalItemsData = this.data.length;
-
-    this.hiddenColumns = this.columns
-      .filter((col) => col.hideInCardView)
-      .map((col) => col.key);
-
+    this.hiddenColumns = this.columns.filter((col) => col.hideInCardView).map((col) => col.key);
     this.columns.forEach((col) => {
       if (col.filterable) {
         this.selectedFilterValues[col.key] = new Set();
@@ -1949,6 +1915,8 @@ export class TableComponent
       .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
       .subscribe({
         next: (query) => {
+          // 🔥 Emitir evento para backend
+          this.searchChange.emit(query);
           this.applySearch(query);
         },
         error: (error) => {
@@ -1958,22 +1926,17 @@ export class TableComponent
   }
 
   onSearchChange(query: string) {
-    console.log('Search query changed:', query);
-    try {
-      this.searchSubject.next(query);
-    } catch (error) {
-      console.error('Error emitting search query:', error);
-      this.applySearch(query);
-    }
+    this.searchSubject.next(query);
+  }
+
+  clearSearch() {
+    this.searchQuery = '';
+    this.searchChange.emit('');
+    this.applySearch('');
   }
 
   private setupInfiniteScroll() {
-    const options = {
-      root: null,
-      rootMargin: '100px',
-      threshold: 0.1,
-    };
-
+    const options = { root: null, rootMargin: '100px', threshold: 0.1 };
     this.observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && !this.loading) {
@@ -1985,12 +1948,9 @@ export class TableComponent
     setTimeout(() => {
       const observerTarget = document.createElement('div');
       observerTarget.className = 'scroll-observer';
-
-      const container =
-        this.config.viewMode === 'table'
-          ? this.tableContainer?.nativeElement
-          : this.cardsContainer?.nativeElement;
-
+      const container = this.config.viewMode === 'table'
+        ? this.tableContainer?.nativeElement
+        : this.cardsContainer?.nativeElement;
       if (container) {
         container.appendChild(observerTarget);
         this.observer?.observe(observerTarget);
@@ -1998,17 +1958,12 @@ export class TableComponent
     });
   }
 
-  // Propiedades computadas
   get visibleColumns(): TableColumn[] {
     return this.columns.filter((col) => !this.hiddenColumns.includes(col.key));
   }
 
   get columnCount(): number {
-    return (
-      this.visibleColumns.length +
-      (this.config.selectable ? 1 : 0) +
-      (this.config.showActions && this.actions.length > 0 ? 1 : 0)
-    );
+    return this.visibleColumns.length + (this.config.selectable ? 1 : 0) + (this.config.showActions && this.actions.length > 0 ? 1 : 0);
   }
 
   get sortableColumns(): TableColumn[] {
@@ -2020,10 +1975,7 @@ export class TableComponent
   }
 
   get hasActiveFilters(): boolean {
-    return (
-      Object.keys(this.activeFilters).length > 0 ||
-      Object.values(this.selectedFilterValues).some((set) => set.size > 0)
-    );
+    return Object.keys(this.activeFilters).length > 0 || Object.values(this.selectedFilterValues).some((set) => set.size > 0);
   }
 
   private applySearch(query: string) {
@@ -2031,28 +1983,20 @@ export class TableComponent
       this.filteredData = this.applyFilters(this.originalData);
       return;
     }
-
     const searchLower = query.toLowerCase();
     const filtered = this.originalData.filter((row) => {
       return this.columns.some((column) => {
         const value = row[column.key];
         if (value == null) return false;
-
-        const stringValue = String(value).toLowerCase();
-        return stringValue.includes(searchLower);
+        return String(value).toLowerCase().includes(searchLower);
       });
     });
-
     this.filteredData = this.applyFilters(filtered);
-  }
-
-  clearSearch() {
-    this.searchQuery = '';
-    this.applySearch('');
   }
 
   applyFilter(columnKey: string, value: string) {
     this.columnFilters[columnKey] = value;
+    this.emitFiltersToBackend();
     this.filteredData = this.applyFilters(this.originalData);
   }
 
@@ -2060,21 +2004,34 @@ export class TableComponent
     if (!this.selectedFilterValues[columnKey]) {
       this.selectedFilterValues[columnKey] = new Set();
     }
-
     const filterSet = this.selectedFilterValues[columnKey];
     if (filterSet.has(value)) {
       filterSet.delete(value);
     } else {
       filterSet.add(value);
     }
-
     this.activeFilters[columnKey] = filterSet.size > 0;
+    this.emitFiltersToBackend();
     this.filteredData = this.applyFilters(this.originalData);
+  }
+
+  private emitFiltersToBackend() {
+    const filters: { [key: string]: any } = {};
+    Object.keys(this.columnFilters).forEach((key) => {
+      if (this.columnFilters[key]) {
+        filters[key] = this.columnFilters[key];
+      }
+    });
+    Object.keys(this.selectedFilterValues).forEach((key) => {
+      if (this.selectedFilterValues[key]?.size > 0) {
+        filters[key] = Array.from(this.selectedFilterValues[key]);
+      }
+    });
+    this.filterChange.emit(filters);
   }
 
   private applyFilters(data: any[]): any[] {
     let filtered = [...data];
-
     if (this.searchQuery.trim()) {
       const searchLower = this.searchQuery.toLowerCase();
       filtered = filtered.filter((row) => {
@@ -2085,14 +2042,12 @@ export class TableComponent
         });
       });
     }
-
     Object.keys(this.selectedFilterValues).forEach((columnKey) => {
       const filterSet = this.selectedFilterValues[columnKey];
       if (filterSet.size > 0) {
         filtered = filtered.filter((row) => filterSet.has(row[columnKey]));
       }
     });
-
     Object.keys(this.columnFilters).forEach((columnKey) => {
       const filterText = this.columnFilters[columnKey];
       if (filterText?.trim()) {
@@ -2104,23 +2059,19 @@ export class TableComponent
         });
       }
     });
-
     if (this.sortColumn) {
       filtered.sort((a, b) => {
         const aValue = a[this.sortColumn];
         const bValue = b[this.sortColumn];
-
         if (aValue === bValue) return 0;
-
         const comparison = aValue < bValue ? -1 : 1;
         return this.sortDirection === 'asc' ? comparison : -comparison;
       });
     }
-
     return filtered;
   }
 
-  // Métodos de ordenamiento
+  // 🔥 Método de ordenamiento modificado para emitir evento al backend
   sortBy(columnKey: string) {
     if (this.sortColumn === columnKey) {
       this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
@@ -2128,12 +2079,15 @@ export class TableComponent
       this.sortColumn = columnKey;
       this.sortDirection = 'asc';
     }
-
+    // Emitir evento para backend
+    this.sortChange.emit({
+      sortBy: this.sortColumn,
+      sortDir: this.sortDirection
+    });
     this.filteredData = this.applyFilters(this.filteredData);
     this.showSortDropdown = false;
   }
 
-  // Métodos de UI
   toggleFilterDropdown(columnKey: string) {
     this.openFilter = this.openFilter === columnKey ? '' : columnKey;
     this.showSortDropdown = false;
@@ -2154,7 +2108,6 @@ export class TableComponent
 
   setViewMode(mode: 'table' | 'cards') {
     this.config.viewMode = mode;
-
     if (this.observer) {
       this.observer.disconnect();
       setTimeout(() => this.setupInfiniteScroll());
@@ -2170,11 +2123,9 @@ export class TableComponent
     }
   }
 
-  // Métodos de selección
   toggleSelectAll(event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
     this.allSelected = checked;
-
     if (checked) {
       this.filteredData.forEach((row, index) => {
         this.selectedRows.add(row.id || index);
@@ -2182,7 +2133,6 @@ export class TableComponent
     } else {
       this.selectedRows.clear();
     }
-
     this.emitSelectionChange();
   }
 
@@ -2193,31 +2143,24 @@ export class TableComponent
     } else {
       this.selectedRows.add(id);
     }
-
     this.allSelected = this.selectedRows.size === this.filteredData.length;
     this.emitSelectionChange();
   }
 
   private emitSelectionChange() {
     const selectedData = this.filteredData.filter((row, index) =>
-      this.selectedRows.has(row.id || index),
+      this.selectedRows.has(row.id || index)
     );
     this.selectionChange.emit(selectedData);
   }
 
-  // Métodos de formato
   formatValue(value: any, column: TableColumn): string {
     if (value == null) return '-';
-
     switch (column.type) {
-      case 'date':
-        return this.formatDate(value);
-      case 'number':
-        return this.formatNumber(value);
-      case 'boolean':
-        return value ? 'Sí' : 'No';
-      default:
-        return String(value);
+      case 'date': return this.formatDate(value);
+      case 'number': return this.formatNumber(value);
+      case 'boolean': return value ? 'Sí' : 'No';
+      default: return String(value);
     }
   }
 
@@ -2253,40 +2196,27 @@ export class TableComponent
     return labels[status] || status || 'Desconocido';
   }
 
-  // Método para obtener color de habilidad
   getSkillColor(skill: string, column: TableColumn): string {
-    // Primero busca en colores personalizados de la columna
     if (column.skillColors && column.skillColors[skill]) {
       return column.skillColors[skill];
     }
-
-    // Luego busca en los colores por defecto
     if (this.defaultSkillColors[skill]) {
       return this.defaultSkillColors[skill];
     }
-
-    // Si no encuentra, genera un color basado en el hash del string
     return this.generateColorFromString(skill);
   }
 
-  // Genera un color consistente basado en el string
   private generateColorFromString(str: string): string {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
       hash = str.charCodeAt(i) + ((hash << 5) - hash);
     }
-
-    // Colores más vibrantes para habilidades
     const hue = Math.abs(hash % 360);
-
-    // Evitar colores muy claros o muy oscuros
-    const saturation = 70 + Math.abs(hash % 20); // 70-90%
-    const lightness = 45 + Math.abs(hash % 15); // 45-60%
-
+    const saturation = 70 + Math.abs(hash % 20);
+    const lightness = 45 + Math.abs(hash % 15);
     return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
   }
 
-  // Métodos helpers
   getUniqueValues(columnKey: string): any[] {
     const values = new Set();
     this.originalData.forEach((row) => {
@@ -2319,7 +2249,7 @@ export class TableComponent
 
   getCardTitle(row: any): string {
     const titleColumn = this.columns.find(
-      (col) => col.type === 'text' && !col.hideInCardView,
+      (col) => col.type === 'text' && !col.hideInCardView
     );
     return titleColumn ? row[titleColumn.key] : 'Elemento';
   }
@@ -2328,36 +2258,17 @@ export class TableComponent
     return this.columns.find((col) => col.type === 'status');
   }
 
-  // Event handlers
   onRowClick(row: any, event?: MouseEvent) {
-    if (event && (event.target as HTMLElement).closest('.checkbox-wrapper')) {
-      return;
-    }
-
-    if (event && (event.target as HTMLElement).closest('.action-btn')) {
-      return;
-    }
-
-    if (event && (event.target as HTMLElement).closest('.skill-badge')) {
-      return;
-    }
-
+    if (event && (event.target as HTMLElement).closest('.checkbox-wrapper')) return;
+    if (event && (event.target as HTMLElement).closest('.action-btn')) return;
+    if (event && (event.target as HTMLElement).closest('.skill-badge')) return;
     this.rowClick.emit(row);
   }
 
   onCardClick(row: any, event: MouseEvent) {
-    if ((event.target as HTMLElement).closest('.checkbox-wrapper')) {
-      return;
-    }
-
-    if ((event.target as HTMLElement).closest('.card-action-btn')) {
-      return;
-    }
-
-    if ((event.target as HTMLElement).closest('.skill-badge')) {
-      return;
-    }
-
+    if ((event.target as HTMLElement).closest('.checkbox-wrapper')) return;
+    if ((event.target as HTMLElement).closest('.card-action-btn')) return;
+    if ((event.target as HTMLElement).closest('.skill-badge')) return;
     this.rowClick.emit(row);
   }
 
@@ -2371,40 +2282,31 @@ export class TableComponent
     this.columnFilters = {};
     this.activeFilters = {};
     this.selectedFilterValues = {};
+    this.filterChange.emit({});
+    this.searchChange.emit('');
     this.filteredData = [...this.originalData];
   }
 
-  // Scroll infinito
   private loadMoreData() {
     if (this.loading) return;
-
-    // this.loading = true;
     this.loadMore.emit();
-
     setTimeout(() => {
       this.loading = false;
     }, 1000);
   }
 
-  // Método para actualizar datos desde fuera
   updateData(newData: any[]) {
     this.originalData = [...newData];
     this.filteredData = this.applyFilters(this.originalData);
     this.totalItemsData = newData.length;
   }
+
   isArray(value: any): boolean {
     return Array.isArray(value);
   }
-  // Nuevo input para configuración dinámica
-  @Input() dataType?: string;
 
-  // Método para cargar configuración automáticamente
   private loadConfiguration() {
-    if (
-      (!this.columns || this.columns.length === 0) &&
-      this.dataType &&
-      this.data.length > 0
-    ) {
+    if ((!this.columns || this.columns.length === 0) && this.dataType && this.data.length > 0) {
       switch (this.dataType) {
         case 'courses':
           this.loadCourseConfiguration();
@@ -2418,41 +2320,20 @@ export class TableComponent
       const sample = this.data[0];
       this.columns = this.generateDynamicColumns(sample, {
         excludeKeys: ['xp', 'level', 'decayRate'],
-        customLabels: {
-          code: 'Código del Curso',
-          name: 'Nombre Completo',
-          active: 'Estado Activo',
-        },
-        customTypes: {
-          difficulty: 'badge',
-          category: 'badge',
-        },
+        customLabels: { code: 'Código del Curso', name: 'Nombre Completo', active: 'Estado Activo' },
+        customTypes: { difficulty: 'badge', category: 'badge' },
       });
     }
   }
 
-  // Método público para generar columnas dinámicamente
   generateDynamicColumns(
     sampleObject: any,
-    options?: {
-      excludeKeys?: string[];
-      customLabels?: { [key: string]: string };
-      customTypes?: { [key: string]: TableColumn['type'] };
-      customWidths?: { [key: string]: string };
-    },
+    options?: { excludeKeys?: string[]; customLabels?: { [key: string]: string }; customTypes?: { [key: string]: TableColumn['type'] }; customWidths?: { [key: string]: string } }
   ): TableColumn[] {
-    const {
-      excludeKeys = [],
-      customLabels = {},
-      customTypes = {},
-      customWidths = {},
-    } = options || {};
-
+    const { excludeKeys = [], customLabels = {}, customTypes = {}, customWidths = {} } = options || {};
     const columns: TableColumn[] = [];
-
     Object.keys(sampleObject).forEach((key) => {
       if (excludeKeys.includes(key)) return;
-
       const value = sampleObject[key];
       let column: TableColumn = {
         key,
@@ -2464,47 +2345,29 @@ export class TableComponent
         align: this.inferAlignment(value, key),
         hideInCardView: this.shouldHideInCardView(key, value),
       };
-
       if (!column.render) {
         column.render = this.getDefaultRenderer(key, column.type);
       }
-
       columns.push(column);
     });
-
     return columns;
   }
 
   private formatKeyToLabel(key: string): string {
-    return key
-      .replace(/([A-Z])/g, ' $1')
-      .replace(/_/g, ' ')
-      .replace(/^./, (str) => str.toUpperCase())
-      .trim();
+    return key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').replace(/^./, (str) => str.toUpperCase()).trim();
   }
 
   private inferType(value: any, key: string): TableColumn['type'] {
     if (key.toLowerCase().includes('status')) return 'status';
-    if (
-      key.toLowerCase().includes('active') ||
-      key.toLowerCase().includes('enabled')
-    )
-      return 'boolean';
+    if (key.toLowerCase().includes('active') || key.toLowerCase().includes('enabled')) return 'boolean';
     if (typeof value === 'number') {
-      if (
-        key.toLowerCase().includes('date') ||
-        key.toLowerCase().includes('time')
-      )
-        return 'date';
+      if (key.toLowerCase().includes('date') || key.toLowerCase().includes('time')) return 'date';
       return 'number';
     }
     if (typeof value === 'boolean') return 'boolean';
     if (value instanceof Date || this.isValidDate(value)) return 'date';
     if (Array.isArray(value)) {
-      // Si es un array de strings, podría ser de habilidades
-      if (value.length > 0 && typeof value[0] === 'string') {
-        return 'skills';
-      }
+      if (value.length > 0 && typeof value[0] === 'string') return 'skills';
       return 'text';
     }
     return 'text';
@@ -2549,11 +2412,7 @@ export class TableComponent
 
   private shouldHideInCardView(key: string, value: any): boolean {
     const hiddenKeys = ['id', 'description', 'details', 'content'];
-    return (
-      hiddenKeys.includes(key) ||
-      (typeof value === 'string' && value.length > 100) ||
-      Array.isArray(value)
-    );
+    return hiddenKeys.includes(key) || (typeof value === 'string' && value.length > 100) || Array.isArray(value);
   }
 
   private getDefaultRenderer(key: string, type: TableColumn['type']) {
@@ -2562,11 +2421,7 @@ export class TableComponent
         return (value: any) => {
           if (!value) return '-';
           try {
-            return new Date(value).toLocaleDateString('es-ES', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            });
+            return new Date(value).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' });
           } catch {
             return value;
           }
@@ -2574,16 +2429,10 @@ export class TableComponent
       case 'number':
         return (value: any) => {
           if (value === null || value === undefined) return '-';
-          if (
-            key.toLowerCase().includes('cost') ||
-            key.toLowerCase().includes('price')
-          ) {
+          if (key.toLowerCase().includes('cost') || key.toLowerCase().includes('price')) {
             return `$${parseFloat(value).toFixed(2)}`;
           }
-          if (
-            key.toLowerCase().includes('percent') ||
-            key.toLowerCase().includes('rate')
-          ) {
+          if (key.toLowerCase().includes('percent') || key.toLowerCase().includes('rate')) {
             return `${value}%`;
           }
           return new Intl.NumberFormat('es-ES').format(value);
@@ -2607,18 +2456,14 @@ export class TableComponent
       case 'skills':
         return (value: any) => {
           if (Array.isArray(value)) {
-            return (
-              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
-            );
+            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
           }
           return value;
         };
       default:
         return (value: any) => {
           if (Array.isArray(value)) {
-            return (
-              value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '')
-            );
+            return value.slice(0, 3).join(', ') + (value.length > 3 ? '...' : '');
           }
           return value;
         };
@@ -2626,12 +2471,6 @@ export class TableComponent
   }
 
   onExtraButtonClick() {
-    console.log('Botón pulsado');
-    // Aquí puedes:
-    // - Ir a otra página
-    // - Cargar más datos
-    // - Cambiar vista
-    // - Lo que necesites
     this.loading = true;
     this.onPlusData.emit(1);
   }

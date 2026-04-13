@@ -1,3 +1,5 @@
+import { WorkexperienceComponent } from './features/menu/carrera/workexperience/workexperience.component';
+
 
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
@@ -28,20 +30,20 @@ export const routes: Routes = [
             (m) => m.CalendarpageComponent,
           ),
       },
-      {
+{
         path: 'profile',
         loadComponent: () =>
           import('./features/profile/profile.component').then(
             (m) => m.ProfileComponent,
           ),
       },
-{
+      {
         path: 'scholarship',
         loadComponent: () =>
           import('./shared/sidebar/components/scholarships/scholarships.component').then(
             (m) => m.ScholarshipsComponent,
           ),
-      },
+        },
       {
         path: 'settings',
         loadComponent: () =>
@@ -154,6 +156,32 @@ export const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'career',
+        children: [
+          {
+            path: '',
+            redirectTo: 'experience',
+            pathMatch: 'full',
+          },
+          {
+            path: 'experience',
+            loadComponent: () =>
+              import('./features/menu/carrera/workexperience/workexperience.component').then(
+                (m) => m.WorkexperienceComponent,
+              ),
+          },
+          {
+            path: 'contracts',
+            loadComponent: () =>
+              import('./features/menu/carrera/contracts-solicited/contracts-solicited.component').then(
+                (m) => m.ContractsSolicitedComponent,
+              ),
+          },
+
+        ],
+      },
+
       {
         path: 'finance',
         children: [

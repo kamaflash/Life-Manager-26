@@ -1,0 +1,180 @@
+<div class="min-h-screen p-6" *ngIf="application">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header con gradiente -->
+    <div class="theme-card rounded-xl p-6 mb-6 animate-fade-in">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center">
+              <span class="material-icons text-2xl text-white">work</span>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold theme-text">{{ application.positionTitle }}</h1>
+              <p class="theme-muted text-sm mt-1">
+                {{ application.companyName }} | ID: {{ application.id }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+          <span class="status-badge px-3 py-1 rounded-full text-sm" [ngClass]="getStatusClass(application.status)">
+            {{ getStatusText(application.status) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid principal -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Columna izquierda - Info principal -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Match Score -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">trending_up</span>
+            Puntuación de compatibilidad
+          </h3>
+          <div class="space-y-4">
+            <div class="text-center">
+              <div class="text-5xl font-bold mb-2 rounded p-2" [ngClass]="getMatchScoreClass(application.matchScore)">
+                {{ application.matchScore }}%
+              </div>
+              <p class="theme-muted text-sm">{{ getMatchScoreText(application.matchScore) }}</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="theme-muted">Compatibilidad</span>
+                <span class="theme-text font-medium">{{ application.matchScore }}%</span>
+              </div>
+              <div class="theme-progress-bg rounded-full h-3 overflow-hidden">
+                <div class="rounded-full h-3 transition-all duration-500"
+                     [ngClass]="getMatchScoreClass(application.matchScore)"
+                     [style.width.%]="application.matchScore"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información de la solicitud -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">info</span>
+            Información de la solicitud
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">ID Solicitud</p>
+              <p class="theme-text font-medium font-mono">{{ application.id }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Puesto</p>
+              <p class="theme-text font-medium">{{ application.positionTitle }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Empresa</p>
+              <p class="theme-text font-medium">{{ application.companyName }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Fecha de solicitud</p>
+              <p class="theme-text font-medium">{{ formatDate(application.appliedAt) }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Estado actual</p>
+              <p class="theme-text font-medium rounded px-2" [ngClass]="getStatusClass(application.status)">
+                {{ getStatusText(application.status) }}
+              </p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Fase del proceso</p>
+              <p class="theme-text font-medium">{{ getStageText(application.stage) }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entrevista -->
+        <div *ngIf="application.interviewDate" class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">event</span>
+            Información de la entrevista
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Fecha de entrevista</p>
+              <p class="theme-text font-medium">{{ formatDate(application.interviewDate) }}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs theme-muted uppercase tracking-wide">Notas</p>
+              <p class="theme-text">{{ application.interviewNotes || 'Sin notas adicionales' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha - Acciones -->
+      <div class="space-y-6">
+        <!-- Resumen rápido -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">fact_check</span>
+            Resumen
+          </h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">Match Score</span>
+              <span class="font-semibold rounded px-2" [ngClass]="getMatchScoreClass(application.matchScore)">
+                {{ application.matchScore }}%
+              </span>
+            </div>
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted">Estado</span>
+              <span class="font-semibold  rounded px-2" [ngClass]="getStatusClass(application.status)">
+                {{ getStatusText(application.status) }}
+              </span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted">Fase</span>
+              <span class="font-semibold theme-text">{{ getStageText(application.stage) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="theme-gradient-light rounded-xl p-4 border border-theme-accent">
+          <div class="flex items-start gap-3">
+            <span class="material-icons text-color">lightbulb</span>
+            <div>
+              <p class="text-sm theme-text font-medium">Recomendación</p>
+              <p class="text-xs theme-muted mt-1">
+                <ng-container *ngIf="application.matchScore >= 70">
+                  ¡Excelente candidato! Tu perfil encaja muy bien con esta posición.
+                </ng-container>
+                <ng-container *ngIf="application.matchScore >= 40 && application.matchScore < 70">
+                  Buen candidato. Sigue mejorando tus habilidades para aumentar tu compatibilidad.
+                </ng-container>
+                <ng-container *ngIf="application.matchScore < 40">
+                  Te recomendamos adquirir más experiencia antes de volver a postular.
+                </ng-container>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón volver -->
+        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+          <button class="theme-btn w-full" (click)="onGoBack()">
+            <span class="material-icons mr-2">arrow_back</span>
+            Volver
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading state -->
+<div *ngIf="!application" class="flex items-center justify-center min-h-screen">
+  <div class="text-center">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"></div>
+    <p class="theme-muted">Cargando información...</p>
+  </div>
+</div>

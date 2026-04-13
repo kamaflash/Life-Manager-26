@@ -114,42 +114,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'account_balance_wallet',
     color: 'emerald',
     actions: [
-      {
-        name: 'sidebar.actions.investStocks',
-        originalName: 'sidebar.actions.investStocks',
-        description: 'sidebar.descriptions.stockInvestment',
-        originalDescription: 'sidebar.descriptions.stockInvestment',
-        icon: 'show_chart',
-        cost: 'sidebar.descriptions.risk',
-        costType: 'requirement',
-        academicXpReward: undefined,
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.openSavingsAccount',
-        originalName: 'sidebar.actions.openSavingsAccount',
-        description: 'sidebar.descriptions.savingsAccount',
-        originalDescription: 'sidebar.descriptions.savingsAccount',
-        icon: 'account_balance',
-        cost: undefined,
-        costType: 'none',
-        academicXpReward: 'sidebar.costTypes.none',
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.requestLoan',
-        originalName: 'sidebar.actions.requestLoan',
-        description: 'sidebar.descriptions.loanRequest',
-        originalDescription: 'sidebar.descriptions.loanRequest',
-        icon: 'credit_card',
-        cost: 'sidebar.descriptions.debt',
-        costType: 'requirement',
-        academicXpReward: undefined,
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -159,66 +124,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'groups',
     color: 'amber',
     actions: [
-      {
-        name: 'sidebar.actions.hangOutFriends',
-        originalName: 'sidebar.actions.hangOutFriends',
-        description: 'sidebar.descriptions.friendsHangout',
-        originalDescription: 'sidebar.descriptions.friendsHangout',
-        icon: 'celebration',
-        cost: 2,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.date',
-        originalName: 'sidebar.actions.date',
-        description: 'sidebar.descriptions.romanticDate',
-        originalDescription: 'sidebar.descriptions.romanticDate',
-        icon: 'favorite_border',
-        cost: 3,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.callFriend',
-        originalName: 'sidebar.actions.callFriend',
-        description: 'sidebar.descriptions.phoneCall',
-        originalDescription: 'sidebar.descriptions.phoneCall',
-        icon: 'call',
-        cost: 1,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.videoCall',
-        originalName: 'sidebar.actions.videoCall',
-        description: 'sidebar.descriptions.videoCall',
-        originalDescription: 'sidebar.descriptions.videoCall',
-        icon: 'videocam',
-        cost: 1,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.familyMeeting',
-        originalName: 'sidebar.actions.familyMeeting',
-        description: 'sidebar.descriptions.familyGathering',
-        originalDescription: 'sidebar.descriptions.familyGathering',
-        icon: 'family_restroom',
-        cost: 0,
-        costType: 'none',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -228,42 +134,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'home',
     color: 'yellow',
     actions: [
-      {
-        name: 'sidebar.actions.searchApartment',
-        originalName: 'sidebar.actions.searchApartment',
-        description: 'sidebar.descriptions.apartmentSearch',
-        originalDescription: 'sidebar.descriptions.apartmentSearch',
-        icon: 'apartment',
-        cost: 1,
-        costType: 'subscribe',
-        academicXpReward: undefined,
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.furnishHouse',
-        originalName: 'sidebar.actions.furnishHouse',
-        description: 'sidebar.descriptions.furnishHouse',
-        originalDescription: 'sidebar.descriptions.furnishHouse',
-        icon: 'weekend',
-        cost: 2000,
-        costType: 'search',
-        academicXpReward: '+10% comodidad',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.buyHouse',
-        originalName: 'sidebar.actions.buyHouse',
-        description: 'sidebar.descriptions.housePurchase',
-        originalDescription: 'sidebar.descriptions.housePurchase',
-        icon: 'home_work',
-        cost: '€150,000',
-        costType: 'requirement',
-        academicXpReward: 'Requisito: Capital €30k',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -273,42 +144,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'health_and_safety',
     color: 'red',
     actions: [
-      {
-        name: 'sidebar.actions.medicalVisit',
-        originalName: 'sidebar.actions.medicalVisit',
-        description: 'sidebar.descriptions.medicalCheckup',
-        originalDescription: 'sidebar.descriptions.medicalCheckup',
-        icon: 'medical_services',
-        cost: 1,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.gym',
-        originalName: 'sidebar.actions.gym',
-        description: 'sidebar.descriptions.gymTraining',
-        originalDescription: 'sidebar.descriptions.gymTraining',
-        icon: 'fitness_center',
-        cost: 2,
-        costType: 'subscribe',
-        academicXpReward: '+5% energía',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.meditation',
-        originalName: 'sidebar.actions.meditation',
-        description: 'sidebar.descriptions.stressReduction',
-        originalDescription: 'sidebar.descriptions.stressReduction',
-        icon: 'self_improvement',
-        cost: 1,
-        costType: 'subscribe',
-        academicXpReward: '+10% concentración',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -318,42 +154,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'directions_car',
     color: 'indigo',
     actions: [
-      {
-        name: 'sidebar.actions.buyVehicle',
-        originalName: 'sidebar.actions.buyVehicle',
-        description: 'sidebar.descriptions.vehiclePurchase',
-        originalDescription: 'sidebar.descriptions.vehiclePurchase',
-        icon: 'directions_car',
-        cost: '€25,000',
-        costType: 'requirement',
-        academicXpReward: undefined,
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.publicTransport',
-        originalName: 'sidebar.actions.publicTransport',
-        description: 'sidebar.descriptions.monthlyTicket',
-        originalDescription: 'sidebar.descriptions.monthlyTicket',
-        icon: 'directions_bus',
-        cost: 50,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.learnDriving',
-        originalName: 'sidebar.actions.learnDriving',
-        description: 'sidebar.descriptions.drivingLicense',
-        originalDescription: 'sidebar.descriptions.drivingLicense',
-        icon: 'school',
-        cost: 800,
-        costType: 'subscribe',
-        academicXpReward: 'Permiso obtenido',
-        showArrow: true,
-        price:0
-      },
+
     ],
   },
   {
@@ -363,42 +164,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'sports_esports',
     color: 'pink',
     actions: [
-      {
-        name: 'sidebar.actions.cinema',
-        originalName: 'sidebar.actions.cinema',
-        description: 'sidebar.descriptions.moviePremiere',
-        originalDescription: 'sidebar.descriptions.moviePremiere',
-        icon: 'movie',
-        cost: 12,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.concert',
-        originalName: 'sidebar.actions.concert',
-        description: 'sidebar.descriptions.musicEvent',
-        originalDescription: 'sidebar.descriptions.musicEvent',
-        icon: 'music_note',
-        cost: 35,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.videogames',
-        originalName: 'sidebar.actions.videogames',
-        description: 'sidebar.descriptions.newGame',
-        originalDescription: 'sidebar.descriptions.newGame',
-        icon: 'sports_esports',
-        cost: 60,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -408,42 +174,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'computer',
     color: 'cyan',
     actions: [
-      {
-        name: 'sidebar.actions.buyComputer',
-        originalName: 'sidebar.actions.buyComputer',
-        description: 'sidebar.descriptions.newEquipment',
-        originalDescription: 'sidebar.descriptions.newEquipment',
-        icon: 'computer',
-        cost: 1200,
-        costType: 'search',
-        academicXpReward: '+25% productividad',
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.programmingCourse',
-        originalName: 'sidebar.actions.programmingCourse',
-        description: 'sidebar.descriptions.learnProgramming',
-        originalDescription: 'sidebar.descriptions.learnProgramming',
-        icon: 'code',
-        cost: 300,
-        costType: 'subscribe',
-        academicXpReward: '+150 XP',
-        showArrow: true,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.fiberInternet',
-        originalName: 'sidebar.actions.fiberInternet',
-        description: 'sidebar.descriptions.highSpeed',
-        originalDescription: 'sidebar.descriptions.highSpeed',
-        icon: 'wifi',
-        cost: 40,
-        costType: 'subscribe',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
   {
@@ -453,42 +184,7 @@ export class SidebarComponent implements OnInit, OnChanges {
     icon: 'restaurant',
     color: 'green',
     actions: [
-      {
-        name: 'sidebar.actions.supermarket',
-        originalName: 'sidebar.actions.supermarket',
-        description: 'sidebar.descriptions.weeklyShopping',
-        originalDescription: 'sidebar.descriptions.weeklyShopping',
-        icon: 'shopping_cart',
-        cost: 80,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.restaurant',
-        originalName: 'sidebar.actions.restaurant',
-        description: 'sidebar.descriptions.specialDinner',
-        originalDescription: 'sidebar.descriptions.specialDinner',
-        icon: 'restaurant',
-        cost: 25,
-        costType: 'search',
-        academicXpReward: '',
-        showArrow: false,
-        price:0
-      },
-      {
-        name: 'sidebar.actions.cookAtHome',
-        originalName: 'sidebar.actions.cookAtHome',
-        description: 'sidebar.descriptions.homeCooking',
-        originalDescription: 'sidebar.descriptions.homeCooking',
-        icon: 'kitchen',
-        cost: 0,
-        costType: 'none',
-        academicXpReward: '+5% salud',
-        showArrow: false,
-        price:0
-      },
+
     ],
   },
 ];
@@ -655,7 +351,7 @@ export class SidebarComponent implements OnInit, OnChanges {
   const balance = this.character?.accounts?.[0]?.balance ?? 0;
   const energy = this.character?.stats?.energy ?? 0;
 
-  if (action.icon === 'search') {
+  if (action.icon === 'search' || action.icon === 'payments') {
     return this.pa >= action.cost && energy > 10;
   } else {
     return this.pa >= action.cost && action.price <= balance && energy > 10;

@@ -50,11 +50,9 @@
       },
       "career": {
         "experience": "Experiencia Laboral",
-        "portfolio": "CV & Portafolio",
-        "networking": "Networking",
-        "plan": "Plan de Carrera",
-        "interviews": "Entrevistas",
-        "recommendations": "Recomendaciones"
+        "contracts": "Solicitudes y Contratos",
+        "networking": "Contratos",
+        "plan": "Plan de Carrera"
       },
       "finance": {
         "budget": "Presupuesto",

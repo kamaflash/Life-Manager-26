@@ -36,7 +36,7 @@ export class DayProgressService {
     // Rango de fechas de vacaciones
     const year = currentDate.getFullYear();
     const summerStart = new Date(year, 5, 25); // 25 junio (mes 5 porque es 0-index)
-    const summerEnd = new Date(year, 8, 20); // 20 septiembre (mes 8)
+    const summerEnd = new Date(year, 8, 10); // 20 septiembre (mes 8)
     const options: Intl.DateTimeFormatOptions = {
       weekday: 'short',
       day: '2-digit',
@@ -69,7 +69,16 @@ export class DayProgressService {
             result: response,
           })),
         );
-      const steps = [wakeup$];
+        const processedData$ = this.baseService
+      .getItems(endpoint + '/processed-data?characterId=' + character.id)
+      .pipe(
+        map((response: any) => ({
+          description: '📊 Procesando datos del personaje',
+          action: 'data_processed',
+          result: response,
+        })),
+      );
+      const steps = [wakeup$, processedData$];
 
       return concat(...steps.map((step) => step.pipe(delay(1000))));
     }
@@ -111,7 +120,15 @@ export class DayProgressService {
           result: response,
         })),
       );
-
+const processedData$ = this.baseService
+      .getItems(endpoint + '/processed-data?characterId=' + character.id)
+      .pipe(
+        map((response: any) => ({
+          description: '📊 Procesando datos del personaje',
+          action: 'data_processed',
+          result: response,
+        })),
+      );
     const end = {
       description: '📚 Jornada formación finalizada',
       action: 'class_start',
@@ -119,7 +136,7 @@ export class DayProgressService {
     };
 
     // Array dinámico de pasos
-    const steps = [wakeup$, education$, educationExit$, of(end)];
+    const steps = [wakeup$, education$, educationExit$,  of(end), processedData$];
 
     // Total dinámico
     this.totalSteps = steps.length;

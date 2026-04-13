@@ -1,0 +1,37 @@
+<div class="contracts-container">
+  <!-- Estado de carga -->
+  @if (loading && contracts.length === 0) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Cargando cursos...</p>
+    </div>
+  } @else {
+    <!-- Tabla de contratos -->
+    @if (!showContractModal && !selectedContract) {
+      <app-table
+        [columns]="columns"
+        [data]="contracts"
+        [actions]="actions"
+        [config]="config"
+        [totalItems]="totalItems"
+        [pageSelect]="pageSelect"
+        (rowClick)="onRowClick($event)"
+        (actionClick)="onActionClick($event)"
+        (loadMore)="onLoadMore()"
+        (selectionChange)="onSelectionChange($event)"
+        (onBulkAction)="onBulkAction($event)"
+        (onPlusData)="onPlusData($event)"
+        (sortChange)="onBackendSort($event)"
+        (filterChange)="onBackendFilter($event)"
+        (searchChange)="onBackendSearch($event)"
+      ></app-table>
+    }
+  }
+
+  <app-contract-detail
+    *ngIf="showContractModal && selectedContract"
+    [contract]="selectedContract"
+    (back)="closeDetailModal()"
+  >
+  </app-contract-detail>
+</div>

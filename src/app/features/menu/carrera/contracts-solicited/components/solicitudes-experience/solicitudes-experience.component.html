@@ -1,0 +1,37 @@
+<div class="solicitudes-container">
+  <!-- Tabla de solicitudes -->
+   @if (loading && applications.length === 0) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Cargando cursos...</p>
+    </div>
+  } @else {
+  @if (showDetails === false && !selectedApplication) {
+    <app-table
+      [columns]="columns"
+      [data]="applications"
+      [actions]="actions"
+      [config]="config"
+      [totalItems]="totalItems"
+      [pageSelect]="pageSelect"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+      (loadMore)="onLoadMore()"
+      (rowClick)="onRowClick($event)"
+      (selectionChange)="onSelectionChange($event)"
+      (onBulkAction)="onBulkAction($event)"
+      (onPlusData)="onPlusData($event)"
+      (sortChange)="onBackendSort($event)"
+      (filterChange)="onBackendFilter($event)"
+      (searchChange)="onBackendSearch($event)"
+      *ngIf="!showDetails && !selectedApplication"
+    ></app-table>
+  }
+  }
+
+<app-job-application-detail
+    *ngIf="showDetails && selectedApplication"
+    [application]="selectedApplication"
+    (back)="closeDetailModal()">
+</app-job-application-detail>
+

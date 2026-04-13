@@ -1,22 +1,37 @@
-<div *ngIf="!showDetails">
-  <div *ngIf="getSkillsArray().length === 0" class="text-center theme-muted py-4 text-sm">
-    {{ 'profile.noSkills' | translate }}
-  </div>
-  <div *ngIf="getSkillsArray().length > 0" class="space-y-2 overflow-y-auto pr-1">
-    <app-table
-      [columns]="columns"
-      [data]="getSkillsArray()"
-      [config]="config"
-      [totalItems]="totalItems"
-      [pageSelect]="pageSelect"
-      (rowClick)="onRowClick($event)"
-      (actionClick)="onActionClick($event)"
-      (loadMore)="onLoadMore()"
-      (selectionChange)="onSelectionChange($event)"
-      (onBulkAction)="onBulkAction($event)"
-      (onPlusData)="loadMoreSkills($event)"
-    ></app-table>
-  </div>
-</div>
+<div class="skills-container">
+  <!-- Estado de carga -->
+  @if (loading && skills.length === 0) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Cargando habilidades...</p>
+    </div>
+  } @else {
+    <!-- Tabla de habilidades -->
+    @if (!showDetails && !selectedSkill) {
+      <app-table
+        [columns]="columns"
+        [data]="skills"
+        [config]="config"
+        [totalItems]="totalItems"
+        [pageSelect]="pageSelect"
+        (rowClick)="onRowClick($event)"
+        (actionClick)="onActionClick($event)"
+        (loadMore)="onLoadMore()"
+        (selectionChange)="onSelectionChange($event)"
+        (onBulkAction)="onBulkAction($event)"
+        (onPlusData)="onPlusData($event)"
+        (sortChange)="onBackendSort($event)"
+        (filterChange)="onBackendFilter($event)"
+        (searchChange)="onBackendSearch($event)"
+      ></app-table>
+    }
+  }
 
-<app-skill-detail *ngIf="showDetails" [skill]="selectedSkill!" (back)="showDetails=false"></app-skill-detail>
+  <!-- Modal de detalle de habilidad -->
+  @if (showDetails && selectedSkill) {
+    <app-skill-detail
+      [skill]="selectedSkill"
+      (back)="closeDetails()"
+    ></app-skill-detail>
+  }
+</div>
