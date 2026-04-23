@@ -19,7 +19,7 @@
         (loadMore)="onLoadMore()"
         (selectionChange)="onSelectionChange($event)"
         (onBulkAction)="onBulkAction($event)"
-        (onPlusData)="loadCoursesJobs($event)"
+        (onPlusData)="refreshData($event)"
         (sortChange)="onBackendSort($event)"
         (filterChange)="onBackendFilter($event)"
         (searchChange)="onBackendSearch($event)"
@@ -73,8 +73,9 @@
 
   <div class="flex gap-2 pt-1">
     <button class="flex-1 header-btn text-xs py-1.5 justify-center">
-      Cancelar</button
-    ><button
+      Cancelar
+    </button>
+    <button
       class="flex-1 theme-btn text-xs py-1.5 justify-center"
       (click)="subscribe(eventAler)"
     >

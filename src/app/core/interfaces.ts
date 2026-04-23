@@ -190,6 +190,11 @@ export interface Character {
   accounts: Account[];
   jobs: JobOffer[];
   inventory?: InventoryEntry[];
+
+  // Experiencia
+  xpAcademy: number;
+  xpJobs: number;
+  level: number;
 }
 
 // Información personal extendida del personaje
@@ -902,4 +907,89 @@ export interface Scholarship {
   eligibility?: 'ELIGIBLE' | 'NOT_ELIGIBLE' | 'ALREADY_APPLIED'; // Estado de elegibilidad para el personaje actual
   deadline?: string; // Fecha límite (ISO)
   image?: string; // URL de imagen opcional
+}
+// types/advance.types.ts
+export enum AdvanceType {
+  NORMAL_DAY = 'NORMAL_DAY',
+  WEEKEND = 'WEEKEND',
+  VACATION = 'VACATION',
+  WORK_SHIFT = 'WORK_SHIFT',
+  STUDY_SESSION = 'STUDY_SESSION'
+}
+
+export interface TimeAdvanceRequest {
+  characterId: number;
+  advanceType: AdvanceType;
+  targetTime?: Date;
+  forceAdvance?: boolean;
+}
+
+export interface DayInfo {
+  dayName: string;
+  dayOfWeek: number;
+  isWeekend: boolean;
+  isVacation: boolean;
+  isHoliday: boolean;
+  season: string;
+  weather?: string;
+}
+// interfaces/time-advance.interface.ts
+// interfaces.ts - Corrige las definiciones duplicadas
+
+export interface TimeAdvanceResponse {
+  success: boolean;
+  message: string;
+  newActualityAt: string;  // ← CAMBIAR a string (el backend devuelve string)
+  paRemaining: number;
+  energyChange: number;
+  stressChange: number;
+  statChanges: Record<string, number> | null;  // ← Permitir null
+  events: BackendEvent[];
+  dayInfo: DayInfo | null;  // ← Permitir null
+}
+// Interfaz para eventos del backend
+export interface BackendEvent {
+  type: string;
+  title: string;
+  description: string;
+  icon: string | null;
+  color: string | null;
+  energyGain: number;
+  stressReduction: number;
+  moneyEarned: number;
+  xpGained: number;
+  skillsUnlocked: string[] | null;
+  itemsReceived: any[] | null;
+  metadata: any;
+}
+
+// Interfaz para eventos que muestra la UI
+export interface DayEvent {
+  type: string;
+  title: string;
+  description: string;
+  energyGain: number;
+  stressReduction: number;
+  moneyEarned?: number;
+  xpGained?: number;
+  skillsUnlocked?: string[] | null;
+  itemsReceived?: any[] | null;
+  metadata?: any;
+}
+
+export interface DayInfo {
+  dayName: string;
+  dayOfWeek: number;
+  isWeekend: boolean;
+  isVacation: boolean;
+  isHoliday: boolean;
+  season: string;
+  weather?: string;
+}
+
+export interface TimeAdvanceRequest {
+  characterId: number;
+  advanceType: AdvanceType;
+  targetTime?: Date;
+  forceAdvance?: boolean;
 }

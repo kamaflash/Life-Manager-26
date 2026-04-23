@@ -1,64 +1,116 @@
-<!-- Estadísticas Secundarias / Estado Vital -->
+<!-- Cabecera de nivel y clase -->
 <div class="theme-card rounded-2xl p-6 m-6">
-  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-    <span class="material-icons">monitor_heart</span>
-    {{ "profile.vitalStatus" | translate }}
-  </h3>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div
-      *ngFor="let stat of getSecondaryStats()"
-      class="theme-panel rounded-xl p-4"
-    >
-      <div class="flex items-center justify-between mb-2">
-        <span class="font-medium theme-text">{{ stat.label }}</span>
-        <span
-          class="text-lg font-bold"
-          [ngClass]="getStatColorClass(stat.value)"
-          >{{ stat.value }}</span
-        >
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b theme-border">
+    <div class="flex items-center gap-6">
+      <div class="text-center">
+        <div class="text-xs theme-muted uppercase tracking-wider mb-1">{{ "profile.level" | translate }}</div>
+        <div class="text-3xl font-bold theme-text">{{ getOverallLevel() }}</div>
       </div>
-      <div class="w-full theme-progress-bg rounded-full h-2">
-        <div
-          class="h-2 rounded-full theme-progress-good"
-          [style.width.%]="stat.value"
-        ></div>
+      <div class="w-px h-10 theme-border"></div>
+      <div class="text-center">
+        <div class="text-xs theme-muted uppercase tracking-wider mb-1">{{ "profile.xp" | translate }}</div>
+        <div class="text-xl font-semibold theme-text">{{ getTotalXp() }} XP</div>
+      </div>
+      <div class="w-px h-10 theme-border"></div>
+      <div class="text-center">
+        <div class="text-xs theme-muted uppercase tracking-wider mb-1">{{ "profile.class" | translate }}</div>
+        <div class="text-xl font-semibold theme-text">{{ getCharacterClass() }}</div>
       </div>
     </div>
-  </div>
-</div>
-<!-- Estadísticas Principales -->
-<div class="theme-card rounded-2xl p-6 m-6">
-  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-    <span class="material-icons">fitness_center</span>
-    {{ "profile.workStats" | translate }}
-  </h3>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div *ngFor="let stat of getMainStats()" class="theme-panel rounded-xl p-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="font-medium theme-text">{{ stat.label }}</span>
-        <span
-          class="text-lg font-bold"
-          [ngClass]="getStatColorClass(stat.value)"
-          >{{ stat.value }}</span
-        >
-      </div>
-      <div class="w-full theme-progress-bg rounded-full h-2">
-        <div
-          class="h-2 rounded-full theme-progress-good"
-          [style.width.%]="stat.value"
-        ></div>
-      </div>
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full" [ngClass]="getMoodBadgeClass()">
+      <span class="material-icons text-sm">{{ getMoodIcon() }}</span>
+      <span class="text-sm font-medium">{{ getCurrentMood() | translate }}</span>
     </div>
   </div>
-</div>
 
-<!-- Bloque informativo opcional -->
-<div class="theme-card rounded-2xl p-6 m-6">
-  <h3 class="text-lg font-bold theme-text mb-4 flex items-center gap-2">
-    <span class="material-icons">info</span>
-    {{ "profile.aboutStats" | translate }}
-  </h3>
-  <p class="theme-muted text-sm">
-    {{ "profile.statsDescription" | translate }}
-  </p>
+  <!-- Grid de estadísticas principales (2 columnas) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+    <!-- Panel de Atributos -->
+    <div class="theme-panel rounded-xl p-5">
+      <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider flex items-center gap-2">
+        <span class="material-icons text-base">stars</span>
+        {{ "profile.attributes" | translate }}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div *ngFor="let attr of getAttributes()" class="flex items-center justify-between py-2 px-1 border-b theme-border last:border-0">
+          <span class="text-sm theme-muted">{{ attr.label }}</span>
+          <span class="text-base font-semibold" [ngClass]="getStatColorClass(attr.value)">{{ attr.value }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Estado Vital -->
+    <div class="theme-panel rounded-xl p-5">
+      <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider flex items-center gap-2">
+        <span class="material-icons text-base">monitor_heart</span>
+        {{ "profile.vitalStatus" | translate }}
+      </h3>
+      <div class="space-y-3">
+        <div *ngFor="let stat of getVitalStats()">
+          <div class="flex justify-between text-sm mb-1">
+            <span class="theme-muted">{{ stat.label }}</span>
+            <span class="font-mono" [ngClass]="getVitalColorClass(stat.key, stat.value)">{{ stat.value }}/100</span>
+          </div>
+          <div class="w-full theme-progress-bg rounded-full h-2 overflow-hidden">
+            <div class="h-2 rounded-full transition-all duration-500"
+                 [ngClass]="getProgressClass(stat.key, stat.value)"
+                 [style.width.%]="stat.value"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid secundario (2 columnas) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Panel de Finanzas -->
+    <div class="theme-panel rounded-xl p-5">
+      <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider flex items-center gap-2">
+        <span class="material-icons text-base">account_balance_wallet</span>
+        {{ "profile.finances" | translate }}
+      </h3>
+      <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t theme-border">
+        <div class="text-center">
+          <div class="text-xs theme-muted">{{ "profile.xpAcademy" | translate }}</div>
+          <div class="text-lg font-semibold theme-text">{{ character?.xpAcademy ?? 0 }} XP</div>
+        </div>
+        <div class="text-center">
+          <div class="text-xs theme-muted">{{ "profile.xpJobs" | translate }}</div>
+          <div class="text-lg font-semibold theme-text">{{ character?.xpJobs ?? 0 }} XP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Bienestar General -->
+    <div class="theme-panel rounded-xl p-5">
+      <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider flex items-center gap-2">
+        <span class="material-icons text-base">spa</span>
+        {{ "profile.wellness" | translate }}
+      </h3>
+      <div class="text-center py-2">
+        <div class="relative inline-flex items-center justify-center">
+          <svg class="w-32 h-32 transform -rotate-90">
+            <circle cx="64" cy="64" r="56" fill="none" stroke="var(--btn-bg)" stroke-width="12"/>
+            <circle cx="64" cy="64" r="56" fill="none"
+                    [attr.stroke]="getWellnessColor()"
+                    stroke-width="12"
+                    stroke-dasharray="351.86"
+                    [attr.stroke-dashoffset]="351.86 - (351.86 * getWellnessScore() / 100)"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl font-bold theme-text">{{ getWellnessScore() }}%</span>
+            <span class="text-xs theme-muted">{{ "profile.wellnessScore" | translate }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full" [ngClass]="getMoodBadgeClass()">
+          <span class="material-icons text-sm">{{ getMoodIcon() }}</span>
+          <span class="text-sm">{{ "profile.currentMood" | translate }}: {{ getCurrentMood() | translate }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

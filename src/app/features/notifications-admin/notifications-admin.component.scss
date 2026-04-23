@@ -1,18 +1,21 @@
-/* Opcional: si quieres un efecto de brillo sutil */
-.selected-notification {
-  border: 2px solid var(--border);
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 4px 12px rgba(0, 0, 0, 0.08);
+/* ── Notificaciones estilo email ── */
+.notification-unread {
+  background: color-mix(in oklch, var(--status-info) 6%, var(--dropdown-bg));
 }
 
-/* Modo oscuro - ajuste opcional */
-.dark .selected-notification {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.notification-selected {
+  background: color-mix(in oklch, var(--border) 12%, var(--dropdown-bg));
+  border-left: 3px solid var(--border);
 }
-.selected-notification {
-  outline: 2px solid var(--border);
-  outline-offset: -1px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  background: var(--dropdown-hover);
+
+.notification-selected:not(.notification-unread) {
+  background: color-mix(in oklch, var(--muted) 8%, var(--dropdown-bg));
+}
+
+.bg-color {
+  background-color: var(--border);
+}
+
+.theme-status-info-text {
+  color: var(--status-info);
 }

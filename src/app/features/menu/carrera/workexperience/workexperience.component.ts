@@ -1,113 +1,368 @@
-// work-experience.component.ts
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
-import { environment } from '../../../../../enviroments/environment';
 import { TranslatePipe } from '../../../../core/pipes';
-import { UserService } from '../../../../models/services/users/users.service';
-import { BaseService } from '../../../../models/services/base/base-service.service';
 
-const endpoint = environment.baseUrlSpring;
-
-interface JobExperience {
+export interface JobVacancy {
   id: number;
+  positionId: number;
   positionTitle: string;
   companyName: string;
-  companyLogo?: string;
-  startDate: Date;
-  endDate?: Date;
-  isCurrent: boolean;
-  salary: number;
+  companyLogo: string;
+  minSalary: number;
+  maxSalary: number;
+  active: boolean;
+  openingDate: string;
+  closingDate: string | null;
+  availableSlots: number;
   contractType: string;
   workModality: string;
-  description?: string;
-  achievements?: string[];
+  visaSponsorship: boolean;
+  weeklyHours: number;
+  startTime: string;
+  endTime: string;
+  description: string;
+  workingDays: string[];
+  benefits: string[];
+  requirements: any[] | null;
+  totalApplicants: number | null;
+  matchScore: number | null;
 }
 
-interface JobApplication {
+export interface JobEvent {
   id: number;
-  positionTitle: string;
-  companyName: string;
-  status: string;
-  matchScore: number;
-  appliedAt: Date;
-  interviewDate?: Date;
-  stage: string;
+  title: string;
+  description: string;
+  date: string;
+  type: 'promotion' | 'bonus' | 'meeting' | 'training' | 'other';
+  status: 'pending' | 'completed' | 'cancelled';
 }
 
-interface JobContract {
-  contractId: number;
-  contractNumber: string;
+export interface JobMission {
+  id: number;
+  title: string;
+  description: string;
+  startDate: string;
+  endDate: string | null;
+  status: 'active' | 'completed' | 'failed';
+  reward: number;
+  experience: number;
+}
+
+export interface ActiveJob {
+  id: number;
+  characterId: number;
+  vacancyId: number | null;
+  vacancy: JobVacancy;
   positionTitle: string;
   companyName: string;
-  baseSalary: number;
-  status: string;
-  issuedAt: Date;
-  validUntil: Date;
-  startDate?: Date;
+  companyLogo: string;
+  startDate: string;
+  endDate: string | null;
+  active: boolean;
+  status?: string;
+  performance: number | null;
+  satisfaction: number | null;
+  stressLevel: number | null;
+  promotionsReceived: number;
+  bonusesReceived: number;
+  lastPromotionDate: string | null;
+  currentSalary: number;
+  events: JobEvent[];
+  missions: JobMission[];
+  relationships: any[];
 }
 
 @Component({
   selector: 'app-workexperience',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
   templateUrl: './workexperience.component.html',
   styleUrls: ['./workexperience.component.scss'],
 })
-export class WorkexperienceComponent implements OnInit, OnDestroy {
-  @Input() character: any;
-
+export class WorkexperienceComponent implements OnInit {
   private destroy$ = new Subject<void>();
 
-  // Configuración de pestañas
-  tabs = [
-    { id: 'current', label: 'Trabajo Actual', icon: 'work', disabled: false },
-    {
-      id: 'history',
-      label: 'Historial Laboral',
-      icon: 'history',
-      disabled: false,
-    },
+  @Input() character!: any;
+
+  activeJobs: ActiveJob[] = [];
+  isLoading: boolean = false;
+
+  // Estado del acordeón
+  expandedJobId: number | null = null;
+
+  // Tabs activos para cada trabajo
+  activeTabs: Map<number, string> = new Map();
+
+  // Configuración de tabs
+  jobTabs = [
+    { id: 'info', label: 'work.info', icon: 'info', disabled: false },
+    { id: 'events', label: 'work.events', icon: 'event', disabled: false },
+    { id: 'missions', label: 'work.missions', icon: 'assignment', disabled: false }
   ];
 
-  activeTab = 'current';
-
-  // Datos
-  currentJob: JobExperience | null = null;
-  workHistory: JobExperience[] = [];
-  applications: JobApplication[] = [];
-  contracts: JobContract[] = [];
-  pendingContracts: JobContract[] = [];
-
-  // Loading states
-  loading = {
-    current: false,
-    history: false,
-    applications: false,
-    contracts: false,
-  };
-
-  // Selected items
-  selectedContract: JobContract | null = null;
-  showContractModal = false;
-
-  constructor(
-    private userService: UserService,
-    private baseService: BaseService,
-    private router: Router,
-  ) {}
+  constructor() {}
 
   ngOnInit(): void {
-    this.userService.userChange
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((user) => {
-        this.character = user?.persons ?? null;
-        if (this.character) {
-          this.loadAllData();
-        }
-      });
+    // Simular carga de datos - Reemplazar con tu servicio real
+    this.loadActiveJobs();
+  }
+
+  loadActiveJobs() {
+    this.isLoading = true;
+
+    // TODO: Reemplazar con llamada real a tu API
+    // this.baseService.getItems(`${endpoint}/active`).subscribe(...)
+
+    // Datos de ejemplo
+    setTimeout(() => {
+      this.activeJobs = this.getMockData();
+
+      // Expandir el primer trabajo por defecto
+      if (this.activeJobs.length > 0) {
+        this.expandedJobId = this.activeJobs[0].id;
+        this.activeTabs.set(this.activeJobs[0].id, 'info');
+      }
+
+      this.isLoading = false;
+    }, 500);
+  }
+
+  // Método temporal con datos de ejemplo
+  private getMockData(): ActiveJob[] {
+    return [
+      {
+        id: 1,
+        characterId: 1,
+        vacancyId: 1,
+        vacancy: {
+          id: 1,
+          positionId: 1,
+          positionTitle: 'Ayudante de Reparto',
+          companyName: 'Media Jornada Empleo',
+          companyLogo: 'https://example.com/logos/mediajornada.png',
+          minSalary: 18000,
+          maxSalary: 22000,
+          active: true,
+          openingDate: '2026-04-14',
+          closingDate: null,
+          availableSlots: 6,
+          contractType: 'PART_TIME',
+          workModality: 'ONSITE',
+          visaSponsorship: false,
+          weeklyHours: 20,
+          startTime: '20:00:00',
+          endTime: '00:00:00',
+          description: 'Fregaplatos para restaurante. No se requiere experiencia. Turno de noche. Comida incluida.',
+          workingDays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'],
+          benefits: ['Comida incluida', 'Uniforme', 'Flexibilidad horaria'],
+          requirements: null,
+          totalApplicants: null,
+          matchScore: null
+        },
+        positionTitle: 'Ayudante de Reparto',
+        companyName: 'Media Jornada Empleo',
+        companyLogo: 'https://example.com/logos/mediajornada.png',
+        startDate: '2026-04-14',
+        endDate: null,
+        active: true,
+        performance: 85,
+        satisfaction: 90,
+        stressLevel: 30,
+        promotionsReceived: 1,
+        bonusesReceived: 2,
+        lastPromotionDate: '2026-05-01',
+        currentSalary: 18000,
+        events: [
+          { id: 1, title: 'Revisión de desempeño', description: 'Revisión trimestral', date: '2026-05-15', type: 'meeting', status: 'pending' },
+          { id: 2, title: 'Bono por rendimiento', description: 'Logro de objetivos', date: '2026-04-30', type: 'bonus', status: 'completed' }
+        ],
+        missions: [
+          { id: 1, title: 'Completar 50 entregas', description: 'Realizar 50 entregas exitosas', startDate: '2026-04-14', endDate: '2026-05-14', status: 'active', reward: 500, experience: 100 },
+          { id: 2, title: 'Mejorar puntuación', description: 'Alcanzar 4.5 estrellas', startDate: '2026-04-14', endDate: null, status: 'active', reward: 300, experience: 50 }
+        ],
+        relationships: []
+      },
+      {
+        id: 2,
+        characterId: 1,
+        vacancyId: 2,
+        vacancy: {
+          id: 2,
+          positionId: 2,
+          positionTitle: 'Camarero',
+          companyName: 'Hostelería Centro',
+          companyLogo: 'https://example.com/logos/hosteleria.png',
+          minSalary: 20000,
+          maxSalary: 25000,
+          active: true,
+          openingDate: '2026-03-01',
+          closingDate: null,
+          availableSlots: 3,
+          contractType: 'PART_TIME',
+          workModality: 'ONSITE',
+          visaSponsorship: false,
+          weeklyHours: 25,
+          startTime: '18:00:00',
+          endTime: '23:00:00',
+          description: 'Camarero para restaurante de lujo. Experiencia valorada.',
+          workingDays: ['TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'],
+          benefits: ['Propinas', 'Comida incluida'],
+          requirements: null,
+          totalApplicants: null,
+          matchScore: null
+        },
+        positionTitle: 'Camarero',
+        companyName: 'Hostelería Centro',
+        companyLogo: 'https://example.com/logos/hosteleria.png',
+        startDate: '2026-03-01',
+        endDate: null,
+        active: true,
+        performance: 75,
+        satisfaction: 80,
+        stressLevel: 45,
+        promotionsReceived: 0,
+        bonusesReceived: 1,
+        lastPromotionDate: null,
+        currentSalary: 20000,
+        events: [
+          { id: 3, title: 'Curso de atención al cliente', description: 'Formación obligatoria', date: '2026-06-01', type: 'training', status: 'pending' }
+        ],
+        missions: [
+          { id: 3, title: 'Mejorar atención', description: 'Obtener reseñas positivas', startDate: '2026-03-01', endDate: '2026-06-01', status: 'active', reward: 400, experience: 80 }
+        ],
+        relationships: []
+      }
+    ];
+  }
+
+  // Métodos para acordeones
+  toggleJobDetails(jobId: number) {
+    if (this.expandedJobId === jobId) {
+      this.expandedJobId = null;
+    } else {
+      this.expandedJobId = jobId;
+    }
+  }
+
+  isJobExpanded(jobId: number): boolean {
+    return this.expandedJobId === jobId;
+  }
+
+  getActiveTab(jobId: number): string {
+    return this.activeTabs.get(jobId) || 'info';
+  }
+
+  setActiveTab(jobId: number, tabId: string) {
+    this.activeTabs.set(jobId, tabId);
+  }
+
+  // Formateadores
+  formatCurrency(amount: number): string {
+    return new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      useGrouping: true,
+    }).format(amount);
+  }
+
+  formatDate(dateString: string): string {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
+  formatContractType(type: string): string {
+    const labels: Record<string, string> = {
+      FULL_TIME: 'Jornada completa',
+      PART_TIME: 'Media jornada',
+      CONTRACT: 'Por contrato',
+      INTERNSHIP: 'Prácticas',
+      FREELANCE: 'Autónomo',
+    };
+    return labels[type] || type.replace('_', ' ').toLowerCase();
+  }
+
+  formatWorkModality(modality: string): string {
+    const labels: Record<string, string> = {
+      REMOTE: 'Remoto',
+      HYBRID: 'Híbrido',
+      ONSITE: 'Presencial',
+    };
+    return labels[modality] || modality;
+  }
+
+  getDayName(day: string): string {
+    const labels: Record<string, string> = {
+      MONDAY: 'Lunes',
+      TUESDAY: 'Martes',
+      WEDNESDAY: 'Miércoles',
+      THURSDAY: 'Jueves',
+      FRIDAY: 'Viernes',
+      SATURDAY: 'Sábado',
+      SUNDAY: 'Domingo',
+    };
+    return labels[day] || day;
+  }
+
+  getEventTypeIcon(type: string): string {
+  const icons: Record<string, string> = {
+    'BONUS': 'card_giftcard',
+    'CONFLICT': 'warning',
+    'PROMOTION': 'trending_up',
+    'PROJECT_SUCCESS': 'celebration',
+    'default': 'event'
+  };
+  return icons[type] || icons['default'];
+}
+
+  getEventTypeColor(type: string): string {
+  const colors: Record<string, string> = {
+    'BONUS': 'var(--status-good)',
+    'CONFLICT': 'var(--status-bad)',
+    'PROMOTION': 'var(--status-info)',
+    'PROJECT_SUCCESS': 'var(--status-excellent)',
+    'default': 'var(--muted)'
+  };
+  return colors[type] || colors['default'];
+}
+
+  getMissionStatusColor(status: string): string {
+  const colors: Record<string, string> = {
+    'completed': 'var(--status-good)',
+    'active': 'var(--status-info)',
+    'pending': 'var(--status-warning)',
+    'failed': 'var(--status-bad)',
+    'default': 'var(--muted)'
+  };
+  return colors[status] || colors['default'];
+}
+
+  getPerformanceColor(performance: number): string {
+  if (!performance) return 'var(--text)';
+  if (performance >= 80) return 'var(--status-good)';
+  if (performance >= 50) return 'var(--status-warning)';
+  return 'var(--status-bad)';
+}
+
+  getStressLevelColor(stressLevel: number | null): string {
+    if (!stressLevel) return 'bg-gray-200';
+    if (stressLevel >= 70) return 'bg-red-500';
+    if (stressLevel >= 40) return 'bg-yellow-500';
+    return 'bg-green-500';
+  }
+
+  salaryMonth(job: ActiveJob): number {
+    if (!job) return 0;
+    return job.currentSalary / 12;
   }
 
   ngOnDestroy(): void {
@@ -115,225 +370,20 @@ export class WorkexperienceComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  setActiveTab(tabId: string): void {
-    this.activeTab = tabId;
-  }
+  // Añade estos métodos a tu componente
 
-  getActiveTabLabel(): string {
-    const tab = this.tabs.find((t) => t.id === this.activeTab);
-    return tab ? tab.label : '';
-  }
 
-  loadAllData(): void {
-    this.loadCurrentJob();
-    this.loadWorkHistory();
-    this.loadApplications();
-    this.loadContracts();
-  }
 
-  // ==================== CARGA DE DATOS ====================
+getStressColor(stress: number): string {
+  if (!stress) return 'var(--text)';
+  if (stress <= 30) return 'var(--status-good)';
+  if (stress <= 60) return 'var(--status-warning)';
+  return 'var(--status-bad)';
+}
 
-  loadCurrentJob(): void {
-    this.loading.current = true;
-    this.baseService
-      .getItems(`${endpoint}jobs/character/${this.character?.id}/current`)
-      .subscribe({
-        next: (response: any) => {
-          this.currentJob = response;
-          this.loading.current = false;
-        },
-        error: () => {
-          this.currentJob = null;
-          this.loading.current = false;
-        },
-      });
-  }
 
-  loadWorkHistory(): void {
-    this.loading.history = true;
-    this.baseService
-      .getItems(`${endpoint}jobs/character/${this.character?.id}/history`)
-      .subscribe({
-        next: (response: any[]) => {
-          this.workHistory = response;
-          this.loading.history = false;
-        },
-        error: () => {
-          this.workHistory = [];
-          this.loading.history = false;
-        },
-      });
-  }
 
-  loadApplications(): void {
-    this.loading.applications = true;
-    this.baseService
-      .getItems(`${endpoint}job-applications/character/${this.character?.id}`)
-      .subscribe({
-        next: (response: any[]) => {
-          this.applications = response;
-          this.loading.applications = false;
-        },
-        error: () => {
-          this.applications = [];
-          this.loading.applications = false;
-        },
-      });
-  }
 
-  loadContracts(): void {
-    this.loading.contracts = true;
-    this.baseService
-      .getItems(
-        `${endpoint}job-applications/character/${this.character?.id}/contracts`,
-      )
-      .subscribe({
-        next: (response: any[]) => {
-          this.contracts = response;
-          this.pendingContracts = response.filter(
-            (c) => c.status === 'PENDING',
-          );
-          this.loading.contracts = false;
-        },
-        error: () => {
-          this.contracts = [];
-          this.pendingContracts = [];
-          this.loading.contracts = false;
-        },
-      });
-  }
 
-  // ==================== ACCIONES ====================
 
-  viewContract(contract: JobContract): void {
-    this.selectedContract = contract;
-    this.showContractModal = true;
-  }
-
-  acceptContract(contract: JobContract): void {
-    this.baseService
-      .postItem(
-        `${endpoint}job-applications/contracts/${contract.contractId}/accept`,
-        {},
-      )
-      .subscribe({
-        next: () => {
-          this.loadContracts();
-          this.showContractModal = false;
-        },
-        error: (err) => console.error('Error accepting contract', err),
-      });
-  }
-
-  rejectContract(contract: JobContract): void {
-    if (confirm('¿Estás seguro de que quieres rechazar esta oferta?')) {
-      this.baseService
-        .postItem(
-          `${endpoint}job-applications/contracts/${contract.contractId}/reject`,
-          {},
-        )
-        .subscribe({
-          next: () => {
-            this.loadContracts();
-            this.showContractModal = false;
-          },
-          error: (err) => console.error('Error rejecting contract', err),
-        });
-    }
-  }
-
-  withdrawApplication(applicationId: number): void {
-    if (confirm('¿Estás seguro de que quieres retirar esta solicitud?')) {
-      this.baseService
-        .getItems(`${endpoint}job-applications/${applicationId}/withdraw`)
-        .subscribe({
-          next: () => {
-            this.loadApplications();
-          },
-          error: (err) => console.error('Error withdrawing application', err),
-        });
-    }
-  }
-
-  goToJobSearch(): void {
-    this.router.navigate(['/jobs']);
-  }
-
-  closeContractModal(): void {
-    this.showContractModal = false;
-    this.selectedContract = null;
-  }
-
-  // ==================== UTILIDADES ====================
-
-  getNonPendingContracts(): JobContract[] {
-    return this.contracts.filter((c) => c.status !== 'PENDING');
-  }
-
-  getAcceptedContractsCount(): number {
-    return this.contracts.filter((c) => c.status === 'ACCEPTED').length;
-  }
-
-  getStatusBadgeClass(status: string): string {
-    const classes: Record<string, string> = {
-      PENDING: 'theme-status-warning',
-      REVIEWING: 'theme-status-info',
-      INTERVIEW_SCHEDULED: 'theme-status-excellent',
-      OFFERED: 'theme-status-good',
-      HIRED: 'theme-status-good',
-      REJECTED: 'theme-status-bad',
-      WITHDRAWN: 'theme-muted',
-    };
-    return classes[status] || 'theme-muted';
-  }
-
-  getStatusText(status: string): string {
-    const texts: Record<string, string> = {
-      PENDING: 'Pendiente',
-      REVIEWING: 'En revisión',
-      INTERVIEW_SCHEDULED: 'Entrevista programada',
-      OFFERED: 'Oferta recibida',
-      HIRED: 'Contratado',
-      REJECTED: 'Rechazado',
-      WITHDRAWN: 'Retirado',
-    };
-    return texts[status] || status;
-  }
-
-  getStageText(stage: string): string {
-    const texts: Record<string, string> = {
-      APPLICATION: 'Aplicación enviada',
-      CV_REVIEW: 'Revisión de CV',
-      PHONE_SCREEN: 'Entrevista telefónica',
-      TECHNICAL: 'Prueba técnica',
-      HR_INTERVIEW: 'Entrevista RRHH',
-      OFFER: 'Oferta',
-      HIRED: 'Contratado',
-    };
-    return texts[stage] || stage;
-  }
-
-  formatDate(date: Date | string | undefined): string {
-    if (!date) return 'Por definir';
-    try {
-      const d = new Date(date);
-      if (isNaN(d.getTime())) return 'Por definir';
-      return d.toLocaleDateString('es-ES', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      });
-    } catch {
-      return 'Por definir';
-    }
-  }
-
-  formatSalary(salary: number): string {
-    return new Intl.NumberFormat('es-ES', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(salary);
-  }
 }

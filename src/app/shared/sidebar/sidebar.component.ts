@@ -189,7 +189,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   ngOnInit(): void {
     // Inicializamos con la primera categoría expandida
     this.expandedStates = new Array(this.actionCategories.length).fill(false);
-    this.expandedStates[0] = true; // Primera categoría expandida por defecto
+    this.expandedStates[0] = false; // Primera categoría expandida por defecto
     this.character = this.userService.user?.persons;
     this.balance = this.character.accounts[0]?.balance || 0;
     // Suscripción a cambios de pa

@@ -6,49 +6,57 @@ import { BaseService } from '../../../../models/services/base/base-service.servi
 import { Subject, takeUntil } from 'rxjs';
 import { TranslatePipe } from '../../../../core/pipes/translate.pipe';
 import { I18nService } from '../../../../core/services/i18n.service';
+import { environment } from '../../../../../enviroments/environment';
 
-// Interfaz para las vacantes (puedes ajustarla según tu modelo real)
-export interface Vacancy {
+const endpoint = environment.baseUrlSpring + 'character-jobs';
+
+export interface JobVacancy {
   id: number;
-  title: string;
-  description: string;
-  category: string;
-  requiredEducationLevel: string;
-  minXp: number;
+  positionId: number;
+  positionTitle: string;
+  companyName: string;
+  companyLogo: string;
+  minSalary: number;
+  maxSalary: number;
   active: boolean;
+  openingDate: string;
+  closingDate: string | null;
+  availableSlots: number;
   contractType: string;
   workModality: string;
-  salaryMin: number;
-  salaryMax: number;
-  location: string;
-  remoteFriendly: boolean;
-  visaSponsorship: boolean;
-  perks: string;
-  requiredSkills: string[];
-  companyId: number;
-  companyName: string;
-  vacancies: VacancyDetail[];
-}
-
-export interface VacancyDetail {
-  id: number;
-  salary: number;
-  payNumber: number;
-  active: boolean;
-  openingDate: string; // fecha ISO o string
-  closingDate: string;
-  availableSlots: number;
-  location: string;
-  contractType: string;
-  perks: string;
-  remoteFriendly: boolean;
   visaSponsorship: boolean;
   weeklyHours: number;
-  startTime: string | null;
-  endTime: string | null;
-  workingDays: string[]; // ej. ['MONDAY', 'TUESDAY']
-  positionId: number | null;
-  positionTitle: string | null;
+  startTime: string;
+  endTime: string;
+  description: string;
+  workingDays: string[];
+  benefits: string[];
+  requirements: any[] | null;
+  totalApplicants: number | null;
+  matchScore: number | null;
+}
+
+export interface CharacterJob {
+  id: number;
+  characterId: number;
+  vacancyId: number | null;
+  vacancy: JobVacancy;
+  positionTitle: string;
+  companyName: string;
+  companyLogo: string;
+  startDate: string;
+  endDate: string | null;
+  active: boolean;
+  status?: string;
+  performance: number | null;
+  satisfaction: number | null;
+  stressLevel: number | null;
+  promotionsReceived: number;
+  bonusesReceived: number;
+  lastPromotionDate: string | null;
+  currentSalary: number;
+  relationships: any[];
+  activeMissions: any[] | null;
 }
 
 @Component({
@@ -62,24 +70,120 @@ export class WorkPageComponent implements OnInit {
 
   @Input() character!: Character;
 
-  // Entrada: array de vacantes
-  job: any = {};
+  allJobs: CharacterJob[] = [];
+  isLoading: boolean = false;
+
+  // Estado del acordeón: guarda qué trabajos están expandidos
+  expandedJobId: number | null = null;
+
+  // Tabs activos para cada trabajo
+  activeTabs: Map<number, string> = new Map();
+
+  // Configuración de tabs
+  jobTabs = [
+    { id: 'metrics', label: 'work.metrics', icon: 'analytics', disabled: false },
+    { id: 'company', label: 'work.company', icon: 'business', disabled: false },
+    { id: 'history', label: 'work.history', icon: 'history', disabled: false }
+  ];
 
   constructor(
     private userService: UserService,
     private baseService: BaseService,
     private translateService: I18nService,
   ) {}
+
   ngOnInit(): void {
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
       .subscribe((user: any) => {
         this.character = user?.persons || null;
-        this.job = this.character?.jobs[0] || [];
+        if (this.character?.id) {
+          this.getCharacterJobs();
+        }
       });
   }
 
-  // Formateadores (igual que antes)
+  getCharacterJobs() {
+    this.isLoading = true;
+    const url = `${endpoint}/character/${this.character.id}`;
+    this.baseService.getItems(url).subscribe(
+      (response: any) => {
+        console.log('Trabajos obtenidos:', response);
+
+        let jobs: CharacterJob[] = [];
+        if (Array.isArray(response)) {
+          jobs = response;
+        } else if (response.jobs && Array.isArray(response.jobs)) {
+          jobs = response.jobs;
+        } else if (response.content && Array.isArray(response.content)) {
+          jobs = response.content;
+        } else {
+          jobs = [];
+        }
+
+        // Ordenar por fecha de inicio (más reciente primero)
+        jobs.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+
+        this.allJobs = jobs;
+
+        // Expandir el primer trabajo (índice 0) por defecto
+        if (this.allJobs.length > 0) {
+          this.expandedJobId = this.allJobs[0].id;
+          this.activeTabs.set(this.allJobs[0].id, 'metrics');
+        }
+
+        this.isLoading = false;
+      },
+      (error) => {
+        console.error('Error al obtener trabajos:', error);
+        this.isLoading = false;
+        this.allJobs = [];
+      },
+    );
+  }
+
+  // Métodos para acordeones
+  toggleJobDetails(jobId: number) {
+    if (this.expandedJobId === jobId) {
+      this.expandedJobId = null;
+    } else {
+      this.expandedJobId = jobId;
+    }
+  }
+
+  isJobExpanded(jobId: number): boolean {
+    return this.expandedJobId === jobId;
+  }
+
+  getActiveTab(jobId: number): string {
+    return this.activeTabs.get(jobId) || 'metrics';
+  }
+
+  setActiveTab(jobId: number, tabId: string) {
+    this.activeTabs.set(jobId, tabId);
+  }
+
+  // Formateadores
+  formatCurrency(amount: number): string {
+    return new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      useGrouping: true,
+    }).format(amount);
+  }
+
+  formatDate(dateString: string): string {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
   formatContractType(type: string): string {
     const labels: Record<string, string> = {
       FULL_TIME: this.translateService.translate('work.fullTime'),
@@ -91,15 +195,6 @@ export class WorkPageComponent implements OnInit {
     return labels[type] || type.replace('_', ' ').toLowerCase();
   }
 
-  formatCurrency(amount: number): string {
-    return new Intl.NumberFormat('es-ES', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
-  }
-
   formatWorkModality(modality: string): string {
     const labels: Record<string, string> = {
       REMOTE: this.translateService.translate('work.remote'),
@@ -109,19 +204,7 @@ export class WorkPageComponent implements OnInit {
     return labels[modality] || modality;
   }
 
-  formatEducationLevel(level: string): string {
-    const labels: Record<string, string> = {
-      HIGH_SCHOOL: this.translateService.translate('work.highSchool'),
-      BACHELOR: this.translateService.translate('work.bachelor'),
-      MASTER: this.translateService.translate('work.master'),
-      PHD: this.translateService.translate('work.phd'),
-      NONE: this.translateService.translate('work.none'),
-    };
-    return labels[level] || level;
-  }
-
-  // Nuevo formateador para días laborables
-  formatWorkingDays(days: string[]): string {
+  getDayName(day: string): string {
     const labels: Record<string, string> = {
       MONDAY: this.translateService.translate('work.monday'),
       TUESDAY: this.translateService.translate('work.tuesday'),
@@ -131,19 +214,42 @@ export class WorkPageComponent implements OnInit {
       SATURDAY: this.translateService.translate('work.saturday'),
       SUNDAY: this.translateService.translate('work.sunday'),
     };
-    return days.map((day) => labels[day] || day).join(', ');
+    return labels[day] || day;
   }
 
-  getDayInitial(day: string): string {
-    const labels: Record<string, string> = {
-      MONDAY: this.translateService.translate('work.mondayInitial'),
-      TUESDAY: this.translateService.translate('work.tuesdayInitial'),
-      WEDNESDAY: this.translateService.translate('work.wednesdayInitial'),
-      THURSDAY: this.translateService.translate('work.thursdayInitial'),
-      FRIDAY: this.translateService.translate('work.fridayInitial'),
-      SATURDAY: this.translateService.translate('work.saturdayInitial'),
-      SUNDAY: this.translateService.translate('work.sundayInitial'),
-    };
-    return labels[day] || day.substring(0, 1);
+  getPerformanceColor(performance: number | null): string {
+    if (!performance) return 'theme-muted';
+    if (performance >= 80) return 'text-green-600';
+    if (performance >= 50) return 'text-yellow-600';
+    return 'text-red-600';
+  }
+
+  getSatisfactionIcon(satisfaction: number | null): string {
+    if (!satisfaction) return 'sentiment_neutral';
+    if (satisfaction >= 80) return 'sentiment_very_satisfied';
+    if (satisfaction >= 50) return 'sentiment_satisfied';
+    return 'sentiment_dissatisfied';
+  }
+
+  getStressLevelColor(stressLevel: number | null): string {
+    if (!stressLevel) return 'bg-gray-200';
+    if (stressLevel >= 70) return 'bg-red-500';
+    if (stressLevel >= 40) return 'bg-yellow-500';
+    return 'bg-green-500';
+  }
+
+  salaryMonth(job: CharacterJob): number {
+    if (!job) return 0;
+    return job.currentSalary / 12;
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+    get jobsTitle(): string {
+    const hasActiveJobs = this.allJobs.some(job => job.active === true);
+    return hasActiveJobs ? 'work.activeJobs' : 'work.workHistory';
   }
 }

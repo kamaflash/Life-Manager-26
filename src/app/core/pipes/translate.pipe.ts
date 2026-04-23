@@ -17,12 +17,7 @@ export class TranslatePipe implements PipeTransform {
     // Intentar traducir
     const translation = this.i18nService.translate(key, ...params);
 
-    // Si la traducción es igual a la clave, significa que no se encontró
-    // Podría ser que las traducciones aún no se han cargado
-    if (translation === key) {
-      console.warn(`Traducción no encontrada para: ${key}`);
-      return key; // Devolver la clave original temporalmente
-    }
+
 
     return translation;
   }

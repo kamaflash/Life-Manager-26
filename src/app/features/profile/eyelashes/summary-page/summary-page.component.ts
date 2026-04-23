@@ -313,4 +313,6 @@ export class SummaryPageComponent implements OnInit {
     this.userService.reloadData();
     this.showModal = false;
   }
+
+
 }

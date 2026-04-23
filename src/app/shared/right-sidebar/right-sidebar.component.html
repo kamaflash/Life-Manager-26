@@ -1,262 +1,280 @@
+<!-- right-sidebar.component.html - Versión con menos color, más sobrio -->
 <div class="h-full flex flex-col theme-bg border-l theme-border">
-  <!-- Header del sidebar (siempre visible) -->
-  <div class="p-4 border-b theme-border flex items-center justify-between">
+  <!-- Header -->
+  <div class="px-5 py-4 border-b theme-border flex items-center justify-between bg-opacity-50 backdrop-blur-sm">
     <ng-template [ngIf]="rightPanelOpen">
       <div class="flex-1">
-        <h2 class="text-xl font-bold theme-text flex items-center gap-2">
-          <span class="material-icons">dashboard</span>
-          {{ toDay | daysweek | translate }}
-        </h2>
-        <p class="text-sm theme-muted mt-1">{{ toDay | fechaEs }}</p>
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="material-icons text-sm theme-muted">schedule</span>
+          <span class="text-xs font-mono theme-muted tracking-wider uppercase">{{ toDay | fechaEs }}</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <h2 class="text-2xl font-light theme-text tracking-tight">{{ toDay | daysweek | translate }}</h2>
+          <span class="text-xs theme-muted">{{ toDay | date:'HH:mm' }}</span>
+        </div>
       </div>
     </ng-template>
-    <!-- Botón para colapsar/expandir -->
-    <button class="header-btn-icon" (click)="toggleRightPanel.emit()">
-      <span class="material-icons">{{
-        rightPanelOpen ? "chevron_right" : "chevron_left"
-      }}</span>
+    <button class="w-8 h-8 rounded-full hover:theme-hover flex items-center justify-center transition-all duration-200"
+            (click)="toggleRightPanel.emit()">
+      <span class="material-icons text-lg theme-muted">{{ rightPanelOpen ? "chevron_right" : "chevron_left" }}</span>
     </button>
   </div>
 
-  <!-- Contenido condicional según el estado del panel -->
   <ng-template [ngIf]="rightPanelOpen" [ngIfElse]="collapsedContent">
-    <!-- ========== VISTA EXPANDIDA ========== -->
-    <div class="flex-1 overflow-y-auto theme-scrollbar p-4 space-y-6">
-      <!-- Estadísticas rápidas -->
-      <div>
-        <h3
-          class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider"
-        >
-          {{ "rightSidebar.statistics" | translate }}
-        </h3>
-        <div class="grid grid-cols-2 gap-3">
-          <ng-template ngFor let-stat [ngForOf]="playerStats">
-            <div
-              class="p-3 rounded-xl theme-card theme-border transition-all hover:transform hover:-translate-y-0.5"
-            >
-              <div class="flex items-center justify-between mb-2">
+    <div class="flex-1 overflow-y-auto theme-scrollbar px-3 py-4 space-y-6">
+<!-- ========== SECCIÓN 2: RECURSOS ========== -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 px-1">
+          <span class="material-icons text-sm theme-muted">inventory_2</span>
+          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Experiencia</h3>
+        </div>
+        <div class="flex gap-2">
+          <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-1.5">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">flash_on</span>
+              </div>
+              <span class="text-[13px] theme-muted font-medium">Nivel</span>
+            </div>
+            <span class="text-base font-bold theme-text">{{ getLevel() }}</span>
+          </div>
+          <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-1.5">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">psychology</span>
+              </div>
+              <span class="text-[13px] theme-muted font-medium">XP</span>
+            </div>
+            <span class="text-base font-bold theme-text">{{ getXp() }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- ========== SECCIÓN 1: STATS ========== -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 px-1">
+          <span class="material-icons text-sm theme-muted">assessment</span>
+          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Estado del Personaje</h3>
+        </div>
+        <div class="space-y-1.5">
+          <!-- Balance -->
+          <div class="flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">account_balance_wallet</span>
+              </div>
+              <span class="text-xs theme-text font-medium">Balance</span>
+            </div>
+            <span class="text-sm font-semibold theme-text">{{ getStatValue('Balance') || '€0' }}</span>
+          </div>
+
+          <!-- Energía -->
+          <div class="flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">bolt</span>
+              </div>
+              <span class="text-xs theme-text font-medium">Energía</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold theme-text">{{ getStatValue('Energía') || '100%' }}</span>
+              <div class="w-16 h-1.5 theme-progress-bg rounded-full overflow-hidden">
+                <div class="h-full rounded-full theme-progress-good" [style.width.%]="getStatPercentage('Energía')"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Salud -->
+          <div class="flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">favorite</span>
+              </div>
+              <span class="text-xs theme-text font-medium">Salud</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold theme-text">{{ getStatValue('Salud') || '100%' }}</span>
+              <div class="w-16 h-1.5 theme-progress-bg rounded-full overflow-hidden">
+                <div class="h-full rounded-full theme-progress-good" [style.width.%]="getStatPercentage('Salud')"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estrés -->
+          <div class="flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">psychology_alt</span>
+              </div>
+              <span class="text-xs theme-text font-medium">Estrés</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold theme-text">{{ getStatValue('Estrés') || '0%' }}</span>
+              <div class="w-16 h-1.5 theme-progress-bg rounded-full overflow-hidden">
+                <div class="h-full rounded-full" [style.width.%]="getStatPercentage('Estrés')"
+                     [ngClass]="{'theme-progress-good': getStatPercentage('Estrés') < 50, 'theme-progress-warning': getStatPercentage('Estrés') >= 50}"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Felicidad -->
+          <div class="flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">sentiment_satisfied</span>
+              </div>
+              <span class="text-xs theme-text font-medium">Felicidad</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold theme-text">{{ getStatValue('Felicidad') || '100%' }}</span>
+              <div class="w-16 h-1.5 theme-progress-bg rounded-full overflow-hidden">
+                <div class="h-full rounded-full theme-progress-good" [style.width.%]="getStatPercentage('Felicidad')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SECCIÓN 2: RECURSOS ========== -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 px-1">
+          <span class="material-icons text-sm theme-muted">inventory_2</span>
+          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Recursos</h3>
+        </div>
+        <div class="flex gap-2">
+          <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-1.5">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">flash_on</span>
+              </div>
+              <span class="text-[13px] theme-muted font-medium">AP</span>
+            </div>
+            <span class="text-base font-bold theme-text">{{ getPa() }}</span>
+          </div>
+          <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
+            <div class="flex items-center gap-1.5">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-sm theme-muted">psychology</span>
+              </div>
+              <span class="text-[13px] theme-muted font-medium">SP</span>
+            </div>
+            <span class="text-base font-bold theme-text">{{ resources.skillPoints }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SECCIÓN 3: MISIONES ACTIVAS ========== -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="material-icons text-sm theme-muted">assignment</span>
+            <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Misiones Activas</h3>
+          </div>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full theme-tag-info">{{ activeQuests.length }}</span>
+        </div>
+        <div class="space-y-1.5">
+          @for (quest of activeQuests; track quest.id) {
+            <div class="p-2 rounded-lg theme-card cursor-pointer hover:scale-[1.01] transition-all" (click)="viewQuestDetails(quest)">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 mb-0.5">
+                    <span class="material-icons text-xs theme-muted">play_circle</span>
+                    <h4 class="text-xs font-medium theme-text truncate">{{ quest.title }}</h4>
+                  </div>
+                  <p class="text-[10px] theme-muted line-clamp-1">{{ quest.description }}</p>
+                </div>
+                <span class="text-[10px] font-mono theme-text">{{ quest.progress }}%</span>
+              </div>
+              <div class="mt-1.5 w-full theme-progress-bg rounded-full h-1 overflow-hidden">
+                <div class="h-full rounded-full theme-progress-good transition-all" [style.width.%]="quest.progress"></div>
+              </div>
+            </div>
+          }
+          @if (activeQuests.length === 0) {
+            <div class="p-3 rounded-lg theme-card text-center">
+              <span class="material-icons text-sm theme-muted">inbox</span>
+              <p class="text-[10px] theme-muted mt-0.5">Sin misiones activas</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- ========== SECCIÓN 4: MISIONES DISPONIBLES ========== -->
+      @if (availableQuests.length > 0) {
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="material-icons text-sm theme-muted">add_circle</span>
+              <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Disponibles</h3>
+            </div>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full theme-tag-muted">{{ availableQuests.length }}</span>
+          </div>
+          <div class="space-y-1.5">
+            @for (quest of availableQuests.slice(0, 3); track quest.id) {
+              <div class="p-2 rounded-lg theme-card cursor-pointer hover:scale-[1.01] transition-all" (click)="viewQuestDetails(quest)">
                 <div class="flex items-center gap-2">
-                  <div
-                    class="w-8 h-8 rounded-lg flex items-center justify-center"
-                    [ngClass]="getColorClass(stat.color)"
-                  >
-                    <span class="material-icons text-sm">{{ stat.icon }}</span>
-                  </div>
-                  <div class="text-xs theme-muted">{{ stat.title }}</div>
+                  <span class="material-icons text-xs theme-muted">add_circle_outline</span>
+                  <h4 class="text-xs font-medium theme-text flex-1 truncate">{{ quest.title }}</h4>
+                  <span class="text-[10px] theme-muted">{{ quest.reward }}</span>
                 </div>
               </div>
-              <div class="text-xl font-bold theme-text text-end">
-                {{ stat.value }}
+            }
+            @if (availableQuests.length > 3) {
+              <div class="text-center pt-0.5">
+                <span class="text-[10px] theme-muted">+{{ availableQuests.length - 3 }} más</span>
               </div>
-              <ng-template [ngIf]="stat.change">
-                <div
-                  class="text-xs mt-1"
-                  [ngClass]="
-                    stat.change.includes('+')
-                      ? 'text-green-500'
-                      : 'text-red-500'
-                  "
-                >
-                  {{ stat.change }}
-                </div>
-              </ng-template>
-            </div>
-          </ng-template>
-        </div>
-      </div>
-
-      <!-- Recursos disponibles -->
-      <div>
-        <h3
-          class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider"
-        >
-          {{ "rightSidebar.resources" | translate }}
-        </h3>
-        <div class="space-y-2">
-          <div
-            class="flex items-center justify-between p-3 rounded-lg theme-card theme-border"
-          >
-            <div class="flex items-center gap-2">
-              <div
-                class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center"
-              >
-                <span class="material-icons text-sm">flash_on</span>
-              </div>
-              <span class="theme-text text-sm">{{
-                "rightSidebar.actionPoints" | translate
-              }}</span>
-            </div>
-            <span class="font-bold theme-text">{{ this.pa }} AP</span>
-          </div>
-
-          <div
-            class="flex items-center justify-between p-3 rounded-lg theme-card theme-border"
-          >
-            <div class="flex items-center gap-2">
-              <div
-                class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center"
-              >
-                <span class="material-icons text-sm">psychology</span>
-              </div>
-              <span class="theme-text text-sm">{{
-                "rightSidebar.skillPoints" | translate
-              }}</span>
-            </div>
-            <span class="font-bold theme-text"
-              >{{ resources.skillPoints }} SP</span
-            >
+            }
           </div>
         </div>
-      </div>
+      }
 
-      <!-- Misiones activas -->
-      <div>
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-semibold theme-text uppercase tracking-wider">
-            {{ "rightSidebar.activeQuests" | translate }}
-          </h3>
-          <span class="text-xs theme-muted"
-            >{{ activeQuests.length }}
-            {{ "rightSidebar.active" | translate }}</span
-          >
+      <!-- ========== SECCIÓN 5: PRÓXIMOS EVENTOS ========== -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 px-1">
+          <span class="material-icons text-sm theme-muted">event</span>
+          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Próximos Eventos</h3>
         </div>
-
-        <div class="space-y-3">
-          <ng-template ngFor let-quest [ngForOf]="activeQuests">
-            <div
-              class="p-3 rounded-xl theme-card theme-border cursor-pointer transition-all hover:theme-hover"
-              role="button"
-              tabindex="0"
-              (click)="viewQuestDetails(quest)"
-              (keydown.enter)="viewQuestDetails(quest)"
-              (keydown.space)="viewQuestDetails(quest)"
-            >
-              <div class="flex items-start justify-between mb-2">
-                <div class="flex-1">
-                  <div class="font-medium theme-text text-sm mb-1">
-                    {{ quest.title }}
-                  </div>
-                  <div class="text-xs theme-muted">{{ quest.description }}</div>
-                </div>
-                <ng-template [ngIf]="quest.status === 'completed'">
-                  <span class="material-icons text-green-500 text-sm"
-                    >check_circle</span
-                  >
-                </ng-template>
-                <ng-template [ngIf]="quest.status === 'active'">
-                  <span class="material-icons text-blue-500 text-sm"
-                    >schedule</span
-                  >
-                </ng-template>
-              </div>
-
-              <!-- Barra de progreso -->
-              <div class="mb-2">
-                <div class="flex justify-between text-xs theme-muted mb-1">
-                  <span>{{ "rightSidebar.progress" | translate }}</span>
-                  <span>{{ formatPercentage(quest.progress) }}</span>
-                </div>
-                <div class="w-full theme-progress-bg rounded-full h-1.5">
-                  <div
-                    class="h-1.5 rounded-full theme-progress-good"
-                    [style.width.%]="quest.progress"
-                  ></div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <span class="text-xs theme-muted"
-                  >{{ "rightSidebar.reward" | translate }}:
-                  {{ quest.reward }}</span
-                >
-                <ng-template
-                  [ngIf]="quest.status === 'active' && quest.progress >= 100"
-                >
-                  <button
-                    class="text-xs px-2 py-1 rounded theme-accent-bg theme-accent-text"
-                    (click)="completeQuest(quest.id); $event.stopPropagation()"
-                  >
-                    {{ "rightSidebar.claim" | translate }}
-                  </button>
-                </ng-template>
-              </div>
-            </div>
-          </ng-template>
-        </div>
-      </div>
-
-      <!-- Próximos eventos -->
-      <div>
-        <h3
-          class="text-sm font-semibold theme-text mb-3 uppercase tracking-wider"
-        >
-          {{ "rightSidebar.upcomingEvents" | translate }}
-        </h3>
-        <div class="space-y-2">
-          <ng-template ngFor let-event [ngForOf]="upcomingEvents">
-            <div
-              class="flex items-center gap-3 p-3 rounded-lg theme-card theme-border"
-            >
-              <div
-                class="w-10 h-10 rounded-lg flex items-center justify-center"
-                [ngClass]="getEventTypeClass(event.type)"
-              >
-                <span class="material-icons text-sm">{{
-                  getEventIcon(event.type)
-                }}</span>
+        <div class="space-y-1.5">
+          @for (event of upcomingEvents; track event.title) {
+            <div class="flex items-center gap-2 p-2 rounded-lg theme-card">
+              <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
+                <span class="material-icons text-xs theme-muted">{{ getEventIcon(event.type) }}</span>
               </div>
               <div class="flex-1 min-w-0">
-                <div class="font-medium theme-text text-sm truncate">
-                  {{ event.title }}
-                </div>
-                <div class="text-xs theme-muted">{{ event.time }}</div>
+                <p class="text-xs theme-text truncate font-medium">{{ event.title }}</p>
+                <span class="text-[10px] theme-muted">{{ event.time }}</span>
               </div>
             </div>
-          </ng-template>
+          }
         </div>
       </div>
 
-      <!-- Consejo del día -->
-      <div class="p-4 rounded-xl theme-gradient-light theme-border-accent">
+      <!-- ========== SECCIÓN 6: TIP DEL DÍA ========== -->
+      <div class="p-3 rounded-lg theme-gradient-light theme-border-accent cursor-pointer transition-all hover:scale-[1.01]">
         <div class="flex items-start gap-2">
-          <span class="material-icons theme-text">tips_and_updates</span>
+          <span class="material-icons text-sm theme-muted">tips_and_updates</span>
           <div>
-            <div class="font-medium theme-text text-sm mb-1">
-              {{ "rightSidebar.tipOfDay" | translate }}
-            </div>
-            <div class="text-xs theme-text-secondary">
-              {{ "rightSidebar.tipText" | translate }}
-            </div>
+            <p class="text-[10px] font-semibold theme-text uppercase tracking-wider mb-0.5">Tip del día</p>
+            <p class="text-[13px] theme-text-secondary leading-relaxed">{{ "rightSidebar.tipText" | translate }}</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Footer con botón de avance (solo en expandido) -->
+    <!-- ========== FOOTER ========== -->
     <div class="p-4 border-t theme-border mt-auto">
-      <button
-        class="w-full theme-btn justify-center py-3 text-lg"
-        (click)="advance()"
-      >
-        <span class="material-icons mr-2">play_arrow</span>
+      <button class="w-full theme-btn justify-center py-2.5 rounded-xl font-semibold text-sm transition-all hover:scale-[1.02] flex items-center gap-2"
+              (click)="advance()">
+        <span class="material-icons text-base">play_arrow</span>
         {{ "rightSidebar.advanceTurn" | translate }}
       </button>
-      <div
-        class="mt-3 flex items-center justify-center gap-4 text-xs theme-muted"
-      >
+      <div class="flex items-center justify-center gap-4 mt-2.5">
         <div class="flex items-center gap-1">
-          <span class="material-icons text-xs">info</span>
-          <span
-            >{{ resources.dailyActions }}
-            {{ "rightSidebar.actionsToday" | translate }}</span
-          >
+          <span class="material-icons text-xs theme-muted">info</span>
+          <span class="text-[10px] theme-muted">{{ resources.dailyActions }} acciones hoy</span>
         </div>
         <div class="flex items-center gap-1">
-          <span class="material-icons text-xs">flag</span>
-          <span
-            >{{ resources.weeklyGoals }}/7
-            {{ "rightSidebar.goals" | translate }}</span
-          >
+          <span class="material-icons text-xs theme-muted">flag</span>
+          <span class="text-[10px] theme-muted">{{ resources.weeklyGoals }}/7 metas</span>
         </div>
       </div>
     </div>
@@ -264,30 +282,16 @@
 
   <!-- ========== VISTA COLAPSADA ========== -->
   <ng-template #collapsedContent>
-    <div class="flex-1 flex flex-col items-center justify-end p-4">
-      <!-- Botón de avance: solo ícono, redondo, flotante y al fondo -->
-      <button
-        class="theme-btn flex items-center justify-center w-14 h-14 rounded-full shadow-lg"
-        (click)="advance()"
-        title="{{ 'rightSidebar.advanceTurn' | translate }}"
-      >
+    <div class="flex-1 flex flex-col items-center justify-end p-5 pb-8">
+      <button class="theme-btn flex items-center justify-center w-12 h-12 rounded-full shadow-xl transition-all duration-300 hover:scale-110"
+              (click)="advance()" title="{{ 'rightSidebar.advanceTurn' | translate }}">
         <span class="material-icons text-2xl">play_arrow</span>
       </button>
+      <div class="mt-4 text-center">
+        <span class="text-[10px] theme-muted">{{ getPa() }} AP</span>
+      </div>
     </div>
   </ng-template>
 </div>
 
-<!-- Spinner de carga (se mantiene igual) -->
-<!-- <app-spinner
-  *ngIf="isLoading"
-  [fullScreen]="true"
-  [text]="'Avanzando a mañana...'"
-  [type]="'circle'"
-  [size]="'xl'"
-  [color]="'theme'">
-</app-spinner> -->
-
-<app-progress-modal
-  *ngIf="progress"
-  (close)="closeProgress()"
-></app-progress-modal>
+<app-progress-modal *ngIf="progress" (close)="closeProgress()"></app-progress-modal>

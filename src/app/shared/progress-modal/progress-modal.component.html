@@ -7,12 +7,21 @@
       <span class="progress-text">{{ completedCount }} / {{ totalCount }}</span>
     </div>
 
-    <!-- Referencia para scroll automático -->
+    <!-- Log de eventos -->
     <div class="log-container theme-scrollbar" #logContainer>
-      <div *ngFor="let log of logs" class="log-entry">
+      <div *ngFor="let log of logs" class="log-entry" [class]="log.type">
         <span class="log-time">{{ log.timestamp }}</span>
-        <span class="log-message">{{ log.message }}</span>
+        <span class="log-icon" [style.color]="getLogIconColor(log.type!)">
+          <span class="material-icons">{{ getLogIcon(log.type!) }}</span>
+        </span>
+        <span class="log-message" [title]="log.message">{{ log.message }}</span>
       </div>
+    </div>
+
+    <!-- Mensaje de completado -->
+    <div *ngIf="!isProcessing && totalCount === completedCount && totalCount > 0" class="completion-message">
+      <span class="material-icons">check_circle</span>
+      <span>Proceso completado exitosamente</span>
     </div>
 
     <div

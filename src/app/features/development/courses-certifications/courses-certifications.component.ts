@@ -1519,9 +1519,9 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
 
   calculateStats() {
     const url: string =
-      endpoint + '/character/' + this.character.id + '/trainings';
+      endpoint + '/character/' + this.character.id + '/full/trainings';
     this.baseService.getItems(url).subscribe((resp: any) => {
-      this.courses = resp;
+      this.courses = resp.formations;
       this.totalCourses = this.courses.length;
       this.totalCertifications = this.certifications.length;
       this.completedCourses = this.courses.filter(

@@ -1,153 +1,119 @@
+// data.service.ts (TimeAdvanceService) - CORREGIDO
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, concat, of, delay, map, finalize } from 'rxjs';
-import { BaseService } from './../../models/services/base/base-service.service';
+import { Observable, of, delay, concat } from 'rxjs';
+import { mergeMap } from 'rxjs/operators';
 import { environment } from '../../../enviroments/environment';
-import { Character } from '../interfaces';
+import { BaseService } from '../../models/services/base/base-service.service';
 import { UserService } from '../../models/services/users/users.service';
+import { AdvanceType, DayEvent, TimeAdvanceRequest, TimeAdvanceResponse, BackendEvent, DayInfo } from '../interfaces';
 
-const endpoint = environment.baseUrlSpring + 'systems';
-
-export interface DayEvent {
-  description: string;
-  action: string;
-  result?: any;
-}
+const endpoint = `${environment.baseUrlSpring}systems`;
 
 @Injectable({
   providedIn: 'root',
 })
-export class DayProgressService {
-  lastTime: string | null = null;
+export class TimeAdvanceService {
+  private characterId: number | null = null;
 
   constructor(
-    private http: HttpClient,
     private baseService: BaseService,
-    private userService: UserService,
-  ) {}
+    private userService: UserService
+  ) {
+    this.characterId = this.userService.user?.persons?.id || null;
+    console.log('🔑 Character ID inicializado:', this.characterId);
+  }
 
-  totalSteps = 0; // 👈 añadimos esto
+  advance(request: TimeAdvanceRequest): Observable<TimeAdvanceResponse> {
+    console.log('🚀 Enviando petición advance:', request);
+    return this.baseService.postItem(`${endpoint}/advance`, request);
+  }
 
-  advanceDay(character: Character): Observable<DayEvent> {
-    const currentDate = new Date(this.userService.system.actualityAt);
-    currentDate.setDate(currentDate.getDate() + 1);
-    const dayOfWeek = currentDate.getDay(); // 0 = domingo, 6 = sábado
+  advanceWithSteps(advanceType: AdvanceType): { events$: Observable<DayEvent>, totalEvents: number } {
+    console.log('📅 advanceWithSteps llamado con tipo:', advanceType);
+    console.log('👤 Character ID:', this.characterId);
 
-    // Rango de fechas de vacaciones
-    const year = currentDate.getFullYear();
-    const summerStart = new Date(year, 5, 25); // 25 junio (mes 5 porque es 0-index)
-    const summerEnd = new Date(year, 8, 10); // 20 septiembre (mes 8)
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'short',
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    };
-    const formattedDate = new Intl.DateTimeFormat('es-ES', options).format(
-      currentDate,
-    );
-    // 👇 Comprobar fin de semana o vacaciones
-    if (
-      dayOfWeek === 0 ||
-      dayOfWeek === 6 ||
-      (currentDate >= summerStart && currentDate <= summerEnd)
-    ) {
-      const wakeup$ = this.baseService
-        .postItem(
-          endpoint +
-            '/weeckend?characterId=' +
-            character.id +
-            '&slim=' +
-            this.userService.system.actualityAt,
-          {},
-        )
-        .pipe(
-          map((response: any) => ({
-            description: `🌅 Despertándote, hoy ${formattedDate} no hay jornada laboral`,
-
-            action: 'class_start',
-            result: response,
-          })),
-        );
-      const processedData$ = this.baseService
-        .getItems(endpoint + '/processed-data?characterId=' + character.id)
-        .pipe(
-          map((response: any) => ({
-            description: '📊 Procesando datos del personaje',
-            action: 'data_processed',
-            result: response,
-          })),
-        );
-      const steps = [wakeup$, processedData$];
-
-      return concat(...steps.map((step) => step.pipe(delay(1000))));
+    if (!this.characterId) {
+      console.error('❌ Character ID not found');
+      throw new Error('Character ID not found');
     }
 
-    // Días laborales
-    const wakeup$ = this.baseService
-      .postItem(endpoint + '/cero_advance?characterId=' + character.id, {})
-      .pipe(
-        map((response: any) => ({
-          description: '🌅 Despertándote',
-          action: 'class_start',
-          result: response,
-        })),
-      );
-
-    const education$ = this.baseService
-      .postItem(endpoint + '/firts_advance?characterId=' + character.id, {})
-      .pipe(
-        map((response: any) => ({
-          description: '📚 Llendo al instituto',
-          action: 'class_start',
-          result: response,
-        })),
-      );
-
-    const educationExit$ = this.baseService
-      .postItem(
-        endpoint +
-          '/seconds_advance?characterId=' +
-          character.id +
-          '&slim=' +
-          this.userService.system.actualityAt,
-        {},
-      )
-      .pipe(
-        map((response: any) => ({
-          description: '📚 Saliendo del instituto',
-          action: 'class_start',
-          result: response,
-        })),
-      );
-    const processedData$ = this.baseService
-      .getItems(endpoint + '/processed-data?characterId=' + character.id)
-      .pipe(
-        map((response: any) => ({
-          description: '📊 Procesando datos del personaje',
-          action: 'data_processed',
-          result: response,
-        })),
-      );
-    const end = {
-      description: '📚 Jornada formación finalizada',
-      action: 'class_start',
-      result: 'response',
+    const request: TimeAdvanceRequest = {
+      characterId: this.characterId,
+      advanceType: advanceType
     };
 
-    // Array dinámico de pasos
-    const steps = [
-      wakeup$,
-      education$,
-      educationExit$,
-      of(end),
-      processedData$,
-    ];
+    let totalEvents = 0;
 
-    // Total dinámico
-    this.totalSteps = steps.length;
+    const events$ = this.advance(request).pipe(
+      mergeMap((response: TimeAdvanceResponse) => {
+        console.log('📦 Respuesta del backend:', response);
 
-    // Delay uniforme
-    return concat(...steps.map((step) => step.pipe(delay(1000))));
+        if (!response.success) {
+          console.error('❌ Respuesta con error:', response.message);
+          totalEvents = 1;
+          return of({
+            type: 'error',
+            title: '❌ Error',
+            description: response.message,
+            energyGain: 0,
+            stressReduction: 0,
+            moneyEarned: 0,
+            xpGained: 0
+          });
+        }
+
+        if (!response.events || response.events.length === 0) {
+          console.warn('⚠️ No hay eventos en la respuesta');
+          totalEvents = 1;
+          return of({
+            type: 'completed',
+            title: response.success ? '✅ Día completado' : '❌ Error',
+            description: response.message,
+            energyGain: response.energyChange || 0,
+            stressReduction: -(response.stressChange || 0),
+            moneyEarned: response.statChanges?.['money'] || 0,
+            xpGained: response.statChanges?.['xp'] || 0
+          });
+        }
+
+        console.log(`📋 Procesando ${response.events.length} eventos`);
+        console.log('📋 Eventos recibidos:', response.events.map(e => ({ type: e.type, title: e.title })));
+
+        // Normalizar eventos
+        const uiEvents: DayEvent[] = response.events.map((backendEvent: BackendEvent) => ({
+          type: backendEvent.type,
+          title: backendEvent.title,
+          description: backendEvent.description,
+          energyGain: backendEvent.energyGain || 0,
+          stressReduction: backendEvent.stressReduction || 0,
+          moneyEarned: backendEvent.moneyEarned || 0,
+          xpGained: backendEvent.xpGained || 0,
+          skillsUnlocked: backendEvent.skillsUnlocked ?? undefined,
+          itemsReceived: backendEvent.itemsReceived ?? undefined,
+          metadata: backendEvent.metadata
+        }));
+
+        totalEvents = uiEvents.length;
+        console.log(`✅ Total eventos a mostrar: ${totalEvents}`);
+
+        // Crear observable con delay entre eventos
+        const eventsWithDelay$ = uiEvents.map((event, index) => {
+          console.log(`⏳ Evento ${index + 1}/${uiEvents.length}: ${event.title}`);
+          return of(event).pipe(delay(index * 1000));
+        });
+
+        return concat(...eventsWithDelay$);
+      })
+    );
+
+    return { events$, totalEvents };
+  }
+
+  getCurrentDayInfo(): Observable<DayInfo> {
+    if (!this.characterId) {
+      throw new Error('Character ID not found');
+    }
+    console.log('📅 Obteniendo info del día para character:', this.characterId);
+    return this.baseService.getItems(`${endpoint}/day-info/${this.characterId}`);
   }
 }

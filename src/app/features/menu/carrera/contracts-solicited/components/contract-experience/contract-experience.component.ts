@@ -595,6 +595,8 @@ showModal = false;
         // Cerrar modales
         this.closeDetailModal();
         this.selectedContract = null;
+        this.userService.reloadData(); // Recargar datos del usuario para actualizar experiencia laboral
+
         // Opcional: Mostrar mensaje de éxito
         // this.showSuccessMessage('Contrato aceptado correctamente');
       },
@@ -628,6 +630,7 @@ onReject(): void {
         // Cerrar modales
         this.closeDetailModal();
         this.selectedContract = null;
+        this.userService.reloadData(); // Recargar datos del usuario para actualizar experiencia laboral
         // Opcional: Mostrar mensaje de éxito
         // this.showSuccessMessage('Contrato rechazado correctamente');
       },

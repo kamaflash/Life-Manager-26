@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+// calendar.component.ts
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CalendarEvent } from '../../core/interfaces';
 import { UserService } from '../../models/services/users/users.service';
@@ -10,7 +11,7 @@ import { UserService } from '../../models/services/users/users.service';
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.scss'],
 })
-export class CalendarComponent implements OnInit {
+export class CalendarComponent implements OnInit, OnChanges {
   @Input() events: CalendarEvent[] = [];
   @Output() daySelected = new EventEmitter<Date>();
   @Output() eventClicked = new EventEmitter<CalendarEvent>();
@@ -24,9 +25,19 @@ export class CalendarComponent implements OnInit {
 
   weekDays = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   toDay: any;
-  selectedDay: Date | null = null; // Día seleccionado por el usuario
+  selectedDay: Date | null = null;
+
+  // Eventos normalizados (con fechas locales)
+  normalizedEvents: CalendarEvent[] = [];
 
   constructor(private userService: UserService) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['events']) {
+      this.normalizeEventDates();
+      this.updateCalendar();
+    }
+  }
 
   ngOnInit(): void {
     this.userService.systemChange.subscribe(() => {
@@ -37,9 +48,68 @@ export class CalendarComponent implements OnInit {
     });
   }
 
+  // 👈 Método para normalizar fechas - VERSIÓN SEGURA
+  private normalizeEventDates(): void {
+    this.normalizedEvents = this.events.map(event => {
+      let year: number, month: number, day: number;
+
+      // Obtener la fecha como string de forma segura
+      let dateString: string;
+
+      if (typeof event.date === 'string') {
+        dateString = event.date;
+      } else if (event.date instanceof Date) {
+        // Si ya es Date, convertir a string ISO
+        dateString = event.date.toISOString();
+      } else {
+        // Fallback: usar la fecha actual
+        console.warn('Fecha inválida para evento:', event);
+        return { ...event, date: new Date() };
+      }
+
+      // Extraer año, mes, día usando regex seguro
+      const dateMatch = dateString.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+      if (dateMatch) {
+        year = parseInt(dateMatch[1]);
+        month = parseInt(dateMatch[2]) - 1; // Mes 0-indexado
+        day = parseInt(dateMatch[3]);
+      } else {
+        // Si no se puede extraer, intentar con Date
+        const fallbackDate = new Date(dateString);
+        year = fallbackDate.getFullYear();
+        month = fallbackDate.getMonth();
+        day = fallbackDate.getDate();
+      }
+
+      // Crear fecha LOCAL con el día correcto (medianoche)
+      const localDate = new Date(year, month, day, 12, 0, 0); // Usar 12:00 para evitar problemas de zona horaria
+
+      console.log(`📅 Evento "${event.title}": original=${dateString} -> fecha normalizada=${localDate.toLocaleDateString()}`);
+
+      return {
+        ...event,
+        date: localDate
+      };
+    });
+
+    console.log('📅 Total eventos normalizados:', this.normalizedEvents.length);
+
+    // Mostrar fechas normalizadas
+    if (this.normalizedEvents.length > 0) {
+      this.normalizedEvents.forEach(e => {
+        const d = e.date as Date;
+        console.log(`  - ${e.title}: ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
+      });
+    }
+  }
+
   updateCalendar(): void {
     this.currentMonth = this.currentDate.getMonth();
     this.currentYear = this.currentDate.getFullYear();
+
+    console.log('📅 Mostrando mes:', this.currentMonth + 1, '/', this.currentYear);
+
     const firstDay = new Date(this.currentYear, this.currentMonth, 1);
     this.firstDayOfMonth = firstDay.getDay();
 
@@ -49,8 +119,7 @@ export class CalendarComponent implements OnInit {
       0,
     ).getDate();
 
-    const startOffset =
-      this.firstDayOfMonth === 0 ? 6 : this.firstDayOfMonth - 1;
+    const startOffset = this.firstDayOfMonth === 0 ? 6 : this.firstDayOfMonth - 1;
     const totalDays = 42;
     this.calendarDays = [];
     for (let i = 0; i < totalDays; i++) {
@@ -62,7 +131,7 @@ export class CalendarComponent implements OnInit {
 
   prevMonth(): void {
     this.currentDate = new Date(this.currentYear, this.currentMonth - 1, 1);
-    this.selectedDay = null; // Limpiar selección al cambiar de mes
+    this.selectedDay = null;
     this.updateCalendar();
   }
 
@@ -91,12 +160,18 @@ export class CalendarComponent implements OnInit {
   }
 
   getEventsForDate(date: Date): CalendarEvent[] {
-    return this.events.filter(
-      (event) =>
-        event.date.getDate() === date.getDate() &&
-        event.date.getMonth() === date.getMonth() &&
-        event.date.getFullYear() === date.getFullYear(),
-    );
+    const filtered = this.normalizedEvents.filter((event) => {
+      const eventDate = event.date as Date;
+      return eventDate.getDate() === date.getDate() &&
+        eventDate.getMonth() === date.getMonth() &&
+        eventDate.getFullYear() === date.getFullYear();
+    });
+
+    if (filtered.length > 0) {
+      console.log(`🎉 ${filtered.length} eventos para el día ${date.getDate()}/${date.getMonth() + 1}:`, filtered.map(e => e.title));
+    }
+
+    return filtered;
   }
 
   onDayClick(date: Date): void {
