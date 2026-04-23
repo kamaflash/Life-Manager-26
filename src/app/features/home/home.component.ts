@@ -279,7 +279,6 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
                 x="175"
                 y="135"
                 text-anchor="middle"
-                font-family="Arial"
                 font-weight="bold"
                 font-size="10"
                 fill="#000"
@@ -307,7 +306,6 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
                 x="295"
                 y="140"
                 text-anchor="middle"
-                font-family="Arial"
                 font-weight="bold"
                 font-size="14"
                 fill="var(--dropdown-text)"
@@ -318,7 +316,6 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
                 x="295"
                 y="160"
                 text-anchor="middle"
-                font-family="Arial"
                 font-size="12"
                 fill="var(--dropdown-text)"
               >

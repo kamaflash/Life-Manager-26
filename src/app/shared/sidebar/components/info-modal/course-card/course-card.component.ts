@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Course } from '../../../../../core/interfaces';
-import { SpinnerComponent } from '../../../../spinner/spinner.component';
 
 @Component({
   selector: 'app-course-card',

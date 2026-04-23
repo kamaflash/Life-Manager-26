@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../../../models/services/users/users.service';
 import { Subject, takeUntil } from 'rxjs';
@@ -197,7 +197,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         filterable: true,
         width: '120px',
         align: 'center',
-        render: (value: string, row: Scholarship) => {
+        render: (value: string, _row: Scholarship) => {
           return {
             text: this.getEducationLevelLabel(value),
             class: this.getEducationLevelBadgeClass(value),
@@ -344,11 +344,11 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
 
   onLoadMore(): void {}
 
-  onSelectionChange(selectedRows: Scholarship[]): void {}
+  onSelectionChange(_selectedRows: Scholarship[]): void {}
 
-  onBulkAction(selectedIds: number[]): void {}
+  onBulkAction(_selectedIds: number[]): void {}
 
-  loadMoreScholarships(page = 0): void {}
+  loadMoreScholarships(_page = 0): void {}
 
   /**
    * Solicitar una beca

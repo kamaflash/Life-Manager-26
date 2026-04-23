@@ -1,4 +1,3 @@
-import { Vacancy } from './../info-modal/job-offer-card/job-offer-card.component';
 import {
   Component,
   Input,
@@ -20,19 +19,11 @@ import { TableConfigService } from '../../../../models/services/table-config.ser
 import { CourseCardComponent } from '../info-modal/course-card/course-card.component';
 import {
   CharacterTrainingDto,
-  CONTRACT_LABELS,
-  Course,
-  WORK_MODALITY_LABELS,
 } from '../../../../core/interfaces';
 import { SnackbarComponent } from '../../../snackbar/snackbar.component';
 import { JobOfferCardComponent } from '../info-modal/job-offer-card/job-offer-card.component';
 import { Subject, takeUntil } from 'rxjs';
 import { finalize } from 'rxjs';
-import {
-  CATEGORY_LABELS,
-  EDUCATION_LABELS,
-  SKILL_LABELS,
-} from '../../../../core/constantes';
 import { ModalComponent } from '../../../modal/modal.component';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../../core/services/i18n.service';
@@ -506,7 +497,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   /** Genera las columnas para la búsqueda de formaciones */
-  private generateColumnsFromCourseSearch(course: any): TableColumn[] {
+  private generateColumnsFromCourseSearch(_course: any): TableColumn[] {
   return [
     {
       key: 'name',
@@ -558,7 +549,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
 }
 
   /** Genera las columnas para los cursos del usuario (training en progreso) */
-  private generateColumnsFromCourse(course: any): TableColumn[] {
+  private generateColumnsFromCourse(_course: any): TableColumn[] {
     return [
       {
         key: 'trainingName',
@@ -674,8 +665,8 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     console.log('Filas seleccionadas:', selectedRows.length);
   }
 
-  onBulkAction(selectedIds: any[]) {
-    console.log('Acción masiva en:', selectedIds);
+  onBulkAction(_selectedIds: any[]) {
+    console.log('Acción masiva en:', _selectedIds);
   }
 
   onPlusData(selectedIds: any) {
@@ -726,7 +717,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     );
     this.showSaveNotification = false;
     this.isLoading = true;
-    this.baseService.postItem(url, entity).subscribe((resp: any) => {
+    this.baseService.postItem(url, entity).subscribe((_resp: any) => {
       this.userService.pa = pa - 2;
       this.refreshDataJobs();
       setTimeout(() => {
@@ -752,7 +743,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
       event,
       this.userService.user?.persons?.id,
     );
-    this.baseService.postItem(url, payload).subscribe((resp: any) => {
+    this.baseService.postItem(url, payload).subscribe((_resp: any) => {
       this.userService.pa = pa - 2;
       this.refreshDataCourse();
       setTimeout(() => {
@@ -933,7 +924,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   sharedJobs(vacancie: any) {
-    const pa: number = JSON.parse(sessionStorage.getItem('pa')!);
     const url: string = endpoint + '/vacancies/subscribe';
     this.isLoading = true;
     let application: any;

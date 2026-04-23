@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
   imports: [CommonModule, TranslatePipe],
   template: `
     <div
-      style="position: fixed; top: 0; left: 0; width: 100%; background: red; color: white; padding: 10px; z-index: 9999; font-family: monospace; font-size: 12px;"
+      style="position: fixed; top: 0; left: 0; width: 100%; background: red; color: white; padding: 10px; z-index: 9999;  font-size: 12px;"
     >
       <h3>Prueba de Traducción del Sidebar</h3>
 

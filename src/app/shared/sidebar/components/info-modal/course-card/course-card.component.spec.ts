@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CourseCardComponent } from './course-card.component';
-import { EventEmitter } from '@angular/core';
 
 describe('CourseCardComponent', () => {
   let component: CourseCardComponent;

@@ -18,6 +18,7 @@ export default defineConfig([
     processor: angular.processInlineTemplates,
     rules: {
       "@angular-eslint/template/prefer-control-flow": "off",
+      "@typescript-eslint/no-explicit-any": "off",
       "@angular-eslint/template/click-events-have-key-events": "off",
       "@angular-eslint/template/interactive-supports-focus": "off",
       "@angular-eslint/directive-selector": [
@@ -44,6 +45,8 @@ export default defineConfig([
       angular.configs.templateRecommended,
       angular.configs.templateAccessibility,
     ],
-    rules: {},
+    rules: {
+      "@angular-eslint/template/prefer-control-flow": "off",
+    },
   }
 ]);

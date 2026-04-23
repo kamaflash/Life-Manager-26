@@ -11,8 +11,6 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { UserService } from '../../models/services/users/users.service';
-import { sumarUnDia } from '../../core/utils';
-import { SpinnerComponent } from '../spinner/spinner.component';
 import { Subject, takeUntil } from 'rxjs';
 import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';

@@ -153,7 +153,7 @@ export class InfoProductComponent implements OnInit {
     }
 
     this.isLoading = true;
-    const url = `${endpoint}/delete/${this.inventoryItemId}`;
+    // const url = `${endpoint}/delete/${this.inventoryItemId}`;
 
     // this.baseService.deleteItem(url).subscribe({
     //   next: (response: any) => {

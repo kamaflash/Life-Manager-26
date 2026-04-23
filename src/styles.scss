@@ -199,7 +199,7 @@
   body {
     margin: 0;
     font-family:
-      Inter,
+      'Inter',
       ui-sans-serif,
       system-ui,
       -apple-system,
@@ -1358,7 +1358,6 @@
     box-shadow: 0 10px 25px oklch(0.08 0.02 260 / 0.2);
   }
   .date-section {
-    font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
     letter-spacing: -0.025em;
   }
   /* ── Strength bars ── */
