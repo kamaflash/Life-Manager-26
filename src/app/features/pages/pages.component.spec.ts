@@ -15,6 +15,7 @@ import { StatusPageComponent } from '../profile/eyelashes/status-page/status-pag
 import { SkillsPageComponent } from '../profile/eyelashes/skills-page/skills-page.component';
 import { EducationPageComponent } from '../profile/eyelashes/education-page/education-page.component';
 import { WorkPageComponent } from '../profile/eyelashes/work-page/work-page.component';
+import { I18nService } from '../../core/services/i18n.service';
 
 describe('ProfileComponent', () => {
   let component: ProfileComponent;
@@ -48,6 +49,11 @@ describe('ProfileComponent', () => {
     };
     mockBaseService = {};
 
+    const mockI18nService = {
+      translate: jasmine.createSpy('translate').and.returnValue('translated'),
+      init: jasmine.createSpy('init'),
+    };
+
     await TestBed.configureTestingModule({
       imports: [
         CommonModule,
@@ -61,6 +67,7 @@ describe('ProfileComponent', () => {
       providers: [
         { provide: UserService, useValue: mockUserService },
         { provide: BaseService, useValue: mockBaseService },
+        { provide: I18nService, useValue: mockI18nService },
       ],
     }).compileComponents();
 

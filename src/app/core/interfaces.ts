@@ -910,11 +910,14 @@ export interface Scholarship {
 }
 // types/advance.types.ts
 export enum AdvanceType {
-  NORMAL_DAY = 'NORMAL_DAY',
-  WEEKEND = 'WEEKEND',
-  VACATION = 'VACATION',
-  WORK_SHIFT = 'WORK_SHIFT',
-  STUDY_SESSION = 'STUDY_SESSION'
+    NORMAL_DAY = "NORMAL_DAY",
+    WEEKEND = "WEEKEND",
+    VACATION = "VACATION",
+    WORK_SHIFT = "WORK_SHIFT",
+    STUDY_SESSION = "STUDY_SESSION",
+    SLEEP = "SLEEP",
+    FAST_TRAVEL = "FAST_TRAVEL",
+    MONTH_END = "MONTH_END"  // ← Este es el que necesitas
 }
 
 export interface TimeAdvanceRequest {
@@ -924,14 +927,26 @@ export interface TimeAdvanceRequest {
   forceAdvance?: boolean;
 }
 
+// core/interfaces.ts
 export interface DayInfo {
-  dayName: string;
-  dayOfWeek: number;
-  isWeekend: boolean;
-  isVacation: boolean;
-  isHoliday: boolean;
-  season: string;
-  weather?: string;
+    dayName: string;
+    dayOfWeek: number;
+    isWeekend: boolean;
+    isVacation: boolean;
+    isHoliday: boolean;
+    season: string;
+    // ✨ Nuevos campos (coinciden con el DTO)
+    currentDay: number;
+    currentMonth: number;
+    currentYear: number;
+    daysInMonth: number;
+    isLastDayOfMonth: boolean;
+    isLastWeekOfMonth: boolean;
+    isLastThreeDays: boolean;
+    daysUntilEndOfMonth: number;
+    monthProgress: number;
+    isPayDay: boolean;
+    isMonthEndEvent: boolean;
 }
 // interfaces/time-advance.interface.ts
 // interfaces.ts - Corrige las definiciones duplicadas
@@ -961,6 +976,8 @@ export interface BackendEvent {
   skillsUnlocked: string[] | null;
   itemsReceived: any[] | null;
   metadata: any;
+  date: string; // ← Agregar fecha actualizada
+
 }
 
 // Interfaz para eventos que muestra la UI

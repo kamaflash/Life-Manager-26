@@ -1,5 +1,25 @@
 <div class="modal-overlay">
   <div class="modal-container modal-theme">
+    <!-- ✨ HEADER CON FECHA -->
+    <div class="modal-header">
+      <div class="date-header">
+        <div class="date-icon" [style.backgroundColor]="getDayTypeColor()">
+          <span class="material-icons">{{ getDayTypeIcon() }}</span>
+        </div>
+        <div class="date-info">
+          <h2 class="date-title">{{ formattedDate || 'Cargando fecha...' }}</h2>
+          <p class="date-subtitle">
+            <span class="material-icons">info</span>
+            {{ getSubtitleText() }}
+          </p>
+        </div>
+      </div>
+      <button class="close-button" (click)="onClose()" *ngIf="!isProcessing">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <!-- Barra de progreso -->
     <div class="progress-bar-container">
       <div class="progress-bar-wrapper">
         <div class="progress-bar" [style.width.%]="animatedPercentage"></div>
@@ -16,19 +36,6 @@
         </span>
         <span class="log-message" [title]="log.message">{{ log.message }}</span>
       </div>
-    </div>
-
-    <!-- Mensaje de completado -->
-    <div *ngIf="!isProcessing && totalCount === completedCount && totalCount > 0" class="completion-message">
-      <span class="material-icons">check_circle</span>
-      <span>Proceso completado exitosamente</span>
-    </div>
-
-    <div
-      *ngIf="!isProcessing && totalCount === completedCount"
-      class="completion-message"
-    >
-      Proceso completado exitosamente.
     </div>
   </div>
 </div>

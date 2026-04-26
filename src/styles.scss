@@ -73,25 +73,25 @@
   --status-excellent:  oklch(0.58 0.2 295);
 }
 .theme-indigo2 {
-  --bg:                oklch(0.15 0.015 260);
-  --text:              oklch(0.91 0.01 250);
+ --bg:                oklch(0.12 0.005 260);
+  --text:              oklch(1 0 0);
   --text-button:       oklch(1 0 0);
-  --muted:             oklch(0.72 0.01 250);
+  --muted:             oklch(0.65 0.005 250);
   --header-grad:       linear-gradient(90deg, oklch(0.6 0.22 265), oklch(0.55 0.22 265), oklch(0.68 0.16 255));
-  --dropdown-bg:       oklch(0.18 0.015 260);
-  --dropdown-text:     oklch(0.91 0.01 250);
-  --dropdown-hover:    oklch(1 0 0 / 0.1);
+  --dropdown-bg:       oklch(0.16 0.005 260 / 0.96);
+  --dropdown-text:     oklch(1 0 0);
+  --dropdown-hover:    oklch(1 0 0 / 0.08);
   --btn-primary-bg:    linear-gradient(135deg, oklch(0.6 0.22 265), oklch(0.55 0.22 265));
   --btn-primary-text:  oklch(1 0 0);
   --btn-primary-border:oklch(1 0 0 / 0.15);
   --btn-bg:            oklch(1 0 0 / 0.06);
   --btn-bg-hover:      oklch(1 0 0 / 0.09);
-  --border:            oklch(0.55 0.22 265);
+  --border:            oklch(0.72 0.2 135);
   --text-alert:        oklch(0.91 0.06 300);
-  --status-bad:        oklch(0.62 0.22 25);
-  --status-warning:    oklch(0.78 0.16 75);
-  --status-good:       oklch(0.58 0.2 145);
-  --status-info:       oklch(0.6 0.22 265);
+  --status-bad:        oklch(0.65 0.2 25);
+  --status-warning:    oklch(0.72 0.18 75);
+  --status-good:       oklch(0.72 0.2 135);
+  --status-info:       oklch(0.65 0.18 225);
   --status-excellent:  oklch(0.67 0.18 295);
 }
 /* ── Emerald ── */
@@ -141,16 +141,16 @@
 }
 /* ── Rose ── */
 .theme-rose {
-  --bg:                oklch(0.98 0.002 250);
-  --text:              oklch(0.2 0.01 250);
+  --bg:                oklch(1 0 0);
+  --text:              oklch(0.16 0.01 250);
   --text-button:       oklch(1 0 0);
-  --muted:             oklch(0.6 0.005 250);
+  --muted:             oklch(0.52 0.01 250);
   --header-grad:       linear-gradient(90deg, oklch(0.7 0.2 55), oklch(0.56 0.26 345), oklch(0.52 0.22 300));
-  --dropdown-bg:       oklch(1 0 0);
-  --dropdown-text:     oklch(0.2 0.01 250);
-  --dropdown-hover:    oklch(0 0 0 / 0.05);
+  --dropdown-bg:       oklch(1 0 0 / 0.96);
+  --dropdown-text:     oklch(0.16 0.01 250);
+  --dropdown-hover:    oklch(0 0 0 / 0.04);
   --btn-primary-bg:    linear-gradient(135deg, oklch(0.62 0.22 240), oklch(0.52 0.22 250));
-  --btn-primary-text:  oklch(1 0 0);
+ --btn-primary-text:  oklch(1 0 0);
   --btn-primary-border:oklch(0 0 0 / 0.06);
   --btn-bg:            oklch(0 0 0 / 0.04);
   --btn-bg-hover:      oklch(0 0 0 / 0.06);
@@ -164,24 +164,24 @@
 }
 .theme-rose2 {
   --bg:                oklch(0.12 0.005 260);
-  --text:              oklch(0.96 0.005 250);
+  --text:              oklch(1 0 0);
   --text-button:       oklch(1 0 0);
-  --muted:             oklch(0.68 0.005 250);
+  --muted:             oklch(0.65 0.005 250);
   --header-grad:       linear-gradient(90deg, oklch(0.7 0.2 55), oklch(0.56 0.26 345), oklch(0.52 0.22 300));
-  --dropdown-bg:       oklch(0.16 0.005 260);
-  --dropdown-text:     oklch(0.96 0.005 250);
-  --dropdown-hover:    oklch(1 0 0 / 0.1);
+  --dropdown-bg:       oklch(0.16 0.005 260 / 0.96);
+  --dropdown-text:     oklch(1 0 0);
+  --dropdown-hover:    oklch(1 0 0 / 0.08);
   --btn-primary-bg:    linear-gradient(135deg, oklch(0.62 0.22 240), oklch(0.52 0.22 250));
   --btn-primary-text:  oklch(1 0 0);
   --btn-primary-border:oklch(1 0 0 / 0.15);
   --btn-bg:            oklch(1 0 0 / 0.06);
   --btn-bg-hover:      oklch(1 0 0 / 0.09);
-  --border:            oklch(0.56 0.26 345);
+  --border:            oklch(0.72 0.2 135);
   --text-alert:        oklch(0.91 0.06 300);
-  --status-bad:        oklch(0.58 0.24 25);
+  --status-bad:        oklch(0.65 0.2 25);
   --status-warning:    oklch(0.72 0.18 75);
-  --status-good:       oklch(0.64 0.18 145);
-  --status-info:       oklch(0.62 0.22 240);
+  --status-good:       oklch(0.72 0.2 135);
+  --status-info:       oklch(0.65 0.18 225);
   --status-excellent:  oklch(0.67 0.18 295);
 }
 /* ============================================================
@@ -662,9 +662,9 @@
     background: var(--dropdown-bg);
     border: 1px solid var(--btn-primary-border);
   }
-  .theme-text         { color: var(--text); }
-  .theme-text-subtle  { color: var(--text); opacity: 0.9; }
-  .theme-text-secondary { color: var(--text); opacity: 0.8; }
+  .theme-text         { color: var(--dropdown-text); }
+  .theme-text-subtle  { color: var(--dropdown-text); opacity: 0.9; }
+  .theme-text-secondary { color: var(--dropdown-text); opacity: 0.8; }
   .theme-muted        { color: var(--muted); }
   .theme-border       { border-color: var(--btn-primary-border); }
   .theme-border-accent { border-color: var(--muted); }
@@ -681,22 +681,32 @@
   .theme-status-bad {
     background: color-mix(in oklch, var(--status-bad) 20%, transparent);
     color: var(--status-bad);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.5rem;
   }
   .theme-status-warning {
     background: color-mix(in oklch, var(--status-warning) 20%, transparent);
     color: var(--status-warning);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.5rem;
   }
   .theme-status-good {
     background: color-mix(in oklch, var(--status-good) 20%, transparent);
     color: var(--status-good);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.5rem;
   }
   .theme-status-info {
     background: color-mix(in oklch, var(--status-info) 20%, transparent);
     color: var(--status-info);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.5rem;
   }
   .theme-status-excellent {
     background: color-mix(in oklch, var(--status-excellent) 20%, transparent);
     color: var(--status-excellent);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.5rem;
   }
   .theme-status-bad-text       { color: var(--status-bad); }
   .theme-status-warning-text   { color: var(--status-warning); }
@@ -1445,7 +1455,7 @@
   align-items: center;
   padding: 1rem;
   background: var(--dropdown-bg);
-  border: 1px solid var(--btn-primary-border);
+
   border-radius: 0.75rem;
   margin-bottom: 1rem;
   flex-wrap: wrap;
@@ -1489,7 +1499,6 @@
   width: 100%;
   padding: 0.5rem 2.5rem 0.5rem 2.5rem;
   background: var(--btn-bg);
-  border: 1px solid var(--btn-primary-border);
   border-radius: 0.5rem;
   color: var(--text);
   font-size: 0.875rem;
@@ -1807,7 +1816,6 @@
 
 /* Vista tabla */
 .table-view {
-  border: 1px solid var(--btn-primary-border);
   border-radius: 0.75rem;
   overflow: hidden;
   background: var(--dropdown-bg);
@@ -1831,7 +1839,6 @@
 }
 
 .data-table thead {
-  background: var(--btn-bg);
   border-bottom: 2px solid var(--btn-primary-border);
 }
 
@@ -2358,7 +2365,6 @@
   align-items: center;
   padding: 1rem;
   background: var(--dropdown-bg);
-  border: 1px solid var(--btn-primary-border);
   border-radius: 0.75rem;
   margin-top: 1rem;
   flex-wrap: wrap;
@@ -2638,5 +2644,200 @@ td {
 
   &.align-right {
     text-align: right;
+  }
+}
+/* ============================================================
+   TYPOGRAPHY SCALE - Sistema de tamaños consistente
+   ============================================================ */
+:root {
+  /* Escala tipográfica base (rem) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+
+  /* Pesos de fuente */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Alturas de línea */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+}
+
+/* ============================================================
+   TYPOGRAPHY BASE - Aplicar a toda la aplicación
+   ============================================================ */
+@layer base {
+  html {
+    font-size: 16px; /* Base para rem */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: var(--text-base);
+    font-weight: var(--font-normal);
+    line-height: var(--leading-normal);
+  }
+
+  /* Encabezados */
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+  }
+
+  h4 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+  }
+
+  h5, h6 {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+  }
+
+  /* Texto pequeño */
+  small, .text-small {
+    font-size: var(--text-sm);
+  }
+
+  .text-xs-custom {
+    font-size: var(--text-xs);
+  }
+
+  /* Texto muted */
+  .text-muted, .theme-muted {
+    font-size: var(--text-sm);
+  }
+
+  /* Botones y elementos de formulario */
+  button, .button, .btn {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+  }
+
+  /* Inputs */
+  input, select, textarea {
+    font-size: var(--text-sm);
+  }
+
+  /* Links */
+  a {
+    font-size: inherit;
+  }
+
+  /* Listas */
+  ul, ol {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  /* Código */
+  code, pre {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ============================================================
+   Ajustes específicos para componentes del sidebar
+   ============================================================ */
+@layer components {
+  /* Sidebar - textos más pequeños pero legibles */
+  .sidebar {
+    .accordion-header {
+      font-size: var(--text-sm);
+    }
+
+    .action-item {
+      .action-name {
+        font-size: var(--text-sm);
+      }
+
+      .action-description {
+        font-size: var(--text-xs);
+      }
+
+      .action-cost {
+        font-size: var(--text-xs);
+      }
+    }
+
+    .category-name {
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+    }
+  }
+
+  /* Tarjetas de trabajo */
+  .auth-card {
+    h4 {
+      font-size: var(--text-base);
+    }
+
+    .text-sm {
+      font-size: var(--text-sm);
+    }
+
+    .text-xs {
+      font-size: var(--text-xs);
+    }
+  }
+
+  /* Métricas de trabajo */
+  .work-metric {
+    .text-xs {
+      font-size: var(--text-xs);
+    }
+
+    .text-xl {
+      font-size: var(--text-xl);
+    }
+  }
+
+  /* Tabs */
+  .tab-button {
+    font-size: var(--text-sm);
+  }
+
+  /* Footer */
+  .theme-footer-text {
+    font-size: var(--text-xs);
+  }
+
+  /* Badges */
+  .badge, .status-badge {
+    font-size: var(--text-xs);
+  }
+
+  /* Stats counters */
+  .summary-counter {
+    .text-lg {
+      font-size: var(--text-lg);
+    }
+
+    .text-xs {
+      font-size: var(--text-xs);
+    }
   }
 }

@@ -46,14 +46,14 @@
         >
           <button
             type="button"
-            class="accordion-header w-full flex items-center justify-between p-3 theme-bg hover:bg-opacity-80 transition-all duration-200"
+            class="accordion-header w-full flex items-center justify-between p-2 theme-bg hover:bg-opacity-80 transition-all duration-200"
             (click)="toggleAccordion(i)"
             [attr.aria-expanded]="isExpanded(i)"
           >
-            <div class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
               <!-- Ícono de categoría (también abre modal) -->
               <div
-                [ngClass]="'category-icon-' + category.color"
+
                 class="flex-shrink-0"
                 (click)="openModal(category)"
               >

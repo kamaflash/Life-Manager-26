@@ -15,15 +15,11 @@ describe('SkillsPageComponent', () => {
     fixture = TestBed.createComponent(SkillsPageComponent);
     component = fixture.componentInstance;
 
-    // Mock de character con skills como objetos completos
+    // Mock de character
     component.character = {
       id: 1,
       name: 'Test Character',
-      skills: {
-        math_logic: { keyValue: 'math_logic', level: 1, xp: 80, locked: false },
-        creativity: { keyValue: 'creativity', level: 2, xp: 70, locked: false },
-        leadership: { keyValue: 'leadership', level: 3, xp: 60, locked: true },
-      },
+      skills: {},
     } as unknown as Character;
 
     fixture.detectChanges();
@@ -33,30 +29,27 @@ describe('SkillsPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should return an array of skills', () => {
-    const skillsArray = component.getSkillsArray();
-    expect(skillsArray.length).toBe(3);
-    expect(skillsArray[0]).toEqual({
-      keyValue: 'math_logic',
-      level: 1,
-      xp: 80,
-      locked: false,
-    });
+  it('should initialize with default config', () => {
+    expect(component.config.viewMode).toBe('table');
+    expect(component.config.itemsPerPage).toBe(10);
+    expect(component.config.showFilters).toBe(true);
+    expect(component.config.showSearch).toBe(true);
+    expect(component.config.showActions).toBe(true);
+    expect(component.config.selectable).toBe(false);
+    expect(component.config.stickyHeader).toBe(true);
   });
 
-  it('should return correct icon for each skill', () => {
-    expect(component.getSkillIcon('math_logic')).toBe('calculate');
-    expect(component.getSkillIcon('creativity')).toBe('palette');
-    expect(component.getSkillIcon('leadership')).toBe('star');
-    expect(component.getSkillIcon('unknown')).toBe('psychology'); // default
-  });
-
-  it('should return correct label for each skill', () => {
-    expect(component.getSkillLabel('math_logic')).toBe('Matemáticas y Lógica');
-    expect(component.getSkillLabel('creativity')).toBe('Creatividad');
-    expect(component.getSkillLabel('leadership')).toBe('Liderazgo');
-    expect(component.getSkillLabel('unknown_skill')).toBe('UNKNOWN SKILL'); // fallback
-    expect(component.getSkillLabel(null)).toBe('—');
-    expect(component.getSkillLabel(undefined)).toBe('—');
+  it('should initialize default properties', () => {
+    expect(component.skills).toEqual([]);
+    expect(component.loading).toBe(false);
+    expect(component.totalItems).toBe(0);
+    expect(component.totalPages).toBe(0);
+    expect(component.pageSelect).toBe(0);
+    expect(component.pageSize).toBe(10);
+    expect(component.sortBy).toBe('keyValue');
+    expect(component.sortDir).toBe('asc');
+    expect(component.searchKeyword).toBe('');
+    expect(component.showDetails).toBe(false);
+    expect(component.selectedSkill).toBe(null);
   });
 });

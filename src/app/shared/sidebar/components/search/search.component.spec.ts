@@ -15,6 +15,7 @@ import { SnackbarComponent } from '../../../snackbar/snackbar.component';
 import { JobOfferCardComponent } from '../info-modal/job-offer-card/job-offer-card.component';
 import { ModalComponent } from '../../../modal/modal.component';
 import { CommonModule } from '@angular/common';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 describe('SearchComponent', () => {
   let component: SearchComponent;
@@ -54,6 +55,11 @@ describe('SearchComponent', () => {
         .and.returnValue([]),
     };
 
+    const mockI18nService = {
+      translate: jasmine.createSpy('translate').and.returnValue('translated text'),
+      init: jasmine.createSpy('init'),
+    };
+
     await TestBed.configureTestingModule({
       imports: [
         TableComponent,
@@ -67,6 +73,7 @@ describe('SearchComponent', () => {
         { provide: UserService, useValue: mockUserService },
         { provide: BaseService, useValue: mockBaseService },
         { provide: TableConfigService, useValue: mockTableConfig },
+        { provide: I18nService, useValue: mockI18nService },
       ],
     }).compileComponents();
 
@@ -84,17 +91,17 @@ describe('SearchComponent', () => {
     expect(component.account).toEqual(mockUserService.user.persons.accounts[0]);
   });
 
-  it('should call baseService.getItems in loadCoursesCourse', fakeAsync(() => {
+  it('should call baseService.getItems in loadCourses', fakeAsync(() => {
     component.typeSearch = 'course';
-    component.loadCoursesCourse();
+    component.loadCourses();
     tick();
     expect(mockBaseService.getItems).toHaveBeenCalled();
     expect(component.courses).toEqual([]);
   }));
 
-  it('should call baseService.getItems in loadCoursesJobs', fakeAsync(() => {
+  it('should call baseService.getItems in loadCourses for jobs', fakeAsync(() => {
     component.typeSearch = 'searchJobs';
-    component.loadCoursesJobs();
+    component.loadCourses();
     tick();
     expect(mockBaseService.getItems).toHaveBeenCalled();
   }));

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InventaryPageComponent } from './inventary-page.component';
+import { InventoryPageComponent } from './inventary-page.component';
 
-describe('InventaryPageComponent', () => {
-  let component: InventaryPageComponent;
-  let fixture: ComponentFixture<InventaryPageComponent>;
+describe('InventoryPageComponent', () => {
+  let component: InventoryPageComponent;
+  let fixture: ComponentFixture<InventoryPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InventaryPageComponent],
+      imports: [InventoryPageComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(InventaryPageComponent);
+    fixture = TestBed.createComponent(InventoryPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

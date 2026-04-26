@@ -35,29 +35,27 @@ describe('EducationPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should return grouped interests correctly', () => {
-    const groups = component.getInterestGroups();
-    expect(groups.length).toBe(3);
-
-    expect(groups[0].category).toBe('Intereses Profesionales');
-    expect(groups[0].items).toContain('technology');
-
-    expect(groups[1].category).toBe('Metas a Largo Plazo');
-    expect(groups[1].items).toContain('stable_career');
-    expect(groups[1].items).toContain('travel');
-
-    expect(groups[2].category).toBe('Metas Inmediatas');
-    expect(groups[2].items).toContain('finish_studies');
+  it('should initialize with default config', () => {
+    expect(component.config.viewMode).toBe('table');
+    expect(component.config.itemsPerPage).toBe(50);
+    expect(component.config.showFilters).toBe(true);
+    expect(component.config.showSearch).toBe(true);
+    expect(component.config.showActions).toBe(true);
+    expect(component.config.selectable).toBe(false);
+    expect(component.config.stickyHeader).toBe(true);
   });
 
-  it('should return correct label for known interest', () => {
-    expect(component.getInterestLabel('technology')).toBe('Tecnología');
-    expect(component.getInterestLabel('stable_career')).toBe('Carrera estable');
-  });
-
-  it('should return formatted label for unknown interest', () => {
-    expect(component.getInterestLabel('unknown_interest')).toBe(
-      'unknown interest',
-    );
+  it('should initialize default properties', () => {
+    expect(component.columns).toEqual([]);
+    expect(component.actions).toEqual([]);
+    expect(component.totalItems).toBe(0);
+    expect(component.pageSelect).toBe(0);
+    expect(component.trainingId).toBe(null);
+    expect(component.showSaveNotification).toBe(false);
+    expect(component.showDetails).toBe(false);
+    expect(component.isLoading).toBe(false);
+    expect(component.isLoadingStudy).toBe(false);
+    expect(component.pa).toBe(0);
+    expect(component.isProcessable).toBe(true);
   });
 });

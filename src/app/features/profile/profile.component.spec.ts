@@ -5,6 +5,7 @@ import { UserService } from '../../models/services/users/users.service';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { Character } from '../../core/interfaces';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { I18nService } from '../../core/services/i18n.service';
 
 describe('ProfileComponent', () => {
   let component: ProfileComponent;
@@ -35,11 +36,17 @@ describe('ProfileComponent', () => {
 
     baseServiceMock = {};
 
+    const i18nServiceMock = {
+      translate: jasmine.createSpy('translate').and.returnValue('translated'),
+      init: jasmine.createSpy('init'),
+    };
+
     await TestBed.configureTestingModule({
       imports: [ProfileComponent],
       providers: [
         { provide: UserService, useValue: userServiceMock },
         { provide: BaseService, useValue: baseServiceMock },
+        { provide: I18nService, useValue: i18nServiceMock },
       ],
       schemas: [NO_ERRORS_SCHEMA], // 👈 ignora hijos standalone (clave)
     }).compileComponents();

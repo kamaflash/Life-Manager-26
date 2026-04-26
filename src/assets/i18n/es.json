@@ -1160,6 +1160,7 @@
     "present": "Actualidad",
     "performance": "Rendimiento",
     "performanceLevel": "Nivel de rendimiento",
+    "payrolls": "Nóminas",
     "satisfaction": "Satisfacción",
     "stressLevel": "Nivel de estrés",
     "achievements": "Logros",
@@ -1193,7 +1194,7 @@
     "hoursPerWeek": "h/semana",
     "yes": "Sí",
     "no": "No",
-    "activeJobs": "Trabajo",
+    "activeJobs": "Actualmente",
     "noVacancyData": "No hay información de la vacante disponible",
     "info": "Información",
     "events": "Eventos",
@@ -1201,8 +1202,76 @@
     "noEvents": "No hay eventos programados",
     "noMissions": "No hay misiones activas",
     "noActiveJobs": "Sin trabajos activos",
-    "noActiveJobsDescription": "Actualmente no tienes ningún trabajo activo"
+    "noActiveJobsDescription": "Actualmente no tienes ningún trabajo activo",
+    "experienceTitle": "Experiencia Laboral",
+    "experienceSubtitle": "Gestiona tu carrera profesional, postulaciones y ofertas de trabajo",
+    "pending": "Pendientes",
+    "yearlyIncome": "Ingresos anuales",
+    "searchJobs": "Buscar trabajos...",
+    "searchOffers": "Buscar ofertas...",
+    "inactive": "Inactivo",
+    "year": "año",
+    "month": "mes",
+    "myJobs": "Mis trabajos",
+    "applications": "Postulaciones",
+    "offers": "Ofertas",
+    "jobDetail": "Detalle del trabajo",
+    "monthlyPay": "Pago mensual",
+    "description": "Descripción",
+    "totalJobs": "Total trabajos",
+    "careerStart": "Inicio carrera",
+    "totalPromotions": "Total promociones",
+    "activeTab": "Pestaña activa",
+    "noJobsFound": "No se encontraron trabajos",
+    "noApplications": "No hay postulaciones",
+    "noOffers": "No hay ofertas disponibles",
+    "applyNow": "Postular ahora",
+    "relevance": "Relevancia",
+    "date": "Fecha",
+    "backToJobs": "Volver a trabajos",
+    "match": "coincidencia",
+    "contractTypes": {
+      "FULL_TIME": "Jornada completa",
+      "PART_TIME": "Jornada parcial",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Prácticas",
+      "TEMPORARY": "Temporal"
+    },
+    "workModalities": {
+      "REMOTE": "Remoto",
+      "HYBRID": "Híbrido",
+      "ONSITE": "Presencial"
+    },
+
+    "workingDays": {
+      "MONDAY": "Lunes",
+      "TUESDAY": "Martes",
+      "WEDNESDAY": "Miércoles",
+      "THURSDAY": "Jueves",
+      "FRIDAY": "Viernes",
+      "SATURDAY": "Sábado",
+      "SUNDAY": "Domingo"
+    },
+    "applicationStatus": {
+      "applied": "Postuladas",
+      "interview": "Entrevista",
+      "offer": "Oferta",
+      "accepted": "Aceptadas",
+      "rejected": "Rechazadas"
+    },
+    "missionStatus": {
+      "ACTIVE": "Activa",
+      "PENDING": "Pendiente",
+      "COMPLETED": "Completada",
+      "FAILED": "Fallida"
+    },
+    "eventStatus": {
+      "COMPLETED": "Completado",
+      "PENDING": "Pendiente",
+      "CANCELLED": "Cancelado"
+    }
   },
+
   "rightSidebar": {
     "controlPanel": "Panel de Control",
     "statistics": "Estadísticas",
@@ -1467,5 +1536,22 @@
     "onsite": "Presencial",
     "remote": "Remoto",
     "hybrid": "Híbrido"
-  }
+  },
+  "payrolls": {
+    "columns": {
+      "period": "Período",
+      "jobTitle": "Puesto",
+      "company": "Empresa",
+      "baseSalary": "Salario base",
+      "bonus": "Bonus",
+      "deductions": "Deducciones",
+      "netSalary": "Neto",
+      "hoursWorked": "Horas",
+      "daysWorked": "Días",
+      "status": "Estado",
+      "createdAt": "Fecha"
+    }
+    }
+
 }
+

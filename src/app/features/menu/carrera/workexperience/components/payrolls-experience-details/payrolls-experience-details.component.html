@@ -1,0 +1,132 @@
+<div class="payrolls-container space-y-6">
+
+  <!-- Vista de lista (tabla) -->
+  <div *ngIf="!showDetail">
+    <!-- Tabla de nóminas -->
+    <app-table
+      [columns]="columns"
+      [data]="payrolls"
+      [actions]="actions"
+      [config]="config"
+      [totalItems]="totalItems"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+      (loadMore)="onLoadMore()"
+      (selectionChange)="onSelectionChange($event)"
+      (onBulkAction)="onBulkAction($event)"
+      (onPlusData)="onPlusData($event)"
+      (sortChange)="onBackendSort($event)"
+      (filterChange)="onBackendFilter($event)"
+      (searchChange)="onBackendSearch($event)"
+    ></app-table>
+  </div>
+
+  <!-- Vista de detalle -->
+  <div *ngIf="showDetail && selectedPayroll" class="animate-fade-in">
+  <!-- Botón volver -->
+  <button class="flex items-center gap-2 mb-6 px-4 py-2 rounded-xl theme-card border theme-border theme-text text-sm hover:shadow-md transition-all"
+          (click)="closeDetail()">
+    <span class="material-icons">arrow_back</span>
+    Volver a la lista
+  </button>
+
+  <!-- Nómina minimalista -->
+  <div class="max-w-3xl mx-auto">
+    <div class="theme-card rounded-2xl overflow-hidden">
+
+      <!-- Encabezado simple -->
+      <div class="px-6 py-5 border-b theme-border">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-xl font-semibold theme-text">Nómina</h2>
+            <p class="text-xs theme-muted mt-0.5">{{ formatPeriod(selectedPayroll.periodStart, selectedPayroll.periodEnd) }}</p>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-bold theme-status-good-text">{{ formatCurrency(selectedPayroll.netSalary) }}</div>
+            <div class="text-[10px] theme-muted uppercase">Neto a percibir</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información básica -->
+      <div class="px-6 py-4 border-b theme-border">
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <span class="text-xs theme-muted block">Empresa</span>
+            <span class="font-medium theme-text">{{ selectedPayroll.companyName }}</span>
+          </div>
+          <div>
+            <span class="text-xs theme-muted block">Empleado</span>
+            <span class="font-medium theme-text">{{ character?.name || 'Empleado' }} {{ character?.lastName || '' }}</span>
+          </div>
+          <div>
+            <span class="text-xs theme-muted block">Puesto</span>
+            <span class="font-medium theme-text">{{ selectedPayroll.jobTitle }}</span>
+          </div>
+          <div>
+            <span class="text-xs theme-muted block">Estado</span>
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-medium"
+                  [style.background]="getStatusColor(selectedPayroll.status) + '15'"
+                  [style.color]="getStatusColor(selectedPayroll.status)">
+              {{ getStatusLabel(selectedPayroll.status) }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen económico -->
+      <div class="px-6 py-5">
+        <!-- Devengos -->
+        <div class="mb-5">
+          <div class="flex justify-between items-center py-2 text-sm">
+            <span class="theme-muted">Salario base</span>
+            <span class="theme-text">{{ formatCurrency(selectedPayroll.baseSalary) }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 text-sm" *ngIf="selectedPayroll.bonus > 0">
+            <span class="theme-muted">Bonificaciones</span>
+            <span class="theme-status-good-text">{{ formatCurrency(selectedPayroll.bonus) }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 text-sm border-t theme-border mt-1 pt-2">
+            <span class="font-medium theme-text">Total devengado</span>
+            <span class="font-medium theme-text">{{ formatCurrency((selectedPayroll.baseSalary || 0) + (selectedPayroll.bonus || 0)) }}</span>
+          </div>
+        </div>
+
+        <!-- Deducciones -->
+        <div class="mb-5">
+          <div class="flex justify-between items-center py-2 text-sm">
+            <span class="theme-muted">Contingencias comunes (4.70%)</span>
+            <span class="theme-status-bad-text">{{ formatCurrency((selectedPayroll.baseSalary + selectedPayroll.bonus) * 0.047) }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 text-sm">
+            <span class="theme-muted">Desempleo (1.55%)</span>
+            <span class="theme-status-bad-text">{{ formatCurrency((selectedPayroll.baseSalary + selectedPayroll.bonus) * 0.0155) }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 text-sm">
+            <span class="theme-muted">IRPF (15.00%)</span>
+            <span class="theme-status-bad-text">{{ formatCurrency((selectedPayroll.baseSalary + selectedPayroll.bonus) * 0.15) }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 text-sm border-t theme-border mt-1 pt-2">
+            <span class="font-medium theme-text">Total deducciones</span>
+            <span class="font-medium theme-status-bad-text">{{ formatCurrency(selectedPayroll.deductions) }}</span>
+          </div>
+        </div>
+
+        <!-- Total final -->
+        <div class="flex justify-between items-center p-3 rounded-lg theme-bg-alt">
+          <span class="font-semibold theme-text">NETO A PERCIBIR</span>
+          <span class="text-xl font-bold theme-status-good-text">{{ formatCurrency(selectedPayroll.netSalary) }}</span>
+        </div>
+
+        <!-- Detalle adicional mínimo -->
+        <div class="mt-5 pt-4 border-t theme-border text-xs theme-muted grid grid-cols-2 gap-2">
+          <div>Horas trabajadas: <span class="theme-text">{{ selectedPayroll.hoursWorked || 0 }}h</span></div>
+          <div>Días trabajados: <span class="theme-text">{{ selectedPayroll.daysWorked || 0 }}</span></div>
+          <div>Emisión: <span class="theme-text">{{ formatDate(selectedPayroll.createdAt) }}</span></div>
+          <div>Referencia: <span class="theme-text">#{{ selectedPayroll.id }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

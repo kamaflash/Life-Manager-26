@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { of } from 'rxjs';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 // ---------------- MOCKS ----------------
 
@@ -26,6 +27,11 @@ class MockBaseService {
       skills: {},
     });
   }
+}
+
+class MockI18nService {
+  translate = jasmine.createSpy('translate').and.returnValue('translated');
+  init = jasmine.createSpy('init');
 }
 
 // ---------------- TEST ----------------
@@ -54,6 +60,7 @@ describe('SummaryPageComponent', () => {
         { provide: Router, useClass: MockRouter },
         { provide: UserService, useClass: MockUserService },
         { provide: BaseService, useClass: MockBaseService },
+        { provide: I18nService, useClass: MockI18nService },
       ],
     }).compileComponents();
 

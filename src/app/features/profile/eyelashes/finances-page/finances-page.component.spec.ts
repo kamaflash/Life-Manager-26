@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { FinancesPageComponent } from './finances-page.component';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { UserService } from '../../../../models/services/users/users.service';
 import { TableConfigService } from '../../../../models/services/table-config.service';
+import { I18nService } from '../../../../core/services/i18n.service';
 
 describe('FinancesPageComponent', () => {
   let component: FinancesPageComponent;
@@ -23,11 +25,12 @@ describe('FinancesPageComponent', () => {
     baseServiceSpy = jasmine.createSpyObj('BaseService', ['getItems']);
 
     await TestBed.configureTestingModule({
-      imports: [FinancesPageComponent],
+      imports: [FinancesPageComponent, HttpClientTestingModule],
       providers: [
         { provide: BaseService, useValue: baseServiceSpy },
         { provide: UserService, useValue: {} },
         { provide: TableConfigService, useValue: {} },
+        { provide: I18nService, useValue: { translate: jasmine.createSpy('translate').and.returnValue('translated'), init: jasmine.createSpy('init') } },
       ],
     }).compileComponents();
 

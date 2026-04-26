@@ -252,4 +252,6 @@ export class WorkPageComponent implements OnInit {
     const hasActiveJobs = this.allJobs.some(job => job.active === true);
     return hasActiveJobs ? 'work.activeJobs' : 'work.workHistory';
   }
+
+
 }

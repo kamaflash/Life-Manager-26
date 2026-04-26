@@ -1,7 +1,7 @@
 // data.service.ts (TimeAdvanceService) - CORREGIDO
 import { Injectable } from '@angular/core';
-import { Observable, of, delay, concat } from 'rxjs';
-import { mergeMap } from 'rxjs/operators';
+import { Observable, of, delay, concat, BehaviorSubject } from 'rxjs';
+import { mergeMap, tap } from 'rxjs/operators';
 import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { UserService } from '../../models/services/users/users.service';
@@ -28,7 +28,7 @@ export class TimeAdvanceService {
     return this.baseService.postItem(`${endpoint}/advance`, request);
   }
 
-  advanceWithSteps(advanceType: AdvanceType): { events$: Observable<DayEvent>, totalEvents: number } {
+  advanceWithSteps(advanceType: AdvanceType): { events$: Observable<DayEvent>, totalEvents: Observable<number> } {
     console.log('📅 advanceWithSteps llamado con tipo:', advanceType);
     console.log('👤 Character ID:', this.characterId);
 
@@ -42,7 +42,8 @@ export class TimeAdvanceService {
       advanceType: advanceType
     };
 
-    let totalEvents = 0;
+    // Usar BehaviorSubject para emitir el total cuando se conozca
+    const totalEventsSubject = new BehaviorSubject<number>(0);
 
     const events$ = this.advance(request).pipe(
       mergeMap((response: TimeAdvanceResponse) => {
@@ -50,7 +51,7 @@ export class TimeAdvanceService {
 
         if (!response.success) {
           console.error('❌ Respuesta con error:', response.message);
-          totalEvents = 1;
+          totalEventsSubject.next(1);
           return of({
             type: 'error',
             title: '❌ Error',
@@ -64,7 +65,7 @@ export class TimeAdvanceService {
 
         if (!response.events || response.events.length === 0) {
           console.warn('⚠️ No hay eventos en la respuesta');
-          totalEvents = 1;
+          totalEventsSubject.next(1);
           return of({
             type: 'completed',
             title: response.success ? '✅ Día completado' : '❌ Error',
@@ -90,11 +91,15 @@ export class TimeAdvanceService {
           xpGained: backendEvent.xpGained || 0,
           skillsUnlocked: backendEvent.skillsUnlocked ?? undefined,
           itemsReceived: backendEvent.itemsReceived ?? undefined,
-          metadata: backendEvent.metadata
+          metadata: backendEvent.metadata,
+          date: backendEvent.date
         }));
 
-        totalEvents = uiEvents.length;
-        console.log(`✅ Total eventos a mostrar: ${totalEvents}`);
+        const total = uiEvents.length;
+        console.log(`✅ Total eventos a mostrar: ${total}`);
+
+        // Emitir el total ANTES de comenzar a emitir eventos
+        totalEventsSubject.next(total);
 
         // Crear observable con delay entre eventos
         const eventsWithDelay$ = uiEvents.map((event, index) => {
@@ -106,7 +111,7 @@ export class TimeAdvanceService {
       })
     );
 
-    return { events$, totalEvents };
+    return { events$, totalEvents: totalEventsSubject.asObservable() };
   }
 
   getCurrentDayInfo(): Observable<DayInfo> {
