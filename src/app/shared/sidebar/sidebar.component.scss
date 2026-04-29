@@ -1,0 +1,71 @@
+// En sidebar.component.scss
+
+.action-item {
+  transition: all 0.2s ease;
+
+  &:hover:not(.opacity-50) {
+    background: var(--dropdown-hover);
+    transform: translateX(4px);
+  }
+
+  &--active {
+    background: var(--header-grad);
+    border-left: 3px solid var(--status-info);
+
+    .action-icon {
+      background: rgba(255, 255, 255, 0.2);
+
+      .material-icons {
+        color: white;
+      }
+    }
+
+    .theme-text {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .action-cost {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .theme-muted {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+  }
+}
+
+.action-icon {
+  background: var(--btn-bg);
+  transition: all 0.2s ease;
+
+  &--active {
+    background: rgba(255, 255, 255, 0.2);
+
+    .material-icons {
+      color: white;
+    }
+  }
+}
+
+.action-cost {
+  background: var(--btn-bg);
+  transition: all 0.2s ease;
+
+  &--active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+}
+
+.accordion-item {
+  &--active {
+    border-color: var(--status-info);
+    box-shadow: 0 0 0 1px var(--status-info);
+  }
+}
+
+.text-primary {
+  color: white !important;
+}

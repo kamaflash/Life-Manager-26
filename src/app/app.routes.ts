@@ -1,3 +1,5 @@
+import { ShoppingMallComponent } from './shared/sidebar/pagesidebar/shopping-mall/shopping-mall.component';
+import { AcademyComponent } from './shared/sidebar/pagesidebar/academy/academy.component';
 
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
@@ -230,6 +232,28 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/pages/pages.component').then((m) => m.PagesComponent),
     children: [
+      {
+        path: 'employment-office',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/employment-office/employment-office.component').then(
+            (m) => m.EmploymentOfficeComponent,
+          ),
+      },
+      {
+        path: 'academy/:tab',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/academy/academy.component').then(
+            (m) => m.AcademyComponent,
+          ),
+      },
+
+      {
+        path: 'shopping-mall/:tab',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/shopping-mall/shopping-mall.component').then(
+            (m) => m.ShoppingMallComponent,
+          ),
+      },
       {
         path: 'search-courses',
         loadComponent: () =>

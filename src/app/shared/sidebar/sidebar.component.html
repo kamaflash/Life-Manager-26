@@ -6,8 +6,8 @@
   <!-- Header del Sidebar -->
   <div class="p-4 border-b theme-border">
     <div class="flex items-center justify-between">
-      <h2 class="text-lg font-bold theme-text" *ngIf="sidebarOpen">
-        Acciones Rápidas
+      <h2 class="text-base font-semibold theme-text" *ngIf="sidebarOpen">
+        {{ 'sidebar.title' | translate }}
       </h2>
       <button
         class="header-btn-icon"
@@ -23,19 +23,18 @@
 
   <!-- Contenido del Sidebar -->
   <div
-    class="h-[calc(100vh-7rem)] overflow-y-auto theme-scrollbar p-4 scrollbar-left-fixed"
+    class="h-[calc(100vh-7rem)] overflow-y-auto theme-scrollbar p-3 scrollbar-left-fixed"
   >
-    <!-- Acordeón de categorías -->
     <div class="space-y-2">
-      <ng-container *ngFor="let category of actionCategories; let i = index">
-        <!-- Modo colapsado: solo ícono que abre modal -->
+      <ng-container *ngFor="let building of cityBuildings; let i = index">
+        <!-- Modo colapsado: solo ícono -->
         <div *ngIf="!sidebarOpen" class="flex justify-center mb-2">
           <div
-            [ngClass]="'category-icon-' + category.color"
-            class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-            (click)="openModal(category)"
+            class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer theme-hover"
+            [ngClass]="'category-icon-' + building.color"
+            (click)="navigateToBuilding(building)"
           >
-            <span class="material-icons text-lg">{{ category.icon }}</span>
+            <span class="material-icons text-base">{{ building.icon }}</span>
           </div>
         </div>
 
@@ -43,111 +42,128 @@
         <div
           *ngIf="sidebarOpen"
           class="accordion-item theme-border rounded-lg overflow-hidden"
+          [class.active]="isExpanded(i) && (building.actions?.length ?? 0) > 0"
         >
-          <button
-            type="button"
-            class="accordion-header w-full flex items-center justify-between p-2 theme-bg hover:bg-opacity-80 transition-all duration-200"
-            (click)="toggleAccordion(i)"
-            [attr.aria-expanded]="isExpanded(i)"
-          >
-            <div class="flex items-center  gap-2 flex-1 min-w-0">
-              <!-- Ícono de categoría (también abre modal) -->
-              <div
-
-                class="flex-shrink-0"
-                (click)="openModal(category)"
-              >
-                <span class="material-icons text-lg">{{ category.icon }}</span>
-              </div>
-
-              <!-- Nombre de categoría -->
-              <div class="flex-1 min-w-0 text-left">
-                <div class="font-medium theme-text truncate">
-                  {{ category.name }}
+          <!-- Si tiene acciones, se comporta como acordeón -->
+          <ng-container *ngIf="building.actions && building.actions.length > 0">
+            <button
+              type="button"
+              class="accordion-header w-full flex items-center justify-between p-2 theme-bg transition-all duration-200"
+              (click)="toggleAccordion(i)"
+              [attr.aria-expanded]="isExpanded(i)"
+            >
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <div
+                  class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center"
+                  [ngClass]="'category-icon-' + building.color"
+                >
+                  <span class="material-icons text-sm">{{ building.icon }}</span>
+                </div>
+                <div class="flex-1 min-w-0 text-left">
+                  <div class="font-medium theme-text truncate text-sm">
+                    {{ building.name }}
+                  </div>
                 </div>
               </div>
-            </div>
+              <span
+                class="material-icons text-base ml-2 transition-transform duration-200"
+                [class.rotate-180]="isExpanded(i)"
+              >
+                expand_more
+              </span>
+            </button>
 
-            <!-- Flecha indicadora -->
-            <span
-              class="material-icons text-base ml-2 transition-transform duration-200"
-              [class.rotate-180]="isExpanded(i)"
+            <div
+              class="accordion-content overflow-hidden transition-all duration-300"
+              [style.maxHeight]="
+                isExpanded(i) ? building.actions.length * 70 + 'px' : '0'
+              "
             >
-              expand_more
-            </span>
-          </button>
-
-          <!-- Contenido del acordeón -->
-          <div
-            class="accordion-content overflow-hidden transition-all duration-300"
-            [style.maxHeight]="
-              isExpanded(i) ? category.actions.length * 70 + 'px' : '0'
-            "
-          >
-            <div class="p-2">
-              <div class="space-y-1">
-                @for (action of category.actions; track $index) {
-                  <div
-                    class="action-item p-2 rounded-lg hover:theme-hover transition-all duration-150 cursor-pointer"
-                    [class.opacity-50]="!canOpen(action)"
-                    [class.cursor-not-allowed]="!canOpen(action)"
-                    (click)="
-                      canOpen(action) ? executeAction(action, category) : null
-                    "
-                  >
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="action-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                      >
-                        <span class="material-icons text-sm">{{
-                          action.icon
-                        }}</span>
-                      </div>
-                      <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between">
-                          <div class="font-medium theme-text text-sm truncate">
-                            {{ action.name }}
-                          </div>
-                          <div class="flex items-center gap-1 ml-2">
-                            <span
-                              *ngIf="action.cost"
-                              class="action-cost text-xs px-1.5 py-0.5 rounded"
-                            >
-                              {{ formatCost(action.cost, action.costType) }}
-                            </span>
-                            <span
-                              *ngIf="action.showArrow"
-                              class="material-icons text-xs theme-muted"
-                            >
-                              arrow_forward
-                            </span>
-                          </div>
-                        </div>
+              <div class="p-2">
+                <div class="space-y-1">
+                  @for (action of building.actions; track $index) {
+                    <div
+                      class="action-item p-2 rounded-lg transition-all duration-150 cursor-pointer"
+                      [class.opacity-50]="!canOpen(action)"
+                      [class.cursor-not-allowed]="!canOpen(action)"
+                      (click)="
+                        canOpen(action) ? executeAction(action, building) : null
+                      "
+                    >
+                      <div class="flex items-center gap-2">
                         <div
-                          *ngIf="action.description"
-                          class="text-xs truncate mt-0.5"
+                          class="action-icon w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
                         >
-                          {{ action.description }}
+                          <span class="material-icons text-sm">{{
+                            action.icon
+                          }}</span>
                         </div>
-                        <div
-                          *ngIf="action.academicXpReward"
-                          class="text-xs theme-accent-text mt-0.5"
-                        >
-                          {{ action.academicXpReward }}
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="font-medium theme-text text-sm truncate">
+                              {{ action.name }}
+                            </div>
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                              <span
+                                *ngIf="action.cost"
+                                class="action-cost text-xs px-1.5 py-0.5 rounded"
+                                [attr.data-cost-type]="action.costType"
+                              >
+                                {{ formatCost(action.cost, action.costType) }}
+                              </span>
+                              <span
+                                *ngIf="action.showArrow"
+                                class="material-icons text-sm theme-muted"
+                              >
+                                arrow_forward
+                              </span>
+                            </div>
+                          </div>
+                          <div
+                            *ngIf="action.description"
+                            class="text-xs truncate mt-0.5 theme-muted"
+                          >
+                            {{ action.description }}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                }
+                  }
+                </div>
               </div>
             </div>
-          </div>
+          </ng-container>
+
+          <!-- Si NO tiene acciones, se comporta como un botón que navega -->
+          <ng-container *ngIf="!building.actions || building.actions.length === 0">
+            <button
+              type="button"
+              class="accordion-header w-full flex items-center justify-between p-2 theme-bg transition-all duration-200 hover:theme-hover"
+              (click)="navigateToBuilding(building)"
+            >
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <div
+                  class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center"
+                  [ngClass]="'category-icon-' + building.color"
+                >
+                  <span class="material-icons text-sm">{{ building.icon }}</span>
+                </div>
+                <div class="flex-1 min-w-0 text-left">
+                  <div class="font-medium theme-text truncate text-sm">
+                    {{ building.name }}
+                  </div>
+                  <div class="text-xs theme-muted truncate">
+                    {{ building.description }}
+                  </div>
+                </div>
+              </div>
+              <span class="material-icons text-base ml-2">
+                arrow_forward
+              </span>
+            </button>
+          </ng-container>
         </div>
       </ng-container>
-    </div>
-    <!-- Información de AP y Capital (solo visible cuando está expandido) -->
-    <div class="mt-6 pt-4 border-t theme-border" *ngIf="sidebarOpen">
-      <div class="text-xs text-center"></div>
     </div>
   </div>
 </aside>

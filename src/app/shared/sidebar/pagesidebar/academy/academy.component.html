@@ -1,0 +1,135 @@
+<div class="min-h-screen theme-bg p-4 md:p-6">
+  <div class="">
+    <!-- Header -->
+    <div class="mb-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
+        <div>
+          <h3 class="font-bold theme-text mb-2">
+            {{ "academy.title" | translate }}
+          </h3>
+          <p class="theme-muted">{{ "academy.subtitle" | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación por pestañas -->
+    <div class="mb-6">
+      <div class="flex flex-wrap gap-1 border-b theme-border">
+        <button
+          *ngFor="let tab of tabs"
+          class="px-4 py-3 flex items-center gap-2 transition-all relative"
+          [class.opacity-50]="tab.disabled"
+          [class]="
+            activeTab === tab.id
+              ? 'theme-text border-b-2 border-theme-accent'
+              : 'theme-text-subtle border-b-2 border-theme-daccent'
+          "
+          (click)="!tab.disabled && setActiveTab(tab.id)"
+        >
+          <span class="material-icons text-sm">{{ tab.icon }}</span>
+          <span class="text-sm">{{ tab.label | translate }}</span>
+          <span
+            *ngIf="tab.disabled"
+            class="material-icons text-xs ml-1 opacity-70"
+            >lock</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido de pestañas -->
+    <div [ngSwitch]="activeTab">
+
+      <!-- ========== PESTAÑA: CURSOS DISPONIBLES ========== -->
+      <div *ngSwitchCase="'courses'" class="space-y-6">
+        <app-search typeSearch="searchFormations"></app-search>
+      </div>
+
+      <!-- ========== PESTAÑA: MIS CURSOS ========== -->
+      <div *ngSwitchCase="'myCourses'" class="space-y-6">
+        <div *ngIf="myCourses.length > 0" class="space-y-4">
+          <div *ngFor="let course of myCourses" class="theme-card rounded-2xl p-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                <div>
+                  <h4 class="font-bold theme-text">{{ course.title }}</h4>
+                  <p class="theme-muted text-sm">Profesor: {{ course.teacher }}</p>
+                </div>
+                <button class="theme-btn text-sm py-2 px-4" (click)="continueCourse(course)">
+                  <span class="material-icons text-sm mr-1">play_arrow</span>
+                  {{ "academy.continue" | translate }}
+                </button>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="theme-muted">{{ "academy.progress" | translate }}</span>
+                  <span class="theme-text font-medium">{{ course.progress }}%</span>
+                </div>
+                <div class="theme-progress-bg rounded-full h-2 overflow-hidden">
+                  <div class="rounded-full h-2 transition-all duration-500 theme-progress-good" [style.width.%]="course.progress"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-between items-center text-sm">
+                <span class="flex items-center gap-1 theme-muted">
+                  <span class="material-icons text-sm">event</span>
+                  {{ "academy.enrolledAt" | translate }}: {{ formatDate(course.enrolledAt) }}
+                </span>
+                <span class="flex items-center gap-1 theme-muted">
+                  <span class="material-icons text-sm">next_plan</span>
+                  {{ "academy.nextLesson" | translate }}: {{ course.nextLesson }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="myCourses.length === 0" class="theme-card rounded-2xl p-12 text-center">
+          <span class="material-icons text-5xl theme-muted mb-4">menu_book</span>
+          <p class="theme-muted mb-4">{{ "academy.noMyCourses" | translate }}</p>
+          <button class="theme-btn" (click)="setActiveTab('courses')">
+            {{ "academy.exploreCourses" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== PESTAÑA: BECAS DISPONIBLES ========== -->
+      <div *ngSwitchCase="'scholarships'" class="space-y-6">
+        <app-scholarships></app-scholarships>>
+      </div>
+
+      <!-- ========== PESTAÑA: MIS SOLICITUDES ========== -->
+      <div *ngSwitchCase="'myApplications'" class="space-y-6">
+        <div *ngIf="myScholarshipApplications.length > 0" class="space-y-4">
+          <div *ngFor="let app of myScholarshipApplications" class="theme-card rounded-2xl p-6">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+              <div class="flex-1">
+                <h4 class="font-bold theme-text">{{ app.scholarshipTitle }}</h4>
+                <p class="theme-muted text-sm">{{ "academy.amount" | translate }}: {{ app.amount }}€</p>
+                <p class="text-xs theme-muted mt-2">
+                  {{ "academy.appliedAt" | translate }}: {{ formatDate(app.appliedAt) }}
+                </p>
+              </div>
+              <div>
+                <span class="status-badge text-xs px-2 py-0.5 rounded-full" [class]="getStatusClass(app.status)">
+                  {{ app.statusText | translate }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="myScholarshipApplications.length === 0" class="theme-card rounded-2xl p-12 text-center">
+          <span class="material-icons text-5xl theme-muted mb-4">assignment_turned_in</span>
+          <p class="theme-muted mb-4">{{ "academy.noApplications" | translate }}</p>
+          <button class="theme-btn" (click)="setActiveTab('scholarships')">
+            {{ "academy.exploreScholarships" | translate }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

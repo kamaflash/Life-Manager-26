@@ -1,0 +1,186 @@
+<div class="min-h-screen theme-bg p-4 md:p-6">
+  <div class="">
+    <!-- Header -->
+    <div class="mb-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
+        <div>
+          <h3 class="font-bold theme-text mb-2">
+            {{ "jobOffice.title" | translate }}
+          </h3>
+          <p class="theme-muted">{{ "jobOffice.subtitle" | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación por pestañas -->
+    <div class="mb-6">
+      <div class="flex flex-wrap gap-1 border-b theme-border">
+        <button
+          *ngFor="let tab of tabs"
+          class="px-4 py-3 flex items-center gap-2 transition-all relative"
+          [class.opacity-50]="tab.disabled"
+          [class]="
+            activeTab === tab.id
+              ? 'theme-text border-b-2 border-theme-accent'
+              : 'theme-text-subtle border-b-2 border-theme-daccent'
+          "
+          (click)="!tab.disabled && setActiveTab(tab.id)"
+        >
+          <span class="material-icons text-sm">{{ tab.icon }}</span>
+          <span class="text-sm">{{ tab.label | translate }}</span>
+          <span
+            *ngIf="tab.disabled"
+            class="material-icons text-xs ml-1 opacity-70"
+            >lock</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido de pestañas -->
+    <div [ngSwitch]="activeTab">
+      <!-- ========== PESTAÑA: BÚSQUEDA DE EMPLEO ========== -->
+      <div *ngSwitchCase="'search'" class="space-y-6">
+        <!-- Filtros de búsqueda -->
+        <app-search typeSearch="searchJobs"></app-search>
+      </div>
+
+      <!-- ========== PESTAÑA: DOCUMENTACIÓN ========== -->
+      <div *ngSwitchCase="'documents'" class="space-y-6">
+        <div class="theme-card rounded-2xl p-6">
+          <h4 class="font-bold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">description</span>
+            {{ "jobOffice.documents.title" | translate }}
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div
+              class="theme-panel rounded-xl p-4 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-icons text-2xl theme-muted"
+                  >picture_as_pdf</span
+                >
+                <div>
+                  <p class="font-medium theme-text">CV Actualizado</p>
+                  <p class="text-xs theme-muted">
+                    Última modificación: 15/04/2025
+                  </p>
+                </div>
+              </div>
+              <button class="header-btn text-sm">
+                <span class="material-icons text-sm">upload</span>
+              </button>
+            </div>
+            <div
+              class="theme-panel rounded-xl p-4 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-icons text-2xl theme-muted"
+                  >description</span
+                >
+                <div>
+                  <p class="font-medium theme-text">Carta de presentación</p>
+                  <p class="text-xs theme-muted">No subida</p>
+                </div>
+              </div>
+              <button class="header-btn text-sm">
+                <span class="material-icons text-sm">upload</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card rounded-2xl p-6">
+          <h4 class="font-bold theme-text mb-4 flex items-center gap-2">
+            <span class="material-icons">school</span>
+            {{ "jobOffice.documents.certificates" | translate }}
+          </h4>
+          <div class="space-y-3">
+            <div
+              class="flex items-center justify-between p-3 theme-panel rounded-xl"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-icons">verified</span>
+                <div>
+                  <p class="font-medium theme-text">
+                    Grado en Ingeniería Informática
+                  </p>
+                  <p class="text-xs theme-muted">
+                    Universidad Complutense - 2024
+                  </p>
+                </div>
+              </div>
+              <span
+                class="status-badge text-xs px-2 py-0.5 rounded-full theme-status-good"
+                >Verificado</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== PESTAÑA: DESEMPLEO ========== -->
+      <div *ngSwitchCase="'unemployment'" class="space-y-6">
+        <div class="theme-card rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+            <div
+              class="w-16 h-16 rounded-full theme-gradient flex items-center justify-center"
+            >
+              <span class="material-icons text-2xl text-white">help</span>
+            </div>
+            <div>
+              <h4 class="font-bold theme-text">
+                {{ "jobOffice.unemployment.title" | translate }}
+              </h4>
+              <p class="theme-muted text-sm">
+                {{ "jobOffice.unemployment.subtitle" | translate }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="theme-panel rounded-xl p-4">
+              <p class="text-xs theme-muted uppercase mb-2">
+                {{ "jobOffice.unemployment.status" | translate }}
+              </p>
+              <p class="text-2xl font-bold theme-status-warning-text">
+                No solicitado
+              </p>
+            </div>
+            <div class="theme-panel rounded-xl p-4">
+              <p class="text-xs theme-muted uppercase mb-2">
+                {{ "jobOffice.unemployment.duration" | translate }}
+              </p>
+              <p class="text-2xl font-bold theme-text">0 meses</p>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 theme-gradient-light rounded-xl">
+            <div class="flex items-start gap-3">
+              <span class="material-icons text-color">info</span>
+              <div>
+                <p class="text-sm theme-text font-medium">
+                  {{ "jobOffice.unemployment.info" | translate }}
+                </p>
+                <p class="text-xs theme-muted mt-1">
+                  {{ "jobOffice.unemployment.infoText" | translate }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="theme-btn w-full mt-6"
+            (click)="searchJobs()"
+            [disabled]="activeTab !== 'unemployment'"
+          >
+            <span class="material-icons mr-2">search</span>
+            {{ "jobOffice.unemployment.apply" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

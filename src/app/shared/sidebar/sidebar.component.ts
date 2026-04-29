@@ -19,11 +19,14 @@ import { environment } from '../../../enviroments/environment';
 import { BaseService } from '../../models/services/base/base-service.service';
 import { InfoProductComponent } from './components/info-product/info-product.component';
 import { I18nService } from '../../core/services/i18n.service';
+import { EDIFICIOS_LABELS } from '../../core/constantes';
+import { TranslatePipe } from '../../core/pipes';
 const endpoint = environment.baseUrlSpring + 'products';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [CommonModule, ModalComponent, InfoProductComponent],
+  imports: [CommonModule, ModalComponent, InfoProductComponent,
+      TranslatePipe,],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -37,139 +40,12 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   tipeModal = 'null';
   selectedProduct: any = null;
   isLoading = false;
+
+  selectedActionId: string | null = null;
+  selectedCategoryId: string | null = null;
+
   // Tus categorías de acciones
-  actionCategories = [
-    {
-      id: 'empleo',
-      name: 'sidebar.categories.employment',
-      originalName: 'sidebar.categories.employment',
-      icon: 'work',
-      color: 'blue',
-      actions: [
-        {
-          name: 'sidebar.actions.searchJob',
-          originalName: 'sidebar.actions.searchJob',
-          description: 'sidebar.descriptions.jobSearch',
-          originalDescription: 'sidebar.descriptions.jobSearch',
-          icon: 'search',
-          cost: 2,
-          costType: 'search',
-          academicXpReward: undefined,
-          showArrow: true,
-          price: 0,
-        },
-        {
-          name: 'sidebar.actions.requestPromotion',
-          originalName: 'sidebar.actions.requestPromotion',
-          description: 'sidebar.descriptions.promotionRequest',
-          originalDescription: 'sidebar.descriptions.promotionRequest',
-          icon: 'trending_up',
-          cost: 2,
-          costType: 'search',
-          academicXpReward: undefined,
-          showArrow: true,
-          price: 0,
-        },
-      ],
-    },
-    {
-      id: 'formacion',
-      name: 'sidebar.categories.education',
-      originalName: 'sidebar.categories.education',
-      icon: 'school',
-      color: 'purple',
-      actions: [
-        {
-          name: 'sidebar.actions.searchCourse',
-          originalName: 'sidebar.actions.searchCourse',
-          description: 'sidebar.descriptions.courseSearch',
-          originalDescription: 'sidebar.descriptions.courseSearch',
-          icon: 'search',
-          cost: 2,
-          costType: 'search',
-          academicXpReward: '',
-          showArrow: true,
-          price: 0,
-        },
-        {
-          name: 'sidebar.actions.scholarships',
-          originalName: 'sidebar.actions.scholarships',
-          description: 'sidebar.descriptions.scholarships',
-          originalDescription: 'sidebar.descriptions.scholarships',
-          icon: 'payments',
-          cost: 2,
-          costType: 'search',
-          academicXpReward: '',
-          showArrow: false,
-          price: 0,
-        },
-      ],
-    },
-    {
-      id: 'finanzas',
-      name: 'sidebar.categories.finance',
-      originalName: 'sidebar.categories.finance',
-      icon: 'account_balance_wallet',
-      color: 'emerald',
-      actions: [],
-    },
-    {
-      id: 'social',
-      name: 'sidebar.categories.social',
-      originalName: 'sidebar.categories.social',
-      icon: 'groups',
-      color: 'amber',
-      actions: [],
-    },
-    {
-      id: 'vivienda',
-      name: 'sidebar.categories.housing',
-      originalName: 'sidebar.categories.housing',
-      icon: 'home',
-      color: 'yellow',
-      actions: [],
-    },
-    {
-      id: 'salud',
-      name: 'sidebar.categories.health',
-      originalName: 'sidebar.categories.health',
-      icon: 'health_and_safety',
-      color: 'red',
-      actions: [],
-    },
-    {
-      id: 'transporte',
-      name: 'sidebar.categories.transport',
-      originalName: 'sidebar.categories.transport',
-      icon: 'directions_car',
-      color: 'indigo',
-      actions: [],
-    },
-    {
-      id: 'entretenimiento',
-      name: 'sidebar.categories.entertainment',
-      originalName: 'sidebar.categories.entertainment',
-      icon: 'sports_esports',
-      color: 'pink',
-      actions: [],
-    },
-    {
-      id: 'tecnologia',
-      name: 'sidebar.categories.technology',
-      originalName: 'sidebar.categories.technology',
-      icon: 'computer',
-      color: 'cyan',
-      actions: [],
-    },
-    {
-      id: 'alimentacion',
-      name: 'sidebar.categories.food',
-      originalName: 'sidebar.categories.food',
-      icon: 'restaurant',
-      color: 'green',
-      actions: [],
-    },
-  ];
+  cityBuildings = EDIFICIOS_LABELS
   balance = 0;
   actionTitle: any = [];
   pa = 0;
@@ -184,26 +60,31 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     private i18nService: I18nService,
     private cdRef: ChangeDetectorRef,
   ) {}
+
   ngOnChanges(changes: SimpleChanges): void {
-    throw new Error('Method not implemented.');
+    // Método requerido por OnChanges
   }
+
   ngOnInit(): void {
     // Inicializamos con la primera categoría expandida
-    this.expandedStates = new Array(this.actionCategories.length).fill(false);
-    this.expandedStates[0] = false; // Primera categoría expandida por defecto
+    this.expandedStates = new Array(this.cityBuildings.length).fill(false);
+    this.expandedStates[0] = false;
     this.character = this.userService.user?.persons;
-    this.balance = this.character.accounts[0]?.balance || 0;
+    this.balance = this.character?.accounts?.[0]?.balance || 0;
+
     // Suscripción a cambios de pa
     this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
-      this.pa = pa ?? 5; // Si es null, asignamos valor por defecto
+      this.pa = pa ?? 5;
     });
+
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
-      .subscribe((pa) => {
-        this.character = this.userService.user?.persons; // Si es null, asignamos valor por defecto
+      .subscribe(() => {
+        this.character = this.userService.user?.persons;
+        this.balance = this.character?.accounts?.[0]?.balance || 0;
       });
 
-    // Suscribirse a cambios de idioma para recargar traducciones
+    // Suscribirse a cambios de idioma
     this.i18nService
       .getCurrentLanguage$()
       .pipe(takeUntil(this.destroy$))
@@ -214,10 +95,12 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.loadTranslations();
     this.getAllProducts();
   }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
   // Métodos para el acordeón
   toggleAccordion(index: number): void {
     this.expandedStates[index] = !this.expandedStates[index];
@@ -227,146 +110,295 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     return this.expandedStates[index];
   }
 
-  // Método para ejecutar acción
-  executeAction(action: any, category: any): void {
-    console.log('Ejecutando acción:', action.name, 'de', category.name);
-    // Aquí implementarías la lógica de la acción
-    // Por ejemplo: navegar, abrir modal, etc.
-    this.actionTitle = action.name;
-    this.selectedProduct = action;
-    // Ejemplo de implementación:
-    switch (action.name) {
-      case 'Buscar Trabajo':
-      case 'Search Job':
-        this.router.navigate(['/search-jobs']);
+  // Abrir un edificio (para edificios sin acciones o navegación directa)
+  openBuilding(building: any): void {
+    console.log('Abriendo edificio:', building.name);
+
+    // Navegar según el tipo de edificio
+    switch (building.id) {
+      case 'employmentOffice':
+        this.router.navigate(['/jobs']);
         break;
-      case 'Buscar curso':
-      case 'Search Course':
-        this.router.navigate(['/search-courses']);
+      case 'cityHall':
+        this.router.navigate(['/city-hall']);
         break;
-      case 'Becas':
-      case 'Scholarships':
-        this.router.navigate(['/scholarship']);
+      case 'policeStation':
+        this.router.navigate(['/police-station']);
+        break;
+      case 'court':
+        this.router.navigate(['/court']);
+        break;
+      case 'fireStation':
+        this.router.navigate(['/fire-station']);
+        break;
+      case 'academy':
+        this.router.navigate(['/academy']);
+        break;
+      case 'library':
+        this.router.navigate(['/library']);
+        break;
+      case 'bank':
+        this.router.navigate(['/bank']);
+        break;
+      case 'shoppingMall':
+        this.router.navigate(['/shop']);
+        break;
+      case 'realEstate':
+        this.router.navigate(['/properties']);
+        break;
+      case 'dealership':
+        this.router.navigate(['/vehicles']);
+        break;
+      case 'hospital':
+        this.router.navigate(['/hospital']);
+        break;
+      case 'gym':
+        this.router.navigate(['/gym']);
+        break;
+      case 'park':
+        this.router.navigate(['/park']);
+        break;
+      case 'restaurant':
+        this.router.navigate(['/restaurant']);
+        break;
+      case 'cinema':
+        this.router.navigate(['/cinema']);
+        break;
+      case 'travelAgency':
+        this.router.navigate(['/travel']);
         break;
       default:
-        this.showActionModal(action, category);
+        // Si no hay ruta específica, mostrar información del edificio
+        this.showBuildingInfo(building);
+    }
+  }
+
+  // Método para ejecutar acción
+  executeAction(action: any, building: any): void {
+    console.log('Ejecutando acción:', action.name, 'de', building.name);
+
+    // Guardar la acción y categoría seleccionadas
+    this.selectedActionId = action.originalName || action.name;
+    this.selectedCategoryId = building.id;
+
+    this.actionTitle = action.name;
+    this.selectedProduct = action;
+
+    // Implementación según el tipo de acción
+    switch (action.originalName) {
+      case 'sidebar.actions.searchJob':
+        this.router.navigate(['/jobs/search']);
+        break;
+      case 'sidebar.actions.searchCourse':
+        this.router.navigate(['/academy/courses']);
+        break;
+      case 'sidebar.actions.scholarships':
+        this.router.navigate(['/academy/scholarships']);
+        break;
+      case 'sidebar.actions.myCourses':
+        this.router.navigate(['/courses/my']);
+        break;
+      case 'sidebar.actions.myAccounts':
+        this.router.navigate(['/bank/accounts']);
+        break;
+      case 'sidebar.actions.myProperties':
+        this.router.navigate(['/properties/my']);
+        break;
+      case 'sidebar.actions.payTaxes':
+        this.router.navigate(['/city-hall/taxes']);
+        break;
+      case 'sidebar.actions.requestDocuments':
+        this.router.navigate(['/city-hall/documents']);
+        break;
+      case 'sidebar.actions.vote':
+        this.router.navigate(['/city-hall/vote']);
+        break;
+      case 'sidebar.actions.reportCrime':
+        this.router.navigate(['/police/report']);
+        break;
+      case 'sidebar.actions.getLicense':
+        this.router.navigate(['/police/license']);
+        break;
+      case 'sidebar.actions.securityConsult':
+        this.router.navigate(['/police/consult']);
+        break;
+      case 'sidebar.actions.fileComplaint':
+        this.router.navigate(['/court/complaint']);
+        break;
+      case 'sidebar.actions.legalAdvice':
+        this.router.navigate(['/court/advice']);
+        break;
+      case 'sidebar.actions.safetyTraining':
+        this.router.navigate(['/fire-station/training']);
+        break;
+      case 'sidebar.actions.volunteer':
+        this.router.navigate(['/fire-station/volunteer']);
+        break;
+      case 'sidebar.actions.borrowBook':
+        this.router.navigate(['/library/borrow']);
+        break;
+      case 'sidebar.actions.study':
+        this.router.navigate(['/library/study']);
+        break;
+      case 'sidebar.actions.research':
+        this.router.navigate(['/library/research']);
+        break;
+      case 'sidebar.actions.transfer':
+        this.router.navigate(['/bank/transfer']);
+        break;
+      case 'sidebar.actions.invest':
+        this.router.navigate(['/bank/invest']);
+        break;
+      case 'sidebar.actions.loan':
+        this.router.navigate(['/bank/loan']);
+        break;
+      case 'sidebar.actions.buyItems':
+        this.router.navigate(['/shopping-mall/clothing']);
+        break;
+      case 'sidebar.actions.sellItems':
+        this.router.navigate(['/shopping-mall/technology']);
+        break;
+      case 'sidebar.actions.buyProperty':
+        this.router.navigate(['/properties/buy']);
+        break;
+      case 'sidebar.actions.rentProperty':
+        this.router.navigate(['/properties/rent']);
+        break;
+      case 'sidebar.actions.buyVehicle':
+        this.router.navigate(['/vehicles/buy']);
+        break;
+      case 'sidebar.actions.upgradeVehicle':
+        this.router.navigate(['/vehicles/upgrade']);
+        break;
+      case 'sidebar.actions.checkup':
+        this.router.navigate(['/hospital/checkup']);
+        break;
+      case 'sidebar.actions.treatment':
+        this.router.navigate(['/hospital/treatment']);
+        break;
+      case 'sidebar.actions.exercise':
+        this.router.navigate(['/gym/exercise']);
+        break;
+      case 'sidebar.actions.yoga':
+        this.router.navigate(['/gym/yoga']);
+        break;
+      case 'sidebar.actions.watchMovie':
+        this.router.navigate(['/cinema/movie']);
+        break;
+      case 'sidebar.actions.eat':
+        this.router.navigate(['/restaurant/eat']);
+        break;
+      case 'sidebar.actions.catering':
+        this.router.navigate(['/restaurant/catering']);
+        break;
+      case 'sidebar.actions.walk':
+        this.router.navigate(['/park/walk']);
+        break;
+      case 'sidebar.actions.picnic':
+        this.router.navigate(['/park/picnic']);
+        break;
+      case 'sidebar.actions.meditate':
+        this.router.navigate(['/park/meditate']);
+        break;
+      case 'sidebar.actions.bookTrip':
+        this.router.navigate(['/travel/book']);
+        break;
+      case 'sidebar.actions.weekendGetaway':
+        this.router.navigate(['/travel/weekend']);
+        break;
+      default:
+        this.showActionModal(action, building);
     }
   }
 
   // Formatear costo para mostrar
   formatCost(cost: any, costType: string): string {
-    if (costType === 'search' && typeof cost === 'number') {
-      return `${cost} PA`;
-    } else if (costType === 'subscribe' && typeof cost === 'number') {
-      return `${cost} PA`;
-    }
-    return `${cost} PA` || 'Gratis';
+    if (cost === 0) return 'Gratis';
+    if (costType === 'pa') return `${cost} PA`;
+    if (costType === 'money') return `${cost}€`;
+    return `${cost} ${costType}`;
   }
 
-  // Método para toggle sidebar (mobile)
+  // Método para toggle sidebar
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
 
-  private showActionModal(action: any, category: any): void {
-  console.log(`Mostrando modal para ${action.name}`);
-  this.actionTitle = action.name;
+  private showActionModal(action: any, building: any): void {
+    console.log(`Mostrando modal para ${action.name}`);
+    this.actionTitle = action.name;
 
-  // Traducir el nombre a español para buscar el producto
-  const translatedActionName = this.i18nService.translateToLanguage(
-    action.name,
-    'es',
-  );
-
-  // Buscar el producto en la lista local para obtener su ID
-  const product = this.products.find(
-    (p) => p.name === translatedActionName,
-  );
-
-  if (product && product.id) {
-    // 🔥 Hacer la llamada al endpoint /full para obtener el producto con efectos
-    this.loadProductWithEffects(product.id);
-  } else {
-    console.error('Producto no encontrado:', translatedActionName);
-    // Si no se encuentra por nombre, intentar buscar por el nombre original
-    const fallbackProduct = this.products.find(
-      (p) => p.name === action.name,
+    const translatedActionName = this.i18nService.translateToLanguage(
+      action.name,
+      'es',
     );
-    if (fallbackProduct && fallbackProduct.id) {
-      this.loadProductWithEffects(fallbackProduct.id);
+
+    const product = this.products.find(
+      (p) => p.name === translatedActionName,
+    );
+
+    if (product && product.id) {
+      this.loadProductWithEffects(product.id);
     } else {
-      console.error('No se pudo encontrar el producto');
+      const fallbackProduct = this.products.find(
+        (p) => p.name === action.name,
+      );
+      if (fallbackProduct && fallbackProduct.id) {
+        this.loadProductWithEffects(fallbackProduct.id);
+      } else {
+        console.error('No se pudo encontrar el producto');
+        // Si no hay producto, al menos mostrar información de la acción
+        this.selectedProduct = action;
+        this.tipeModal = 'action';
+        this.showModal = true;
+      }
     }
   }
-}
 
-// Nuevo método para cargar el producto con efectos desde el backend
-private loadProductWithEffects(productId: number): void {
-  this.isLoading = true;
-  const url = `${environment.baseUrlSpring}products/${productId}/full`;
+  private loadProductWithEffects(productId: number): void {
+    this.isLoading = true;
+    const url = `${environment.baseUrlSpring}products/${productId}/full`;
 
-  this.baseService.getItems(url).subscribe({
-    next: (response: any) => {
-      console.log('Producto cargado con efectos:', response);
-      this.selectedProduct = response;
-      this.tipeModal = 'product';
-      this.showModal = true;
-      this.isLoading = false;
-    },
-    error: (error: any) => {
-      console.error('Error al cargar producto con efectos:', error);
-      this.isLoading = false;
-      // Fallback: usar el producto de la lista local si la API falla
+    this.baseService.getItems(url).subscribe({
+      next: (response: any) => {
+        console.log('Producto cargado con efectos:', response);
+        this.selectedProduct = response;
+        this.tipeModal = 'product';
+        this.showModal = true;
+        this.isLoading = false;
+      },
+      error: (error: any) => {
+        console.error('Error al cargar producto con efectos:', error);
+        this.isLoading = false;
+        this.tipeModal = 'product';
+        this.showModal = true;
+      }
+    });
+  }
 
-      this.tipeModal = 'product';
-      this.showModal = true;
-    }
-  });
-}
-
-  openModal(category: any): void {
-    console.log(`Abriendo modal para categoría ${category.name}`);
-    if (category.name !== 'Becas') {
-      this.showModal = true;
-      // Aquí podrías abrir un modal específico para la categoría
-      // this.modalService.open(CategoryModalComponent, { data: { category } });
-    }
+  openModal(building: any): void {
+    console.log(`Abriendo modal para edificio ${building.name}`);
+    this.openBuilding(building);
   }
 
   closedModal() {
     this.userService.reloadData();
-    this.balance = this.userService.user?.persons?.accounts[0]?.balance || 0;
+    this.balance = this.userService.user?.persons?.accounts?.[0]?.balance || 0;
     this.showModal = false;
     this.tipeModal = 'null';
   }
+
   setNotification() {
     this.closedModal();
     this.userService.reloadData();
     this.notifications.emit(this.selectedProduct);
   }
+
   getAllProducts() {
-    const url:string = `${endpoint}`;
     this.baseService.getItems(endpoint).subscribe({
       next: (resp: any) => {
         console.log('Productos obtenidos:', resp);
-        this.actionCategories.slice(2).forEach((category: any) => {
-          this.products = resp;
-          category.actions = resp
-            .filter(
-              (product: any) =>
-                product.category.toLowerCase() === category.id.toLowerCase(),
-            )
-            .map((product: any) => ({
-              name: product.name,
-              description: product.description,
-              icon: category.icon, // o cualquier icono por defecto
-              cost: product.pa,
-              costType: 'product',
-              academicXpReward: '',
-              showArrow: false,
-              price: product.price,
-            }));
-        });
+        this.products = resp;
       },
       error: (error: any) => {
         console.error('Error al obtener productos:', error);
@@ -378,28 +410,83 @@ private loadProductWithEffects(productId: number): void {
     const balance = this.character?.accounts?.[0]?.balance ?? 0;
     const energy = this.character?.stats?.energy ?? 0;
 
-    if (action.icon === 'search' || action.icon === 'payments') {
+    if (action.cost === 0) return true;
+    if (action.costType === 'pa') {
       return this.pa >= action.cost && energy > 10;
-    } else {
-      return this.pa >= action.cost && action.price <= balance && energy > 10;
     }
+    if (action.costType === 'money') {
+      return action.price <= balance && energy > 10;
+    }
+    return this.pa >= action.cost && action.price <= balance && energy > 10;
   }
 
   // Método para cargar traducciones
   private loadTranslations(): void {
-    this.actionCategories.forEach((category) => {
-      category.name = this.i18nService.translate(
-        category.originalName || category.name,
+    this.cityBuildings.forEach((building:any) => {
+      building.name = this.i18nService.translate(
+        building.originalName || building.name,
+      );
+      building.description = this.i18nService.translate(
+        building.originalDescription || building.description,
       );
 
-      category.actions.forEach((action: any) => {
-        action.name = this.i18nService.translate(
-          action.originalName || action.name,
-        );
-        action.description = this.i18nService.translate(
-          action.originalDescription,
-        );
-      });
+      if (building.actions && building.actions.length > 0) {
+        building.actions.forEach((action: any) => {
+          action.name = this.i18nService.translate(
+            action.originalName || action.name,
+          );
+          action.description = this.i18nService.translate(
+            action.originalDescription || action.description,
+          );
+        });
+      }
     });
   }
+
+  // Método para navegar directamente a un edificio (para los que no tienen acciones)
+navigateToBuilding(building: any): void {
+  console.log('Navegando a edificio:', building.name);
+
+  // Definir rutas según el ID del edificio
+  const buildingRoutes: { [key: string]: string } = {
+    employmentOffice: '/employment-office',
+    cityHall: '/city-hall',
+    policeStation: '/police-station',
+    court: '/court',
+    fireStation: '/fire-station',
+    academy: '/courses',
+    library: '/library',
+    bank: '/bank',
+    shoppingMall: '/shop',
+    realEstate: '/properties',
+    dealership: '/vehicles',
+    hospital: '/hospital',
+    gym: '/gym',
+    park: '/park',
+    restaurant: '/restaurant',
+    cinema: '/cinema',
+    travelAgency: '/travel'
+  };
+
+  const route = buildingRoutes[building.id];
+  if (route) {
+    this.router.navigate([route]);
+  } else {
+    // Si no hay ruta definida, mostrar información del edificio
+    this.showBuildingInfo(building);
+  }
+}
+
+// Mostrar información del edificio en modal (fallback)
+showBuildingInfo(building: any): void {
+  this.actionTitle = building.name;
+  this.selectedProduct = {
+    name: building.name,
+    description: building.description,
+    address: building.address,
+    schedule: building.schedule
+  };
+  this.tipeModal = 'building';
+  this.showModal = true;
+}
 }
