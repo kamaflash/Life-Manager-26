@@ -20,32 +20,31 @@ export class InfoProductComponent implements OnInit {
   @Output() deleteProduct = new EventEmitter<any>();
 
   @Input() product: any = {
-    name: 'Alquiler Estudio',
-    description: 'Pequeño estudio en el centro de la ciudad.',
+    id: 0,
+    name: '',
+    description: '',
     img: '',
-    price: 800,
-    pa: 4,
-    cooldownHours: 24,
-    stackable: false,
-    sellable: false,
+    icon: '',
+    pa: 1,
+    category: '',
+    usageType: '',
+    price: 0,
+    finalPrice: 0,
     rarity: 'COMMON',
-    usageType: 'CONSUMABLE',
-    category: 'VIVIENDA',
+    requiredLevel: 1,
+    slot: 'NONE',
+    isConsumable: true,
+    stackable: true,
+    cooldownHours: 0,
+    durability: 0,
     active: true,
-    effects: [
-      { category: 'ENERGY', value: -5 },
-      { category: 'STRESS', value: -10 },
-      { category: 'HAPPINESS', value: 10 },
-    ],
+    sellable: true,
+    instantEffects: [],
+    passiveEffects: [],
   };
 
-  // 🔥 NUEVO: Indica si el producto ya está en el inventario
   @Input() isOwned = false;
-
-  // 🔥 NUEVO: ID del item en inventario (para usar/vender/eliminar)
   @Input() inventoryItemId: number | null = null;
-
-  // 🔥 NUEVO: Cantidad en inventario
   @Input() quantity = 1;
 
   constructor(
@@ -64,7 +63,7 @@ export class InfoProductComponent implements OnInit {
   // ========== ACCIONES PARA PRODUCTO NO ADQUIRIDO (TIENDA) ==========
   solicitarProducto(product: any): void {
     const characterId = this.userService.user?.persons?.id;
-    const url = `${endpoint}/buy/${characterId}/${product.id}/${product.pa}`;
+    const url = `${endpoint}/buy/${characterId}/${product.id}?quantity=1`;
 
     this.isLoading = true;
     this.baseService.postItem(url, {}).subscribe({
@@ -85,9 +84,6 @@ export class InfoProductComponent implements OnInit {
 
   // ========== ACCIONES PARA PRODUCTO YA ADQUIRIDO (INVENTARIO) ==========
 
-  /**
-   * Usar producto del inventario
-   */
   usarProducto(): void {
     if (!this.inventoryItemId) {
       console.error('No se puede usar: falta inventoryItemId');
@@ -95,7 +91,8 @@ export class InfoProductComponent implements OnInit {
     }
 
     this.isLoading = true;
-    const url = `${endpoint}/use/${this.inventoryItemId}?characterId=${this.userService.user?.persons?.id}`;
+    const characterId = this.userService.user?.persons?.id;
+    const url = `${endpoint}/use/${characterId}/${this.inventoryItemId}?quantity=1`;
 
     this.baseService.postItem(url, {}).subscribe({
       next: (response: any) => {
@@ -114,9 +111,6 @@ export class InfoProductComponent implements OnInit {
     });
   }
 
-  /**
-   * Vender producto del inventario
-   */
   venderProducto(): void {
     if (!this.inventoryItemId) {
       console.error('No se puede vender: falta inventoryItemId');
@@ -124,7 +118,8 @@ export class InfoProductComponent implements OnInit {
     }
 
     this.isLoading = true;
-    const url = `${endpoint}/sell/${this.inventoryItemId}?characterId=${this.userService.user?.persons?.id}&quantity=1`;
+    const characterId = this.userService.user?.persons?.id;
+    const url = `${endpoint}/sell/${this.inventoryItemId}/${characterId}?quantity=1`;
 
     this.baseService.postItem(url, {}).subscribe({
       next: (response: any) => {
@@ -143,9 +138,6 @@ export class InfoProductComponent implements OnInit {
     });
   }
 
-  /**
-   * Eliminar producto del inventario
-   */
   eliminarProducto(): void {
     if (!this.inventoryItemId) {
       console.error('No se puede eliminar: falta inventoryItemId');
@@ -153,23 +145,9 @@ export class InfoProductComponent implements OnInit {
     }
 
     this.isLoading = true;
+    // Endpoint para eliminar (si existe)
     // const url = `${endpoint}/delete/${this.inventoryItemId}`;
-
-    // this.baseService.deleteItem(url).subscribe({
-    //   next: (response: any) => {
-    //     console.log('Producto eliminado:', response);
-    //     this.userService.reloadData();
-    //     setTimeout(() => {
-    //       this.isLoading = false;
-    //       this.deleteProduct.emit(this.product);
-    //       this.closed.emit(this.product);
-    //     }, 2000);
-    //   },
-    //   error: (error: any) => {
-    //     console.error('Error al eliminar producto:', error);
-    //     this.isLoading = false;
-    //   },
-    // });
+    // this.baseService.deleteItem(url).subscribe({...});
   }
 
   // ========== MÉTODOS AUXILIARES ==========
@@ -177,31 +155,15 @@ export class InfoProductComponent implements OnInit {
   getCategoryLabel(category: string): string {
     const labels: Record<string, string> = {
       ALIMENTACION: 'Alimentación',
-      RESTAURANTE: 'Restaurante',
-      COMIDA_RAPIDA: 'Comida Rápida',
       VIVIENDA: 'Vivienda',
-      MUEBLES: 'Muebles',
-      DECORACION: 'Decoración',
-      ELECTRODOMESTICOS: 'Electrodomésticos',
       TRANSPORTE: 'Transporte',
-      VEHICULO: 'Vehículo',
-      SERVICIO_TRANSPORTE: 'Servicio Transporte',
       SALUD: 'Salud',
-      DEPORTE: 'Deporte',
-      BIENESTAR: 'Bienestar',
       ENTRETENIMIENTO: 'Entretenimiento',
-      CULTURA: 'Cultura',
-      OCIO: 'Ocio',
       TECNOLOGIA: 'Tecnología',
-      ELECTRONICA: 'Electrónica',
-      SOFTWARE: 'Software',
       SOCIAL: 'Social',
-      EVENTO: 'Evento',
       EDUCACION: 'Educación',
-      LIBRO: 'Libro',
-      CURSO: 'Curso',
-      SUSCRIPCION: 'Suscripción',
-      SERVICIO: 'Servicio',
+      SEGUROS: 'Seguros',
+      OTROS: 'Otros',
     };
     return labels[category] || category;
   }
@@ -216,24 +178,72 @@ export class InfoProductComponent implements OnInit {
     }).format(amount);
   }
 
-  getEffectLabel(category: string): string {
+  // Efectos Instantáneos
+  getInstantEffects(): any[] {
+    return this.product.instantEffects || [];
+  }
+
+  hasInstantEffects(): boolean {
+    return this.getInstantEffects().length > 0;
+  }
+
+  getEffectLabel(type: string): string {
     const labels: Record<string, string> = {
-      ENERGY: 'Energía',
-      HEALTH: 'Salud',
-      HAPPINESS: 'Felicidad',
-      STRESS: 'Estrés',
-      INTELLIGENCE: 'Inteligencia',
-      CHARISMA: 'Carisma',
-      CREATIVITY: 'Creatividad',
-      RESILIENCE: 'Resiliencia',
-      FINANCES: 'Finanzas',
+      HEALTH_RESTORE: 'Salud',
+      ENERGY_RESTORE: 'Energía',
+      STRESS_REDUCTION: 'Reducción de estrés',
+      XP_ACADEMY_BOOST: 'XP Académico',
+      XP_JOB_BOOST: 'XP Laboral',
+      TRAVEL_SPEED: 'Velocidad de viaje',
+      STUDY_EFFICIENCY: 'Eficiencia de estudio',
+      WORK_EFFICIENCY: 'Eficiencia laboral',
+      SALARY_BONUS: 'Bonus salarial',
+      HAPPINESS_BOOST: 'Felicidad',
+      DOUBLE_XP: 'Doble XP',
+      INTELLIGENCE_BOOST: 'Inteligencia',
+      CHARISMA_BOOST: 'Carisma',
+      CREATIVITY_BOOST: 'Creatividad',
+      RESILIENCE_BOOST: 'Resiliencia',
     };
-    return labels[category] || category;
+    return labels[type] || type;
+  }
+
+  getEffectIcon(type: string): string {
+    const icons: Record<string, string> = {
+      HEALTH_RESTORE: 'favorite',
+      ENERGY_RESTORE: 'bolt',
+      STRESS_REDUCTION: 'psychology',
+      XP_ACADEMY_BOOST: 'school',
+      XP_JOB_BOOST: 'work',
+      TRAVEL_SPEED: 'speed',
+      STUDY_EFFICIENCY: 'menu_book',
+      WORK_EFFICIENCY: 'trending_up',
+      SALARY_BONUS: 'payments',
+      HAPPINESS_BOOST: 'sentiment_satisfied',
+      DOUBLE_XP: 'auto_awesome',
+      INTELLIGENCE_BOOST: 'psychology',
+      CHARISMA_BOOST: 'group',
+      CREATIVITY_BOOST: 'palette',
+      RESILIENCE_BOOST: 'shield',
+    };
+    return icons[type] || 'tune';
+  }
+
+  getEffectValue(effect: any): number {
+    if (effect.isRandom) {
+      return effect.minAmount || 0;
+    }
+    return effect.amount || 0;
+  }
+
+  getEffectFormattedDescription(effect: any): string {
+    return effect.formattedDescription || `${this.getEffectLabel(effect.type)}: ${this.getEffectValue(effect)}`;
   }
 
   getRarityClass(rarity: string): string {
     const classes: Record<string, string> = {
       COMMON: 'bg-gray-500 text-white',
+      UNCOMMON: 'bg-green-500 text-white',
       RARE: 'bg-blue-500 text-white',
       EPIC: 'bg-purple-500 text-white',
       LEGENDARY: 'bg-orange-500 text-white',
@@ -245,6 +255,7 @@ export class InfoProductComponent implements OnInit {
   getRarityLabel(rarity: string): string {
     const labels: Record<string, string> = {
       COMMON: 'Común',
+      UNCOMMON: 'Poco común',
       RARE: 'Raro',
       EPIC: 'Épico',
       LEGENDARY: 'Legendario',
@@ -255,33 +266,18 @@ export class InfoProductComponent implements OnInit {
 
   getUsageTypeClass(usageType: string): string {
     const classes: Record<string, string> = {
-      CONSUMABLE:
-        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
-      REUSABLE:
-        'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-      EQUIPABLE:
-        'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
-      SUBSCRIPTION:
-        'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-      UPGRADE:
-        'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
-      DECORATION:
-        'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300',
+      CONSUMABLE: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
+      REUSABLE: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
+      SUBSCRIPTION: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
     };
-    return (
-      classes[usageType] ||
-      'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300'
-    );
+    return classes[usageType] || 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300';
   }
 
   getUsageTypeIcon(usageType: string): string {
     const icons: Record<string, string> = {
       CONSUMABLE: 'inventory',
       REUSABLE: 'autorenew',
-      EQUIPABLE: 'settings',
       SUBSCRIPTION: 'subscriptions',
-      UPGRADE: 'upgrade',
-      DECORATION: 'brush',
     };
     return icons[usageType] || 'shopping_cart';
   }
@@ -290,26 +286,87 @@ export class InfoProductComponent implements OnInit {
     const labels: Record<string, string> = {
       CONSUMABLE: 'Consumible',
       REUSABLE: 'Reutilizable',
-      EQUIPABLE: 'Equipable',
       SUBSCRIPTION: 'Suscripción',
-      UPGRADE: 'Mejora',
-      DECORATION: 'Decoración',
     };
     return labels[usageType] || usageType;
   }
 
-  getEffectIcon(category: string): string {
-    const icons: Record<string, string> = {
-      ENERGY: 'bolt',
-      HEALTH: 'favorite',
-      HAPPINESS: 'sentiment_satisfied',
-      STRESS: 'psychology',
-      INTELLIGENCE: 'psychology',
-      CHARISMA: 'group',
-      CREATIVITY: 'palette',
-      RESILIENCE: 'shield',
-      FINANCES: 'payments',
+  getSlotLabel(slot: string): string {
+    const labels: Record<string, string> = {
+      HEAD: 'Cabeza',
+      BODY: 'Cuerpo',
+      LEGS: 'Piernas',
+      FEET: 'Pies',
+      ACCESSORY: 'Accesorio',
+      VEHICLE: 'Vehículo',
+      TOOL: 'Herramienta',
+      NONE: 'Sin ranura',
     };
-    return icons[category] || 'tune';
+    return labels[slot] || slot;
   }
+  // ========== EFECTOS PASIVOS ==========
+
+getPassiveEffects(): any[] {
+  return this.product.passiveEffects || [];
+}
+
+hasPassiveEffects(): boolean {
+  return this.getPassiveEffects().length > 0;
+}
+
+getPassiveEffectValue(effect: any): number {
+  return effect.value || 0;
+}
+
+getPassiveEffectLabel(stat: string): string {
+  const labels: Record<string, string> = {
+    HEALTH: 'Salud',
+    ENERGY: 'Energía',
+    STRESS: 'Estrés',
+    HAPPINESS: 'Felicidad',
+    INTELLIGENCE: 'Inteligencia',
+    CHARISMA: 'Carisma',
+    CREATIVITY: 'Creatividad',
+    RESILIENCE: 'Resiliencia',
+    TRAVEL_SPEED: 'Velocidad de viaje',
+    STUDY_EFFICIENCY: 'Eficiencia de estudio',
+    WORK_EFFICIENCY: 'Eficiencia laboral',
+    NETWORKING_BONUS: 'Bonus de networking',
+    FLEXIBILITY: 'Flexibilidad',
+  };
+  return labels[stat] || stat;
+}
+
+getPassiveEffectIcon(stat: string): string {
+  const icons: Record<string, string> = {
+    HEALTH: 'favorite',
+    ENERGY: 'bolt',
+    STRESS: 'psychology',
+    HAPPINESS: 'sentiment_satisfied',
+    INTELLIGENCE: 'psychology',
+    CHARISMA: 'group',
+    CREATIVITY: 'palette',
+    RESILIENCE: 'shield',
+    TRAVEL_SPEED: 'speed',
+    STUDY_EFFICIENCY: 'menu_book',
+    WORK_EFFICIENCY: 'trending_up',
+    NETWORKING_BONUS: 'people',
+    FLEXIBILITY: 'self_improvement',
+  };
+  return icons[stat] || 'tune';
+}
+
+getPassiveTriggerLabel(trigger: string): string {
+  const labels: Record<string, string> = {
+    ALWAYS: 'Siempre activo',
+    DAILY_RESET: 'Activo cada día',
+    ON_WORK_START: 'Al empezar a trabajar',
+    ON_WORK_END: 'Al terminar de trabajar',
+    ON_STUDY_START: 'Al empezar a estudiar',
+    ON_STUDY_END: 'Al terminar de estudiar',
+    ON_TRAVEL: 'Al viajar',
+    ON_USE: 'Al usar',
+  };
+  return labels[trigger] || trigger;
+}
 }

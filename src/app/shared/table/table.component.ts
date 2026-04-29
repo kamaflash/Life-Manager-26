@@ -532,157 +532,150 @@ export interface TableConfig {
 
     <!-- Vista tarjetas -->
     @if (config.viewMode === 'cards') {
-      <div class="cards-view" #cardsContainer>
-        <div class="cards-grid">
-          @for (row of filteredData; track row.id || $index; let i = $index) {
-            <div
-              class="auth-card"
-              [class.selected]="selectedRows.has(row.id || i)"
-              (click)="onCardClick(row, $event)"
-            >
-              <!-- Cabecera de la tarjeta -->
-              <div class="card-header">
-                @if (config.selectable) {
-                  <label
-                    class="checkbox-wrapper"
-                    (click)="$event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      [checked]="selectedRows.has(row.id || i)"
-                      (change)="toggleRowSelection(row, i, $event)"
-                    />
-                    <span class="checkbox-visual"></span>
-                  </label>
-                }
-                <h3 class="card-title">{{ getCardTitle(row) }}</h3>
-              </div>
+  <div class="cards-view" #cardsContainer>
+    <div class="cards-grid">
+      @for (row of filteredData; track row.id || $index; let i = $index) {
+        <div
+          class="glass-card"
+          [class.glass-card--selected]="selectedRows.has(row.id || i)"
+          (click)="onCardClick(row, $event)"
+        >
+          <!-- Cabecera de la tarjeta -->
+          <div class="glass-card__header">
+            @if (config.selectable) {
+              <label class="glass-checkbox" (click)="$event.stopPropagation()">
+                <input
+                  type="checkbox"
+                  [checked]="selectedRows.has(row.id || i)"
+                  (change)="toggleRowSelection(row, i, $event)"
+                />
+                <span class="glass-checkbox__visual"></span>
+              </label>
+            }
+            <h3 class="glass-card__title">{{ getCardTitle(row) }}</h3>
+          </div>
 
-              <!-- Contenido de la tarjeta -->
-              <div class="card-content">
-                <div class="card-fields">
-                  @for (column of visibleColumns; track column.key) {
-                    @if (!column.hideInCardView) {
-                      <div class="card-field">
-                        <span class="field-label">{{ column.label }}:</span>
-                        <span class="field-value">
-                          <!-- Skills -->
-                          @if (column.type === 'skills') {
-                            <div class="skills-container">
-                              @if (isArray(row[column.key])) {
-                                @for (skill of row[column.key]; track skill) {
-                                  <span
-                                    class="skill-badge"
-                                    [style.background-color]="
-                                      getSkillColor(skill, column)
-                                    "
-                                  >
-                                    {{ skill }}
-                                  </span>
-                                }
-                              } @else if (row[column.key]) {
-                                <span
-                                  class="skill-badge"
-                                  [style.background-color]="
-                                    getSkillColor(row[column.key], column)
-                                  "
-                                >
-                                  {{ row[column.key] }}
-                                </span>
-                              }
-                            </div>
-                          }
-
-                          <!-- Badge con render (envuelto en badge-cell) -->
-                          @else if (column.type === 'badge' && column.render) {
-                            <span class="badge-cell">
-                              <ng-container
-                                *ngIf="
-                                  column.render(
-                                    row[column.key],
-                                    row
-                                  ) as badgeData
-                                "
+          <!-- Contenido de la tarjeta -->
+          <div class="glass-card__content">
+            <div class="glass-card__fields">
+              @for (column of visibleColumns; track column.key) {
+                @if (!column.hideInCardView) {
+                  <div class="glass-card__field">
+                    <span class="glass-card__label">{{ column.label }}:</span>
+                    <span class="glass-card__value">
+                      <!-- Skills -->
+                      @if (column.type === 'skills') {
+                        <div class="glass-skills">
+                          @if (isArray(row[column.key])) {
+                            @for (skill of row[column.key]; track skill) {
+                              <span
+                                class="glass-skill"
+                                [style.background-color]="getSkillColor(skill, column)"
                               >
-                                <span class="badge" [ngClass]="badgeData.class">
-                                  {{ badgeData.text }}
-                                </span>
-                              </ng-container>
+                                {{ skill }}
+                              </span>
+                            }
+                          } @else if (row[column.key]) {
+                            <span
+                              class="glass-skill"
+                              [style.background-color]="getSkillColor(row[column.key], column)"
+                            >
+                              {{ row[column.key] }}
                             </span>
                           }
+                        </div>
+                      }
 
-                          <!-- Texto con render (para iconos) -->
-                          @else if (column.type === 'text' && column.render) {
-                            <span
-                              class="icon-text"
-                              [innerHTML]="column.render(row[column.key], row)"
-                            ></span>
-                          }
-
-                          <!-- Resto de casos: render por defecto o valor directo -->
-                          @else {
-                            {{
-                              column.render
-                                ? column.render(row[column.key], row)
-                                : formatCellValue(row[column.key], column)
-                            }}
-                          }
+                      <!-- Badge con render -->
+                      @else if (column.type === 'badge' && column.render) {
+                        <span class="glass-badge-wrapper">
+                          <ng-container
+                            *ngIf="
+                              column.render(
+                                row[column.key],
+                                row
+                              ) as badgeData
+                            "
+                          >
+                            <span class="glass-badge" [ngClass]="badgeData.class">
+                              {{ badgeData.text }}
+                            </span>
+                          </ng-container>
                         </span>
-                      </div>
-                    }
-                  }
-                </div>
-              </div>
+                      }
 
-              <!-- Pie de tarjeta con acciones -->
-              @if (config.showActions && actions.length > 0) {
-                <div class="card-footer">
-                  <div class="card-actions">
-                    @for (action of getRowActions(row); track action.id) {
-                      <button
-                        class="card-action-btn"
-                        [class]="'action-' + (action.color || 'primary')"
-                        [title]="action.label"
-                        [disabled]="action.disabled && action.disabled(row)"
-                        (click)="onActionClick(action, row, $event)"
-                      >
-                        <span class="material-icons">{{ action.icon }}</span>
-                        @if (action.label.length < 15) {
-                          <span>{{ action.label }}</span>
-                        }
-                      </button>
-                    }
+                      <!-- Texto con render -->
+                      @else if (column.type === 'text' && column.render) {
+                        <span
+                          class="glass-icon-text"
+                          [innerHTML]="column.render(row[column.key], row)"
+                        ></span>
+                      }
+
+                      <!-- Resto de casos -->
+                      @else {
+                        {{
+                          column.render
+                            ? column.render(row[column.key], row)
+                            : formatCellValue(row[column.key], column)
+                        }}
+                      }
+                    </span>
                   </div>
-                </div>
+                }
               }
             </div>
-          }
+          </div>
 
-          <!-- Sin datos -->
-          @if (filteredData.length === 0) {
-            <div class="no-data-cards">
-              <div class="no-data-content">
-                <span class="material-icons">search_off</span>
-                <p>No se encontraron resultados</p>
-                @if (searchQuery || hasActiveFilters) {
-                  <button class="clear-all-btn" (click)="clearAllFilters()">
-                    Limpiar filtros
+          <!-- Pie de tarjeta con acciones -->
+          @if (config.showActions && actions.length > 0) {
+            <div class="glass-card__footer">
+              <div class="glass-actions">
+                @for (action of getRowActions(row); track action.id) {
+                  <button
+                    class="glass-action"
+                    [class]="'glass-action--' + (action.color || 'primary')"
+                    [title]="action.label"
+                    [disabled]="action.disabled && action.disabled(row)"
+                    (click)="onActionClick(action, row, $event)"
+                  >
+                    <span class="material-icons">{{ action.icon }}</span>
+                    @if (action.label.length < 15) {
+                      <span>{{ action.label }}</span>
+                    }
                   </button>
                 }
               </div>
             </div>
           }
         </div>
+      }
 
-        <!-- Indicador de carga -->
-        @if (loading) {
-          <div class="loading-indicator">
-            <div class="spinner"></div>
-            <span>Cargando más datos...</span>
+      <!-- Sin datos -->
+      @if (filteredData.length === 0) {
+        <div class="glass-empty">
+          <div class="glass-empty__content">
+            <span class="material-icons">search_off</span>
+            <p>No se encontraron resultados</p>
+            @if (searchQuery || hasActiveFilters) {
+              <button class="glass-empty__btn" (click)="clearAllFilters()">
+                Limpiar filtros
+              </button>
+            }
           </div>
-        }
+        </div>
+      }
+    </div>
+
+    <!-- Indicador de carga -->
+    @if (loading) {
+      <div class="glass-loading">
+        <div class="glass-loading__spinner"></div>
+        <span>Cargando más datos...</span>
       </div>
     }
+  </div>
+}
 
     <!-- Resumen y estadísticas -->
     @if (filteredData.length > 0) {

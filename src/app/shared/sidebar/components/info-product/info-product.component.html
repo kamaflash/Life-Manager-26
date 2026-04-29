@@ -1,5 +1,5 @@
 <div class="rounded-xl overflow-hidden flex flex-col md:flex-row theme-card">
-  <!-- ========== COLUMNA IZQUIERDA: IMAGEN ========== -->
+  <!-- COLUMNA IZQUIERDA: IMAGEN -->
   <div
     *ngIf="product.img"
     class="w-full md:w-1/3 lg:w-1/4 h-64 md:h-auto relative"
@@ -9,16 +9,11 @@
       alt="{{ product.name }}"
       class="w-full h-full object-cover"
     />
-    <!-- Badge de rareza sobre la imagen -->
     <div class="absolute top-3 left-3">
-      <span
-        class="px-2 py-1 rounded-lg text-xs font-bold shadow-lg"
-        [ngClass]="getRarityClass(product.rarity)"
-      >
+      <span class="px-2 py-1 rounded-lg text-xs font-bold shadow-lg" [ngClass]="getRarityClass(product.rarity)">
         {{ getRarityLabel(product.rarity) }}
       </span>
     </div>
-    <!-- Badge de cantidad (si está en inventario) -->
     <div
       *ngIf="isOwned && quantity > 1"
       class="absolute bottom-3 right-3 bg-black/70 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold"
@@ -27,53 +22,31 @@
     </div>
   </div>
 
-  <!-- ========== COLUMNA DERECHA: CONTENIDO ========== -->
+  <!-- COLUMNA DERECHA: CONTENIDO -->
   <div class="flex-1">
-    <!-- ========== CABECERA ========== -->
+    <!-- CABECERA -->
     <div class="p-5 border-b theme-border">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0 flex-1">
           <h2 class="text-xl font-bold theme-text mb-2">{{ product.name }}</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Categoría -->
-            <span
-              class="category-badge rounded-full px-3 py-1 text-xs font-medium"
-            >
+            <span class="category-badge rounded-full px-3 py-1 text-xs font-medium">
               {{ getCategoryLabel(product.category) }}
             </span>
-
-            <!-- Tipo de uso -->
-            <span
-              class="rounded-full px-3 py-1 text-xs font-medium"
-              [ngClass]="getUsageTypeClass(product.usageType)"
-            >
+            <span class="rounded-full px-3 py-1 text-xs font-medium" [ngClass]="getUsageTypeClass(product.usageType)">
               <span class="material-icons text-xs align-text-bottom mr-0.5">
                 {{ getUsageTypeIcon(product.usageType) }}
               </span>
               {{ getUsageTypeLabel(product.usageType) }}
             </span>
-
-            <!-- Estado -->
-            <span
-              class="status-badge text-xs"
-              [ngClass]="
-                product.active ? 'theme-status-good' : 'theme-status-bad'
-              "
-            >
+            <span class="status-badge text-xs" [ngClass]="product.active ? 'theme-status-good' : 'theme-status-bad'">
               <span class="material-icons text-xs align-text-bottom mr-0.5">
                 {{ product.active ? "check_circle" : "cancel" }}
               </span>
               {{ product.active ? "Activo" : "Inactivo" }}
             </span>
-
-            <!-- Badge "En inventario" -->
-            <span
-              *ngIf="isOwned"
-              class="status-badge text-xs theme-status-info"
-            >
-              <span class="material-icons text-xs align-text-bottom mr-0.5"
-                >check</span
-              >
+            <span *ngIf="isOwned" class="status-badge text-xs theme-status-info">
+              <span class="material-icons text-xs align-text-bottom mr-0.5">check</span>
               En tu inventario
             </span>
           </div>
@@ -81,33 +54,29 @@
       </div>
     </div>
 
-    <!-- ========== MÉTRICAS PRINCIPALES ========== -->
+    <!-- MÉTRICAS PRINCIPALES -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-5">
-      <!-- Precio -->
       <div class="theme-panel rounded-lg p-3 text-center">
         <div class="text-2xl font-bold theme-status-good-text">
-          {{ formatCurrency(product.price) }}
+          {{ formatCurrency(product.finalPrice || product.price) }}
         </div>
         <div class="theme-muted text-xs mt-0.5">Precio</div>
+        <div *ngIf="product.discountPrice" class="text-xs line-through theme-muted">
+          {{ formatCurrency(product.price) }}
+        </div>
       </div>
-
-      <!-- PA (Puntos de Acción) -->
       <div class="theme-panel rounded-lg p-3 text-center">
         <div class="text-2xl font-bold theme-accent-text">
           {{ product.pa || 0 }}
         </div>
         <div class="theme-muted text-xs mt-0.5">Puntos de Acción</div>
       </div>
-
-      <!-- Cooldown -->
       <div class="theme-panel rounded-lg p-3 text-center">
         <div class="text-2xl font-bold theme-accent-text">
           {{ product.cooldownHours || 0 }}
         </div>
         <div class="theme-muted text-xs mt-0.5">Horas de enfriamiento</div>
       </div>
-
-      <!-- Stackable -->
       <div class="theme-panel rounded-lg p-3 text-center">
         <div class="text-2xl font-bold theme-accent-text">
           <span class="material-icons text-2xl">
@@ -120,13 +89,10 @@
       </div>
     </div>
 
-    <!-- ========== DESCRIPCIÓN ========== -->
+    <!-- DESCRIPCIÓN -->
     <div class="px-5 pb-3">
       <div class="theme-panel rounded-lg p-4">
-        <p
-          *ngIf="product.description; else noDesc"
-          class="text-sm theme-text leading-relaxed"
-        >
+        <p *ngIf="product.description; else noDesc" class="text-sm theme-text leading-relaxed">
           {{ product.description }}
         </p>
         <ng-template #noDesc>
@@ -135,198 +101,126 @@
       </div>
     </div>
 
-    <!-- ========== EFECTOS ========== -->
-    <div class="px-5 pb-5">
+    <!-- EFECTOS INSTANTÁNEOS -->
+    <div class="px-5 pb-3">
       <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
         <span class="material-icons text-base mr-1">bolt</span>
         Efectos al usar
       </h4>
       <div class="space-y-2">
-        <div
-          *ngFor="let effect of product.effects"
-          class="theme-panel rounded-lg p-3 flex items-center justify-between"
-        >
+        <div *ngFor="let effect of getInstantEffects()" class="theme-panel rounded-lg p-3 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span
-              class="w-8 h-8 rounded-full theme-tag-info flex items-center justify-center"
-            >
-              <span class="material-icons text-sm">
-                {{ getEffectIcon(effect.category) }}
-              </span>
+            <span class="w-8 h-8 rounded-full theme-tag-info flex items-center justify-center">
+              <span class="material-icons text-sm">{{ getEffectIcon(effect.type) }}</span>
             </span>
-            <span class="font-medium theme-text">
-              {{ getEffectLabel(effect.category) }}
-            </span>
+            <span class="font-medium theme-text">{{ getEffectLabel(effect.type) }}</span>
           </div>
-          <span
-            class="text-sm font-semibold"
-            [ngClass]="
-              effect.value >= 0
-                ? 'theme-status-good-text'
-                : 'theme-status-bad-text'
-            "
-          >
-            {{ effect.value > 0 ? "+" : "" }}{{ effect.value }}
+          <span class="text-sm font-semibold" [ngClass]="(getEffectValue(effect) >= 0) ? 'theme-status-good-text' : 'theme-status-bad-text'">
+            {{ getEffectValue(effect) > 0 ? "+" : "" }}{{ getEffectValue(effect) }}{{ effect.isPercentage ? "%" : "" }}
           </span>
         </div>
-        <!-- Sin efectos -->
-        <div
-          *ngIf="!product.effects || product.effects.length === 0"
-          class="theme-panel rounded-lg p-4 text-center theme-muted"
-        >
-          Este producto no tiene efectos asociados.
+        <div *ngIf="!hasInstantEffects()" class="theme-panel rounded-lg p-4 text-center theme-muted">
+          Este producto no tiene efectos instantáneos.
         </div>
       </div>
     </div>
 
-    <!-- ========== INFORMACIÓN ADICIONAL ========== -->
+    <!-- 🔥 NUEVO: EFECTOS PASIVOS -->
+    <div class="px-5 pb-5">
+      <h4 class="text-sm font-semibold theme-text mb-2 flex items-center">
+        <span class="material-icons text-base mr-1">schedule</span>
+        Efectos pasivos
+      </h4>
+      <div class="space-y-2">
+        <div *ngFor="let effect of getPassiveEffects()" class="theme-panel rounded-lg p-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full theme-tag-warning flex items-center justify-center">
+                <span class="material-icons text-sm">{{ getPassiveEffectIcon(effect.stat) }}</span>
+              </span>
+              <div>
+                <span class="font-medium theme-text">{{ getPassiveEffectLabel(effect.stat) }}</span>
+                <div class="text-xs theme-muted">{{ getPassiveTriggerLabel(effect.trigger) }}</div>
+              </div>
+            </div>
+            <span class="text-sm font-semibold" [ngClass]="(getPassiveEffectValue(effect) >= 0) ? 'theme-status-good-text' : 'theme-status-bad-text'">
+              {{ getPassiveEffectValue(effect) > 0 ? "+" : "" }}{{ getPassiveEffectValue(effect) }}{{ effect.isPercentage ? "%" : "" }}
+            </span>
+          </div>
+          <div *ngIf="effect.chancePercentage && effect.chancePercentage < 100" class="mt-1 text-xs theme-muted">
+            {{ effect.chancePercentage }}% de probabilidad
+          </div>
+          <div *ngIf="effect.formattedDescription" class="mt-1 text-xs theme-muted">
+            {{ effect.formattedDescription }}
+          </div>
+        </div>
+        <div *ngIf="!hasPassiveEffects()" class="theme-panel rounded-lg p-4 text-center theme-muted">
+          Este producto no tiene efectos pasivos.
+        </div>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN ADICIONAL -->
     <div class="px-5 pb-3">
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="theme-panel rounded-lg p-2 text-center">
-          <div class="text-xs theme-muted">ID Producto</div>
-          <div class="text-sm font-semibold theme-text">#{{ product.id }}</div>
+          <div class="text-xs theme-muted">Ranura</div>
+          <div class="text-sm font-semibold theme-text">{{ getSlotLabel(product.slot) }}</div>
+        </div>
+        <div class="theme-panel rounded-lg p-2 text-center">
+          <div class="text-xs theme-muted">Nivel requerido</div>
+          <div class="text-sm font-semibold theme-text">{{ product.requiredLevel || 1 }}</div>
+        </div>
+        <div class="theme-panel rounded-lg p-2 text-center">
+          <div class="text-xs theme-muted">Durabilidad</div>
+          <div class="text-sm font-semibold theme-text">{{ product.durability || "∞" }}</div>
         </div>
         <div class="theme-panel rounded-lg p-2 text-center">
           <div class="text-xs theme-muted">Vendible</div>
-          <div
-            class="text-sm font-semibold"
-            [class.theme-status-good-text]="product.sellable"
-            [class.theme-status-bad-text]="!product.sellable"
-          >
+          <div class="text-sm font-semibold" [class.theme-status-good-text]="product.sellable" [class.theme-status-bad-text]="!product.sellable">
             {{ product.sellable ? "Sí" : "No" }}
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ========== BOTONES ========== -->
-
-    <!-- 🔥 SECCIÓN PARA PRODUCTO NO ADQUIRIDO (TIENDA) -->
+    <!-- BOTONES -->
     <div *ngIf="!isOwned" class="border-t theme-border p-5 flex gap-3">
-      <button
-        class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        [disabled]="isLoading || !product.active"
-        (click)="solicitarProducto(product)"
-      >
+      <button class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
+        [disabled]="isLoading || !product.active" (click)="solicitarProducto(product)">
         <span *ngIf="isLoading" class="theme-loading-spinner">
           <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
         </span>
         <span class="material-icons" *ngIf="!isLoading">shopping_cart</span>
         Adquirir por {{ product.pa || 0 }} PA
       </button>
-      <button
-        class="flex-1 header-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        (click)="volver()"
-      >
+      <button class="flex-1 header-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2" (click)="volver()">
         <span class="material-icons">close</span>
         Cerrar
       </button>
     </div>
 
-    <!-- 🔥 SECCIÓN PARA PRODUCTO YA ADQUIRIDO (INVENTARIO) -->
     <div *ngIf="isOwned" class="border-t theme-border p-5 flex gap-3">
-      <!-- Botón Usar (solo si el producto está activo) -->
-      <button
-        *ngIf="product.active"
-        class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        [disabled]="isLoading"
-        (click)="usarProducto()"
-      >
+      <button *ngIf="product.active" class="flex-1 theme-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
+        [disabled]="isLoading" (click)="usarProducto()">
         <span *ngIf="isLoading" class="theme-loading-spinner">
           <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
         </span>
         <span class="material-icons" *ngIf="!isLoading">play_arrow</span>
         Usar producto
       </button>
-
-      <!-- Botón Vender (solo si es vendible) -->
-      <button
-        *ngIf="product.sellable"
-        class="flex-1 theme-status-good text-white text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        [disabled]="isLoading"
-        (click)="venderProducto()"
-      >
-        <span *ngIf="isLoading" class="theme-loading-spinner">
-          <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-        </span>
-        <span class="material-icons" *ngIf="!isLoading">sell</span>
+      <button *ngIf="product.sellable" class="flex-1 theme-status-good text-white text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
+        [disabled]="isLoading" (click)="venderProducto()">
+        <span class="material-icons">sell</span>
         Vender
       </button>
-
-      <!-- Botón Eliminar -->
-      <button
-        class="flex-1 theme-status-bad text-white text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        [disabled]="isLoading"
-        (click)="eliminarProducto()"
-      >
-        <span *ngIf="isLoading" class="theme-loading-spinner">
-          <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-        </span>
-        <span class="material-icons" *ngIf="!isLoading">delete</span>
-        Eliminar
-      </button>
-
-      <!-- Botón Cerrar -->
-      <button
-        class="flex-1 header-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2"
-        (click)="volver()"
-      >
+      <button class="flex-1 header-btn text-sm py-2.5 rounded-lg flex items-center justify-center gap-2" (click)="volver()">
         <span class="material-icons">close</span>
         Cerrar
       </button>

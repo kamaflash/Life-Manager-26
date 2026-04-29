@@ -1010,3 +1010,75 @@ export interface TimeAdvanceRequest {
   targetTime?: Date;
   forceAdvance?: boolean;
 }
+// En el mismo archivo, añade estas interfaces:
+
+// IRPF Interfaces
+export interface TaxWithholdingHistory {
+  characterId: number;
+  year: number;
+  monthlyWithholdings: MonthlyWithholding[];
+  totalAnnualGross: number;
+  totalAnnualWithheld: number;
+  averageRate: number;
+}
+
+export interface MonthlyWithholding {
+  period: string; // YearMonth format "2025-01"
+  grossIncome: number;
+  irpfRate: number;
+  irpfWithheld: number;
+}
+
+export interface TaxFiling {
+  id: number;
+  characterId: number;
+  taxYear: number;
+  totalGrossIncome: number;
+  totalDeductions: number;
+  taxableBase: number;
+  calculatedTax: number;
+  totalWithheld: number;
+  result: number;
+  resultType: 'TO_PAY' | 'TO_RECEIVE' | 'NEUTRAL' | 'DRAFT';
+  status: 'DRAFT' | 'SUBMITTED' | 'PROCESSING' | 'COMPLETED' | 'CANCELLED';
+  filingDate: string | null;
+  paymentDeadline: string | null;
+  amountToPay: number;
+  amountToReceive: number;
+  paymentStatus: 'PENDING' | 'PAID' | 'OVERDUE' | 'REFUNDED';
+  submittedAt: string | null;
+  createdAt: string;
+}
+
+export interface TaxFilingPeriod {
+  id: number;
+  taxYear: number;
+  name: string;
+  filingStartDate: string;
+  filingEndDate: string;
+  status: 'UPCOMING' | 'ACTIVE' | 'CLOSED';
+  minimumTaxable: number;
+  lateFilingAllowed: boolean;
+  lateFilingPenalty: number;
+}
+
+export interface TaxDashboard {
+  characterId: number;
+  characterName: string;
+  totalWithheldCurrentYear: number;
+  estimatedTax: number;
+  estimatedResult: number;
+  daysUntilDeadline: number;
+}
+
+export interface TaxNotification {
+  id: number;
+  characterId: number;
+  taxFilingId: number;
+  notificationType: string;
+  title: string;
+  message: string;
+  status: string;
+  amount: number;
+  createdAt: string;
+}

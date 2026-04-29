@@ -72,6 +72,8 @@ export class ContractExperienceComponent implements OnInit, OnDestroy {
 showModal = false;
     typeModal = '';
     textModal = '';
+    textModalSub = '';
+    textModalGo = '';
 
   constructor(
     private baseService: BaseService,
@@ -79,7 +81,7 @@ showModal = false;
     private i18nService: I18nService,
   ) {
     this.config = {
-      viewMode: 'table',
+      viewMode: 'cards',
       itemsPerPage: 10,
       showFilters: true,
       showSearch: true,
@@ -91,7 +93,6 @@ showModal = false;
 
   ngOnInit(): void {
     this.initColumns();
-    this.initActions();
 
     // Cargar si hay characterId
     if (this.characterId) {
@@ -217,39 +218,9 @@ showModal = false;
         align: 'center',
         render: (value) => this.formatDate(value),
       },
-      {
-        key: 'startDate',
-        label: 'Inicio',
-        type: 'date',
-        sortable: true,
-        filterable: true,
-        width: '100px',
-        align: 'center',
-        render: (value) => (value ? this.formatDate(value) : 'Por definir'),
-      },
     ];
   }
 
-  private initActions(): void {
-    this.actions = [
-      {
-        id: 'accept',
-        label: 'Aceptar',
-        icon: 'check_circle',
-        color: 'success',
-        condition: (row: any) => row.status === 'PENDING',
-        onClick: (row: any) => this.showModalMethod(true),
-      },
-      {
-        id: 'reject',
-        label: 'Rechazar',
-        icon: 'cancel',
-        color: 'danger',
-        condition: (row: any) => row.status === 'PENDING',
-        onClick: (row: any) => this.showModalMethod(false),
-      },
-    ];
-  }
 
   // ==================== CARGA DE DATOS CON FILTROS ====================
 
@@ -559,9 +530,13 @@ showModal = false;
     if(accep){
       this.typeModal = 'accept';
       this.textModal = `¿Aceptas el contrato? `;
+      this.textModalSub = `Al aceptar, estarás comprometiéndote a cumplir con los términos establecidos.`;
+      this.textModalGo = `Aceptar y firmar contrato`;
     }else{
       this.typeModal = 'reject';
       this.textModal = `¿Rechazas el contrato? `;
+      this.textModalSub = `Al rechazar, estarás indicando que no estás de acuerdo con los términos del contrato.`;
+      this.textModalGo = `Rechazar contrato`;
     }
   }
   responseModal(): void {

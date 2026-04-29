@@ -4,7 +4,7 @@
     <div class="flex items-center gap-6">
       <div class="text-center">
         <div class="text-xs theme-muted uppercase tracking-wider mb-1">{{ "profile.level" | translate }}</div>
-        <div class="text-3xl font-bold theme-text">{{ getOverallLevel() }}</div>
+        <div class=" font-bold theme-text">{{ getOverallLevel() }}</div>
       </div>
       <div class="w-px h-10 theme-border"></div>
       <div class="text-center">
@@ -100,7 +100,7 @@
                     [attr.stroke-dashoffset]="351.86 - (351.86 * getWellnessScore() / 100)"/>
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span class="text-3xl font-bold theme-text">{{ getWellnessScore() }}%</span>
+            <span class=" font-bold theme-text">{{ getWellnessScore() }}%</span>
             <span class="text-xs theme-muted">{{ "profile.wellnessScore" | translate }}</span>
           </div>
         </div>

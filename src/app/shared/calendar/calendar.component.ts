@@ -1,13 +1,15 @@
 // calendar.component.ts
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { CalendarEvent } from '../../core/interfaces';
 import { UserService } from '../../models/services/users/users.service';
+import { FechaEsPipe } from "../../core/pipe/fecha-es-pipe";
 
 @Component({
   selector: 'app-calendar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FechaEsPipe],
+  providers: [DatePipe],
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.scss'],
 })
@@ -30,12 +32,16 @@ export class CalendarComponent implements OnInit, OnChanges {
   // Eventos normalizados (con fechas locales)
   normalizedEvents: CalendarEvent[] = [];
 
+  // Próximos eventos
+  upcomingEvents: CalendarEvent[] = [];
+
   constructor(private userService: UserService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['events']) {
       this.normalizeEventDates();
       this.updateCalendar();
+      this.updateUpcomingEvents();
     }
   }
 
@@ -45,6 +51,7 @@ export class CalendarComponent implements OnInit, OnChanges {
         this.toDay = new Date(this.userService.system.actualityAt);
       this.currentDate = this.toDay || new Date();
       this.updateCalendar();
+      this.updateUpcomingEvents();
     });
   }
 
@@ -102,6 +109,30 @@ export class CalendarComponent implements OnInit, OnChanges {
         console.log(`  - ${e.title}: ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`);
       });
     }
+  }
+
+  /**
+   * Actualiza la lista de próximos eventos
+   */
+  updateUpcomingEvents(): void {
+    const today = this.toDay || new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Filtrar eventos futuros y ordenar por fecha
+    this.upcomingEvents = this.normalizedEvents
+      .filter(event => {
+        const eventDate = event.date as Date;
+        eventDate.setHours(0, 0, 0, 0);
+        return eventDate >= today;
+      })
+      .sort((a, b) => {
+        const dateA = a.date as Date;
+        const dateB = b.date as Date;
+        return dateA.getTime() - dateB.getTime();
+      })
+      .slice(0, 10); // Limitar a 10 eventos
+
+    console.log(`📅 Próximos eventos: ${this.upcomingEvents.length}`);
   }
 
   updateCalendar(): void {
@@ -183,4 +214,41 @@ export class CalendarComponent implements OnInit, OnChanges {
     $event.stopPropagation();
     this.eventClicked.emit(event);
   }
+
+  /**
+   * Ver todos los próximos eventos
+   */
+  viewAllUpcomingEvents(): void {
+    // Emitir evento o navegar
+    this.daySelected.emit(new Date());
+    // O puedes emitir un evento específico
+    // this.viewAllEvents.emit();
+  }
+
+  /**
+   * Formatea la fecha para mostrar
+   */
+  formatEventDate(date: Date): string {
+    return `${date.getDate()} ${this.getMonthAbbreviation(date.getMonth())}`;
+  }
+
+  private getMonthAbbreviation(month: number): string {
+    const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    return months[month];
+  }
+
+  // Añade esta propiedad después de upcomingEvents
+get upcomingEventsFiltered(): CalendarEvent[] {
+  if (!this.selectedDay) return [];
+
+  const selectedDate = new Date(this.selectedDay);
+  selectedDate.setHours(0, 0, 0, 0);
+
+  // Filtrar eventos que sean después del día seleccionado
+  return this.upcomingEvents.filter(event => {
+    const eventDate = event.date as Date;
+    eventDate.setHours(0, 0, 0, 0);
+    return eventDate > selectedDate;
+  });
+}
 }

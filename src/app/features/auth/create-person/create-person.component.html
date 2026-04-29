@@ -1,10 +1,10 @@
-<div class="min-h-screen theme-bg p-4" *ngIf="!created">
-  <div class="max-w-7xl mx-auto h-[calc(100vh-2rem)]">
-    <div class="flex flex-col md:flex-row gap-6 h-full">
+﻿<div class="min-h-screen theme-bg p-4" *ngIf="!created">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row gap-6">
       <!-- Panel Izquierdo: Vista Previa del Personaje (sin cambios) -->
       <div class="md:w-2/5 lg:w-1/3 flex flex-col">
         <div
-          class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col"
+          class="theme-card theme-border rounded-2xl p-6 flex-1 flex flex-col"
         >
           <!-- Encabezado -->
           <div class="text-center mb-8 flex-shrink-0">
@@ -37,8 +37,8 @@
             </div>
           </div>
 
-          <!-- Contenido desplazable (sin cambios) -->
-          <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
+          <!-- Contenido principal -->
+          <div class="flex-1 pr-2">
             <div class="space-y-6 pb-4">
               <!-- NIVEL EDUCATIVO INICIAL -->
               <div class="theme-panel theme-border rounded-xl p-4">
@@ -551,12 +551,12 @@
       <!-- Panel Derecho: Wizard de Creación -->
       <div class="md:w-3/5 lg:w-2/3 flex flex-col">
         <div
-          class="theme-card theme-border rounded-2xl p-6 flex-1 overflow-hidden flex flex-col"
+          class="theme-card theme-border rounded-2xl p-6 flex-1 flex flex-col"
         >
-          <div class="flex-1 overflow-y-auto pr-2 theme-scrollbar">
+          <div class="flex-1 pr-2">
             <!-- Cabecera del paso -->
             <div class="text-center mb-8">
-              <h1 class="text-3xl font-bold mb-2 theme-text">
+              <h1 class=" font-bold mb-2 theme-text">
                 {{ steps[currentStepIndex].title }}
               </h1>
               <p class="theme-muted">

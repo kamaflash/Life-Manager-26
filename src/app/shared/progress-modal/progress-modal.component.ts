@@ -147,7 +147,7 @@ export class ProgressModalComponent
             this.addLog(
               ` Procesando cierre mensual y liquidaciones...`,
               null,
-              'success',
+              'info',
             );
             this.addLog(
               ` Calculando experiencia laboral del mes...`,
@@ -319,7 +319,7 @@ private executeAdvance(advanceType: AdvanceType): void {
     timestamp = eventDate;
 
   } else {
-    timestamp = "Info";
+    timestamp = "";
   }
 
   this.logs.push({
@@ -495,7 +495,7 @@ private formatTimestamp(date: Date): string {
 
   private getEventType(type: string): 'info' | 'success' | 'warning' | 'error' {
     const typeMap: Record<string, 'info' | 'success' | 'warning' | 'error'> = {
-      travel: 'info',
+      travel: 'success',
       commute: 'info',
       sleep_in: 'success',
       rest: 'success',
@@ -508,11 +508,12 @@ private formatTimestamp(date: Date): string {
       system: 'info',
       time: 'info',
       education: 'success',
-      study: 'info',
+      study: 'success',
       exam: 'warning',
       academy: 'success',
-      work: 'warning',
-      job: 'warning',
+      work: 'success',
+      work_start: 'success',
+      job: 'success',
       interview: 'info',
       meeting: 'info',
       lunch: 'info',
@@ -534,7 +535,7 @@ private formatTimestamp(date: Date): string {
       games: 'info',
       completed: 'success',
       error: 'error',
-      processing: 'info',
+      processing: 'success',
     };
     return typeMap[type] || 'info';
   }

@@ -6,7 +6,7 @@
       <div class="flex-1">
         <div class="flex items-center gap-2 mb-0.5">
           <span class="material-icons text-sm theme-muted">schedule</span>
-          <span class="text-xs font-mono theme-muted tracking-wider uppercase">{{ toDay | fechaEs }}</span>
+          <span class="text-xs font-mono tracking-wider uppercase">{{ toDay | fechaEs }}</span>
         </div>
         <div class="flex items-baseline gap-2">
           <h2 class="text-2xl font-light theme-text tracking-tight">{{ toDay | daysweek | translate }}</h2>
@@ -26,7 +26,7 @@
       <div class="space-y-2">
         <div class="flex items-center gap-2 px-1">
           <span class="material-icons text-sm theme-muted">inventory_2</span>
-          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Experiencia</h3>
+          <h5 class="font-semibold uppercase tracking-wider">Experiencia</h5>
         </div>
         <div class="flex gap-2">
           <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
@@ -34,7 +34,7 @@
               <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
                 <span class="material-icons text-sm theme-muted">flash_on</span>
               </div>
-              <span class="text-[13px] theme-muted font-medium">Nivel</span>
+              <span class="font-medium">Nivel</span>
             </div>
             <span class="text-base font-bold theme-text">{{ getLevel() }}</span>
           </div>
@@ -43,7 +43,7 @@
               <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
                 <span class="material-icons text-sm theme-muted">psychology</span>
               </div>
-              <span class="text-[13px] theme-muted font-medium">XP</span>
+              <span class="font-medium">XP</span>
             </div>
             <span class="text-base font-bold theme-text">{{ getXp() }}</span>
           </div>
@@ -53,7 +53,7 @@
       <div class="space-y-2">
         <div class="flex items-center gap-2 px-1">
           <span class="material-icons text-sm theme-muted">assessment</span>
-          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Estado del Personaje</h3>
+          <h5 class="font-semibold uppercase tracking-wider">Estado del Personaje</h5>
         </div>
         <div class="space-y-1.5">
           <!-- Balance -->
@@ -138,7 +138,7 @@
       <div class="space-y-2">
         <div class="flex items-center gap-2 px-1">
           <span class="material-icons text-sm theme-muted">inventory_2</span>
-          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Recursos</h3>
+          <h5 class="font-semibold uppercase tracking-wider">Recursos</h5>
         </div>
         <div class="flex gap-2">
           <div class="flex-1 flex items-center justify-between p-2 rounded-lg theme-card">
@@ -146,7 +146,7 @@
               <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
                 <span class="material-icons text-sm theme-muted">flash_on</span>
               </div>
-              <span class="text-[13px] theme-muted font-medium">AP</span>
+              <span class="font-medium">AP</span>
             </div>
             <span class="text-base font-bold theme-text">{{ getPa() }}</span>
           </div>
@@ -155,7 +155,7 @@
               <div class="w-6 h-6 rounded-md theme-bg flex items-center justify-center">
                 <span class="material-icons text-sm theme-muted">psychology</span>
               </div>
-              <span class="text-[13px] theme-muted font-medium">SP</span>
+              <span class="font-medium">SP</span>
             </div>
             <span class="text-base font-bold theme-text">{{ resources.skillPoints }}</span>
           </div>
@@ -167,7 +167,7 @@
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
             <span class="material-icons text-sm theme-muted">assignment</span>
-            <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Misiones Activas</h3>
+            <h5 class="font-semibold uppercase tracking-wider">Misiones Activas</h5>
           </div>
           <span class="text-[10px] px-1.5 py-0.5 rounded-full theme-tag-info">{{ activeQuests.length }}</span>
         </div>
@@ -180,7 +180,7 @@
                     <span class="material-icons text-xs theme-muted">play_circle</span>
                     <h4 class="text-xs font-medium theme-text truncate">{{ quest.title }}</h4>
                   </div>
-                  <p class="text-[10px] theme-muted line-clamp-1">{{ quest.description }}</p>
+                  <p class="text-[10px] line-clamp-1">{{ quest.description }}</p>
                 </div>
                 <span class="text-[10px] font-mono theme-text">{{ quest.progress }}%</span>
               </div>
@@ -192,7 +192,7 @@
           @if (activeQuests.length === 0) {
             <div class="p-3 rounded-lg theme-card text-center">
               <span class="material-icons text-sm theme-muted">inbox</span>
-              <p class="text-[10px] theme-muted mt-0.5">Sin misiones activas</p>
+              <p class="text-[10px] mt-0.5">Sin misiones activas</p>
             </div>
           }
         </div>
@@ -204,7 +204,7 @@
           <div class="flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
               <span class="material-icons text-sm theme-muted">add_circle</span>
-              <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Disponibles</h3>
+              <h5 class="font-semibold uppercase tracking-wider">Disponibles</h5>
             </div>
             <span class="text-[10px] px-1.5 py-0.5 rounded-full theme-tag-muted">{{ availableQuests.length }}</span>
           </div>
@@ -231,7 +231,7 @@
       <div class="space-y-2">
         <div class="flex items-center gap-2 px-1">
           <span class="material-icons text-sm theme-muted">event</span>
-          <h3 class="text-[13px] font-semibold theme-muted uppercase tracking-wider">Próximos Eventos</h3>
+          <h5 class="font-semibold uppercase tracking-wider">Próximos Eventos</h5>
         </div>
         <div class="space-y-1.5">
           @for (event of upcomingEvents; track event.title) {
@@ -254,7 +254,7 @@
           <span class="material-icons text-sm theme-muted">tips_and_updates</span>
           <div>
             <p class="text-[10px] font-semibold theme-text uppercase tracking-wider mb-0.5">Tip del día</p>
-            <p class="text-[13px] theme-text-secondary leading-relaxed">{{ "rightSidebar.tipText" | translate }}</p>
+            <p class="theme-text-secondary leading-relaxed">{{ "rightSidebar.tipText" | translate }}</p>
           </div>
         </div>
       </div>

@@ -79,7 +79,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initColumns();
-    this.initActions();
 
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
@@ -163,20 +162,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
         width: '120px',
         align: 'center',
         render: (value) => (value ? this.formatDate(value) : 'Pendiente'),
-      },
-    ];
-  }
-
-  private initActions(): void {
-    this.actions = [
-      {
-        id: 'withdraw',
-        label: 'Retirar solicitud',
-        icon: 'delete',
-        color: 'danger',
-        condition: (row: any) =>
-          row.status === 'PENDING' || row.status === 'REVIEWING',
-        onClick: (row: any) => this.withdrawApplication(row),
       },
     ];
   }

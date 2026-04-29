@@ -1,47 +1,179 @@
-<div class="theme-card rounded-2xl p-6">
-  <!-- Cabecera con navegación -->
-  <div class="flex justify-between items-center mb-4">
-    <button (click)="prevMonth()" class="header-btn rounded-full p-2">
-      <span class="material-icons">chevron_left</span>
-    </button>
-    <h2 class="text-xl font-bold theme-text">
-      {{ currentDate | date: "MMMM yyyy" | titlecase }}
-    </h2>
-    <button (click)="nextMonth()" class="header-btn rounded-full p-2">
-      <span class="material-icons">chevron_right</span>
-    </button>
-  </div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Columna izquierda: Calendario (ocupa 2/3) -->
+  <div class="lg:col-span-2">
+    <div class="theme-card rounded-2xl p-6">
+      <!-- Cabecera con navegación -->
+      <div class="flex justify-between items-center mb-4">
+        <button (click)="prevMonth()" class="header-btn rounded-full p-2">
+          <span class="material-icons">chevron_left</span>
+        </button>
+        <h2 class="text-xl font-bold theme-text">
+          {{ currentDate | date: "MMMM yyyy" }}
+        </h2>
+        <button (click)="nextMonth()" class="header-btn rounded-full p-2">
+          <span class="material-icons">chevron_right</span>
+        </button>
+      </div>
 
-  <!-- Días de la semana -->
-  <div class="grid grid-cols-7 gap-1 mb-2 text-center text-sm theme-muted">
-    <div *ngFor="let day of weekDays" class="py-2">
-      {{ day }}
-    </div>
-  </div>
+      <!-- Días de la semana -->
+      <div class="grid grid-cols-7 gap-1 mb-2 text-center text-sm theme-muted">
+        <div *ngFor="let day of weekDays" class="py-2">
+          {{ day }}
+        </div>
+      </div>
 
-  <!-- Días del calendario -->
-  <div class="grid grid-cols-7 gap-1">
-    <div
-      *ngFor="let day of calendarDays"
-      class="aspect-square p-1 border border-theme-border rounded-lg transition-all cursor-pointer hover:bg-theme-hover"
-      [class.theme-gradient-light]="isToday(day)"
-      [class.selected-day]="isSelected(day)"
-      [class.opacity-50]="day.getMonth() !== currentMonth"
-      (click)="onDayClick(day)"
-    >
-      <div class="flex flex-col h-full">
-        <span class="text-sm font-medium theme-text">{{ day.getDate() }}</span>
-        <div class="mt-auto space-y-1">
-          <div
-            *ngFor="let event of getEventsForDate(day)"
-            class="text-xs px-1 py-0.5 rounded bg-opacity-80 truncate"
-            [ngClass]="event.color || 'theme-tag-info'"
-            (click)="onEventClick(event, $event)"
-          >
-            {{ event.title }}
+      <!-- Días del calendario -->
+      <div class="grid grid-cols-7 gap-1">
+        <div
+          *ngFor="let day of calendarDays"
+          class="aspect-square p-1 border border-theme-border rounded-lg transition-all cursor-pointer hover:bg-theme-hover"
+          [class.theme-gradient-light]="isToday(day)"
+          [class.selected-day]="isSelected(day)"
+          [class.opacity-50]="day.getMonth() !== currentDate.getMonth()"
+          (click)="onDayClick(day)"
+        >
+          <div class="flex flex-col h-full">
+            <span class="text-sm font-medium theme-text">{{ day.getDate() }}</span>
+            <div class="mt-auto space-y-1">
+              <!-- Eventos del día (máximo 2 para no saturar) -->
+              <div
+                *ngFor="let event of getEventsForDate(day) | slice:0:2"
+                class="text-xs px-1 py-0.5 rounded bg-opacity-80 truncate"
+                [ngClass]="event.color || 'theme-tag-info'"
+                (click)="onEventClick(event, $event)"
+              >
+                {{ event.title }}
+              </div>
+              <!-- Indicador de más eventos -->
+              <div
+                *ngIf="getEventsForDate(day).length > 2"
+                class="text-xs px-1 py-0.5 rounded theme-tag-muted text-center cursor-pointer"
+                (click)="onDayClick(day)"
+              >
+                +{{ getEventsForDate(day).length - 2 }} más
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Columna derecha: Eventos del día y próximos eventos (ocupa 1/3) -->
+  <div class="lg:col-span-1 space-y-6">
+    <!-- Eventos del día seleccionado -->
+    <div *ngIf="selectedDay" class="theme-card rounded-2xl p-6 animate-fade-in-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold theme-text flex items-center gap-2">
+          <span class="material-icons">calendar_today</span>
+          {{ selectedDay | fechaEs }}
+        </h3>
+        <span class="text-xs theme-muted">
+          {{ getEventsForDate(selectedDay).length }} eventos
+        </span>
+      </div>
+
+      <!-- Eventos del día seleccionado -->
+      <div *ngIf="getEventsForDate(selectedDay).length > 0; else noEventsDay" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+        <div
+          *ngFor="let event of getEventsForDate(selectedDay)"
+          class="flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all hover:bg-theme-hover"
+          (click)="onEventClick(event, $event)"
+        >
+          <!-- Hora -->
+          <div class="flex-shrink-0 text-center min-w-[60px]">
+            <div class="text-sm font-medium theme-text">{{ event.date | date: 'HH:mm' }}</div>
+          </div>
+
+          <!-- Indicador de color -->
+          <div
+            class="w-1 h-12 rounded-full flex-shrink-0"
+            [ngClass]="event.color || 'theme-tag-info'"
+          ></div>
+
+          <!-- Contenido -->
+          <div class="flex-1">
+            <h4 class="font-medium theme-text text-sm">{{ event.title }}</h4>
+            <p class="text-xs theme-muted mt-1 line-clamp-2">{{ event.description || event.title }}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <span
+                *ngIf="event.type"
+                class="text-xs px-2 py-0.5 rounded-full theme-tag-muted"
+              >
+                {{ event.type }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEventsDay>
+        <div class="text-center py-6">
+          <span class="material-icons text-3xl theme-muted">event_busy</span>
+          <p class="theme-muted mt-1 text-sm">No hay eventos para este día</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Si no hay día seleccionado, mensaje -->
+    <div *ngIf="!selectedDay" class="theme-card rounded-2xl p-6">
+      <div class="text-center py-6">
+        <span class="material-icons text-3xl theme-muted">calendar_month</span>
+        <p class="theme-muted mt-2 text-sm">Selecciona un día en el calendario<br>para ver sus eventos</p>
+      </div>
+    </div>
+
+    <!-- Próximos eventos (siempre visibles, debajo de los eventos del día) -->
+    <div class="theme-card rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold theme-text flex items-center gap-2">
+          <span class="material-icons">schedule</span>
+          Próximos eventos
+        </h3>
+        <button
+          *ngIf="upcomingEvents.length > 3"
+          class="text-xs theme-muted hover:theme-text transition-colors"
+          (click)="viewAllUpcomingEvents()">
+          Ver todos
+        </button>
+      </div>
+
+      <!-- Lista de próximos eventos (sin el día seleccionado) -->
+      <div *ngIf="upcomingEventsFiltered.length > 0; else noEvents" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+        <div
+          *ngFor="let event of upcomingEventsFiltered | slice:0:5"
+          class="flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all hover:bg-theme-hover"
+          (click)="onEventClick(event, $event)"
+        >
+          <!-- Fecha -->
+          <div class="flex-shrink-0 text-center min-w-[50px]">
+            <div class="text-lg font-bold theme-text">{{ event.date | date: 'dd' }}</div>
+            <div class="text-xs theme-muted">{{ event.date | date: 'MMM' }}</div>
+          </div>
+
+          <!-- Indicador de color -->
+          <div
+            class="w-1 h-12 rounded-full flex-shrink-0"
+            [ngClass]="event.color || 'theme-tag-info'"
+          ></div>
+
+          <!-- Contenido -->
+          <div class="flex-1">
+            <h4 class="font-medium theme-text text-sm line-clamp-1">{{ event.title }}</h4>
+            <p class="text-xs theme-muted mt-1 line-clamp-2">{{ event.description || event.title }}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-xs theme-muted">{{ event.date | date: 'HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEvents>
+        <div class="text-center py-8">
+          <span class="material-icons text-4xl theme-muted">event_busy</span>
+          <p class="theme-muted mt-2 text-sm">No hay eventos próximos</p>
+        </div>
+      </ng-template>
     </div>
   </div>
 </div>

@@ -50,7 +50,7 @@
             (click)="toggleAccordion(i)"
             [attr.aria-expanded]="isExpanded(i)"
           >
-            <div class="flex items-center gap-2 flex-1 min-w-0">
+            <div class="flex items-center  gap-2 flex-1 min-w-0">
               <!-- Ícono de categoría (también abre modal) -->
               <div
 
@@ -70,7 +70,7 @@
 
             <!-- Flecha indicadora -->
             <span
-              class="material-icons text-base theme-muted ml-2 transition-transform duration-200"
+              class="material-icons text-base ml-2 transition-transform duration-200"
               [class.rotate-180]="isExpanded(i)"
             >
               expand_more
@@ -125,7 +125,7 @@
                         </div>
                         <div
                           *ngIf="action.description"
-                          class="text-xs theme-muted truncate mt-0.5"
+                          class="text-xs truncate mt-0.5"
                         >
                           {{ action.description }}
                         </div>
@@ -147,7 +147,7 @@
     </div>
     <!-- Información de AP y Capital (solo visible cuando está expandido) -->
     <div class="mt-6 pt-4 border-t theme-border" *ngIf="sidebarOpen">
-      <div class="text-xs theme-muted text-center"></div>
+      <div class="text-xs text-center"></div>
     </div>
   </div>
 </aside>

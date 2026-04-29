@@ -7,7 +7,7 @@
         class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
       >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">
+          <h1 class=" font-bold theme-text mb-2">
             Solicitudes y Contratos
           </h1>
           <p class="theme-muted">
@@ -81,78 +81,3 @@
   </div>
 </div>
 
-<!-- Modal de Contrato -->
-<div
-  *ngIf="showContractModal && selectedContract"
-  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
-  (click)="closeContractModal()"
->
-  <div
-    class="auth-card-full max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-    (click)="$event.stopPropagation()"
-  >
-    <div
-      class="sticky top-0 bg-white dark:bg-gray-800 p-4 border-b theme-border flex justify-between items-center"
-    >
-      <h2 class="text-xl font-bold theme-text">📄 Contrato Laboral</h2>
-      <button
-        (click)="closeContractModal()"
-        class="theme-muted hover:theme-text transition-colors"
-      >
-        <span class="material-icons">close</span>
-      </button>
-    </div>
-
-    <div class="p-6 space-y-5">
-      <div class="text-center border-b pb-4">
-        <h3 class="text-xl font-bold theme-text">
-          {{ selectedContract.positionTitle }}
-        </h3>
-        <p class="text-blue-500">{{ selectedContract.companyName }}</p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <p class="text-xs theme-muted">📄 Número de contrato</p>
-          <p class="font-medium theme-text text-sm">
-            {{ selectedContract.contractNumber }}
-          </p>
-        </div>
-        <div>
-          <p class="text-xs theme-muted">📅 Fecha de emisión</p>
-          <p class="font-medium theme-text text-sm">
-            {{ formatDate(selectedContract.issuedAt) }}
-          </p>
-        </div>
-        <div>
-          <p class="text-xs theme-muted">💰 Salario base anual</p>
-          <p class="font-bold text-green-500 text-xl">
-            {{ formatSalary(selectedContract.baseSalary) }}
-          </p>
-        </div>
-        <div>
-          <p class="text-xs theme-muted">🚀 Fecha de inicio</p>
-          <p class="font-medium theme-text text-sm">
-            {{ formatDate(selectedContract.startDate) || "Por definir" }}
-          </p>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t theme-border flex justify-end gap-3">
-        <button
-          (click)="rejectContract(selectedContract)"
-          class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors"
-        >
-          Rechazar
-        </button>
-        <button
-          (click)="acceptContract(selectedContract)"
-          class="theme-btn px-6 py-2 rounded-lg flex items-center gap-2"
-        >
-          <span class="material-icons text-sm">check_circle</span>
-          Aceptar contrato
-        </button>
-      </div>
-    </div>
-  </div>
-</div>

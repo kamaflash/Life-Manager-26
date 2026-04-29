@@ -13,6 +13,10 @@ import { InfoExperienceDetailsComponent } from "./components/info-experience-det
 import { EventsExperienceDetailsComponent } from "./components/events-experience-details/events-experience-details.component";
 import { MissionsExperienceDetailsComponent } from "./components/missions-experience-details/missions-experience-details.component";
 import { PayrollsExperienceDetailsComponent } from "./components/payrolls-experience-details/payrolls-experience-details.component";
+import { TaxDashboard, TaxFiling, TaxFilingPeriod, TaxWithholdingHistory } from '../../../../core/interfaces';
+import { IrpfExperienceDetailsComponent } from "./components/irpf-experience-details/irpf-experience-details.component";
+import { SolicitudesExperienceComponent } from "../contracts-solicited/components/solicitudes-experience/solicitudes-experience.component";
+import { ContractExperienceComponent } from "../contracts-solicited/components/contract-experience/contract-experience.component";
 const endpoint = environment.baseUrlSpring + 'character-jobs';
 
 // ==================== INTERFACES ====================
@@ -137,7 +141,7 @@ interface RecommendedOffer {
 @Component({
   selector: 'app-workexperience',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, InfoExperienceDetailsComponent, EventsExperienceDetailsComponent, MissionsExperienceDetailsComponent, PayrollsExperienceDetailsComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, InfoExperienceDetailsComponent, EventsExperienceDetailsComponent, MissionsExperienceDetailsComponent, PayrollsExperienceDetailsComponent, IrpfExperienceDetailsComponent, SolicitudesExperienceComponent, ContractExperienceComponent],
   templateUrl: './workexperience.component.html',
   styleUrls: ['./workexperience.component.scss'],
 })
@@ -808,6 +812,8 @@ workTabs = [
   { id: 'myJobs', label: 'work.myJobs', icon: 'work', disabled: false, badge: null as number | null },
   { id: 'applications', label: 'work.applications', icon: 'description', disabled: false, badge: 3 as number | null },
   { id: 'offers', label: 'work.offers', icon: 'rocket_launch', disabled: false, badge: 12 as number | null },
+  { id: 'irpf', label: 'IRPF', icon: 'request_quote', disabled: false, badge: null }, // ← NUEVA PESTAÑA
+
 ];
 
 // ==================== SEARCH & FILTER ====================
@@ -974,5 +980,18 @@ formatPeriod(periodStart: string, periodEnd: string): string {
   return `${start.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}`;
 }
 
+// Añade a las propiedades del component
+
+// ==================== IRPF ====================
+irpfLoading = false;
+irpfDashboard: TaxDashboard | null = null;
+taxFilings: TaxFiling[] = [];
+currentFiling: TaxFiling | null = null;
+activePeriod: TaxFilingPeriod | null = null;
+selectedYear: number = new Date().getFullYear() - 1; // Año anterior por defecto
+withholdingHistory: TaxWithholdingHistory | null = null;
+showFilingModal = false;
+filingToSubmit: TaxFiling | null = null;
+isSubmitting = false;
 
 }

@@ -50,15 +50,14 @@
   <!-- Contenido que ocupa toda la pantalla -->
   <div class="p-6">
     <p class="text-lg theme-text mb-4">{{textModal}}</p>
-    <p class="text-sm theme-muted mb-6">Al aceptar, estarás comprometiéndote a cumplir con los términos establecidos.</p>
+    <p class="text-sm theme-muted mb-6">{{textModalSub}}</p>
     <div class="flex justify-end gap-3">
       <button class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-gray-100 transition-colors" (click)="showModal = false">
         Cancelar
       </button>
       <button class="theme-btn px-5 py-2 flex items-center gap-2" (click)="responseModal()">
         <span class="material-icons">check_circle</span>
-        Aceptar contrato
-      </button>
+{{textModalGo}}      </button>
     </div>
     </div>
 </app-modal>

@@ -29,7 +29,7 @@ interface UserSettings {
   language: string;
   fontSize: 'small' | 'medium' | 'large';
 }
-type ActiveTab = 'theme' | 'general' | 'appearance' | 'account';
+type ActiveTab =  'general' | 'appearance' | 'account';
 @Component({
   selector: 'app-settings',
   standalone: true,
@@ -45,94 +45,17 @@ type ActiveTab = 'theme' | 'general' | 'appearance' | 'account';
 })
 export class SettingsComponent implements OnInit {
   settingsTabs: { id: ActiveTab; label: string; icon: string }[] = [
-    { id: 'theme', label: 'settings.theme', icon: 'palette' },
     { id: 'general', label: 'settings.general', icon: 'settings' },
     { id: 'appearance', label: 'settings.appearance', icon: 'visibility' },
     { id: 'account', label: 'settings.account', icon: 'person' },
   ];
 
   // Asegurar que activeTab y setActiveTab usen el mismo tipo
-  activeTab: ActiveTab = 'theme';
+  activeTab: ActiveTab = 'general';
 
   setActiveTab(tab: ActiveTab): void {
     this.activeTab = tab;
   }
-  // Temas disponibles - actualizados para coincidir con tu CSS
-  themes: ThemeOption[] = [
-    {
-      id: 'light',
-      name: 'Claro',
-      description: 'Tema claro por defecto',
-      icon: 'light_mode',
-      swatchClass: 'swatch--light',
-      gradient: 'linear-gradient(90deg,#eef2ff,#e9d5ff,#fee2e2)',
-      cssClass: 'light',
-    },
-    {
-      id: 'dark',
-      name: 'Oscuro',
-      description: 'Tema oscuro por defecto',
-      icon: 'dark_mode',
-      swatchClass: 'swatch--dark',
-      gradient: 'linear-gradient(90deg, #4f46e5, #d946ef, #ec4899)',
-      cssClass: 'dark',
-    },
-    {
-      id: 'indigo',
-      name: 'Índigo',
-      description: 'Oscuro pero brillante',
-      icon: 'light_mode',
-      swatchClass: 'swatch--indigo',
-      gradient: 'linear-gradient(90deg, #1877f2, #2d88ff, #6ca0f5)',
-      cssClass: 'theme-indigo',
-    },
-    {
-      id: 'indigo2',
-      name: 'Índigo 2',
-      description: 'Variante más oscura',
-      icon: 'dark_mode',
-      swatchClass: 'swatch--indigo2',
-      gradient: 'linear-gradient(90deg, #2d88ff, #1877f2, #6ca0f5)',
-      cssClass: 'theme-indigo2',
-    },
-    {
-      id: 'emerald',
-      name: 'Esmeralda',
-      description: 'Fresco y claro',
-      icon: 'light_mode',
-      swatchClass: 'swatch--emerald',
-      gradient: 'linear-gradient(90deg, #8cc63f, #a5d600, #c0e34b)',
-      cssClass: 'theme-emerald',
-    },
-    {
-      id: 'emerald2',
-      name: 'Esmeralda 2',
-      description: 'Variante más suave',
-      icon: 'dark_mode',
-      swatchClass: 'swatch--emerald2',
-      gradient: 'linear-gradient(90deg, #6a994e, #8cc63f, #a5d600)',
-      cssClass: 'theme-emerald2',
-    },
-    {
-      id: 'rose',
-      name: 'Rosa',
-      description: 'Elegante y vibrante',
-      icon: 'light_mode',
-      swatchClass: 'swatch--rose',
-      gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
-      cssClass: 'theme-rose',
-    },
-    {
-      id: 'rose2',
-      name: 'Rosa 2',
-      description: 'Variante más intensa',
-      icon: 'dark_mode',
-      swatchClass: 'swatch--rose2',
-      gradient: 'linear-gradient(90deg, #f58529, #dd2a7b, #8134af)',
-      cssClass: 'theme-rose2',
-    },
-  ];
-
   // Configuración del usuario
   settings: UserSettings = {
     theme: 'light',
@@ -186,14 +109,6 @@ export class SettingsComponent implements OnInit {
       this.settings = { ...this.settings, ...JSON.parse(saved) };
     }
 
-    // Si no hay configuración guardada, usar tema claro por defecto
-    if (!saved) {
-      this.settings.theme = 'light';
-    }
-
-    // Aplicar tema actual
-    this.applyTheme(this.settings.theme);
-
     // Aplicar modo compacto
     if (this.settings.compactMode) {
       this.document.body.classList.add('compact');
@@ -203,84 +118,6 @@ export class SettingsComponent implements OnInit {
 
     // Aplicar tamaño de fuente
     this.applyFontSize(this.settings.fontSize);
-  }
-
-  // Cambiar tema
-  changeTheme(themeId: string): void {
-    this.settings.theme = themeId;
-    this.applyTheme(themeId);
-    this.saveSettings();
-  }
-
-  // Aplicar tema al documento - Método mejorado
-  applyTheme(themeId: string): void {
-    // Encontrar el tema en el array
-    const theme = this.themes.find((t) => t.id === themeId);
-    if (!theme) return;
-
-    // Remover todas las clases de tema posibles
-    const themeClasses = [
-      'dark',
-      'dark2',
-      'theme-indigo',
-      'theme-indigo2',
-      'theme-emerald',
-      'theme-emerald2',
-      'theme-rose',
-      'theme-rose2',
-      'theme-sapphire',
-      'theme-sapphire2',
-      'theme-teal',
-      'theme-amber',
-    ];
-
-    themeClasses.forEach((cls) => {
-      document.documentElement.classList.remove(cls);
-    });
-
-    // Aplicar la clase del tema (si no es light, que usa :root por defecto)
-    if (themeId !== 'light') {
-      document.documentElement.classList.add(theme.cssClass);
-    }
-
-    // Guardar en localStorage
-    localStorage.setItem('lm_theme', themeId);
-  }
-
-  // Método alternativo más simple si prefieres
-  applyThemeSimple(themeId: string): void {
-    // Lista de todas las clases de tema
-    const allThemeClasses = [
-      'dark',
-      'dark2',
-      'theme-indigo',
-      'theme-indigo2',
-      'theme-emerald',
-      'theme-emerald2',
-      'theme-rose',
-      'theme-rose2',
-      'theme-sapphire',
-      'theme-sapphire2',
-      'theme-teal',
-      'theme-amber',
-    ];
-
-    // Remover todas las clases
-    allThemeClasses.forEach((cls) => {
-      document.documentElement.classList.remove(cls);
-    });
-
-    // Aplicar el tema correspondiente
-    if (themeId === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else if (themeId === 'dark2') {
-      document.documentElement.classList.add('dark2');
-    } else if (themeId !== 'light') {
-      // Para los temas con prefijo 'theme-'
-      document.documentElement.classList.add(`theme-${themeId}`);
-    }
-
-    localStorage.setItem('lm_theme', themeId);
   }
 
   // Cambiar modo compacto
@@ -349,7 +186,6 @@ export class SettingsComponent implements OnInit {
         fontSize: 'medium',
       };
 
-      this.applyTheme('light');
       this.document.body.classList.remove('compact');
       this.applyFontSize('medium');
 
@@ -391,7 +227,6 @@ export class SettingsComponent implements OnInit {
         this.saveSettings();
 
         // Aplicar los cambios
-        this.applyTheme(this.settings.theme);
         this.applyFontSize(this.settings.fontSize);
 
         if (this.settings.compactMode) {
@@ -414,8 +249,4 @@ export class SettingsComponent implements OnInit {
     reader.readAsText(file);
   }
 
-  // Método para obtener el tema actual
-  getCurrentTheme(): ThemeOption | undefined {
-    return this.themes.find((t) => t.id === this.settings.theme);
-  }
 }

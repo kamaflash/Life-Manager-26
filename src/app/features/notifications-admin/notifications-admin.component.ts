@@ -184,7 +184,7 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
         url = `${environment.baseUrlSpring}users/fulluser/${resourceId}`;
         break;
       case 'COURSE':
-        url = `${environment.baseUrlSpring}courses/${resourceId}`;
+        url = `${environment.baseUrlSpring}formations/${resourceId}`;
         break;
       case 'PRODUCT':
         url = `${environment.baseUrlSpring}products/${resourceId}`;
@@ -561,4 +561,51 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
   goToJobSearch(): void {
     this.router.navigate(['/search-jobs']);
   }
+
+  // Métodos para IRPF
+getIconForTaxEvent(eventType: string): string {
+  switch (eventType) {
+    case 'TAX_REFUND': return 'currency_exchange';
+    case 'TAX_PAYMENT': return 'payments';
+    case 'TAX_NEUTRAL': return 'check_circle';
+    case 'TAX_DEADLINE_REMINDER': return 'event_available';
+    default: return 'request_quote';
+  }
+}
+
+getTaxStatusIcon(status: string): string {
+  switch (status) {
+    case 'COMPLETED': return 'check_circle';
+    case 'SUBMITTED': return 'schedule';
+    case 'PENDING': return 'pending';
+    case 'OVERDUE': return 'warning';
+    default: return 'info';
+  }
+}
+
+getTaxStatusText(status: string): string {
+  switch (status) {
+    case 'COMPLETED': return 'Completada';
+    case 'SUBMITTED': return 'Presentada';
+    case 'PENDING': return 'Pendiente';
+    case 'OVERDUE': return 'Vencida';
+    default: return status;
+  }
+}
+
+// Navegación
+goToTaxDeclaration(): void {
+  // Navegar a la página de declaración
+  this.router.navigate(['/tax/declaration', this.selectedResourceData?.id]);
+}
+
+goToTaxPayment(): void {
+  // Navegar a la página de pago
+  this.router.navigate(['/tax/payment', this.selectedResourceData?.id]);
+}
+
+goToTaxFiling(): void {
+  // Navegar a la página de presentación
+  this.router.navigate(['/tax/filing', this.selectedResourceData?.year]);
+}
 }

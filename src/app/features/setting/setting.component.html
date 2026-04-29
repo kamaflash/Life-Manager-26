@@ -1,12 +1,12 @@
-<div class="settings-container min-h-screen theme-bg p-4 md:p-6">
-  <div class="max-w-6xl mx-auto">
-    <!-- Header (igual que perfil) -->
+<div class="settings-container min-h-screen theme-bg p-2">
+  <div class="">
+    <!-- Header -->
     <div class="mb-8">
       <div
         class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
       >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">
+          <h1 class="text-xl font-bold theme-text mb-2">
             {{ "settings.title" | translate }}
           </h1>
           <p class="theme-muted">{{ "settings.subtitle" | translate }}</p>
@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <!-- Navegación por pestañas (horizontal, estilo perfil) -->
+    <!-- Navegación por pestañas -->
     <div class="mb-6">
       <div class="flex flex-wrap gap-1 border-b theme-border">
         <button
@@ -23,7 +23,7 @@
           [class]="
             activeTab === tab.id
               ? 'theme-text border-b-2 border-theme-accent'
-              : 'theme-text-subtle border-b-2 border-theme-daccent'
+              : 'theme-text-subtle border-b-2 border-transparent'
           "
           (click)="setActiveTab(tab.id)"
         >
@@ -36,59 +36,13 @@
     <!-- Contenido de pestañas -->
     <div class="theme-card theme-border rounded-2xl overflow-hidden">
       <div class="p-6">
-        <!-- Notificación de guardado (snackbar local) -->
+        <!-- Notificación de guardado -->
         <div
           *ngIf="showSaveNotification"
           class="mb-6 p-4 theme-tag-success rounded-lg flex items-center gap-3 animate-fade-in"
         >
           <span class="material-icons">check_circle</span>
           <span>{{ "settings.saveSuccess" | translate }}</span>
-        </div>
-
-        <!-- Pestaña: Tema -->
-        <div *ngIf="activeTab === 'theme'" class="space-y-8">
-          <div>
-            <h2 class="text-xl font-bold theme-text mb-4">
-              {{ "settings.themeTitle" | translate }}
-            </h2>
-            <p class="theme-muted mb-6">
-              {{ "settings.themeDescription" | translate }}
-            </p>
-
-            <div
-              class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-3"
-            >
-              <div
-                *ngFor="let theme of themes"
-                class="theme-option cursor-pointer"
-                [class.theme-option-active]="settings.theme === theme.id"
-                (click)="changeTheme(theme.id)"
-              >
-                <div
-                  class="theme-option-preview rounded-lg p-2 mb-2"
-                  [style.background]="theme.gradient"
-                >
-                  <span class="material-icons text-white text-xl">{{
-                    theme.icon
-                  }}</span>
-                </div>
-
-                <div class="flex items-center gap-1.5 mb-0.5">
-                  <div
-                    class="swatch w-2 h-2"
-                    [ngClass]="theme.swatchClass"
-                  ></div>
-                  <h3 class="font-medium text-sm theme-text">
-                    {{ theme.name }}
-                  </h3>
-                </div>
-
-                <p class="text-xs theme-muted leading-tight">
-                  {{ theme.description }}
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Pestaña: General -->
@@ -116,7 +70,7 @@
                   [(ngModel)]="settings.notifications"
                   class="sr-only peer"
                 />
-                <div class="theme-toggle"></div>
+                <div class="theme-toggle w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
               </label>
             </div>
 
@@ -138,7 +92,7 @@
                   [(ngModel)]="settings.soundEnabled"
                   class="sr-only peer"
                 />
-                <div class="theme-toggle"></div>
+                <div class="theme-toggle w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
               </label>
             </div>
 
@@ -160,7 +114,7 @@
                   [(ngModel)]="settings.autoSave"
                   class="sr-only peer"
                 />
-                <div class="theme-toggle"></div>
+                <div class="theme-toggle w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
               </label>
             </div>
 
@@ -172,13 +126,13 @@
               <div class="grid grid-cols-2 gap-2">
                 <button
                   *ngFor="let lang of languages"
-                  class="language-option"
-                  [class.language-option-active]="
-                    settings.language === lang.code
-                  "
+                  class="px-4 py-2 rounded-lg theme-card theme-border flex items-center gap-2 transition-all"
+                  [class.theme-gradient]="settings.language === lang.code"
+                  [class.theme-text]="settings.language === lang.code"
+                  [class.theme-text-secondary]="settings.language !== lang.code"
                   (click)="changeLanguage(lang.code)"
                 >
-                  <span class="text-xl mr-2">{{ lang.flag }}</span>
+                  <span class="text-xl">{{ lang.flag }}</span>
                   <span>{{ lang.name }}</span>
                 </button>
               </div>
@@ -211,7 +165,7 @@
                 (change)="toggleCompactMode()"
                 class="sr-only peer"
               />
-              <div class="theme-toggle"></div>
+              <div class="theme-toggle w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
             </label>
           </div>
 
@@ -223,16 +177,19 @@
             <div class="grid grid-cols-3 gap-3">
               <button
                 *ngFor="let size of fontSizes"
-                class="font-size-option"
-                [class.font-size-option-active]="settings.fontSize === size.id"
+                class="p-4 rounded-xl theme-card theme-border text-center transition-all hover:scale-105"
+                [class.theme-gradient]="settings.fontSize === size.id"
+                [class.theme-text]="settings.fontSize === size.id"
+                [class.theme-text-secondary]="settings.fontSize !== size.id"
+
               >
                 <div class="text-center mb-2">
                   <div class="inline-block">
                     <span
-                      class="material-icons text-3xl"
+                      class="material-icons"
                       [ngClass]="{
                         'text-2xl': size.id === 'small',
-                        'text-3xl': size.id === 'medium',
+                        '': size.id === 'medium',
                         'text-4xl': size.id === 'large',
                       }"
                     >
@@ -240,7 +197,7 @@
                     </span>
                   </div>
                 </div>
-                <div class="font-medium theme-text">{{ size.name }}</div>
+                <div class="font-medium">{{ size.name }}</div>
                 <div class="text-xs theme-muted">{{ size.description }}</div>
               </button>
             </div>
@@ -303,7 +260,8 @@
                 {{ "settings.resetDescription" | translate }}
               </p>
               <button
-                class="header-btn bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                class="header-btn theme-status-bad-text hover:theme-status-bad"
+                [class.theme-status-bad]="true"
                 (click)="resetSettings()"
               >
                 <span class="material-icons mr-2">restart_alt</span>
@@ -376,7 +334,7 @@
 >
 </app-spinner>
 
-<!-- Snackbar (componente externo) -->
+<!-- Snackbar -->
 <app-snackbar
   *ngIf="showSaveNotification"
   [message]="'settings.saveSuccess' | translate"

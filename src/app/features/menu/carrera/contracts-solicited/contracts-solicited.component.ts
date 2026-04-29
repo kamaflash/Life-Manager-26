@@ -9,6 +9,7 @@ import { UserService } from '../../../../models/services/users/users.service';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { SolicitudesExperienceComponent } from './components/solicitudes-experience/solicitudes-experience.component';
 import { ContractExperienceComponent } from './components/contract-experience/contract-experience.component';
+import { ModalComponent } from "../../../../shared/modal/modal.component";
 const endpoint = environment.baseUrlSpring;
 
 interface JobExperience {
@@ -57,7 +58,8 @@ interface JobContract {
     RouterModule,
     SolicitudesExperienceComponent,
     ContractExperienceComponent,
-  ],
+    ModalComponent
+],
   templateUrl: './contracts-solicited.component.html',
   styleUrl: './contracts-solicited.component.scss',
 })

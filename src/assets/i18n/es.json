@@ -31,27 +31,27 @@
     "tealTheme": "Verde azulado",
     "amberTheme": "Ámbar",
     "nav": {
-      "dashboardnav": "Dashboard",
-      "developmentnav": "Desarrollo",
-      "careernav": "Carrera",
+      "dashboardnav": "Inicio",
+      "developmentnav": "Crecimiento",
+      "careernav": "Profesional",
       "financenav": "Finanzas",
-      "healthnav": "Salud",
+      "healthnav": "Bienestar",
       "dashboard": {
-        "analytics": "Análisis General",
+        "analytics": "Dashboard",
         "goals": "Objetivos",
-        "reports": "Reportes"
+        "reports": "Insights"
       },
       "development": {
         "courses": "Cursos & Certificaciones",
         "skills": "Habilidades",
         "learningGoals": "Metas de Aprendizaje",
         "projects": "Proyectos Personales",
-        "languages": "Idiomas"
+        "languages": "Certificaciones"
       },
       "career": {
         "experience": "Experiencia Laboral",
-        "contracts": "Solicitudes y Contratos",
-        "networking": "Contratos",
+        "contracts": "Contratos",
+        "networking": "Networking",
         "plan": "Plan de Carrera"
       },
       "finance": {
@@ -159,24 +159,24 @@
     }
   },
   "profile": {
-  "xp": "XP",
-  "class": "Clase",
-  "attributes": "Atributos",
-  "wellness": "Bienestar",
-  "wellnessScore": "Puntuación",
-  "availableMoney": "Dinero disponible",
-  "topSkills": "Habilidades destacadas",
-  "xpAcademy": "XP Academia",
-  "xpJobs": "XP Trabajo",
-  "currentMood": "Estado de ánimo",
+    "xp": "XP",
+    "class": "Clase",
+    "attributes": "Atributos",
+    "wellness": "Bienestar",
+    "wellnessScore": "Puntuación",
+    "availableMoney": "Dinero disponible",
+    "topSkills": "Habilidades destacadas",
+    "xpAcademy": "XP Academia",
+    "xpJobs": "XP Trabajo",
+    "currentMood": "Estado de ánimo",
 
-  "ECSTATIC": "Eufórico",
-  "HAPPY": "Feliz",
-  "CONTENT": "Satisfecho",
-  "NEUTRAL": "Neutral",
-  "STRESSED": "Estresado",
-  "DEPRESSED": "Deprimido",
-  "TIRED": "Cansado",
+    "ECSTATIC": "Eufórico",
+    "HAPPY": "Feliz",
+    "CONTENT": "Satisfecho",
+    "NEUTRAL": "Neutral",
+    "STRESSED": "Estresado",
+    "DEPRESSED": "Deprimido",
+    "TIRED": "Cansado",
     "skill": "Habilidad",
     "status": "Estado",
     "skillInfo": "Información de la habilidad",
@@ -1345,7 +1345,7 @@
       "schedule": "Horario",
       "vacancies": "Vacantes",
       "matchScore": "Puntuación de compatibilidad",
-      "xpReward":"Recompensa XP"
+      "xpReward": "Recompensa XP"
     },
     "labels": {
       "notStarted": "Sin iniciar",
@@ -1384,16 +1384,11 @@
     "read": "Leída",
     "unread": "No leída",
     "message_label": "Mensaje",
-    "welcome_title": "¡Bienvenido, ",
-    "welcome_subtitle": "El comienzo de una gran aventura",
-    "welcome_age_city": "Este es el punto de partida hacia un futuro lleno de oportunidades.",
-    "welcome_description": "Aquí aprenderás a gestionar tus finanzas, descubrirás tu vocación profesional, construirás relaciones valiosas y darás los primeros pasos hacia la independencia. Te acompañaremos en cada etapa, ayudándote a tomar decisiones inteligentes que transformarán tu vida.",
-    "welcome_journey_title": "Tu viaje incluye:",
-    "welcome_journey_professional": "📚 Formación profesional que te abrirá puertas en el mundo laboral.",
-    "welcome_journey_financial": "💰 Educación financiera para que aprendas a ahorrar, invertir y alcanzar tus metas económicas.",
-    "welcome_journey_personal": "🤝 Desarrollo personal y social para construir relaciones sólidas y una red de apoyo.",
-    "welcome_journey_family": "🏠 Planificación familiar y vital para que diseñes la vida que deseas.",
-    "welcome_quote": "El éxito no es un destino, es un viaje que empieza hoy. Estamos aquí para que lo disfrutes y lo logres.",
+    "welcome_message": "¡Bienvenido a Ciudad Valdenia!",
+    "welcome_submessage": "Ciudad Valdenia te espera con sus calles llenas de oportunidades. Aquí podrás construir tu carrera profesional, gestionar tus finanzas, formarte en nuevas habilidades y conectar con una comunidad vibrante. ",
+    "welcome_submessage2": "Explora el mercado laboral, inicia tus estudios, administra tus ingresos y descubre todo lo que esta increíble ciudad tiene preparado para ti.",
+    "welcome_description": "Aprenderás a gestionar tus finanzas, descubrirás tu vocación profesional, construirás relaciones valiosas y darás los primeros pasos hacia la independencia. Te acompañaremos en cada etapa, ayudándote a tomar decisiones inteligentes que transformarán tu vida.",
+    "welcome_footer": "¡Tu nueva vida comienza ahora!",
     "course_title": "¡Nuevo curso disponible!",
     "course_subtitle": "Has comenzado una nueva formación",
     "course_default": "Curso",
@@ -1551,7 +1546,5 @@
       "status": "Estado",
       "createdAt": "Fecha"
     }
-    }
-
+  }
 }
-

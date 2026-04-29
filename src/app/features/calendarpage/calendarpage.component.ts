@@ -117,7 +117,7 @@ export class CalendarpageComponent implements OnInit {
   }
 
   getEvent() {
-  const url = endpoint + '/characters/' + this.userService.user?.persons?.id + '/auto-trigger';
+  const url = endpoint + '/characters/' + this.userService.user?.persons?.id + '/available';
   this.baseService.getItems(url).subscribe({
     next: (response: any) => {
       console.log('Eventos obtenidos (raw):', response);

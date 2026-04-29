@@ -36,6 +36,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   showModal = false;
   tipeModal = 'null';
   selectedProduct: any = null;
+  isLoading = false;
   // Tus categorías de acciones
   actionCategories = [
     {
@@ -268,21 +269,60 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private showActionModal(action: any, category: any): void {
-    console.log(`Mostrando modal para ${action.name}`);
-    this.actionTitle = action.name;
-    // Buscar el producto usando el nombre original (clave de traducción)
-    // y comparar con el nombre del producto en la base de datos
-    // Forzar la traducción a español usando el nuevo método
-    const translatedActionName = this.i18nService.translateToLanguage(
-      action.name,
-      'es',
+  console.log(`Mostrando modal para ${action.name}`);
+  this.actionTitle = action.name;
+
+  // Traducir el nombre a español para buscar el producto
+  const translatedActionName = this.i18nService.translateToLanguage(
+    action.name,
+    'es',
+  );
+
+  // Buscar el producto en la lista local para obtener su ID
+  const product = this.products.find(
+    (p) => p.name === translatedActionName,
+  );
+
+  if (product && product.id) {
+    // 🔥 Hacer la llamada al endpoint /full para obtener el producto con efectos
+    this.loadProductWithEffects(product.id);
+  } else {
+    console.error('Producto no encontrado:', translatedActionName);
+    // Si no se encuentra por nombre, intentar buscar por el nombre original
+    const fallbackProduct = this.products.find(
+      (p) => p.name === action.name,
     );
-    this.selectedProduct = this.products.find(
-      (p) => p.name === translatedActionName,
-    );
-    this.tipeModal = 'product';
-    this.showModal = true;
+    if (fallbackProduct && fallbackProduct.id) {
+      this.loadProductWithEffects(fallbackProduct.id);
+    } else {
+      console.error('No se pudo encontrar el producto');
+    }
   }
+}
+
+// Nuevo método para cargar el producto con efectos desde el backend
+private loadProductWithEffects(productId: number): void {
+  this.isLoading = true;
+  const url = `${environment.baseUrlSpring}products/${productId}/full`;
+
+  this.baseService.getItems(url).subscribe({
+    next: (response: any) => {
+      console.log('Producto cargado con efectos:', response);
+      this.selectedProduct = response;
+      this.tipeModal = 'product';
+      this.showModal = true;
+      this.isLoading = false;
+    },
+    error: (error: any) => {
+      console.error('Error al cargar producto con efectos:', error);
+      this.isLoading = false;
+      // Fallback: usar el producto de la lista local si la API falla
+
+      this.tipeModal = 'product';
+      this.showModal = true;
+    }
+  });
+}
 
   openModal(category: any): void {
     console.log(`Abriendo modal para categoría ${category.name}`);
@@ -305,6 +345,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.notifications.emit(this.selectedProduct);
   }
   getAllProducts() {
+    const url:string = `${endpoint}`;
     this.baseService.getItems(endpoint).subscribe({
       next: (resp: any) => {
         console.log('Productos obtenidos:', resp);

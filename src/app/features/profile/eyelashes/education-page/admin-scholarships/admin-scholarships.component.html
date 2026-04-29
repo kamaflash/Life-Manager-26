@@ -1,125 +1,96 @@
-<div class="min-h-screen p-6" *ngIf="scholarship">
+<div class="" *ngIf="scholarship">
   <div class="">
-    <!-- Header con gradiente -->
-    <div class="theme-card rounded-xl p-6 mb-6 animate-fade-in">
-      <div
-        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
-      >
-        <div>
-          <h1 class="text-2xl font-bold theme-text">{{ scholarship.title }}</h1>
-          <p class="theme-muted text-sm mt-1">
-            {{ "scholarships.id" | translate }}: {{ scholarship.id }}
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span class="category-badge px-2 py-1 rounded-full text-xs">
-              {{
-                getEducationLevelLabel(scholarship.educationLevel) | translate
-              }}
-            </span>
-            <span
-              *ngIf="!scholarship.active"
-              class="category-badge px-2 py-1 rounded-full text-xs bg-red-500/20 text-red-400"
-            >
-              🔒 {{ "scholarships.inactive" | translate }}
-            </span>
+    <!-- Header con gradiente - estilo más compacto (igual que application) -->
+    <div class="theme-card rounded-xl p-4 mb-4 animate-fade-in">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl theme-gradient flex items-center justify-center">
+            <span class="material-icons text-white">school</span>
+          </div>
+          <div>
+            <h4 class="font-semibold theme-text">
+              {{ scholarship.title }}
+            </h4>
+            <p class="theme-muted text-sm">
+              {{ "scholarships.id" | translate }}: {{ scholarship.id }}
+            </p>
+            <div class="flex flex-wrap gap-2 mt-1">
+              <span class="category-badge px-2 py-0.5 rounded-full text-xs">
+                {{ getEducationLevelLabel(scholarship.educationLevel) | translate }}
+              </span>
+              <span
+                *ngIf="!scholarship.active"
+                class="category-badge px-2 py-0.5 rounded-full text-xs"
+                style="background: color-mix(in oklch, var(--status-bad) 15%, transparent); color: var(--status-bad);"
+              >
+                🔒 {{ "scholarships.inactive" | translate }}
+              </span>
+            </div>
           </div>
         </div>
-        <div class="flex flex-col items-end gap-2">
-          <span class="status-badge" [class]="getStatusClass()">
-            {{
-              (isAvailable()
-                ? "scholarships.available"
-                : "scholarships.notAvailable"
-              ) | translate
-            }}
-          </span>
-        </div>
+        <span class="status-badge px-2 py-0.5 rounded-full text-xs" [class]="getStatusClass()">
+          {{ (isAvailable() ? "scholarships.available" : "scholarships.notAvailable") | translate }}
+        </span>
       </div>
     </div>
 
     <!-- Grid principal -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Columna izquierda - Info principal -->
-      <div class="lg:col-span-2 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Columna izquierda -->
+      <div class="lg:col-span-2 space-y-4">
         <!-- Descripción -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-3 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">description</span>
-            {{ "common.description" | translate }}
-          </h3>
-          <p class="theme-text leading-relaxed">
+            <h4 class="font-semibold theme-text">{{ "common.description" | translate }}</h4>
+          </div>
+          <p class="theme-text text-sm leading-relaxed">
             {{ scholarship.description }}
           </p>
         </div>
 
         <!-- Detalles de la beca -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">info</span>
-            {{ "scholarships.details" | translate }}
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.amount" | translate }}
-              </p>
-              <p class="theme-text font-medium text-green-500">
+            <h4 class="font-semibold theme-text">{{ "scholarships.details" | translate }}</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+            <div>
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.amount" | translate }}</p>
+              <p class="theme-text font-medium text-sm text-green-500">
                 {{ scholarship.amount | currency: "EUR" }}
               </p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.educationLevel" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                {{
-                  getEducationLevelLabel(scholarship.educationLevel) | translate
-                }}
+            <div>
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.educationLevel" | translate }}</p>
+              <p class="theme-text text-sm">
+                {{ getEducationLevelLabel(scholarship.educationLevel) | translate }}
               </p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.minGrade" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                {{ scholarship.minGrade }}/10
-              </p>
+            <div>
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.minGrade" | translate }}</p>
+              <p class="theme-text text-sm">{{ scholarship.minGrade }}/10</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.minXpRequired" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                {{ scholarship.minXpRequired }} XP
-              </p>
+            <div>
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.minXpRequired" | translate }}</p>
+              <p class="theme-text text-sm">{{ scholarship.minXpRequired }} XP</p>
             </div>
-            <div class="space-y-1" *ngIf="scholarship.requiresMerit">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.requiresMerit" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                <span class="material-icons text-yellow-500 text-sm"
-                  >stars</span
-                >
+            <div *ngIf="scholarship.requiresMerit">
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.requiresMerit" | translate }}</p>
+              <p class="theme-text text-sm flex items-center gap-1">
+                <span class="material-icons text-yellow-500 text-sm">stars</span>
                 {{ "common.yes" | translate }}
               </p>
             </div>
-            <div class="space-y-1" *ngIf="scholarship.maxFamilyIncome">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.maxFamilyIncome" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                {{ scholarship.maxFamilyIncome | currency: "EUR" }}
-              </p>
+            <div *ngIf="scholarship.maxFamilyIncome">
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.maxFamilyIncome" | translate }}</p>
+              <p class="theme-text text-sm">{{ scholarship.maxFamilyIncome | currency: "EUR" }}</p>
             </div>
-            <div class="space-y-1" *ngIf="scholarship.requiresEconomicProof">
-              <p class="text-xs theme-muted uppercase tracking-wide">
-                {{ "scholarships.requiresEconomicProof" | translate }}
-              </p>
-              <p class="theme-text font-medium">
-                <span class="material-icons text-blue-500 text-sm"
-                  >receipt</span
-                >
+            <div *ngIf="scholarship.requiresEconomicProof">
+              <p class="text-xs theme-muted uppercase">{{ "scholarships.requiresEconomicProof" | translate }}</p>
+              <p class="theme-text text-sm flex items-center gap-1">
+                <span class="material-icons text-blue-500 text-sm">receipt</span>
                 {{ "common.yes" | translate }}
               </p>
             </div>
@@ -127,289 +98,172 @@
         </div>
 
         <!-- Fechas importantes -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">calendar_today</span>
-            {{ "scholarships.importantDates" | translate }}
-          </h3>
-          <div class="space-y-3">
-            <div
-              class="flex justify-between items-center py-2 border-b border-theme-border"
-            >
-              <span class="theme-muted">{{
-                "scholarships.startDate" | translate
-              }}</span>
-              <span class="theme-text font-mono text-sm">{{
-                scholarship.startDate | date: "dd/MM/yyyy"
-              }}</span>
+            <h4 class="font-semibold theme-text">{{ "scholarships.importantDates" | translate }}</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted text-sm">{{ "scholarships.startDate" | translate }}</span>
+              <span class="theme-text text-sm">{{ scholarship.startDate | date: "dd/MM/yyyy" }}</span>
             </div>
-            <div
-              class="flex justify-between items-center py-2 border-b border-theme-border"
-            >
-              <span class="theme-muted">{{
-                "scholarships.endDate" | translate
-              }}</span>
-              <span
-                class="theme-text font-mono text-sm"
-                [class.text-red-400]="isExpired()"
-              >
+            <div class="flex justify-between items-center pb-2 border-b theme-border">
+              <span class="theme-muted text-sm">{{ "scholarships.endDate" | translate }}</span>
+              <span class="theme-text text-sm" [class.text-red-400]="isExpired()">
                 {{ scholarship.endDate | date: "dd/MM/yyyy" }}
-                <span *ngIf="isExpired()" class="text-xs ml-2"
-                  >({{ "scholarships.expired" | translate }})</span
-                >
+                <span *ngIf="isExpired()" class="text-xs ml-2">({{ "scholarships.expired" | translate }})</span>
               </span>
             </div>
-            <div class="flex justify-between items-center py-2">
-              <span class="theme-muted">{{
-                "scholarships.resolutionDate" | translate
-              }}</span>
-              <span class="theme-text font-mono text-sm">{{
-                scholarship.resolutionDate | date: "dd/MM/yyyy"
-              }}</span>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted text-sm">{{ "scholarships.resolutionDate" | translate }}</span>
+              <span class="theme-text text-sm">{{ scholarship.resolutionDate | date: "dd/MM/yyyy" }}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Columna derecha - Estado y acciones -->
-      <div class="space-y-6">
+      <!-- Columna derecha -->
+      <div class="space-y-4">
         <!-- Requisitos -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">assignment_turned_in</span>
-            {{ "scholarships.requirements" | translate }}
-          </h3>
-          <div class="space-y-3">
+            <h4 class="font-semibold theme-text">{{ "scholarships.requirements" | translate }}</h4>
+          </div>
+          <div class="space-y-2">
             <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">{{
-                "scholarships.minGrade" | translate
-              }}</span>
-              <span
-                class="theme-text"
-                [class.text-green-400]="meetsGradeRequirement()"
-                [class.text-red-400]="!meetsGradeRequirement()"
-              >
-                {{ meetsGradeRequirement() ? "✓" : "✗" }}
-                {{ scholarship.minGrade }}/10
+              <span class="theme-muted">{{ "scholarships.minGrade" | translate }}</span>
+              <span [class.text-green-400]="meetsGradeRequirement()" [class.text-red-400]="!meetsGradeRequirement()">
+                {{ meetsGradeRequirement() ? "✓" : "✗" }} {{ scholarship.minGrade }}/10
               </span>
             </div>
             <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">{{
-                "scholarships.minXpRequired" | translate
-              }}</span>
-              <span
-                class="theme-text"
-                [class.text-green-400]="meetsXpRequirement()"
-                [class.text-red-400]="!meetsXpRequirement()"
-              >
-                {{ meetsXpRequirement() ? "✓" : "✗" }}
-                {{ scholarship.minXpRequired }} XP
+              <span class="theme-muted">{{ "scholarships.minXpRequired" | translate }}</span>
+              <span [class.text-green-400]="meetsXpRequirement()" [class.text-red-400]="!meetsXpRequirement()">
+                {{ meetsXpRequirement() ? "✓" : "✗" }} {{ scholarship.minXpRequired }} XP
               </span>
             </div>
             <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">{{
-                "scholarships.educationLevel" | translate
-              }}</span>
-              <span
-                class="theme-text"
-                [class.text-green-400]="meetsEducationLevelRequirement()"
-                [class.text-red-400]="!meetsEducationLevelRequirement()"
-              >
+              <span class="theme-muted">{{ "scholarships.educationLevel" | translate }}</span>
+              <span [class.text-green-400]="meetsEducationLevelRequirement()" [class.text-red-400]="!meetsEducationLevelRequirement()">
                 {{ meetsEducationLevelRequirement() ? "✓" : "✗" }}
-                {{
-                  getEducationLevelLabel(scholarship.educationLevel) | translate
-                }}
+                {{ getEducationLevelLabel(scholarship.educationLevel) | translate }}
               </span>
             </div>
-            <div
-              class="flex justify-between items-center text-sm"
-              *ngIf="scholarship.requiresMerit"
-            >
-              <span class="theme-muted">{{
-                "scholarships.academicMerit" | translate
-              }}</span>
-              <span
-                class="theme-text"
-                [class.text-green-400]="meetsMeritRequirement()"
-                [class.text-red-400]="!meetsMeritRequirement()"
-              >
+            <div class="flex justify-between items-center text-sm" *ngIf="scholarship.requiresMerit">
+              <span class="theme-muted">{{ "scholarships.academicMerit" | translate }}</span>
+              <span [class.text-green-400]="meetsMeritRequirement()" [class.text-red-400]="!meetsMeritRequirement()">
                 {{ meetsMeritRequirement() ? "✓" : "✗" }}
               </span>
             </div>
-            <div
-              class="flex justify-between items-center text-sm"
-              *ngIf="scholarship.maxFamilyIncome"
-            >
-              <span class="theme-muted">{{
-                "scholarships.maxFamilyIncome" | translate
-              }}</span>
-              <span
-                class="theme-text"
-                [class.text-green-400]="meetsIncomeRequirement()"
-                [class.text-red-400]="!meetsIncomeRequirement()"
-              >
-                {{ meetsIncomeRequirement() ? "✓" : "✗" }}
-                {{ scholarship.maxFamilyIncome | currency: "EUR" }}
+            <div class="flex justify-between items-center text-sm" *ngIf="scholarship.maxFamilyIncome">
+              <span class="theme-muted">{{ "scholarships.maxFamilyIncome" | translate }}</span>
+              <span [class.text-green-400]="meetsIncomeRequirement()" [class.text-red-400]="!meetsIncomeRequirement()">
+                {{ meetsIncomeRequirement() ? "✓" : "✗" }} {{ scholarship.maxFamilyIncome | currency: "EUR" }}
               </span>
             </div>
           </div>
         </div>
 
         <!-- Tu elegibilidad -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">how_to_reg</span>
-            {{ "scholarships.yourEligibility" | translate }}
-          </h3>
-          <div class="mb-4 p-3 rounded-lg" [class]="getEligibilityClass()">
+            <h4 class="font-semibold theme-text">{{ "scholarships.yourEligibility" | translate }}</h4>
+          </div>
+          <div class="mb-3 p-2 rounded-lg" [class]="getEligibilityClass()">
             <div class="flex items-center gap-2">
-              <span class="material-icons">{{ getEligibilityIcon() }}</span>
-              <span class="font-medium">{{
-                getEligibilityMessage() | translate
-              }}</span>
+              <span class="material-icons text-sm">{{ getEligibilityIcon() }}</span>
+              <span class="text-sm">{{ getEligibilityMessage() | translate }}</span>
             </div>
           </div>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between">
-              <span class="theme-muted">{{
-                "scholarships.yourGrade" | translate
-              }}</span>
-              <span class="theme-text font-medium"
-                >{{ character?.stats?.grade || 0 }}/10</span
-              >
+              <span class="theme-muted">{{ "scholarships.yourGrade" | translate }}</span>
+              <span class="theme-text font-medium">{{ character?.stats?.grade || 0 }}/10</span>
             </div>
             <div class="flex justify-between">
-              <span class="theme-muted">{{
-                "scholarships.yourXp" | translate
-              }}</span>
-              <span class="theme-text font-medium"
-                >{{ character?.stats?.xp || 0 }} XP</span
-              >
+              <span class="theme-muted">{{ "scholarships.yourXp" | translate }}</span>
+              <span class="theme-text font-medium">{{ character?.stats?.xp || 0 }} XP</span>
             </div>
-            <div
-              class="flex justify-between"
-              *ngIf="scholarship.maxFamilyIncome"
-            >
-              <span class="theme-muted">{{
-                "scholarships.familyIncome" | translate
-              }}</span>
-              <span class="theme-text font-medium">{{
-                character?.familyIncome || 0 | currency: "EUR"
-              }}</span>
+            <div class="flex justify-between" *ngIf="scholarship.maxFamilyIncome">
+              <span class="theme-muted">{{ "scholarships.familyIncome" | translate }}</span>
+              <span class="theme-text font-medium">{{ character?.familyIncome || 0 | currency: "EUR" }}</span>
             </div>
           </div>
         </div>
 
         <!-- Acciones -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">bolt</span>
-            {{ "common.actions" | translate }}
-          </h3>
-          <div class="space-y-3">
+            <h4 class="font-semibold theme-text">{{ "common.actions" | translate }}</h4>
+          </div>
+          <div class="space-y-2">
             <button
               *ngIf="scholarship.active"
               class="theme-btn w-full"
-              [disabled]="
-                !isAvailable() ||
-                isLoading ||
-                !meetsAllRequirements() ||
-                (hasApplied() && isExpired())
-              "
+              [disabled]="!isAvailable() || isLoading || !meetsAllRequirements() || (hasApplied() && isExpired())"
               (click)="applyForScholarship()"
             >
-              <span class="flex items-center justify-center gap-3">
+              <span class="flex items-center justify-center gap-2">
                 <span *ngIf="isLoading" class="theme-loading-spinner">
-                  <svg
-                    class="animate-spin h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      class="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      stroke-width="4"
-                    />
-                    <path
-                      class="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
+                  <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
                   </svg>
                 </span>
-                <span *ngIf="!isLoading" class="material-icons">send</span>
-                <span class="font-medium">{{
-                  "scholarships.apply" | translate
-                }}</span>
+                <span *ngIf="!isLoading" class="material-icons text-sm">send</span>
+                <span class="text-sm font-medium">{{ "scholarships.apply" | translate }}</span>
               </span>
             </button>
 
-            <!-- <div
-              *ngIf="hasApplied() && !isExpired()"
-              class="w-full py-2 px-4 rounded-lg bg-green-500/20 text-green-400 font-medium text-center"
-            >
-              <span class="material-icons mr-2">check_circle</span>
-              {{ 'scholarships.applicationSent' | translate }}
-            </div> -->
-
             <div
               *ngIf="isExpired() && scholarship.active"
-              class="w-full py-2 px-4 rounded-lg bg-red-500/20 text-red-400 font-medium text-center"
+              class="w-full py-2 px-3 rounded-lg text-center text-sm"
+              style="background: color-mix(in oklch, var(--status-bad) 15%, transparent); color: var(--status-bad);"
             >
-              <span class="material-icons mr-2">event_busy</span>
+              <span class="material-icons text-sm mr-1">event_busy</span>
               {{ "scholarships.deadlineExpired" | translate }}
             </div>
 
             <div
               *ngIf="!scholarship.active"
-              class="w-full py-2 px-4 rounded-lg bg-gray-500/20 text-gray-400 font-medium text-center"
+              class="w-full py-2 px-3 rounded-lg text-center text-sm"
+              style="background: color-mix(in oklch, var(--muted) 15%, transparent); color: var(--muted);"
             >
-              <span class="material-icons mr-2">lock</span>
+              <span class="material-icons text-sm mr-1">lock</span>
               {{ "scholarships.inactive" | translate }}
             </div>
 
             <div
-              *ngIf="
-                !meetsAllRequirements() &&
-                !hasApplied() &&
-                scholarship.active &&
-                !isExpired()
-              "
-              class="w-full py-2 px-4 rounded-lg bg-yellow-500/20 text-yellow-400 font-medium text-center text-sm"
+              *ngIf="!meetsAllRequirements() && !hasApplied() && scholarship.active && !isExpired()"
+              class="w-full py-2 px-3 rounded-lg text-center text-sm"
+              style="background: color-mix(in oklch, var(--status-warning) 15%, transparent); color: var(--status-warning);"
             >
-              <span class="material-icons mr-2">info</span>
+              <span class="material-icons text-sm mr-1">info</span>
               {{ "scholarships.notEligible" | translate }}
             </div>
 
             <button
-              class="w-full py-2 px-4 rounded-lg theme-border border theme-hover theme-text font-medium transition-all"
+              class="theme-btn w-full"
               (click)="onGoBack()"
             >
-              <span class="material-icons mr-2">arrow_back</span>
+              <span class="material-icons text-sm mr-2">arrow_back</span>
               {{ "common.back" | translate }}
             </button>
           </div>
         </div>
 
-        <!-- Tip adicional -->
-        <div
-          class="theme-gradient-light rounded-xl p-4 border border-theme-accent"
-        >
-          <div class="flex items-start gap-3">
-            <span class="material-icons text-color">lightbulb</span>
+        <!-- Recomendación adicional (como en application) -->
+        <div class="theme-gradient-light rounded-xl p-3">
+          <div class="flex items-start gap-2">
+            <span class="material-icons text-sm">lightbulb</span>
             <div>
-              <p class="text-sm theme-text font-medium">
-                {{ "common.tip" | translate }}
-              </p>
-              <p class="text-xs theme-muted mt-1">
-                {{
-                  "scholarships.tipText"
-                    | translate
-                      : { amount: (scholarship.amount | currency: "EUR") }
-                }}
+              <p class="theme-text font-medium text-sm">{{ "common.tip" | translate }}</p>
+              <p class="theme-muted text-xs mt-1">
+                {{ "scholarships.tipText" | translate : { amount: (scholarship.amount | currency: "EUR") } }}
               </p>
             </div>
           </div>
@@ -422,9 +276,7 @@
 <!-- Loading state -->
 <div *ngIf="!scholarship" class="flex items-center justify-center min-h-screen">
   <div class="text-center">
-    <div
-      class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"
-    ></div>
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-color mx-auto mb-4"></div>
     <p class="theme-muted">{{ "common.loading" | translate }}</p>
   </div>
 </div>

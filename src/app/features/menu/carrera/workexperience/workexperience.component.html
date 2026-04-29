@@ -1,30 +1,43 @@
 <!-- workexperience.component.html -->
 <div class="min-h-screen theme-bg p-4 md:p-6">
   <div class="">
-
     <!-- ========== HEADER ========== -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
-          <h1 class="text-3xl font-bold theme-text mb-2">
-            {{ 'work.experienceTitle' | translate }}
+          <h1 class="font-bold theme-text mb-2">
+            {{ "work.experienceTitle" | translate }}
           </h1>
-          <p class="theme-muted">{{ 'work.experienceSubtitle' | translate }}</p>
+          <p class="theme-muted">{{ "work.experienceSubtitle" | translate }}</p>
         </div>
 
         <!-- Stats Pills -->
         <div class="flex items-center gap-3 flex-wrap">
           <div class="summary-counter">
-            <span class="text-lg font-bold theme-text block">{{ activeJobs.length }}</span>
-            <span class="text-xs theme-muted">{{ 'work.activeJobs' | translate }}</span>
+            <span class="text-lg font-bold theme-text block">{{
+              activeJobs.length
+            }}</span>
+            <span class="text-xs theme-muted">{{
+              "work.activeJobs" | translate
+            }}</span>
           </div>
           <div class="summary-counter">
-            <span class="text-lg font-bold theme-text block">{{ pendingApplications }}</span>
-            <span class="text-xs theme-muted">{{ 'work.pending' | translate }}</span>
+            <span class="text-lg font-bold theme-text block">{{
+              pendingApplications
+            }}</span>
+            <span class="text-xs theme-muted">{{
+              "work.pending" | translate
+            }}</span>
           </div>
           <div class="summary-counter">
-            <span class="text-lg font-bold theme-status-good-text block">{{ formatCurrency(totalYearlyIncome) }}</span>
-            <span class="text-xs theme-muted">{{ 'work.yearlyIncome' | translate }}</span>
+            <span class="text-lg font-bold theme-status-good-text block">{{
+              formatCurrency(totalYearlyIncome)
+            }}</span>
+            <span class="text-xs theme-muted">{{
+              "work.yearlyIncome" | translate
+            }}</span>
           </div>
         </div>
       </div>
@@ -46,53 +59,79 @@
         >
           <span class="material-icons text-sm">{{ tab.icon }}</span>
           <span class="text-sm">{{ tab.label | translate }}</span>
-          <span *ngIf="tab.badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold theme-status-info">
+          <span
+            *ngIf="tab.badge"
+            class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold theme-status-info"
+          >
             {{ tab.badge }}
           </span>
-          <span *ngIf="tab.disabled" class="material-icons text-xs ml-1 opacity-70">lock</span>
+          <span
+            *ngIf="tab.disabled"
+            class="material-icons text-xs ml-1 opacity-70"
+            >lock</span
+          >
         </button>
       </div>
     </div>
 
     <!-- ========== CONTENIDO DE PESTAÑAS ========== -->
     <div [ngSwitch]="activeWorkTab">
-
       <!-- ===== PESTAÑA: MIS TRABAJOS ===== -->
       <div *ngSwitchCase="'myJobs'" class="space-y-6 animate-fade-in">
-
         <!-- Loading -->
         <div *ngIf="isLoading" class="loading-indicator">
           <div class="spinner"></div>
-          <span>{{ 'common.loading' | translate }}</span>
+          <span>{{ "common.loading" | translate }}</span>
         </div>
 
         <!-- List View con Acordeón -->
         <div *ngIf="!isLoading && jobViewMode === 'list'" class="space-y-2">
-          <div *ngFor="let job of filteredJobs" class="theme-card rounded-xl border theme-border overflow-hidden">
+          <div
+            *ngFor="let job of filteredJobs"
+            class="theme-card rounded-xl border theme-border overflow-hidden"
+          >
             <!-- Cabecera del trabajo en vista lista -->
-            <div class="flex items-center gap-4 p-4 cursor-pointer hover:shadow-md transition-all"
-                 (click)="toggleJobAccordion(job.id)">
-              <div class="w-10 h-10 rounded-lg bg-cover bg-center flex items-center justify-center theme-bg theme-muted flex-shrink-0"
-                   [style.backgroundImage]="'url(' + job.companyLogo + ')'">
-                <span class="material-icons text-sm" *ngIf="!job.companyLogo">business</span>
+            <div
+              class="flex items-center gap-4 p-4 cursor-pointer hover:shadow-md transition-all"
+              (click)="toggleJobAccordion(job.id)"
+            >
+              <div
+                class="w-10 h-10 rounded-lg bg-cover bg-center flex items-center justify-center theme-bg theme-muted flex-shrink-0"
+                [style.backgroundImage]="'url(' + job.companyLogo + ')'"
+              >
+                <span class="material-icons text-sm" *ngIf="!job.companyLogo"
+                  >business</span
+                >
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <h4 class="font-semibold theme-text text-sm">{{ job.positionTitle }}</h4>
-                    <span class="text-xs theme-muted">{{ job.companyName }} · {{ formatDate(job.startDate) }}</span>
+                    <h4 class="font-semibold theme-text text-sm">
+                      {{ job.positionTitle }}
+                    </h4>
+                    <span class="text-xs theme-muted"
+                      >{{ job.companyName }} ·
+                      {{ formatDate(job.startDate) }}</span
+                    >
                   </div>
                   <div class="flex items-center gap-3">
                     <div class="flex items-center gap-1 text-sm">
                       <span class="material-icons text-sm">trending_up</span>
-                      <span [style.color]="getPerformanceColorHex(job.performance || 0)">{{ job.performance || 0 }}%</span>
+                      <span
+                        [style.color]="
+                          getPerformanceColorHex(job.performance || 0)
+                        "
+                        >{{ job.performance || 0 }}%</span
+                      >
                     </div>
                     <div class="flex items-center gap-1 text-sm">
                       <span class="material-icons text-sm">euro</span>
                       <span>{{ formatCurrency(salaryMonth(job)) }}/m</span>
                     </div>
-                    <span class="material-icons transition-transform"
-                          [class.rotate-180]="isJobAccordionOpen(job.id)">
+                    <span
+                      class="material-icons transition-transform"
+                      [class.rotate-180]="isJobAccordionOpen(job.id)"
+                    >
                       expand_more
                     </span>
                   </div>
@@ -101,18 +140,23 @@
             </div>
 
             <!-- Detalle expandible en vista lista -->
-            <div *ngIf="isJobAccordionOpen(job.id)"
-                 class="border-t theme-border p-4 space-y-4 animate-fade-in-up">
-
+            <div
+              *ngIf="isJobAccordionOpen(job.id)"
+              class="border-t theme-border p-4 space-y-4 animate-fade-in-up"
+            >
               <!-- Sub-tabs de detalle -->
               <div class="flex gap-1 border-b theme-border overflow-x-auto">
-                <button *ngFor="let tab of detailTabs"
-                        class="flex items-center gap-2 px-3 py-2 text-xs font-medium transition-all whitespace-nowrap border-b-2"
-                        [class.theme-text]="activeJobDetailTab === tab.id"
-                        [class.border-theme-accent]="activeJobDetailTab === tab.id"
-                        [class.border-transparent]="activeJobDetailTab !== tab.id"
-                        [class.theme-muted]="activeJobDetailTab !== tab.id"
-                        (click)="activeJobDetailTab = tab.id; $event.stopPropagation()">
+                <button
+                  *ngFor="let tab of detailTabs"
+                  class="flex items-center gap-2 px-3 py-2 text-xs font-medium transition-all whitespace-nowrap border-b-2"
+                  [class.theme-text]="activeJobDetailTab === tab.id"
+                  [class.border-theme-accent]="activeJobDetailTab === tab.id"
+                  [class.border-transparent]="activeJobDetailTab !== tab.id"
+                  [class.theme-muted]="activeJobDetailTab !== tab.id"
+                  (click)="
+                    activeJobDetailTab = tab.id; $event.stopPropagation()
+                  "
+                >
                   <span class="material-icons text-sm">{{ tab.icon }}</span>
                   {{ tab.label | translate }}
                 </button>
@@ -121,10 +165,15 @@
               <!-- Contenido igual que en cards -->
               <div [ngSwitch]="activeJobDetailTab">
                 <div *ngSwitchCase="'info'" class="space-y-4">
-                  <app-info-experience-details [job]="job"></app-info-experience-details>
+                  <app-info-experience-details
+                    [job]="job"
+                  ></app-info-experience-details>
                 </div>
 
-                <div *ngSwitchCase="'events'" class="relative pl-6 border-l-2 theme-border space-y-0">
+                <div
+                  *ngSwitchCase="'events'"
+                  class="relative pl-6 border-l-2 theme-border space-y-0"
+                >
                   <app-events-experience-details></app-events-experience-details>
                 </div>
 
@@ -133,7 +182,10 @@
                 </div>
 
                 <div *ngSwitchCase="'payrolls'" class="space-y-3">
-                  <app-payrolls-experience-details  [character]="character" [job]="job"></app-payrolls-experience-details>
+                  <app-payrolls-experience-details
+                    [character]="character"
+                    [job]="job"
+                  ></app-payrolls-experience-details>
                 </div>
               </div>
             </div>
@@ -144,37 +196,63 @@
         <div *ngIf="!isLoading && filteredJobs.length === 0" class="no-data">
           <div class="no-data-content">
             <span class="material-icons">work_off</span>
-            <span>{{ 'work.noJobsFound' | translate }}</span>
+            <span>{{ "work.noJobsFound" | translate }}</span>
           </div>
         </div>
       </div>
+      <!-- ===== PESTAÑA: IRPF ===== -->
+      <div *ngSwitchCase="'irpf'" class="space-y-6 animate-fade-in">
+        <app-irpf-experience-details
+          [character]="character"
+        ></app-irpf-experience-details>
+      </div>
+      <!-- ===== PESTAÑA: SOLICITUDES  ===== -->
+      <div *ngSwitchCase="'applications'" class="space-y-6 animate-fade-in">
+        <app-solicitudes-experience
+          [characterId]="character?.id"
+        ></app-solicitudes-experience>
+      </div>
+      <!-- ===== PESTAÑA: CONTRATOS  ===== -->
 
+      <div *ngSwitchCase="'offers'" class="space-y-6 animate-fade-in">
+        <app-contract-experience
+          [characterId]="character?.id ?? 0"
+        ></app-contract-experience>
+      </div>
       <!-- ===== RESTO DE PESTAÑAS (Applications, Offers) ===== -->
       <!-- ... mantén igual las otras pestañas ... -->
-
     </div>
 
     <!-- ========== FOOTER ========== -->
     <div class="theme-border border-t mt-8 pt-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div class="text-center">
-          <div class="theme-muted text-xs mb-2">{{ 'work.totalJobs' | translate }}</div>
+          <div class="theme-muted text-xs mb-2">
+            {{ "work.totalJobs" | translate }}
+          </div>
           <div class="theme-text font-medium">{{ activeJobs.length }}</div>
         </div>
         <div class="text-center">
-          <div class="theme-muted text-xs mb-2">{{ 'work.careerStart' | translate }}</div>
+          <div class="theme-muted text-xs mb-2">
+            {{ "work.careerStart" | translate }}
+          </div>
           <div class="theme-text font-medium">{{ getCareerStartDate() }}</div>
         </div>
         <div class="text-center">
-          <div class="theme-muted text-xs mb-2">{{ 'work.totalPromotions' | translate }}</div>
+          <div class="theme-muted text-xs mb-2">
+            {{ "work.totalPromotions" | translate }}
+          </div>
           <div class="theme-text font-medium">{{ totalPromotions }}</div>
         </div>
         <div class="text-center">
-          <div class="theme-muted text-xs mb-2">{{ 'work.activeTab' | translate }}</div>
-          <div class="theme-text font-medium">{{ getActiveWorkTabLabel() }}</div>
+          <div class="theme-muted text-xs mb-2">
+            {{ "work.activeTab" | translate }}
+          </div>
+          <div class="theme-text font-medium">
+            {{ getActiveWorkTabLabel() }}
+          </div>
         </div>
       </div>
     </div>
-
   </div>
 </div>

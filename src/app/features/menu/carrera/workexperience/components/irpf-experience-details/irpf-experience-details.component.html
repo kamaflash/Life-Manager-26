@@ -1,0 +1,295 @@
+<!-- irpf-experience-details.component.html -->
+<div class="space-y-6 animate-fade-in">
+
+  <!-- Selector de año -->
+  <div class="flex justify-end">
+    <select
+      [(ngModel)]="selectedYear"
+      (change)="onYearChange()"
+      class="px-4 py-2 rounded-lg theme-bg theme-border theme-text text-sm"
+    >
+      <option *ngFor="let year of getYearsOptions()" [value]="year">
+        Año {{ year }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="irpfLoading" class="loading-indicator">
+    <div class="spinner"></div>
+    <span>Cargando datos fiscales...</span>
+  </div>
+
+  <!-- Dashboard Fiscal -->
+  <div *ngIf="!irpfLoading" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="theme-card rounded-xl p-4 text-center">
+      <div class="text-2xl font-bold theme-text">{{ formatCurrency(getTotalGross()) }}</div>
+      <div class="text-xs theme-muted">Ingresos brutos</div>
+    </div>
+    <div class="theme-card rounded-xl p-4 text-center">
+      <div class="text-2xl font-bold theme-text">{{ formatCurrency(getTotalWithheld()) }}</div>
+      <div class="text-xs theme-muted">Retenciones</div>
+    </div>
+    <div class="theme-card rounded-xl p-4 text-center">
+      <div class="text-2xl font-bold theme-text">{{ formatPercent(calculateAverageRate()) }}</div>
+      <div class="text-xs theme-muted">Tipo medio</div>
+    </div>
+    <div class="theme-card rounded-xl p-4 text-center">
+      <div class="text-2xl font-bold" [style.color]="getResultTypeColor(getResultTypeFromResult(irpfDashboard?.estimatedResult || 0))">
+        {{ formatCurrency(irpfDashboard?.estimatedResult || 0) }}
+      </div>
+      <div class="text-xs theme-muted">Resultado estimado</div>
+    </div>
+  </div>
+
+  <!-- Período activo -->
+  <div *ngIf="activePeriod" class="theme-card rounded-xl p-4">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="material-icons text-sm">event</span>
+          <span class="font-semibold theme-text">{{ activePeriod.name }}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs"
+                [style.background]="activePeriod.status === 'ACTIVE' ? '#22c55e20' : '#ef444420'"
+                [style.color]="activePeriod.status === 'ACTIVE' ? '#22c55e' : '#ef4444'">
+            {{ activePeriod.status === 'ACTIVE' ? 'Activa' : 'Cerrada' }}
+          </span>
+        </div>
+        <div class="text-xs theme-muted">
+          {{ formatDateString(activePeriod.filingStartDate) }} - {{ formatDateString(activePeriod.filingEndDate) }}
+          <span *ngIf="irpfDashboard?.daysUntilDeadline !== undefined && irpfDashboard!.daysUntilDeadline > 0">
+            · {{ irpfDashboard!.daysUntilDeadline }} días restantes
+          </span>
+        </div>
+      </div>
+      <div *ngIf="canSubmitFiling()" class="flex gap-2">
+        <button (click)="createOrUpdateDraft()"
+                [disabled]="irpfLoading"
+                class="px-4 py-2 rounded-lg theme-bg-button theme-text-button text-sm flex items-center gap-2 disabled:opacity-50">
+          <span class="material-icons text-sm">edit</span>
+          Actualizar borrador
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Declaración actual -->
+  <div *ngIf="currentFiling" class="theme-card rounded-xl p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="font-semibold theme-text">Declaración {{ currentFiling.taxYear }}</h3>
+      <span class="px-3 py-1 rounded-full text-xs"
+            [style.background]="getStatusColor(currentFiling.status) + '20'"
+            [style.color]="getStatusColor(currentFiling.status)">
+        {{ getPaymentStatusText(currentFiling.status) }}
+      </span>
+    </div>
+
+    <div class="space-y-4">
+      <!-- Progreso según estado -->
+      <div class="relative">
+        <div class="flex justify-between text-xs theme-muted mb-1">
+          <span>Borrador</span>
+          <span>Presentada</span>
+          <span>Procesada</span>
+          <span>Completada</span>
+        </div>
+        <div class="w-full h-2 rounded-full theme-border overflow-hidden">
+          <div class="h-full transition-all duration-500"
+               [style.width]="getFilingProgress(currentFiling.status)"
+               style="background: var(--theme-accent)"></div>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="text-center p-3 rounded-lg theme-bg">
+          <div class="text-xs theme-muted mb-1">Ingresos brutos</div>
+          <div class="text-lg font-bold theme-text">{{ formatCurrency(currentFiling.totalGrossIncome) }}</div>
+        </div>
+        <div class="text-center p-3 rounded-lg theme-bg">
+          <div class="text-xs theme-muted mb-1">Retenciones</div>
+          <div class="text-lg font-bold theme-text">{{ formatCurrency(currentFiling.totalWithheld) }}</div>
+        </div>
+        <div class="text-center p-3 rounded-lg"
+             [style.background]="getResultTypeColor(currentFiling.resultType) + '10'">
+          <div class="text-xs theme-muted mb-1">Resultado</div>
+          <div class="text-lg font-bold" [style.color]="getResultTypeColor(currentFiling.resultType)">
+            {{ formatCurrency(currentFiling.resultType === 'TO_PAY' ? currentFiling.amountToPay : currentFiling.amountToReceive) }}
+          </div>
+          <div class="text-xs" [style.color]="getResultTypeColor(currentFiling.resultType)">
+            {{ getResultTypeText(currentFiling.resultType) }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones según estado -->
+      <div class="flex flex-wrap gap-3 pt-2">
+        <ng-container [ngSwitch]="currentFiling.status">
+          <ng-container *ngSwitchCase="'DRAFT'">
+            <button (click)="openSubmitModal()"
+                    [disabled]="!canSubmitFiling() || irpfLoading"
+                    class="px-4 py-2 rounded-lg bg-green-500 text-white text-sm flex items-center gap-2 disabled:opacity-50">
+              <span class="material-icons text-sm">send</span>
+              Presentar declaración
+            </button>
+          </ng-container>
+          <ng-container *ngSwitchCase="'SUBMITTED'">
+            <button *ngIf="canProcessPayment()"
+                    (click)="openPaymentModal()"
+                    [disabled]="isProcessing"
+                    class="px-4 py-2 rounded-lg bg-blue-500 text-white text-sm flex items-center gap-2 disabled:opacity-50">
+              <span class="material-icons text-sm">{{ currentFiling.resultType === 'TO_PAY' ? 'payments' : 'currency_exchange' }}</span>
+              {{ currentFiling.resultType === 'TO_PAY' ? 'Realizar pago' : 'Recibir devolución' }}
+            </button>
+          </ng-container>
+          <ng-container *ngSwitchCase="'COMPLETED'">
+            <div class="text-sm" [style.color]="getResultTypeColor(currentFiling.resultType)" style="display: flex; align-items: center; gap: 0.5rem;">
+              <span class="material-icons text-sm">check_circle</span>
+              {{ currentFiling.resultType === 'TO_PAY' ? 'Pago completado' : 'Devolución recibida' }}
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalle de retenciones mensuales -->
+<div *ngIf="withholdingHistory && withholdingHistory.monthlyWithholdings && withholdingHistory.monthlyWithholdings.length > 0" class="theme-card rounded-xl p-4">
+  <div class="flex justify-between items-center mb-4">
+    <h3 class="font-semibold theme-text">Retenciones mensuales {{ selectedYear }}</h3>
+    <div class="text-right text-xs theme-muted">
+      <div>Base: {{ formatCurrency(withholdingHistory.totalAnnualGross) }}</div>
+      <div>Retenido: {{ formatCurrency(withholdingHistory.totalAnnualWithheld) }}</div>
+      <div>Tipo medio: {{ formatPercent(withholdingHistory.averageRate) }}</div>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="theme-border-b">
+        <tr class="theme-muted">
+          <th class="text-left py-2 px-3">Mes</th>
+          <th class="text-right py-2 px-3">Ingreso</th>
+          <th class="text-right py-2 px-3">Tipo</th>
+          <th class="text-right py-2 px-3">Retención</th>
+         </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let month of withholdingHistory.monthlyWithholdings"
+            class="border-b theme-border-last">
+          <td class="py-2 px-3 theme-text">{{ formatMonth(month.period) }}</td>
+          <td class="text-right py-2 px-3 theme-text">{{ formatCurrency(month.grossIncome) }}</td>
+          <td class="text-right py-2 px-3 theme-text">{{ formatPercent(month.irpfRate) }}</td>
+          <td class="text-right py-2 px-3 theme-text">{{ formatCurrency(month.irpfWithheld) }}</td>
+         </tr>
+      </tbody>
+      <tfoot class="theme-border-t">
+        <tr class="font-semibold">
+          <td class="py-2 px-3 theme-text">Total</td>
+          <td class="text-right py-2 px-3 theme-text">{{ formatCurrency(withholdingHistory.totalAnnualGross) }}</td>
+          <td class="text-right py-2 px-3"></td>
+          <td class="text-right py-2 px-3 theme-text">{{ formatCurrency(withholdingHistory.totalAnnualWithheld) }}</td>
+         </tr>
+      </tfoot>
+     </table>
+  </div>
+</div>
+
+  <!-- Histórico de declaraciones -->
+  <div *ngIf="taxFilings.length > 0" class="theme-card rounded-xl p-4">
+    <h3 class="font-semibold theme-text mb-4">Histórico de declaraciones</h3>
+    <div class="space-y-2">
+      <div *ngFor="let filing of taxFilings"
+           class="flex justify-between items-center p-3 rounded-lg theme-bg cursor-pointer hover:opacity-80 transition-opacity"
+           (click)="selectHistoricalFiling(filing)">
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-sm" [style.color]="getResultTypeColor(filing.resultType)">{{ getResultTypeIcon(filing.resultType) }}</span>
+          <div>
+            <div class="font-medium theme-text">Año {{ filing.taxYear }}</div>
+            <div class="text-xs theme-muted">{{ getResultTypeText(filing.resultType) }}</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="font-semibold" [style.color]="getResultTypeColor(filing.resultType)">
+            {{ formatCurrency(filing.resultType === 'TO_PAY' ? filing.amountToPay : filing.amountToReceive) }}
+          </div>
+          <div class="text-xs theme-muted">{{ getPaymentStatusText(filing.paymentStatus) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación de presentación -->
+  <div *ngIf="showFilingModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeFilingModal()">
+    <div class="rounded-xl max-w-md w-full theme-card" (click)="$event.stopPropagation()">
+      <div class="p-4 border-b theme-border">
+        <h3 class="font-semibold theme-text">Confirmar presentación</h3>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="theme-text">¿Estás seguro de que quieres presentar tu declaración de la renta?</p>
+        <div class="p-3 rounded-lg theme-bg">
+          <div class="flex justify-between text-sm">
+            <span class="theme-muted">Resultado estimado:</span>
+            <span class="font-semibold" [style.color]="getResultTypeColor(currentFiling?.resultType || 'NEUTRAL')">
+              {{ formatCurrency(currentFiling?.resultType === 'TO_PAY' ? currentFiling?.amountToPay || 0 : currentFiling?.amountToReceive || 0) }}
+            </span>
+          </div>
+          <div class="flex justify-between text-sm mt-2">
+            <span class="theme-muted">Tipo:</span>
+            <span [style.color]="getResultTypeColor(currentFiling?.resultType || 'NEUTRAL')">
+              {{ getResultTypeText(currentFiling?.resultType || 'NEUTRAL') }}
+            </span>
+          </div>
+        </div>
+        <p class="text-xs theme-muted">Una vez presentada, no podrás modificar la declaración.</p>
+      </div>
+      <div class="flex justify-end gap-3 p-4 border-t theme-border">
+        <button (click)="closeFilingModal()" class="px-4 py-2 rounded-lg theme-muted text-sm">Cancelar</button>
+        <button (click)="submitFiling()" [disabled]="isSubmitting" class="px-4 py-2 rounded-lg bg-green-500 text-white text-sm flex items-center gap-2 disabled:opacity-50">
+          <span class="material-icons text-sm" *ngIf="!isSubmitting">send</span>
+          <span class="material-icons text-sm animate-spin" *ngIf="isSubmitting">refresh</span>
+          {{ isSubmitting ? 'Procesando...' : 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación de pago/devolución -->
+  <div *ngIf="showPaymentModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closePaymentModal()">
+    <div class="rounded-xl max-w-md w-full theme-card" (click)="$event.stopPropagation()">
+      <div class="p-4 border-b theme-border">
+        <h3 class="font-semibold theme-text">
+          {{ currentFiling?.resultType === 'TO_PAY' ? 'Confirmar pago' : 'Confirmar devolución' }}
+        </h3>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="theme-text">
+          {{ currentFiling?.resultType === 'TO_PAY'
+            ? '¿Estás seguro de que quieres realizar el pago de tu declaración?'
+            : '¿Estás seguro de que quieres recibir la devolución?' }}
+        </p>
+        <div class="p-3 rounded-lg theme-bg">
+          <div class="flex justify-between text-sm">
+            <span class="theme-muted">Importe:</span>
+            <span class="font-semibold" [style.color]="getResultTypeColor(currentFiling?.resultType || 'NEUTRAL')">
+              {{ formatCurrency(currentFiling?.resultType === 'TO_PAY' ? currentFiling?.amountToPay || 0 : currentFiling?.amountToReceive || 0) }}
+            </span>
+          </div>
+          <div class="flex justify-between text-sm mt-2">
+            <span class="theme-muted">Cuenta destino:</span>
+            <span class="theme-text">**** {{ character?.accounts?.[0]?.lastDigits || '****' }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 p-4 border-t theme-border">
+        <button (click)="closePaymentModal()" class="px-4 py-2 rounded-lg theme-muted text-sm">Cancelar</button>
+        <button (click)="processPayment()" [disabled]="isProcessing" class="px-4 py-2 rounded-lg bg-blue-500 text-white text-sm flex items-center gap-2 disabled:opacity-50">
+          <span class="material-icons text-sm" *ngIf="!isProcessing">check</span>
+          <span class="material-icons text-sm animate-spin" *ngIf="isProcessing">refresh</span>
+          {{ isProcessing ? 'Procesando...' : 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

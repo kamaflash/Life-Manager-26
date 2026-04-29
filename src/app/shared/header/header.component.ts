@@ -17,6 +17,7 @@ import { FechaEsPipe } from '../../core/pipe/fecha-es-pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { I18nService } from '../../core/services/i18n.service';
 import { Subject, takeUntil } from 'rxjs';
+import { UserSettings } from '../../core/interfaces';
 const endpoint = environment.baseUrlSpring;
 
 @Component({
@@ -312,30 +313,69 @@ const endpoint = environment.baseUrlSpring;
                   </div>
                 }
               </div>
+<!-- BOTÓN DE TEMAS - Colócalo donde prefieras, por ejemplo junto a notificaciones -->
+<div class="relative">
+  <button
+    class="header-btn header-btn-icon relative"
+    (click)="toggleThemeDropdown($event)"
+    aria-label="Seleccionar tema"
+  >
+    <span class="material-icons">{{ getThemeIcon() }}</span>
+  </button>
 
+  <!-- Dropdown de temas - Lista compacta -->
+  @if (showThemeDropdown) {
+    <div
+      class="absolute right-0 top-full mt-2 w-48 dropdown-menu rounded shadow-lg z-50 py-1"
+      (mouseleave)="showThemeDropdown = false"
+    >
+      @for (theme of themeOptions; track theme.id) {
+        <button
+          class="dropdown-item text-sm px-3 py-2 flex items-center gap-2 w-full"
+          (click)="selectTheme(theme.id)"
+        >
+          <div
+            class="w-3 h-3 rounded-full"
+            [class.bg-amber-500]="theme.color === 'amber'"
+            [class.bg-indigo-500]="theme.color === 'indigo'"
+            [class.bg-emerald-500]="theme.color === 'emerald'"
+            [class.bg-rose-500]="theme.color === 'rose'"
+            [class.bg-blue-500]="theme.color === 'sapphire'"
+            [class.bg-teal-500]="theme.color === 'teal'"
+            [class.bg-gray-500]="theme.color === 'light'"
+            [class.bg-gray-700]="theme.color === 'dark'"
+          ></div>
+          {{ theme.name }}
+          @if (currentTheme === theme.id) {
+            <span class="ml-auto material-icons text-xs">check</span>
+          }
+        </button>
+      }
+    </div>
+  }
+</div>
               <!-- AVATAR Y MENÚ DE USUARIO -->
               <div class="relative ">
                 <button
-                  class="flex items-center gap-2 header-btn hover:bg-opacity-80 transition-all duration-200 text-color-button"
+                  class="header-btn header-btn-icon relative"
                   (click)="toggleOptions($event)"
                   aria-label="Menú de usuario"
                 >
                   <!-- Avatar del usuario -->
                   <div
-                    class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold"
                   >
-                    {{ getUserInitials() }}
+                    <!-- <img [src]="this.userService.user.persons.avatar" alt="" class="w-full h-full object-cover rounded-full" /> -->
+                    <span class="material-icons">person</span>
                   </div>
 
                   <!-- Nombre y rol -->
-                  <div class="hidden md:block text-left">
+                  <!-- <div class="hidden md:block text-left">
                     <div class="text-sm font-medium">
                       {{ this.userService.user.persons.name }}
                     </div>
                     <div class="text-xs opacity-75">{{ getUserRole() }}</div>
-                  </div>
+                  </div> -->
 
-                  <span class="material-icons text-sm">expand_more</span>
                 </button>
 
                 <!-- Menú desplegable del usuario -->
@@ -351,7 +391,7 @@ const endpoint = environment.baseUrlSpring;
                         <div
                           class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold"
                         >
-                          {{ getUserInitials() }}
+                          <img [src]="this.userService.user.persons.avatar" alt="" class="w-full h-full object-cover rounded-full" />
                         </div>
                         <div>
                           <div class="font-medium text-sm">
@@ -393,16 +433,6 @@ const endpoint = environment.baseUrlSpring;
                         <span class="material-icons text-base">settings</span>
                         {{ 'header.settings' | translate }}
                       </button>
-                      <button
-                        class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
-                        (click)="toggleThemeMenu()"
-                      >
-                        <span class="material-icons text-base">palette</span>
-                        {{ 'header.themes' | translate }}
-                        <span class="ml-auto material-icons text-xs"
-                          >chevron_right</span
-                        >
-                      </button>
                     </div>
 
                     <!-- Cerrar sesión -->
@@ -410,7 +440,7 @@ const endpoint = environment.baseUrlSpring;
                       class="border-t border-gray-200 dark:border-gray-700 p-2"
                     >
                       <button
-                        class="w-full dropdown-item text-sm px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 rounded flex items-center gap-3 justify-center"
+                        class="dropdown-item text-sm px-4 py-3  rounded flex items-center gap-3"
                         (click)="logout()"
                       >
                         <span class="material-icons text-base">logout</span>
@@ -420,6 +450,7 @@ const endpoint = environment.baseUrlSpring;
                   </div>
                 }
               </div>
+
             </div>
           </ng-container>
 
@@ -709,7 +740,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private el: ElementRef,
     public auth: AuthService,
     public userService: UserService,
-    private router: Router,
+    public router: Router,
     private baseService: BaseService,
     public i18nService: I18nService,
   ) {
@@ -1062,4 +1093,59 @@ export class HeaderComponent implements OnInit, OnDestroy {
         error: (error) => {},
       });
   }
+
+  // Añade esta propiedad junto a las otras declaraciones
+themeOptions = [
+  { id: 'light', name: 'Claro', icon: 'light_mode', color: 'light' },
+  { id: 'dark', name: 'Oscuro', icon: 'dark_mode', color: 'dark' },
+  { id: 'indigo', name: 'Indigo Claro', icon: 'palette', color: 'indigo' },
+  { id: 'indigo2', name: 'Indigo Oscuro', icon: 'palette', color: 'indigo' },
+  { id: 'emerald', name: 'Emerald Claro', icon: 'palette', color: 'emerald' },
+  { id: 'emerald2', name: 'Emerald Oscuro', icon: 'palette', color: 'emerald' },
+  { id: 'rose', name: 'Rose Claro', icon: 'palette', color: 'rose' },
+  { id: 'rose2', name: 'Rose Oscuro', icon: 'palette', color: 'rose' },
+];
+
+showThemeDropdown = false;
+currentTheme = localStorage.getItem('lm_theme') || 'light';
+
+// Añade estos métodos
+toggleThemeDropdown(event: Event): void {
+  event.stopPropagation();
+  this.showThemeDropdown = !this.showThemeDropdown;
+  if (this.showThemeDropdown) {
+    this.showSearchBar = false;
+    this.showCalendarDropdown = false;
+    this.showNotificationsDropdown = false;
+    this.optionsOpen = false;
+  }
+}
+settings: UserSettings = {
+    theme: 'light',
+    notifications: true,
+    compactMode: false,
+    soundEnabled: true,
+    autoSave: true,
+    language: 'es',
+    fontSize: 'medium',
+  };
+selectTheme(themeId: string): void {
+  this.currentTheme = themeId;
+  this.applyTheme(themeId);
+  this.settings.theme = themeId;
+    this.applyTheme(themeId);
+        localStorage.setItem('userSettings', JSON.stringify(this.settings));
+
+  this.showThemeDropdown = false;
+
+}
+getThemeIcon(): string {
+  const theme = this.themeOptions.find(t => t.id === this.currentTheme);
+  return theme?.icon || 'palette';
+}
+
+getThemeName(): string {
+  const theme = this.themeOptions.find(t => t.id === this.currentTheme);
+  return theme?.name || 'Tema';
+}
 }

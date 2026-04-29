@@ -1,178 +1,176 @@
-<div class="min-h-screen p-6" *ngIf="contract">
-  <div class="max-w-5xl mx-auto">
-    <!-- Header con gradiente -->
-    <div class="theme-card rounded-xl p-6 mb-6 animate-fade-in">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center">
-              <span class="material-icons text-2xl text-white">description</span>
-            </div>
-            <div>
-              <h1 class="text-2xl font-bold theme-text">{{ contract.positionTitle }}</h1>
-              <p class="theme-muted text-sm mt-1">
-                {{ contract.companyName }} | {{ contract.contractNumber }}
-              </p>
-            </div>
+<div class="" *ngIf="contract">
+  <div class="">
+    <!-- Header con gradiente - estilo más compacto -->
+    <div class="theme-card rounded-xl p-4 mb-4 animate-fade-in">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl theme-gradient flex items-center justify-center">
+            <span class="material-icons text-white">description</span>
+          </div>
+          <div>
+            <h4 class="font-semibold theme-text">
+              {{ contract.positionTitle }}
+            </h4>
+            <p class="theme-muted text-sm">
+              {{ contract.companyName }} | {{ contract.contractNumber }}
+            </p>
           </div>
         </div>
-        <div class="flex flex-col items-end gap-2">
-          <span class="status-badge px-3 py-1 rounded-full text-sm" [ngClass]="getStatusClass(contract.status)">
-            {{ getStatusText(contract.status) }}
-          </span>
-        </div>
+        <span class="status-badge px-2 py-0.5 rounded-full text-xs" [ngClass]="getStatusClass(contract.status)">
+          {{ getStatusText(contract.status) }}
+        </span>
       </div>
     </div>
 
     <!-- Grid principal -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Columna izquierda - Info principal -->
-      <div class="lg:col-span-2 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Columna izquierda -->
+      <div class="lg:col-span-2 space-y-4">
         <!-- Información del contrato -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">info</span>
-            Información del contrato
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Nº Contrato</p>
-              <p class="theme-text font-medium font-mono">{{ contract.contractNumber }}</p>
+            <h4 class="font-semibold theme-text">Información del contrato</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+            <div>
+              <p class="text-xs theme-muted uppercase">Nº Contrato</p>
+              <p class="theme-text font-mono text-sm">{{ contract.contractNumber }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Fecha emisión</p>
-              <p class="theme-text font-medium">{{ formatDateTime(contract.issuedAt) }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Fecha emisión</p>
+              <p class="theme-text text-sm">{{ formatDateTime(contract.issuedAt) }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Válido hasta</p>
-              <p class="theme-text font-medium">{{ formatDate(contract.validUntil) }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Válido hasta</p>
+              <p class="theme-text text-sm">{{ formatDate(contract.validUntil) }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Fecha inicio</p>
-              <p class="theme-text font-medium">{{ formatDate(contract.startDate) }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Fecha inicio</p>
+              <p class="theme-text text-sm">{{ formatDate(contract.startDate) }}</p>
             </div>
           </div>
         </div>
 
         <!-- Información económica -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">attach_money</span>
-            Información económica
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Salario base anual</p>
-              <p class="text-xl font-bold text-green-500">{{ formatSalary(contract.baseSalary) }}</p>
+            <h4 class="font-semibold theme-text">Información económica</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+            <div>
+              <p class="text-xs theme-muted uppercase">Salario base anual</p>
+              <p class="theme-text font-medium text-sm text-green-500">{{ formatSalary(contract.baseSalary) }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Salario mensual</p>
-              <p class="theme-text font-medium">{{ formatSalary(contract.monthlySalary) }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Salario mensual</p>
+              <p class="theme-text text-sm">{{ formatSalary(contract.monthlySalary) }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Rango salarial</p>
-              <p class="theme-text font-medium">{{ formatSalary(contract.minSalaryRange) }} - {{ formatSalary(contract.maxSalaryRange) }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Rango salarial</p>
+              <p class="theme-text text-sm">{{ formatSalary(contract.minSalaryRange) }} - {{ formatSalary(contract.maxSalaryRange) }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Pagas extra</p>
-              <p class="theme-text font-medium">{{ contract.extraPayments }} pagas</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Pagas extra</p>
+              <p class="theme-text text-sm">{{ contract.extraPayments }} pagas</p>
             </div>
           </div>
         </div>
 
         <!-- Información de la empresa -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">business</span>
-            Información de la empresa
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Empresa</p>
-              <p class="theme-text font-medium">{{ contract.companyName }}</p>
+            <h4 class="font-semibold theme-text">Información de la empresa</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+            <div>
+              <p class="text-xs theme-muted uppercase">Empresa</p>
+              <p class="theme-text text-sm">{{ contract.companyName }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Dirección</p>
-              <p class="theme-text font-medium">{{ contract.companyAddress }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Dirección</p>
+              <p class="theme-text text-sm">{{ contract.companyAddress || 'No especificada' }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Teléfono</p>
-              <p class="theme-text font-medium">{{ contract.companyPhone }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Teléfono</p>
+              <p class="theme-text text-sm">{{ contract.companyPhone || 'No especificado' }}</p>
             </div>
-            <div class="space-y-1">
-              <p class="text-xs theme-muted uppercase tracking-wide">Email</p>
-              <p class="theme-text font-medium">{{ contract.companyEmail }}</p>
+            <div>
+              <p class="text-xs theme-muted uppercase">Email</p>
+              <p class="theme-text text-sm">{{ contract.companyEmail || 'No especificado' }}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Columna derecha - Acciones -->
-      <div class="space-y-6">
-        <!-- Resumen rápido -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+      <!-- Columna derecha -->
+      <div class="space-y-4">
+        <!-- Resumen del puesto -->
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">fact_check</span>
-            Resumen del puesto
-          </h3>
-          <div class="space-y-3">
+            <h4 class="font-semibold theme-text">Resumen del puesto</h4>
+          </div>
+          <div class="space-y-2">
             <div class="flex justify-between items-center pb-2 border-b theme-border">
-              <span class="theme-muted">Puesto</span>
-              <span class="font-semibold theme-text">{{ contract.positionTitle }}</span>
+              <span class="theme-muted text-sm">Puesto</span>
+              <span class="font-semibold theme-text text-sm">{{ contract.positionTitle }}</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b theme-border">
-              <span class="theme-muted">Tipo contrato</span>
-              <span class="font-semibold theme-text">{{ getContractTypeText(contract.contractType) }}</span>
+              <span class="theme-muted text-sm">Tipo contrato</span>
+              <span class="theme-text text-sm">{{ getContractTypeText(contract.contractType) }}</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b theme-border">
-              <span class="theme-muted">Modalidad</span>
-              <span class="font-semibold theme-text">{{ getWorkModalityText(contract.workModality) }}</span>
+              <span class="theme-muted text-sm">Modalidad</span>
+              <span class="theme-text text-sm">{{ getWorkModalityText(contract.workModality) }}</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b theme-border">
-              <span class="theme-muted">Horas semanales</span>
-              <span class="font-semibold theme-text">{{ contract.weeklyHours }}h</span>
+              <span class="theme-muted text-sm">Horas semanales</span>
+              <span class="theme-text text-sm">{{ contract.weeklyHours }}h</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b theme-border">
-              <span class="theme-muted">Horario</span>
-              <span class="font-semibold theme-text">{{ contract.startTime?.substring(0,5) }} - {{ contract.endTime?.substring(0,5) }}</span>
+              <span class="theme-muted text-sm">Horario</span>
+              <span class="theme-text text-sm">{{ contract.startTime?.substring(0,5) || '-' }} - {{ contract.endTime?.substring(0,5) || '-' }}</span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="theme-muted">Periodo prueba</span>
-              <span class="font-semibold theme-text">{{ contract.probationPeriod }}</span>
+              <span class="theme-muted text-sm">Periodo prueba</span>
+              <span class="theme-text text-sm">{{ contract.probationPeriod || '-' }}</span>
             </div>
           </div>
         </div>
 
-        <!-- Información del personaje -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <h3 class="font-semibold theme-text mb-4 flex items-center gap-2">
+        <!-- Datos del empleado -->
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex items-center gap-2 mb-3">
             <span class="material-icons">person</span>
-            Datos del empleado
-          </h3>
+            <h4 class="font-semibold theme-text">Datos del empleado</h4>
+          </div>
           <div class="space-y-2">
-            <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">Nombre</span>
-              <span class="theme-text font-medium">{{ contract.characterName }}</span>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted text-sm">Nombre</span>
+              <span class="theme-text text-sm font-medium">{{ contract.characterName || '-' }}</span>
             </div>
-            <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">Edad</span>
-              <span class="theme-text font-medium">{{ contract.characterAge }} años</span>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted text-sm">Edad</span>
+              <span class="theme-text text-sm">{{ contract.characterAge || '-' }} años</span>
             </div>
-            <div class="flex justify-between items-center text-sm">
-              <span class="theme-muted">Fecha nacimiento</span>
-              <span class="theme-text font-medium">{{ formatDate(contract.characterBirthDate) }}</span>
+            <div class="flex justify-between items-center">
+              <span class="theme-muted text-sm">Fecha nacimiento</span>
+              <span class="theme-text text-sm">{{ formatDate(contract.characterBirthDate) }}</span>
             </div>
           </div>
         </div>
 
         <!-- Botones de acción (solo si está pendiente) -->
-        <div *ngIf="contract.status === 'PENDING'" class="theme-card rounded-xl p-6 animate-fade-in-up">
-          <div class="flex flex-col gap-3">
+        <div *ngIf="contract.status === 'PENDING'" class="theme-card rounded-xl p-4 animate-fade-in-up">
+          <div class="flex flex-col gap-2">
             <button class="theme-btn w-full flex items-center justify-center gap-2" (click)="onAccept()">
               <span class="material-icons">check_circle</span>
-              Aceptar contrato
+              Firmar contrato
             </button>
-            <button class="px-5 py-2 rounded-lg border theme-border theme-muted hover:bg-red-50 hover:text-red-600 transition-colors w-full flex items-center justify-center gap-2" (click)="onReject()">
+            <button class="theme-btn w-full flex items-center justify-center gap-2" (click)="onReject()">
               <span class="material-icons">cancel</span>
               Rechazar contrato
             </button>
@@ -180,24 +178,39 @@
         </div>
 
         <!-- Estado del contrato si ya fue aceptado/rechazado -->
-        <div *ngIf="contract.status !== 'PENDING'" class="theme-card rounded-xl p-6 animate-fade-in-up text-center">
-          <span class="material-icons text-3xl mb-2" [class.text-green-500]="contract.status === 'ACCEPTED'" [class.text-red-500]="contract.status === 'REJECTED'">
-            {{ contract.status === 'ACCEPTED' ? 'check_circle' : 'cancel' }}
-          </span>
-          <p class="theme-text font-medium">
-            {{ contract.status === 'ACCEPTED' ? 'Contrato aceptado' : 'Contrato rechazado' }}
-          </p>
-          <p class="text-xs theme-muted mt-1">
-            {{ contract.status === 'ACCEPTED' ? 'Firma pendiente' : 'Puedes buscar nuevas oportunidades' }}
-          </p>
+        <div *ngIf="contract.status !== 'PENDING'" class="theme-card rounded-xl p-4 animate-fade-in-up text-center">
+          <div class="flex flex-col items-center gap-1">
+            <span class="material-icons" [class.text-green-500]="contract.status === 'ACCEPTED'" [class.text-red-500]="contract.status === 'REJECTED'">
+              {{ contract.status === 'ACCEPTED' ? 'check_circle' : 'cancel' }}
+            </span>
+            <p class="theme-text font-medium text-sm">
+              {{ contract.status === 'ACCEPTED' ? 'Contrato aceptado' : 'Contrato rechazado' }}
+            </p>
+            <p class="text-xs theme-muted">
+              {{ contract.status === 'ACCEPTED' ? 'Firma pendiente' : 'Puedes buscar nuevas oportunidades' }}
+            </p>
+          </div>
         </div>
 
         <!-- Botón volver -->
-        <div class="theme-card rounded-xl p-6 animate-fade-in-up">
+        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
           <button class="theme-btn w-full" (click)="onGoBack()">
             <span class="material-icons mr-2">arrow_back</span>
             Volver
           </button>
+        </div>
+
+        <!-- Recomendación (opcional) -->
+        <div class="theme-gradient-light rounded-xl p-3">
+          <div class="flex items-start gap-2">
+            <span class="material-icons text-sm">lightbulb</span>
+            <div>
+              <p class="theme-text font-medium text-sm">Recomendación</p>
+              <p class="theme-muted text-xs mt-1">
+                Revisa detenidamente las condiciones del contrato antes de aceptarlo.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

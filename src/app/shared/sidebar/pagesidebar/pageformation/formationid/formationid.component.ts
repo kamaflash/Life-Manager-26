@@ -139,4 +139,8 @@ export class FormationidComponent implements OnInit, OnDestroy {
   goBack(): void {
     window.history.back();
   }
+  isDisabled() {
+    let balance = this.userService.user?.persons?.accounts[0]?.balance || 0;
+    return this.isBalance || this.isEnrolled || this.isLoading || this.formation?.cost < balance;
+  }
 }

@@ -41,6 +41,7 @@ const endpoint = environment.baseUrlSpring + 'characters';
     CommonModule,
     ProfileComponent,
     ModalComponent,
+    TranslatePipe
   ],
   providers: [TranslatePipe],
   templateUrl: './create-person.component.html',
