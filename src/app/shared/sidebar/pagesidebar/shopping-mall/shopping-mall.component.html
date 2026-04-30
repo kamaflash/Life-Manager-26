@@ -2,7 +2,9 @@
   <div class="">
     <!-- Header -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+      >
         <div>
           <h3 class="font-bold theme-text mb-2">
             {{ "shoppingMall.title" | translate }}
@@ -10,8 +12,12 @@
           <p class="theme-muted">{{ "shoppingMall.subtitle" | translate }}</p>
         </div>
         <div class="theme-card rounded-xl px-4 py-2">
-          <span class="text-sm theme-muted">{{ "shoppingMall.yourBalance" | translate }}</span>
-          <span class="text-xl font-bold theme-status-good-text ml-2">{{ getBalance() | currency:'EUR':'symbol':'1.0-0' }}</span>
+          <span class="text-sm theme-muted">{{
+            "shoppingMall.yourBalance" | translate
+          }}</span>
+          <span class="text-xl font-bold theme-status-good-text ml-2">{{
+            getBalance() | currency: "EUR" : "symbol" : "1.0-0"
+          }}</span>
         </div>
       </div>
     </div>
@@ -37,43 +43,44 @@
 
     <!-- Contenido de pestañas -->
     <div [ngSwitch]="activeTab">
-
       <!-- PESTAÑA: COMPRAR -->
       <div *ngSwitchCase="'buy'" class="space-y-6">
         <app-table
+        *ngIf="buyData.length > 0 || !isLoading"
           [columns]="buyColumns"
           [data]="buyData"
           [actions]="buyActions"
           [config]="config"
-          [totalItems]="buyData.length"
-          [pageSelect]="currentPage"
+          [totalItems]="totalItems"
+          [pageSelect]="currentBuyPage"
           (rowClick)="onRowClick($event)"
           (actionClick)="onActionClick($event)"
-          (loadMore)="onLoadMore()"
           (selectionChange)="onSelectionChange($event)"
           (onBulkAction)="onBulkAction($event)"
-          (onPlusData)="loadCoursesJobs($event)"
+          (onPlusData)="onPlusData($event)"
+          (sortChange)="onBackendSort($event)"
+          (filterChange)="onBackendFilter($event)"
+          (searchChange)="onBackendSearch($event)"
         ></app-table>
       </div>
 
       <!-- PESTAÑA: VENDER -->
       <div *ngSwitchCase="'sell'" class="space-y-6">
-        <app-table
+        <!-- <app-table
           [columns]="sellColumns"
           [data]="sellData"
           [actions]="sellActions"
           [config]="config"
           [totalItems]="sellData.length"
-          [pageSelect]="currentPage"
-          (rowClick)="onRowClick($event)"
+          [pageSelect]="currentPageSell"
+          (rowClick)="onRowClickSell($event)"
           (actionClick)="onActionClick($event)"
-          (loadMore)="onLoadMore()"
+          (loadMore)="onLoadMoreSell()"
           (selectionChange)="onSelectionChange($event)"
           (onBulkAction)="onBulkAction($event)"
-          (onPlusData)="loadCoursesJobs($event)"
-        ></app-table>
+          (onPlusData)="loadMoreSellItems()"
+        ></app-table> -->
       </div>
-
     </div>
   </div>
 </div>

@@ -16,7 +16,7 @@ export class ProductService {
    * Busca productos disponibles para un personaje
    */
   searchProducts(characterId: number, filters: any): Observable<any> {
-    return this.http.post(`${API_URL}/available/${characterId}/search`, filters);
+    return this.http.post(`${API_URL}/shopping/${characterId}/search`, filters);
   }
 
   /**

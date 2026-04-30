@@ -531,7 +531,8 @@ export interface TableConfig {
     }
 
     <!-- Vista tarjetas -->
-    @if (config.viewMode === 'cards') {
+ <!-- Vista tarjetas -->
+@if (config.viewMode === 'cards') {
   <div class="cards-view" #cardsContainer>
     <div class="cards-grid">
       @for (row of filteredData; track row.id || $index; let i = $index) {
@@ -540,6 +541,13 @@ export interface TableConfig {
           [class.glass-card--selected]="selectedRows.has(row.id || i)"
           (click)="onCardClick(row, $event)"
         >
+          <!-- 🔥 IMAGEN DE CABECERA (si existe) -->
+          @if (getCardImage(row)) {
+            <div class="glass-card__image">
+              <img [src]="getCardImage(row)" [alt]="getCardTitle(row)" />
+            </div>
+          }
+
           <!-- Cabecera de la tarjeta -->
           <div class="glass-card__header">
             @if (config.selectable) {
@@ -672,6 +680,15 @@ export interface TableConfig {
       <div class="glass-loading">
         <div class="glass-loading__spinner"></div>
         <span>Cargando más datos...</span>
+      </div>
+    }
+
+    <!-- 🔥 Botón extra cuando hay más datos para cargar (vista tarjetas) -->
+    @if (data.length < totalItems) {
+      <div class="cards-extra-button">
+        <button class="extra-btn" (click)="onExtraButtonClick()">
+          Ver más resultados
+        </button>
       </div>
     }
   </div>
@@ -1468,4 +1485,18 @@ export class TableComponent
     this.loading = true;
     this.onPlusData.emit(1);
   }
+
+  // Obtiene la imagen de la tarjeta (busca en múltiples propiedades posibles)
+getCardImage(row: any): string | null {
+  // Buscar en diferentes propiedades comunes de imagen
+  if (row.image) return row.image;
+  if (row.img) return row.img;
+  if (row.photo) return row.photo;
+  if (row.picture) return row.picture;
+  if (row.avatar) return row.avatar;
+  if (row.icon && row.icon.startsWith('http')) return row.icon;
+  if (row.thumbnail) return row.thumbnail;
+
+  return null;
+}
 }

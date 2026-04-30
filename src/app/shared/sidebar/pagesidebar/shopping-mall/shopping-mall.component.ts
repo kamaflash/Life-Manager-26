@@ -30,6 +30,8 @@ interface Product {
   isConsumable?: boolean;
   instantEffects?: any[];
   passiveEffects?: any[];
+  img?: string;
+  icon?: string;
 }
 
 @Component({
@@ -58,60 +60,66 @@ export class ShoppingMallComponent implements OnInit {
   sellActions: any[] = [];
 
   config: any = {};
+
+  // Paginación comprar
   totalItems: number = 0;
-  currentPage: number = 0;
+  currentBuyPage: number = 0;
   pageSize: number = 10;
   totalPages: number = 0;
-pageSelect: number = 1;
-  // Filtros de búsqueda
-  searchFilters = {
-    search: '',
-    category: null as string | null,
-    rarity: null as string | null,
-    slot: null as string | null,
-    minLevel: null as number | null,
-    maxLevel: null as number | null,
-    minPrice: null as number | null,
-    maxPrice: null as number | null,
-    isConsumable: null as boolean | null,
-    isEventItem: null as boolean | null,
-    season: null as string | null,
-    page: 0,
-    size: 20,
-    sortBy: 'name',
-    sortDir: 'asc'
-  };
+
+  // Paginación vender
+  totalItemsSell: number = 0;
+  currentPageSell: number = 0;
+  pageSizeSell: number = 10;
+  totalPagesSell: number = 0;
+
+  // Variables para backend
+  sortBy: string = 'name';
+  sortDir: string = 'asc';
+  searchKeyword: string = '';
+  backendFilters: any = {};
 
   tabs = [
     { id: 'buy', label: 'shoppingMall.tabs.buy', icon: 'shopping_cart' },
     { id: 'sell', label: 'shoppingMall.tabs.sell', icon: 'sell' }
   ];
 
-  // Opciones para filtros
-  categories = [
-    { value: 'TECHNOLOGY', label: 'shoppingMall.categories.technology' },
-    { value: 'CLOTHING', label: 'shoppingMall.categories.clothing' },
-    { value: 'FOOD', label: 'shoppingMall.categories.food' },
-    { value: 'HOME', label: 'shoppingMall.categories.home' },
-    { value: 'SPORTS', label: 'shoppingMall.categories.sports' },
-    { value: 'OTHER', label: 'shoppingMall.categories.other' }
+  // Opciones estáticas para filtros
+  categoryOptions = [
+    { value: 'TECHNOLOGY', label: 'Tecnología' },
+    { value: 'TRANSPORT', label: 'Transporte' },
+    { value: 'CLOTHING', label: 'Ropa' },
+    { value: 'FOOD', label: 'Alimentación' },
+    { value: 'HOME', label: 'Hogar' },
+    { value: 'SPORTS', label: 'Deportes' },
+    { value: 'HEALTH', label: 'Salud' },
+    { value: 'EDUCATION', label: 'Educación' },
+    { value: 'OTHER', label: 'Otros' }
   ];
 
-  rarities = [
-    { value: 'COMMON', label: 'shoppingMall.rarities.common' },
-    { value: 'RARE', label: 'shoppingMall.rarities.rare' },
-    { value: 'EPIC', label: 'shoppingMall.rarities.epic' },
-    { value: 'LEGENDARY', label: 'shoppingMall.rarities.legendary' },
-    { value: 'MYTHIC', label: 'shoppingMall.rarities.mythic' }
+  rarityOptions = [
+    { value: 'COMMON', label: 'Común' },
+    { value: 'UNCOMMON', label: 'Poco común' },
+    { value: 'RARE', label: 'Raro' },
+    { value: 'EPIC', label: 'Épico' },
+    { value: 'LEGENDARY', label: 'Legendario' },
+    { value: 'MYTHIC', label: 'Mítico' }
   ];
 
-  slots = [
-    { value: 'VEHICLE', label: 'shoppingMall.slots.vehicle' },
-    { value: 'TOOL', label: 'shoppingMall.slots.tool' },
-    { value: 'HEAD', label: 'shoppingMall.slots.head' },
-    { value: 'BODY', label: 'shoppingMall.slots.body' },
-    { value: 'ACCESSORY', label: 'shoppingMall.slots.accessory' },
-    { value: 'NONE', label: 'shoppingMall.slots.none' }
+  levelOptions = [
+    { value: '1-5', label: 'Nivel 1-5' },
+    { value: '6-10', label: 'Nivel 6-10' },
+    { value: '11-15', label: 'Nivel 11-15' },
+    { value: '16-20', label: 'Nivel 16-20' },
+    { value: '20+', label: 'Nivel 20+' }
+  ];
+
+  priceOptions = [
+    { value: '0-100', label: '0€ - 100€' },
+    { value: '100-500', label: '100€ - 500€' },
+    { value: '500-1000', label: '500€ - 1000€' },
+    { value: '1000-5000', label: '1000€ - 5000€' },
+    { value: '5000+', label: '5000€ +' }
   ];
 
   constructor(
@@ -120,7 +128,17 @@ pageSelect: number = 1;
     private route: ActivatedRoute,
     private router: Router,
     private i18nService: I18nService
-  ) {}
+  ) {
+    this.config = {
+      viewMode: 'cards',
+      itemsPerPage: 10,
+      showFilters: true,
+      showSearch: true,
+      showActions: true,
+      selectable: false,
+      stickyHeader: true,
+    };
+  }
 
   ngOnInit(): void {
     this.character = this.userService.user?.persons;
@@ -157,13 +175,7 @@ pageSelect: number = 1;
         sortable: true,
         width: '200px',
         align: 'left',
-        render: (value: string, row: Product) => {
-          const icon = this.getProductIcon(row.category);
-          const rarityIcon = this.getRarityIcon(row.rarity);
-          return `<span class="material-icons text-color p-2">${icon}</span>
-                  <span class="font-medium">${value}</span>
-                  <span class="material-icons text-sm ml-1" style="color: ${this.getRarityColor(row.rarity)}">${rarityIcon}</span>`;
-        },
+
       },
       {
         key: 'category',
@@ -183,14 +195,12 @@ pageSelect: number = 1;
       {
         key: 'price',
         label: this.i18nService.translate('shoppingMall.price'),
-        type: 'currency',
+        type: 'number',
         sortable: true,
         width: '100px',
         align: 'center',
-        render: (value: number) => {
-          return `${this.formatPrice(value)}`;
-        },
-      }
+        render: (value:any) => this.formatCurrency(value),
+      },
     ];
 
     this.buyActions = [
@@ -202,17 +212,9 @@ pageSelect: number = 1;
       }
     ];
 
-    this.config = {
-      viewMode: 'cards',
-      itemsPerPage: this.pageSize,
-      showFilters: true,
-      showSearch: true,
-      showActions: true,
-      selectable: false,
-      stickyHeader: true,
-    };
-
-    this.loadProducts();
+    // Resetear página y cargar productos
+    this.currentBuyPage = 0;
+    this.refreshData(0);
   }
 
   // ========== CONFIGURACIÓN TABLA VENDER ==========
@@ -227,7 +229,7 @@ pageSelect: number = 1;
         width: '200px',
         align: 'left',
         render: (value: string, row: Product) => {
-          const icon = this.getProductIcon(row.category);
+          const icon = row.icon || this.getProductIcon(row.category);
           return `<span class="material-icons text-color p-2">${icon}</span>
                   <span class="font-medium">${value}</span>`;
         },
@@ -240,6 +242,7 @@ pageSelect: number = 1;
         filterable: true,
         width: '120px',
         align: 'center',
+        filterOptions: this.categoryOptions,
         render: (value: string) => {
           return {
             text: this.getCategoryLabel(value),
@@ -255,6 +258,7 @@ pageSelect: number = 1;
         filterable: true,
         width: '100px',
         align: 'right',
+        filterOptions: this.priceOptions,
         render: (value: number) => {
           return `<span class="theme-status-good-text font-bold">${this.formatPrice(value)}</span>`;
         },
@@ -269,7 +273,7 @@ pageSelect: number = 1;
         align: 'center',
         render: (value: Date) => {
           if (!value) return '-';
-          return `${this.formatDate(value)}`;
+          return this.formatDate(value);
         },
       },
       {
@@ -280,6 +284,11 @@ pageSelect: number = 1;
         filterable: true,
         width: '100px',
         align: 'center',
+        filterOptions: [
+          { value: 'ACTIVE', label: 'Activo' },
+          { value: 'SOLD', label: 'Vendido' },
+          { value: 'EXPIRED', label: 'Expirado' }
+        ],
         render: (value: string) => {
           return {
             text: value === 'ACTIVE' ? this.i18nService.translate('shoppingMall.active') : value,
@@ -301,221 +310,159 @@ pageSelect: number = 1;
     this.loadMyItemsForSale();
   }
 
-  // ========== LLAMADA AL BACKEND ==========
-  loadProducts(): void {
+  // ========== MÉTODO PRINCIPAL PARA CARGAR PRODUCTOS ==========
+  loadProducts(page: number = 0, isLoadMore: boolean = false): void {
+  if (!isLoadMore) {
     this.isLoading = true;
+  }
 
-    const characterId = this.character?.id;
-    if (!characterId) {
-      console.error('No character ID found');
-      this.isLoading = false;
-      return;
+  const characterId = this.character?.id;
+  if (!characterId) {
+    console.error('No character ID found');
+    this.isLoading = false;
+    return;
+  }
+
+  const filters: any = {
+    search: this.searchKeyword || undefined,
+    page: page,
+    size: this.pageSize,
+    sortBy: this.sortBy,
+    sortDir: this.sortDir,
+    excludedCategories: ["TRANSPORTE", "VIVIENDA"],
+  };
+
+  if (this.backendFilters) {
+    if (this.backendFilters.category) {
+      filters.category = this.backendFilters.category;
     }
-
-    // Construir filtros para la API
-    const filters: any = {
-      search: this.searchFilters.search || undefined,
-      category: this.searchFilters.category || undefined,
-      rarity: this.searchFilters.rarity || undefined,
-      slot: this.searchFilters.slot || undefined,
-      minLevel: this.searchFilters.minLevel || undefined,
-      maxLevel: this.searchFilters.maxLevel || undefined,
-      minPrice: this.searchFilters.minPrice || undefined,
-      maxPrice: this.searchFilters.maxPrice || undefined,
-      isConsumable: this.searchFilters.isConsumable !== null ? this.searchFilters.isConsumable : undefined,
-      isEventItem: this.searchFilters.isEventItem !== null ? this.searchFilters.isEventItem : undefined,
-      season: this.searchFilters.season || undefined,
-      page: this.currentPage,
-      size: this.pageSize,
-      sortBy: this.searchFilters.sortBy,
-      sortDir: this.searchFilters.sortDir
-    };
-
-    // Eliminar campos undefined
-    Object.keys(filters).forEach(key => filters[key] === undefined && delete filters[key]);
-
-    this.productService.searchProducts(characterId, filters).subscribe({
-      next: (response: any) => {
-        console.log('Productos cargados:', response);
-        this.buyData = this.buyData ? [...this.buyData, ...response.products] : response.products || [];
-        this.totalItems = response.totalItems || 0;
-        this.currentPage = response.currentPage || 0;
-        this.totalPages = response.totalPages || 0;
-        this.isLoading = false;
-      },
-      error: (error: any) => {
-        console.error('Error loading products:', error);
-        this.isLoading = false;
-      }
-    });
+    if (this.backendFilters.rarity) {
+      filters.rarity = this.backendFilters.rarity;
+    }
+    if (this.backendFilters.minLevel) {
+      filters.minLevel = this.backendFilters.minLevel;
+    }
+    if (this.backendFilters.maxLevel) {
+      filters.maxLevel = this.backendFilters.maxLevel;
+    }
+    if (this.backendFilters.minPrice) {
+      filters.minPrice = this.backendFilters.minPrice;
+    }
+    if (this.backendFilters.maxPrice) {
+      filters.maxPrice = this.backendFilters.maxPrice;
+    }
   }
 
-  loadMyItemsForSale(): void {
-    this.isLoading = true;
+  this.productService.searchProducts(characterId, filters).subscribe({
+    next: (response: any) => {
+      const products = response.products || [];
 
-    // Aquí cargarías los artículos que el personaje tiene en venta
-    // Por ahora datos de ejemplo
-    setTimeout(() => {
-      this.sellData = [
-        {
-          id: 1,
-          name: 'Libro de Programación',
-          category: 'other',
-          price: 15,
-          seller: this.character?.persons?.name || 'Yo',
-          description: 'Libro usado en buen estado',
-          effects: {},
-          listedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-          status: 'ACTIVE'
-        },
-        {
-          id: 2,
-          name: 'Auriculares Bluetooth',
-          category: 'technology',
-          price: 35,
-          seller: this.character?.persons?.name || 'Yo',
-          description: 'Como nuevos, poco uso',
-          effects: {},
-          listedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-          status: 'ACTIVE'
-        }
-      ];
-      this.totalItems = this.sellData.length;
-      this.isLoading = false;
-    }, 300);
-  }
-
-  // ========== FILTRADO Y ORDENACIÓN ==========
-  searchProducts(): void {
-    this.currentPage = 0;
-    this.loadProducts();
-  }
-
-  resetFilters(): void {
-    this.searchFilters = {
-      search: '',
-      category: null,
-      rarity: null,
-      slot: null,
-      minLevel: null,
-      maxLevel: null,
-      minPrice: null,
-      maxPrice: null,
-      isConsumable: null,
-      isEventItem: null,
-      season: null,
-      page: 0,
-      size: 20,
-      sortBy: 'name',
-      sortDir: 'asc'
-    };
-    this.currentPage = 0;
-    this.loadProducts();
-  }
-
-  onSortChange(sortBy: string, sortDir: string): void {
-    this.searchFilters.sortBy = sortBy;
-    this.searchFilters.sortDir = sortDir;
-    this.loadProducts();
-  }
-
-  onPageChange(page: number): void {
-    this.currentPage = page;
-    this.searchFilters.page = page;
-    this.loadProducts();
-  }
-
-  // ========== MÉTODOS AUXILIARES PARA RENDER ==========
-  getProductIcon(category: string): string {
-    const icons: Record<string, string> = {
-      TECHNOLOGY: 'computer',
-      CLOTHING: 'checkroom',
-      FOOD: 'restaurant',
-      HOME: 'home',
-      SPORTS: 'sports_soccer',
-      OTHER: 'category'
-    };
-    return icons[category] || 'inventory_2';
-  }
-
-  getCategoryLabel(category: string): string {
-    const labels: Record<string, string> = {
-      TECHNOLOGY: this.i18nService.translate('shoppingMall.categories.technology'),
-      CLOTHING: this.i18nService.translate('shoppingMall.categories.clothing'),
-      FOOD: this.i18nService.translate('shoppingMall.categories.food'),
-      HOME: this.i18nService.translate('shoppingMall.categories.home'),
-      SPORTS: this.i18nService.translate('shoppingMall.categories.sports'),
-      OTHER: this.i18nService.translate('shoppingMall.categories.other')
-    };
-    return labels[category] || category;
-  }
-
-  getCategoryBadgeClass(category: string): string {
-    const classes: Record<string, string> = {
-      TECHNOLOGY: 'theme-status-info',
-      CLOTHING: 'theme-status-excellent',
-      FOOD: 'theme-status-good',
-      HOME: 'theme-status-warning',
-      SPORTS: 'theme-status-bad',
-      OTHER: 'theme-status-muted'
-    };
-    return classes[category] || 'theme-status-info';
-  }
-
-  getRarityIcon(rarity?: string): string {
-    const icons: Record<string, string> = {
-      COMMON: 'circle',
-      RARE: 'star',
-      EPIC: 'stars',
-      LEGENDARY: 'auto_awesome',
-      MYTHIC: 'all_inclusive'
-    };
-    return icons[rarity || 'COMMON'] || 'circle';
-  }
-
-  getRarityColor(rarity?: string): string {
-    const colors: Record<string, string> = {
-      COMMON: '#9e9e9e',
-      RARE: '#4caf50',
-      EPIC: '#2196f3',
-      LEGENDARY: '#ff9800',
-      MYTHIC: '#9c27b0'
-    };
-    return colors[rarity || 'COMMON'] || '#9e9e9e';
-  }
-
-  getEffectsHtml(product: Product): string {
-    const effects = product.instantEffects || product.passiveEffects || [];
-    if (!effects.length) return '-';
-
-    const parts: string[] = [];
-
-    effects.forEach((effect: any) => {
-      let text = '';
-      let color = 'theme-status-good-text';
-
-      if (effect.stat === 'HEALTH') {
-        text = `${effect.value > 0 ? '+' : ''}${effect.value} ❤️`;
-        color = effect.value > 0 ? 'theme-status-good-text' : 'theme-status-bad-text';
-      } else if (effect.stat === 'ENERGY') {
-        text = `${effect.value > 0 ? '+' : ''}${effect.value} ⚡`;
-        color = effect.value > 0 ? 'theme-status-good-text' : 'theme-status-warning-text';
-      } else if (effect.stat === 'HAPPINESS') {
-        text = `${effect.value > 0 ? '+' : ''}${effect.value} 😊`;
-      } else if (effect.stat === 'STRESS') {
-        text = `${effect.value} 🧠`;
-        color = effect.value < 0 ? 'theme-status-good-text' : 'theme-status-bad-text';
+      if (page === 0 || !isLoadMore) {
+        // ✅ IMPORTANTE: Crear un NUEVO ARRAY para forzar detección de cambios
+        this.buyData = [...products];
       } else {
-        text = `${effect.stat}: ${effect.value}`;
+        // ✅ También crear nuevo array en el merge
+        this.buyData = [...this.buyData, ...products];
       }
 
-      parts.push(`<span class="${color}">${text}</span>`);
-    });
+      this.totalItems = response.totalItems || 0;
+      this.totalPages = response.totalPages || 0;
+      this.currentBuyPage = page;
+      this.isLoading = false;
+    },
+    error: (error: any) => {
+      console.error('Error loading products:', error);
+      this.isLoading = false;
+    }
+  });
+}
 
-    return `<div class="flex gap-1 justify-center flex-wrap">${parts.join(' ')}</div>`;
+  // ========== MÉTODO PARA REFRESCAR DATOS ==========
+  refreshData(page: number = 0): void {
+    this.loadProducts(page, false);
   }
 
-  // ========== ACCIONES DE LA TABLA ==========
+  // ========== MÉTODO PARA CARGAR MÁS DATOS (SCROLL INFINITO) ==========
+  onLoadMore(): void {
+    const nextPage = this.currentBuyPage + 1;
+    if (nextPage < this.totalPages) {
+      this.loadProducts(nextPage, true);
+    }
+  }
+
+  // ========== MÉTODO PUENTE PARA EL EVENTO onPlusData DEL TABLE ==========
+  onPlusData(event: any): void {
+    this.onLoadMore();
+  }
+
+  // ========== MÉTODOS DE EVENTOS BACKEND ==========
+
+  onBackendSort(event: { sortBy: string; sortDir: string }): void {
+    this.sortBy = event.sortBy;
+    this.sortDir = event.sortDir;
+    this.currentBuyPage = 0;
+    this.refreshData(0);
+  }
+
+  onBackendFilter(event: any): void {
+    console.log('Filtros recibidos del table:', event);
+
+    const processedFilters: any = {};
+
+    // 🔥 Mapeo para PRODUCTOS
+    Object.keys(event).forEach((key) => {
+      const values = event[key];
+      if (values && values.length > 0) {
+        const valuesArray = Array.isArray(values) ? values : [values];
+
+        switch (key) {
+          case 'category':
+            processedFilters.category = valuesArray[0];
+            break;
+          case 'rarity':
+            processedFilters.rarity = valuesArray[0];
+            break;
+          case 'requiredLevel':
+            const levelValue = valuesArray[0];
+            const levelMatch = levelValue.match(/(\d+)-(\d+)/);
+            if (levelMatch) {
+              processedFilters.minLevel = parseInt(levelMatch[1], 10);
+              processedFilters.maxLevel = parseInt(levelMatch[2], 10);
+            } else if (levelValue.includes('+')) {
+              processedFilters.minLevel = parseInt(levelValue.replace('+', ''), 10);
+            }
+            break;
+          case 'price':
+            const priceValue = valuesArray[0];
+            const priceMatch = priceValue.match(/(\d+)-(\d+)/);
+            if (priceMatch) {
+              processedFilters.minPrice = parseInt(priceMatch[1], 10);
+              processedFilters.maxPrice = parseInt(priceMatch[2], 10);
+            } else if (priceValue.includes('+')) {
+              processedFilters.minPrice = parseInt(priceValue.replace('+', ''), 10);
+            }
+            break;
+          default:
+            processedFilters[key] = valuesArray[0];
+        }
+      }
+    });
+
+    console.log('Filtros procesados para backend (productos):', processedFilters);
+
+    this.backendFilters = processedFilters;
+    this.currentBuyPage = 0;
+  this.refreshData(0);
+  }
+
+  onBackendSearch(event: string): void {
+    this.searchKeyword = event;
+    this.currentBuyPage = 0;
+    this.refreshData(0);
+  }
+
+  // ========== MÉTODOS DE EVENTOS UI ==========
+
   setActiveTab(tabId: string): void {
     if (tabId === this.activeTab) return;
 
@@ -523,7 +470,20 @@ pageSelect: number = 1;
     this.router.navigate(['/shopping-mall', tabId], {
       queryParamsHandling: 'preserve'
     });
+
+    this.resetPagination();
     this.loadDataByTab();
+  }
+
+  resetPagination(): void {
+    this.currentBuyPage = 0;
+    this.currentPageSell = 0;
+    this.backendFilters = {};
+    this.searchKeyword = '';
+    this.sortBy = 'name';
+    this.sortDir = 'asc';
+    this.buyData = [];
+    this.sellData = [];
   }
 
   onActionClick(event: any): void {
@@ -541,14 +501,13 @@ pageSelect: number = 1;
     const finalPrice = product.discountPrice || product.price;
 
     if (balance >= finalPrice) {
-      this.character.accounts[0].balance -= finalPrice;
-
-      // Llamar al servicio de compra
       this.productService.buyProduct(this.character.id, product.id).subscribe({
-        next: (response: any) => {
+        next: () => {
           console.log('Compra realizada con éxito:', product.name);
-          // this.userService.updatePerson(this.character);
-          this.loadProducts(); // Recargar productos
+          this.userService.reloadData();
+          // Recargar datos desde cero
+          this.currentBuyPage = 0;
+          this.refreshData(0);
         },
         error: (error: any) => {
           console.error('Error al comprar:', error);
@@ -561,20 +520,12 @@ pageSelect: number = 1;
 
   removeItemForSale(item: Product): void {
     this.sellData = this.sellData.filter(i => i.id !== item.id);
-    this.totalItems = this.sellData.length;
+    this.totalItemsSell = this.sellData.length;
     console.log('Artículo eliminado:', item.name);
   }
 
-  onRowClick(row: any): void {
-    // Navegar a detalle del producto
+  onRowClick(row: Product): void {
     this.router.navigate(['/shopping-mall/product', row.id]);
-  }
-
-  onLoadMore(): void {
-    if (this.currentPage + 1 < this.totalPages) {
-      this.currentPage++;
-      this.loadProducts();
-    }
   }
 
   onSelectionChange(selectedRows: any[]): void {
@@ -585,11 +536,151 @@ pageSelect: number = 1;
     console.log('Acción masiva:', action);
   }
 
-  loadCoursesJobs(event: any): void {
-    console.log('Cargar más datos:', event);
+  // ========== MÉTODOS PARA TABLA VENDER ==========
+  loadMyItemsForSale(page: number = 0): void {
+    this.isLoading = true;
+    this.currentPageSell = page;
+
+    // Datos mock para pruebas - Reemplazar con llamada real al backend
+    setTimeout(() => {
+      const mockItems = [
+        {
+          id: 1,
+          name: 'Libro de Programación',
+          category: 'OTHER',
+          price: 15,
+          seller: this.character?.name || 'Yo',
+          description: 'Libro usado en buen estado',
+          listedAt: new Date(),
+          status: 'ACTIVE'
+        },
+        {
+          id: 2,
+          name: 'Auriculares Bluetooth',
+          category: 'TECHNOLOGY',
+          price: 35,
+          seller: this.character?.name || 'Yo',
+          description: 'Como nuevos, poco uso',
+          listedAt: new Date(),
+          status: 'ACTIVE'
+        }
+      ];
+
+      if (page === 0) {
+        this.sellData = mockItems;
+      } else {
+        this.sellData = [...this.sellData, ...mockItems];
+      }
+
+      this.totalItemsSell = mockItems.length;
+      this.totalPagesSell = 1;
+      this.isLoading = false;
+    }, 300);
+  }
+
+  onLoadMoreSell(): void {
+    if (this.currentPageSell + 1 < this.totalPagesSell) {
+      this.loadMyItemsForSale(this.currentPageSell + 1);
+    }
+  }
+
+  // ========== MÉTODOS AUXILIARES PARA RENDER ==========
+
+  getProductIcon(category: string): string {
+    const icons: Record<string, string> = {
+      TECHNOLOGY: 'computer',
+      TRANSPORT: 'directions_car',
+      CLOTHING: 'checkroom',
+      FOOD: 'restaurant',
+      HOME: 'home',
+      SPORTS: 'sports_soccer',
+      HEALTH: 'health_and_safety',
+      EDUCATION: 'school',
+      OTHER: 'category'
+    };
+    return icons[category] || 'inventory_2';
+  }
+
+  getCategoryLabel(category: string): string {
+    const labels: Record<string, string> = {
+      TECHNOLOGY: this.i18nService.translate('shoppingMall.categories.technology'),
+      TRANSPORT: this.i18nService.translate('shoppingMall.categories.transport'),
+      CLOTHING: this.i18nService.translate('shoppingMall.categories.clothing'),
+      FOOD: this.i18nService.translate('shoppingMall.categories.food'),
+      HOME: this.i18nService.translate('shoppingMall.categories.home'),
+      SPORTS: this.i18nService.translate('shoppingMall.categories.sports'),
+      HEALTH: this.i18nService.translate('shoppingMall.categories.health'),
+      EDUCATION: this.i18nService.translate('shoppingMall.categories.education'),
+      OTHER: this.i18nService.translate('shoppingMall.categories.other')
+    };
+    return labels[category] || category;
+  }
+
+  getCategoryBadgeClass(category: string): string {
+    const classes: Record<string, string> = {
+      TECHNOLOGY: 'theme-status-info',
+      TRANSPORT: 'theme-status-info',
+      CLOTHING: 'theme-status-excellent',
+      FOOD: 'theme-status-good',
+      HOME: 'theme-status-warning',
+      SPORTS: 'theme-status-bad',
+      HEALTH: 'theme-status-good',
+      EDUCATION: 'theme-status-excellent',
+      OTHER: 'theme-status-muted'
+    };
+    return classes[category] || 'theme-status-info';
+  }
+
+  getRarityIcon(rarity?: string): string {
+    const icons: Record<string, string> = {
+      COMMON: 'circle',
+      UNCOMMON: 'star',
+      RARE: 'stars',
+      EPIC: 'auto_awesome',
+      LEGENDARY: 'stars',
+      MYTHIC: 'all_inclusive'
+    };
+    return icons[rarity || 'COMMON'] || 'circle';
+  }
+
+  getRarityColor(rarity?: string): string {
+    const colors: Record<string, string> = {
+      COMMON: '#9e9e9e',
+      UNCOMMON: '#4caf50',
+      RARE: '#2196f3',
+      EPIC: '#9c27b0',
+      LEGENDARY: '#ff9800',
+      MYTHIC: '#f44336'
+    };
+    return colors[rarity || 'COMMON'] || '#9e9e9e';
+  }
+
+  getRarityLabel(rarity?: string): string {
+    const labels: Record<string, string> = {
+      COMMON: this.i18nService.translate('shoppingMall.rarities.common'),
+      UNCOMMON: this.i18nService.translate('shoppingMall.rarities.uncommon'),
+      RARE: this.i18nService.translate('shoppingMall.rarities.rare'),
+      EPIC: this.i18nService.translate('shoppingMall.rarities.epic'),
+      LEGENDARY: this.i18nService.translate('shoppingMall.rarities.legendary'),
+      MYTHIC: this.i18nService.translate('shoppingMall.rarities.mythic')
+    };
+    return labels[rarity || 'COMMON'] || rarity || '';
+  }
+
+  getRarityBadgeClass(rarity?: string): string {
+    const classes: Record<string, string> = {
+      COMMON: 'theme-status-muted',
+      UNCOMMON: 'theme-status-good',
+      RARE: 'theme-status-info',
+      EPIC: 'theme-status-excellent',
+      LEGENDARY: 'theme-status-warning',
+      MYTHIC: 'theme-status-bad'
+    };
+    return classes[rarity || 'COMMON'] || 'theme-status-info';
   }
 
   // ========== MÉTODOS DE UTILIDAD ==========
+
   formatPrice(price: number): string {
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
@@ -608,5 +699,15 @@ pageSelect: number = 1;
 
   getBalance(): number {
     return this.character?.accounts?.[0]?.balance || 0;
+  }
+
+  formatCurrency(amount: number): string {
+    if (amount === null || amount === undefined) return '0€';
+    return new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
   }
 }
