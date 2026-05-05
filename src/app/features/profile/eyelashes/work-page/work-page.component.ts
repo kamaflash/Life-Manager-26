@@ -108,7 +108,6 @@ export class WorkPageComponent implements OnInit {
     const url = `${endpoint}/character/${this.character.id}`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Trabajos obtenidos:', response);
 
         let jobs: CharacterJob[] = [];
         if (Array.isArray(response)) {

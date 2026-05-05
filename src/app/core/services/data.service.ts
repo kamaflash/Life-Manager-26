@@ -20,17 +20,13 @@ export class TimeAdvanceService {
     private userService: UserService
   ) {
     this.characterId = this.userService.user?.persons?.id || null;
-    console.log('🔑 Character ID inicializado:', this.characterId);
   }
 
   advance(request: TimeAdvanceRequest): Observable<TimeAdvanceResponse> {
-    console.log('🚀 Enviando petición advance:', request);
     return this.baseService.postItem(`${endpoint}/advance`, request);
   }
 
   advanceWithSteps(advanceType: AdvanceType): { events$: Observable<DayEvent>, totalEvents: Observable<number> } {
-    console.log('📅 advanceWithSteps llamado con tipo:', advanceType);
-    console.log('👤 Character ID:', this.characterId);
 
     if (!this.characterId) {
       console.error('❌ Character ID not found');
@@ -47,7 +43,6 @@ export class TimeAdvanceService {
 
     const events$ = this.advance(request).pipe(
       mergeMap((response: TimeAdvanceResponse) => {
-        console.log('📦 Respuesta del backend:', response);
 
         if (!response.success) {
           console.error('❌ Respuesta con error:', response.message);
@@ -77,8 +72,6 @@ export class TimeAdvanceService {
           });
         }
 
-        console.log(`📋 Procesando ${response.events.length} eventos`);
-        console.log('📋 Eventos recibidos:', response.events.map(e => ({ type: e.type, title: e.title })));
 
         // Normalizar eventos
         const uiEvents: DayEvent[] = response.events.map((backendEvent: BackendEvent) => ({
@@ -96,14 +89,12 @@ export class TimeAdvanceService {
         }));
 
         const total = uiEvents.length;
-        console.log(`✅ Total eventos a mostrar: ${total}`);
 
         // Emitir el total ANTES de comenzar a emitir eventos
         totalEventsSubject.next(total);
 
         // Crear observable con delay entre eventos
         const eventsWithDelay$ = uiEvents.map((event, index) => {
-          console.log(`⏳ Evento ${index + 1}/${uiEvents.length}: ${event.title}`);
           return of(event).pipe(delay(index * 1000));
         });
 
@@ -118,7 +109,6 @@ export class TimeAdvanceService {
     if (!this.characterId) {
       throw new Error('Character ID not found');
     }
-    console.log('📅 Obteniendo info del día para character:', this.characterId);
     return this.baseService.getItems(`${endpoint}/day-info/${this.characterId}`);
   }
 }

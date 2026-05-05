@@ -6,8 +6,9 @@
   <!-- Header del Sidebar -->
   <div class="p-4 border-b theme-border">
     <div class="flex items-center justify-between">
-      <h2 class="text-base font-semibold theme-text" *ngIf="sidebarOpen">
-        {{ 'sidebar.title' | translate }}
+      <h2 class="text-base font-semibold theme-text flex items-center gap-2">
+        {{ "sidebar.title" | translate }}
+        <span class="text-xs font-normal opacity-70">({{ origin }})</span>
       </h2>
       <button
         class="header-btn-icon"
@@ -33,6 +34,7 @@
             class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer theme-hover"
             [ngClass]="'category-icon-' + building.color"
             (click)="navigateToBuilding(building)"
+
           >
             <span class="material-icons text-base">{{ building.icon }}</span>
           </div>
@@ -43,6 +45,7 @@
           *ngIf="sidebarOpen"
           class="accordion-item theme-border rounded-lg overflow-hidden"
           [class.active]="isExpanded(i) && (building.actions?.length ?? 0) > 0"
+
         >
           <!-- Si tiene acciones, se comporta como acordeón -->
           <ng-container *ngIf="building.actions && building.actions.length > 0">
@@ -57,7 +60,9 @@
                   class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center"
                   [ngClass]="'category-icon-' + building.color"
                 >
-                  <span class="material-icons text-sm">{{ building.icon }}</span>
+                  <span class="material-icons text-sm">{{
+                    building.icon
+                  }}</span>
                 </div>
                 <div class="flex-1 min-w-0 text-left">
                   <div class="font-medium theme-text truncate text-sm">
@@ -100,7 +105,9 @@
                         </div>
                         <div class="flex-1 min-w-0">
                           <div class="flex items-center justify-between gap-2">
-                            <div class="font-medium theme-text text-sm truncate">
+                            <div
+                              class="font-medium theme-text text-sm truncate"
+                            >
                               {{ action.name }}
                             </div>
                             <div class="flex items-center gap-1 flex-shrink-0">
@@ -135,10 +142,15 @@
           </ng-container>
 
           <!-- Si NO tiene acciones, se comporta como un botón que navega -->
-          <ng-container *ngIf="!building.actions || building.actions.length === 0">
+          <ng-container
+            *ngIf="!building.actions || building.actions.length === 0"
+          >
             <button
               type="button"
               class="accordion-header w-full flex items-center justify-between p-2 theme-bg transition-all duration-200 hover:theme-hover"
+              [class.hover:theme-hover]="canOpen(building)"
+    [class.opacity-50]="!canOpen(building)"
+    [class.cursor-not-allowed]="!canOpen(building)"
               (click)="navigateToBuilding(building)"
             >
               <div class="flex items-center gap-2 flex-1 min-w-0">
@@ -146,7 +158,9 @@
                   class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center"
                   [ngClass]="'category-icon-' + building.color"
                 >
-                  <span class="material-icons text-sm">{{ building.icon }}</span>
+                  <span class="material-icons text-sm">{{
+                    building.icon
+                  }}</span>
                 </div>
                 <div class="flex-1 min-w-0 text-left">
                   <div class="font-medium theme-text truncate text-sm">
@@ -157,9 +171,7 @@
                   </div>
                 </div>
               </div>
-              <span class="material-icons text-base ml-2">
-                arrow_forward
-              </span>
+              <span class="material-icons text-base ml-2"> arrow_forward </span>
             </button>
           </ng-container>
         </div>

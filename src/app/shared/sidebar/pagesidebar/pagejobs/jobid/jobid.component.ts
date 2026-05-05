@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BaseService } from '../../../../../models/services/base/base-service.service';
 import { UserService } from '../../../../../models/services/users/users.service';
@@ -23,6 +23,7 @@ const endpoint = environment.baseUrlSpring;
   styleUrl: './jobid.component.scss',
 })
 export class JobidComponent implements OnInit, OnDestroy {
+  @Input() id:any = 0;
   vacancy: any;
   isBalance = false;
   isApplied = false;
@@ -48,13 +49,12 @@ export class JobidComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const id = Number(this.id );
     const characterId = this.userService.user?.persons?.id;
     const url = `${endpoint}job-vacancies/${id}`;
 
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Detalles de la vacante:', response);
         this.vacancy = response;
         this.checkIfApplied(id, characterId);
       },

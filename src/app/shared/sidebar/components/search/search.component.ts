@@ -5,6 +5,8 @@ import {
   OnInit,
   OnDestroy,
   SimpleChanges,
+  EventEmitter,
+  Output,
 } from '@angular/core';
 import {
   TableAction,
@@ -28,6 +30,8 @@ import { ModalComponent } from '../../../modal/modal.component';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../../core/services/i18n.service';
 import { Router } from '@angular/router';
+import { JobidComponent } from '../../pagesidebar/pagejobs/jobid/jobid.component';
+import { FormationidComponent } from "../../pagesidebar/pageformation/formationid/formationid.component";
 
 const endpoint = environment.baseUrlSpring;
 
@@ -37,17 +41,18 @@ const endpoint = environment.baseUrlSpring;
     TableComponent,
     CourseCardComponent,
     SnackbarComponent,
-    JobOfferCardComponent,
+    JobidComponent,
     ModalComponent,
     CommonModule,
-  ],
+    FormationidComponent
+],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
 })
 export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   // ==================== INPUTS ====================
   @Input() typeSearch = 'modal';
-
+  @Output() finishSearch = new EventEmitter<boolean>();
   // ==================== VARIABLES DE ESTADO ====================
   private destroy$ = new Subject<void>();
   columns: TableColumn[] = [];
@@ -210,7 +215,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     filters.searchTerm = this.searchKeyword;
   }
 
-  console.log('Filtros enviados al backend para formaciones:', filters);
 
   const url = `${endpoint}trainer/available/${this.userService.user?.persons.id}/search`;
 
@@ -265,6 +269,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
             } else if (this.courses.length === 0) {
               this.columns = this.tableConfig.getCourseColumns();
             }
+            this.finishSearch.emit(false);
           } else {
             this.courses = [];
             this.columns = this.tableConfig.getCourseColumns();
@@ -344,9 +349,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
       filters.keyword = this.searchKeyword;
     }
 
-    console.log('Filtros enviados al backend para trabajos:', filters);
-    console.log('Personaje está estudiando (solo fines de semana):', isStudying);
-
     const url = `${endpoint}job-vacancies/search/character/${this.userService.user?.persons.id}`;
 
     this.baseService
@@ -381,6 +383,7 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
             this.courses = [...this.courses, ...mappedJobs];
             this.columns = this.generateColumnsFromVacancy();
           }
+            this.finishSearch.emit(false);
           this.loading = false;
         },
         error: (error: any) => {
@@ -403,9 +406,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
       studyingIds.includes(training.trainingId) &&
       training.status === 'IN_PROGRESS'
     );
-
-    console.log('Verificando si el personaje está estudiando:', isStudying);
-    console.log('Trainings activas:', trainings.filter((t:any) => t.status === 'IN_PROGRESS'));
 
     return isStudying;
   }
@@ -629,9 +629,11 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
 
   onRowClick(row: any) {
     if (this.typeSearch === 'searchFormations') {
-      this.router.navigate(['/formationsearch', row.id]);
+      this.showModal = true;
+      this.row = row;
+      //this.router.navigate(['/formationsearch', row.id]);
     } else if (this.typeSearch === 'searchJobs') {
-      this.router.navigate(['/jobsearch', row.id]);
+      //this.router.navigate(['/jobsearch', row.id]);
       this.row = row;
       this.showModal = true;
     } else {
@@ -658,15 +660,12 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   onLoadMore() {
-    console.log('Cargando más datos...');
   }
 
   onSelectionChange(selectedRows: any[]) {
-    console.log('Filas seleccionadas:', selectedRows.length);
   }
 
   onBulkAction(_selectedIds: any[]) {
-    console.log('Acción masiva en:', _selectedIds);
   }
 
   onPlusData(selectedIds: any) {
@@ -674,15 +673,12 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   editCourse(course: any) {
-    console.log('Editando curso:', course);
   }
 
   deleteCourse(course: any) {
-    console.log('Eliminando curso:', course);
   }
 
   enrollCourse(course: any) {
-    console.log('Inscribiendo en curso:', course);
   }
 
   refreshDataCourse() {
@@ -800,7 +796,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   onBackendFilter(event: any) {
-  console.log('Filtros recibidos del table:', event);
 
   const processedFilters: any = {};
 
@@ -882,7 +877,6 @@ export class SearchComponent implements OnInit, OnChanges, OnDestroy {
     });
   }
 
-  console.log('Filtros procesados para backend:', processedFilters);
 
   this.backendFilters = processedFilters;
   this.currentPage = 0;

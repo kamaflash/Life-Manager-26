@@ -1,0 +1,41 @@
+<div class="modal-overlay">
+  <div class="modal-container modal-theme">
+    <!-- ✨ HEADER CON ORIGEN Y DESTINO -->
+    <div class="modal-header">
+      <div class="date-header">
+        <div class="date-icon" [style.backgroundColor]="getLocationColor()">
+          <span class="material-icons">pedal_bike</span>
+        </div>
+        <div class="date-info">
+          <h2 class="date-title">{{ origin }} → {{ destination }}</h2>
+          <p class="date-subtitle">
+            <span class="material-icons">info</span>
+            {{ getRelocationStatusText() }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar-container">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" [style.width.%]="animatedPercentage"></div>
+      </div>
+      <span class="progress-text">{{ animatedPercentage.toFixed(0) }}% </span>
+    </div>
+
+    <!-- LOG ÚNICO: Desplazándote en bicicleta (tiempo real) -->
+    <div class="log-container theme-scrollbar">
+      <div class="log-entry info bike-log">
+        <span class="log-time">{{ currentTimestamp }}</span>
+        <span class="log-icon" style="color: #4caf50">
+          <span class="material-icons">pedal_bike</span>
+        </span>
+        <span class="log-message">
+          <span class="material-icons">info</span>
+            {{ getRelocationStatusText() }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -13,8 +13,10 @@ import { EducationPageComponent } from './eyelashes/education-page/education-pag
 import { WorkPageComponent } from './eyelashes/work-page/work-page.component';
 import { InventoryPageComponent } from './eyelashes/inventary-page/inventary-page.component';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { RelocationProgressComponent } from '../../shared/relocation-progress/relocation-progress.component';
 
 const endpoint = environment.baseUrlSpring + 'characters/';
+const url = environment.baseUrlSpring + 'systems/';
 
 @Component({
   selector: 'app-profile',
@@ -28,6 +30,7 @@ const endpoint = environment.baseUrlSpring + 'characters/';
     WorkPageComponent,
     InventoryPageComponent,
     TranslatePipe,
+    RelocationProgressComponent,
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
@@ -35,7 +38,6 @@ const endpoint = environment.baseUrlSpring + 'characters/';
 export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
   @Input() character!: Character;
 
-  // Sistema de pestañas
   activeTab = 'summary';
   tabs = [
     { id: 'summary', label: 'profile.tabs.summary', icon: 'dashboard' },
@@ -43,7 +45,6 @@ export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
     { id: 'skills', label: 'profile.tabs.skills', icon: 'psychology' },
     { id: 'finances', label: 'profile.tabs.finances', icon: 'account_balance' },
     { id: 'inventory', label: 'profile.tabs.inventory', icon: 'inventory' },
-
     { id: 'education', label: 'profile.tabs.education', icon: 'school' },
     { id: 'work', label: 'profile.tabs.work', icon: 'work' },
     {
@@ -60,6 +61,11 @@ export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
     },
   ];
 
+  destino: string = 'Casa';
+  origen: string = 'Casa';
+  loadSendLocation: boolean = true;
+  private isUpdating = false; // 🔥 Bandera para evitar bucle
+
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -71,21 +77,20 @@ export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
     if (!this.character) {
       this.loadCharacter();
     }
+
+    if (this.userService.system) {
+      this.origen = this.userService.system?.origen || 'Academia';
+    }
   }
 
-  ngOnChanges(): void {
-    // No se requiere lógica adicional por ahora
-  }
+  ngOnChanges(): void {}
 
   setActiveTab(tabId: string): void {
     this.activeTab = tabId;
   }
 
-  // ============= MÉTODOS DE UTILIDAD =============
-
   formatDate(dateString?: string): string {
     if (!dateString) return '—';
-
     const date = new Date(dateString);
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
@@ -98,8 +103,6 @@ export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
     const tab = this.tabs.find((t) => t.id === this.activeTab);
     return tab ? tab.label : '';
   }
-
-  // ============= CARGA DE DATOS =============
 
   loadCharacter(): void {
     this.userService.userChange
@@ -114,5 +117,57 @@ export class ProfileComponent implements OnInit, OnChanges, OnDestroy {
     this.destroy$.complete();
   }
 
-  // Los métodos de edición, finanzas y otros helpers han sido eliminados por no ser utilizados en el template actual.
+  saveDestino(destino: string) {
+    this.destino = destino;
+
+    // 🔥 Actualizar inmediatamente sin esperar al cambio
+    if (this.userService.system && this.userService.system.origen !== destino) {
+      this.updateSystemOriginManual(destino);
+    }
+  }
+
+  updateSystemOriginManual(destination: string): void {
+    // 🔥 Evitar ejecución simultánea
+    if (this.isUpdating) {
+      return;
+    }
+
+    this.isUpdating = true;
+
+    const currentSystem = this.userService.system;
+
+    if (!currentSystem || !currentSystem.id) {
+      console.error('❌ No se encontró el sistema o el ID');
+      this.isUpdating = false;
+      return;
+    }
+
+    const actualityAt = this.userService.system?.actualityAt || new Date();
+
+    // 🔥 CORREGIDO: El PA debe ser el número, no el origen
+    const urls = `${url}${currentSystem.id}/${currentSystem.pa}/${encodeURIComponent(destination)}`;
+
+
+    this.baseService.putItem(urls, actualityAt).subscribe({
+      next: (response: any) => {
+
+        // Actualizar localmente
+        const updatedSystem = { ...currentSystem, origen: destination };
+        this.userService.system = updatedSystem;
+
+        // Recargar datos
+        this.userService.reloadData();
+
+        setTimeout(() => {
+          this.loadSendLocation = false;
+          this.isUpdating = false; // 🔥 Liberar bandera
+        }, 1000);
+      },
+      error: (error: any) => {
+        console.error('❌ Error al actualizar sistema:', error);
+        this.loadSendLocation = false;
+        this.isUpdating = false; // 🔥 Liberar bandera en error también
+      },
+    });
+  }
 }

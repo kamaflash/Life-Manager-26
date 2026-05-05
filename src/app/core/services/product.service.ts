@@ -18,6 +18,9 @@ export class ProductService {
   searchProducts(characterId: number, filters: any): Observable<any> {
     return this.http.post(`${API_URL}/shopping/${characterId}/search`, filters);
   }
+  searchProductsForCategory(category:string, filters: any): Observable<any> {
+    return this.http.post(`${API_URL}/category/${category}/search`, filters);
+  }
 
   /**
    * Obtiene un producto con sus efectos
@@ -31,5 +34,17 @@ export class ProductService {
    */
   buyProduct(characterId: number, productId: number): Observable<any> {
     return this.http.post(`${API_URL}/buy`, { characterId, productId });
+  }
+
+   // 🔥 NUEVO MÉTODO: Comprar múltiples productos
+  buyMultipleProducts(characterId: number, purchases: any[]): Observable<any> {
+    const body = {
+      characterId: characterId,
+      items: purchases.map(item => ({
+        productId: item.productId,
+        quantity: item.quantity
+      }))
+    };
+    return this.http.post(`${API_URL}/${characterId}/buy-multiple`, body);
   }
 }

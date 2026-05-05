@@ -25,8 +25,7 @@ const endpoint = environment.baseUrlSpring + 'products';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [CommonModule, ModalComponent, InfoProductComponent,
-      TranslatePipe,],
+  imports: [CommonModule, ModalComponent, InfoProductComponent, TranslatePipe],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -40,12 +39,12 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   tipeModal = 'null';
   selectedProduct: any = null;
   isLoading = false;
-
+  origin = 'Casa';
   selectedActionId: string | null = null;
   selectedCategoryId: string | null = null;
 
   // Tus categorías de acciones
-  cityBuildings = EDIFICIOS_LABELS
+  cityBuildings = EDIFICIOS_LABELS;
   balance = 0;
   actionTitle: any = [];
   pa = 0;
@@ -63,6 +62,9 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     // Método requerido por OnChanges
+    if (changes['origin']) {
+      console.log('Origen cambiado a:', this.origin);
+    }
   }
 
   ngOnInit(): void {
@@ -77,13 +79,17 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
       this.pa = pa ?? 5;
     });
 
-    this.userService.userChange
+    this.userService.userChange.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.character = this.userService.user?.persons;
+      this.balance = this.character?.accounts?.[0]?.balance || 0;
+    });
+    this.userService.systemChange
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.character = this.userService.user?.persons;
-        this.balance = this.character?.accounts?.[0]?.balance || 0;
+      .subscribe((system: any) => {
+        if (system) {
+          this.origin = system.origen || 'Casasss';
+        }
       });
-
     // Suscribirse a cambios de idioma
     this.i18nService
       .getCurrentLanguage$()
@@ -95,6 +101,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.loadTranslations();
     this.getAllProducts();
   }
+
 
   ngOnDestroy() {
     this.destroy$.next();
@@ -116,8 +123,8 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     // Navegar según el tipo de edificio
     switch (building.id) {
-      case 'employmentOffice':
-        this.router.navigate(['/jobs']);
+      case 'home':
+        this.router.navigate(['/profile']);
         break;
       case 'cityHall':
         this.router.navigate(['/city-hall']);
@@ -186,8 +193,17 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     // Implementación según el tipo de acción
     switch (action.originalName) {
+      case 'sidebar.buildings.home':
+        this.router.navigate(['/profile']);
+        break;
       case 'sidebar.actions.searchJob':
         this.router.navigate(['/jobs/search']);
+        break;
+      case 'sidebar.actions.documents':
+        this.router.navigate(['/jobs/documents']);
+        break;
+      case 'sidebar.actions.desempleo':
+        this.router.navigate(['/jobs/unemployment']);
         break;
       case 'sidebar.actions.searchCourse':
         this.router.navigate(['/academy/courses']);
@@ -265,10 +281,10 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
         this.router.navigate(['/properties/rent']);
         break;
       case 'sidebar.actions.buyVehicle':
-        this.router.navigate(['/vehicles/buy']);
+        this.router.navigate(['/concesionary/buy']);
         break;
       case 'sidebar.actions.upgradeVehicle':
-        this.router.navigate(['/vehicles/upgrade']);
+        this.router.navigate(['/concesionary/upgrade']);
         break;
       case 'sidebar.actions.checkup':
         this.router.navigate(['/hospital/checkup']);
@@ -333,16 +349,12 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
       'es',
     );
 
-    const product = this.products.find(
-      (p) => p.name === translatedActionName,
-    );
+    const product = this.products.find((p) => p.name === translatedActionName);
 
     if (product && product.id) {
       this.loadProductWithEffects(product.id);
     } else {
-      const fallbackProduct = this.products.find(
-        (p) => p.name === action.name,
-      );
+      const fallbackProduct = this.products.find((p) => p.name === action.name);
       if (fallbackProduct && fallbackProduct.id) {
         this.loadProductWithEffects(fallbackProduct.id);
       } else {
@@ -372,7 +384,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
         this.isLoading = false;
         this.tipeModal = 'product';
         this.showModal = true;
-      }
+      },
     });
   }
 
@@ -397,7 +409,6 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   getAllProducts() {
     this.baseService.getItems(endpoint).subscribe({
       next: (resp: any) => {
-        console.log('Productos obtenidos:', resp);
         this.products = resp;
       },
       error: (error: any) => {
@@ -409,20 +420,16 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   canOpen(action: any): boolean {
     const balance = this.character?.accounts?.[0]?.balance ?? 0;
     const energy = this.character?.stats?.energy ?? 0;
+    const stress = this.character?.stats?.stress ?? 0;
 
     if (action.cost === 0) return true;
-    if (action.costType === 'pa') {
-      return this.pa >= action.cost && energy > 10;
-    }
-    if (action.costType === 'money') {
-      return action.price <= balance && energy > 10;
-    }
-    return this.pa >= action.cost && action.price <= balance && energy > 10;
+
+    return this.pa >= 1 && energy > 10 && stress < 90;
   }
 
   // Método para cargar traducciones
   private loadTranslations(): void {
-    this.cityBuildings.forEach((building:any) => {
+    this.cityBuildings.forEach((building: any) => {
       building.name = this.i18nService.translate(
         building.originalName || building.name,
       );
@@ -444,49 +451,50 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   // Método para navegar directamente a un edificio (para los que no tienen acciones)
-navigateToBuilding(building: any): void {
-  console.log('Navegando a edificio:', building.name);
+  navigateToBuilding(building: any): void {
+    console.log('Navegando a edificio:', building.name);
+if (!this.canOpen(building))return
+    // Definir rutas según el ID del edificio
+    const buildingRoutes: { [key: string]: string } = {
+      home: '/house',
+      employmentOffice: '/employment-office',
+      cityHall: '/city-hall',
+      policeStation: '/police-station',
+      court: '/court',
+      fireStation: '/fire-station',
+      academy: '/courses',
+      library: '/library',
+      bank: '/bank',
+      shoppingMall: '/shop',
+      realEstate: '/properties',
+      dealership: '/vehicles',
+      hospital: '/hospital',
+      gym: '/gym',
+      park: '/park',
+      restaurant: '/restaurant',
+      cinema: '/cinema',
+      travelAgency: '/travel',
+    };
 
-  // Definir rutas según el ID del edificio
-  const buildingRoutes: { [key: string]: string } = {
-    employmentOffice: '/employment-office',
-    cityHall: '/city-hall',
-    policeStation: '/police-station',
-    court: '/court',
-    fireStation: '/fire-station',
-    academy: '/courses',
-    library: '/library',
-    bank: '/bank',
-    shoppingMall: '/shop',
-    realEstate: '/properties',
-    dealership: '/vehicles',
-    hospital: '/hospital',
-    gym: '/gym',
-    park: '/park',
-    restaurant: '/restaurant',
-    cinema: '/cinema',
-    travelAgency: '/travel'
-  };
-
-  const route = buildingRoutes[building.id];
-  if (route) {
-    this.router.navigate([route]);
-  } else {
-    // Si no hay ruta definida, mostrar información del edificio
-    this.showBuildingInfo(building);
+    const route = buildingRoutes[building.id];
+    if (route) {
+      this.router.navigate([route]);
+    } else {
+      // Si no hay ruta definida, mostrar información del edificio
+      this.showBuildingInfo(building);
+    }
   }
-}
 
-// Mostrar información del edificio en modal (fallback)
-showBuildingInfo(building: any): void {
-  this.actionTitle = building.name;
-  this.selectedProduct = {
-    name: building.name,
-    description: building.description,
-    address: building.address,
-    schedule: building.schedule
-  };
-  this.tipeModal = 'building';
-  this.showModal = true;
-}
+  // Mostrar información del edificio en modal (fallback)
+  showBuildingInfo(building: any): void {
+    this.actionTitle = building.name;
+    this.selectedProduct = {
+      name: building.name,
+      description: building.description,
+      address: building.address,
+      schedule: building.schedule,
+    };
+    this.tipeModal = 'building';
+    this.showModal = true;
+  }
 }

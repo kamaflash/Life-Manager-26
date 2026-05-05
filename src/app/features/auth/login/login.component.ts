@@ -67,7 +67,7 @@ export class LoginComponent {
           {
             name: 'email',
             label: '',
-            type: 'email',
+            type: 'text',
             icon: 'email',
             placeholder: '',
             required: true,
@@ -203,14 +203,12 @@ export class LoginComponent {
    * Maneja el login con redes sociales
    */
   onSocialLogin(provider: string): void {
-    console.log(`Inicio de sesión con ${provider}`);
 
     // Aquí implementarías la lógica real de login social
     // Ejemplo: this.userService.socialLogin(provider).subscribe(...)
 
     // Datos de ejemplo para demostración
     const mockSocialData = this.getMockSocialData(provider);
-    console.log('Datos de red social:', mockSocialData);
   }
 
   /**

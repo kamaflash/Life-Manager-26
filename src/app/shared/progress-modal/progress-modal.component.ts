@@ -130,13 +130,6 @@ export class ProgressModalComponent
 
           let finalAdvanceType = this.advanceType;
 
-          console.log(
-            `📅 Hoy es ${dayInfo.dayName}, Día ${dayInfo.currentDay}/${dayInfo.daysInMonth}`,
-          );
-          console.log(
-            `📊 Progreso del mes: ${dayInfo.monthProgress?.toFixed(1)}%`,
-          );
-          console.log(`🎯 ¿Es último día del mes? ${dayInfo.isLastDayOfMonth}`);
 
           // ✨ LÓGICA PRIORITARIA: Primero verificar si es último día del mes
           if (
@@ -233,7 +226,6 @@ private executeAdvance(advanceType: AdvanceType): void {
   totalEvents.pipe(takeUntil(this.destroy$)).subscribe(total => {
     this.totalCount = total;
     this.cdr.detectChanges();
-    console.log(`📊 Total de eventos actualizado: ${total}`);
   });
 
   events$

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BaseService } from '../../../../../models/services/base/base-service.service';
 import { UserService } from '../../../../../models/services/users/users.service';
@@ -18,6 +18,8 @@ const endpoint = environment.baseUrlSpring;
   styleUrl: './formationid.component.scss',
 })
 export class FormationidComponent implements OnInit, OnDestroy {
+  @Input() id:any = 0;
+
   formation: any;
   isBalance = false;
   isEnrolled = false;
@@ -38,13 +40,12 @@ export class FormationidComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const id = Number(this.id );
     const character = this.userService.user?.persons;
     const url = `${endpoint}formations/${id}/${character?.id}`;
 
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Detalles de la formación:', response);
         this.formation = response.formation;
         this.isEnrolled = response.isEnrolled;
         if (response.formation.cost > character?.accounts[0]?.balance) {

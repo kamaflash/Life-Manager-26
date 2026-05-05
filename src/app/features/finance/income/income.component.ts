@@ -3182,7 +3182,6 @@ export class IncomeComponent implements OnInit, OnDestroy {
 
   // Métodos de período
   changePeriod() {
-    console.log('Período cambiado:', this.selectedPeriod);
   }
 
   previousPeriod() {

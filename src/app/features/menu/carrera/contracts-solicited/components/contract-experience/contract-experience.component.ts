@@ -305,7 +305,6 @@ showModal = false;
       filters.search = this.searchKeyword;
     }
 
-    console.log('Filtros enviados al backend para contratos:', filters);
 
     const url = `${endpoint}job-applications/character/contracts/search`;
 
@@ -363,7 +362,6 @@ showModal = false;
   // ==================== MÉTODOS DE FILTROS Y ORDENAMIENTO ====================
 
   onBackendSort(event: { sortBy: string; sortDir: string }): void {
-    console.log('Sort recibido:', event);
     this.sortBy = event.sortBy;
     this.sortDir = event.sortDir;
     this.pageSelect = 0;
@@ -371,7 +369,6 @@ showModal = false;
   }
 
   onBackendFilter(event: any): void {
-    console.log('Filtros recibidos del table:', event);
 
     const processedFilters: any = {};
 
@@ -396,7 +393,6 @@ showModal = false;
       }
     });
 
-    console.log('Filtros procesados para contratos:', processedFilters);
 
     this.backendFilters = processedFilters;
     this.pageSelect = 0;
@@ -404,7 +400,6 @@ showModal = false;
   }
 
   onBackendSearch(event: string): void {
-    console.log('Búsqueda global recibida:', event);
     this.searchKeyword = event || '';
     this.pageSelect = 0;
     this.loadContracts(0);
@@ -512,11 +507,9 @@ showModal = false;
   }
 
   onSelectionChange(selectedRows: any[]): void {
-    console.log('Selected rows:', selectedRows);
   }
 
   onBulkAction(selectedIds: any[]): void {
-    console.log('Bulk action on:', selectedIds);
   }
 
   onPlusData(page: number): void {
@@ -564,7 +557,6 @@ showModal = false;
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (response: any) => {
-        console.log('Contrato aceptado:', response);
         // Recargar la lista de contratos
         this.loadContracts(0);
         // Cerrar modales
@@ -599,7 +591,6 @@ onReject(): void {
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (response: any) => {
-        console.log('Contrato rechazado:', response);
         // Recargar la lista de contratos
         this.loadContracts(0);
         // Cerrar modales

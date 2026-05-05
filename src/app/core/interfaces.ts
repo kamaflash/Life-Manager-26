@@ -1082,3 +1082,21 @@ export interface TaxNotification {
   amount: number;
   createdAt: string;
 }
+
+export interface CartItem {
+    product: Product;
+    quantity: number;
+}
+
+export interface Product {
+    id: number;
+    name: string;
+    price: number;
+    discountPrice?: number;
+    img?: string;
+    icon?: string;
+    category: string;
+    rarity?: string;
+    requiredLevel?: number;
+    description?: string;
+}

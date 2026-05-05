@@ -350,7 +350,6 @@ export class EducationPageComponent implements OnInit, OnDestroy {
       .putItem(`${endpoint}trainer/assist/${training.id}`, { ...training })
       .subscribe(
         (response) => {
-          console.log('Asistencia registrada', response);
           this.snack.message = 'Clase online: ' + response.name;
           this.snack.title = 'Has asistido a clase';
           this.userService.reloadData();
@@ -368,13 +367,11 @@ export class EducationPageComponent implements OnInit, OnDestroy {
   }
 
   onStudy(trainingId: any): void {
-    console.log('Estudiar formación:', trainingId.id);
     if (trainingId) {
       this.isLoadingStudy = true;
       const url = `${endpoint}trainer/${trainingId.id}/study`;
       this.baseService.putItem(url, {}).subscribe(
         (response: any) => {
-          console.log('Estudio registrado', response);
           this.snack.message = 'Has estudiado la formación: ' + response.name;
           this.snack.title = 'Has estudiado 2 horas';
           this.userService.reloadData();

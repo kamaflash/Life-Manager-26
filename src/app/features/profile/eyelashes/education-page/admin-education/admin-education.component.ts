@@ -118,7 +118,6 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
     const url = `${endpoint}trainer/${formationId}/exams`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Exámenes obtenidos:', response);
         this.exams = response;
       },
       (error) => {
@@ -151,14 +150,12 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
   }
 
   onExams(): void {
-    console.log('Abrir exámenes de formación:', this.trainingId);
   }
 
   loadData(): void {
     const url = `${endpoint}trainer/${this.trainingId}`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Detalles de la formación:', response);
         this.training = response.trainning;
         this.formation = response.formationDto;
         this.getExam(this.formation.id);
@@ -175,7 +172,6 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
       .putItem(`${endpoint}trainer/assist/${training.id}`, { ...training })
       .subscribe(
         (response) => {
-          console.log('Asistencia registrada', response);
           this.training = response;
           this.snack.message = this.translateService.translate(
             'education.notification.attended',
@@ -207,13 +203,11 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
   }
 
   onStudy(): void {
-    console.log('Estudiar formación:', this.trainingId);
     if (this.trainingId) {
       this.isLoadingStudy = true;
       const url = `${endpoint}trainer/${this.trainingId}/study`;
       this.baseService.putItem(url, {}).subscribe(
         (response: any) => {
-          console.log('Estudio registrado', response);
           this.training = response;
           this.snack.message = this.translateService.translate(
             'education.notification.studied',
@@ -245,7 +239,6 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
   }
 
   onStartTraining(): void {
-    console.log('Iniciar formación:', this.trainingId);
   }
 
   onGoBack(): void {
@@ -276,7 +269,6 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
       };
       this.baseService.postItem(url, payload).subscribe(
         (response: any) => {
-          console.log('Examen tomado', response);
           this.examResult = response;
           this.showExamResultModal = true;
           this.isTakingExam = false;

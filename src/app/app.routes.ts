@@ -1,3 +1,4 @@
+import { HouseComponent } from './shared/sidebar/pagesidebar/house/house.component';
 import { ShoppingMallComponent } from './shared/sidebar/pagesidebar/shopping-mall/shopping-mall.component';
 import { AcademyComponent } from './shared/sidebar/pagesidebar/academy/academy.component';
 
@@ -233,7 +234,7 @@ export const routes: Routes = [
       import('./features/pages/pages.component').then((m) => m.PagesComponent),
     children: [
       {
-        path: 'employment-office',
+        path: 'jobs/:tab',
         loadComponent: () =>
           import('./shared/sidebar/pagesidebar/employment-office/employment-office.component').then(
             (m) => m.EmploymentOfficeComponent,
@@ -252,6 +253,24 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./shared/sidebar/pagesidebar/shopping-mall/shopping-mall.component').then(
             (m) => m.ShoppingMallComponent,
+          ),
+      },
+{
+  path: 'house',
+  loadComponent: () => import('./shared/sidebar/pagesidebar/house/house.component').then(m => m.HouseComponent)
+},
+      {
+        path: 'concesionary/:tab',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/concesionary/concesionary.component').then(
+            (m) => m.ConcesionaryComponent,
+          ),
+      },
+      {
+        path: 'properties/:tab',
+        loadComponent: () =>
+          import('./shared/sidebar/pagesidebar/inmobiliaria/inmobiliaria.component').then(
+            (m) => m.InmobiliariaComponent,
           ),
       },
       {

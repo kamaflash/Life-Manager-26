@@ -244,7 +244,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
       filters.search = this.searchKeyword;
     }
 
-    console.log('Filtros enviados al backend:', filters);
 
     const url = `${endpoint}job-applications/character/search`;
 
@@ -291,7 +290,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
   // ==================== MÉTODOS DE EVENTOS BACKEND ====================
 
   onBackendSort(event: { sortBy: string; sortDir: string }): void {
-    console.log('Sort recibido:', event);
     this.sortBy = event.sortBy;
     this.sortDir = event.sortDir;
     this.pageSelect = 0;
@@ -299,7 +297,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
   }
 
   onBackendFilter(event: any): void {
-    console.log('Filtros recibidos del table:', event);
 
     const processedFilters: any = {};
 
@@ -324,7 +321,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
       }
     });
 
-    console.log('Filtros procesados:', processedFilters);
 
     this.backendFilters = processedFilters;
     this.pageSelect = 0;
@@ -332,7 +328,6 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
   }
 
   onBackendSearch(event: string): void {
-    console.log('Búsqueda global recibida:', event);
     this.searchKeyword = event || '';
     this.pageSelect = 0;
     this.loadApplications(0);
@@ -440,11 +435,9 @@ export class SolicitudesExperienceComponent implements OnInit, OnDestroy {
   }
 
   onSelectionChange(selectedRows: any[]): void {
-    console.log('Selected rows:', selectedRows);
   }
 
   onBulkAction(selectedIds: any[]): void {
-    console.log('Bulk action on:', selectedIds);
   }
 
   onPlusData(page: number): void {

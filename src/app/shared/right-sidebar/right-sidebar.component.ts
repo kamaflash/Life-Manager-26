@@ -222,7 +222,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     const characterId = this.character?.id || this.userService.user?.persons?.id;
 
     if (!characterId) {
-      console.log('No character ID available, usando misiones de demostración');
       this.loadDemoMissions();
       return;
     }
@@ -232,7 +231,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
 
     this.baseService.getItems(url).subscribe({
       next: (records: CharacterMissionRecord[]) => {
-        console.log('Misiones activas cargadas:', records);
         this.activeQuests = this.transformMissionRecordsToQuests(records);
         this.isLoading = false;
       },
@@ -259,7 +257,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     const url = `${endpoint}missions/characters/${characterId}/available`;
     this.baseService.getItems(url).subscribe({
       next: (missions: Mission[]) => {
-        console.log('Misiones disponibles:', missions);
         this.availableQuests = missions.map(mission => ({
           id: mission.id.toString(),
           missionId: mission.id,
@@ -436,12 +433,10 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     const quest = this.activeQuests.find((q) => q.id === questId);
 
     if (!quest || quest.status !== 'active') {
-      console.log('Misión no disponible para completar');
       return;
     }
 
     if (!quest.recordId) {
-      console.log('Misión de demostración, completando localmente');
       quest.status = 'completed';
       quest.progress = 100;
       return;
@@ -452,12 +447,10 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     const completeUrl = `${endpoint}missions/records/${quest.recordId}/complete`;
     this.baseService.postItem(completeUrl, {}).subscribe({
       next: (completedRecord: CharacterMissionRecord) => {
-        console.log('Misión completada:', completedRecord);
 
         const claimUrl = `${endpoint}missions/records/${quest.recordId}/claim-rewards`;
         this.baseService.postItem(claimUrl, {}).subscribe({
           next: (claimedRecord: CharacterMissionRecord) => {
-            console.log('Recompensas reclamadas:', claimedRecord);
             quest.status = 'completed';
             quest.progress = 100;
             this.isLoading = false;
@@ -489,7 +482,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
       const url = `${endpoint}missions/${quest.missionId}`;
       this.baseService.getItems(url).subscribe({
         next: (mission: Mission) => {
-          console.log('Detalles de la misión obtenidos:', mission);
           this.showMissionDetails(mission);
         },
         error: (error) => {
@@ -497,7 +489,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
         }
       });
     } else {
-      console.log('Detalles de misión (demo):', quest);
     }
   }
 
@@ -508,55 +499,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
     this.selectedMission = mission;
     this.showMissionModal = true;
 
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log(`🎯 MISIÓN: ${mission.title}`);
-    console.log(`📝 Código: ${mission.code}`);
-    console.log(`📖 Descripción: ${mission.description}`);
-    console.log(`💭 Lore: ${mission.lore}`);
-    console.log(`🏷️ Tipo: ${mission.type} | Categoría: ${mission.category} | Dificultad: ${mission.difficulty}`);
-    console.log(`👤 Edad mínima: ${mission.minAge}`);
-    console.log(`💼 XP Trabajo requerido: ${mission.requiredXpJobs}`);
-    console.log(`📚 XP Academia requerido: ${mission.requiredXpAcademy}`);
-    console.log(`🔄 Repetible: ${mission.repeatable ? 'Sí' : 'No'}`);
-    console.log(`🤖 Auto-aceptar: ${mission.autoAccept ? 'Sí' : 'No'}`);
-    console.log(`🔗 Orden en cadena: ${mission.orderInChain || 'N/A'}`);
-    console.log('');
-
-    console.log('📋 OBJETIVOS:');
-    mission.objectives.forEach((obj, index) => {
-      console.log(`  ${index + 1}. ${obj.description}`);
-      console.log(`     Tipo: ${obj.type}`);
-      console.log(`     Objetivo: ${obj.targetValue} ${obj.targetKey}`);
-      console.log(`     Opcional: ${obj.optional ? 'Sí' : 'No'}`);
-      console.log(`     Pista: ${obj.hint}`);
-    });
-    console.log('');
-
-    console.log('🎁 RECOMPENSAS:');
-    mission.rewards.forEach((reward, index) => {
-      const primary = reward.primary ? '⭐ Principal' : '';
-      console.log(`  ${index + 1}. ${reward.type}: ${reward.value} ${primary}`);
-      if (reward.titleGranted) console.log(`     Título: ${reward.titleGranted}`);
-      if (reward.badgeCode) console.log(`     Insignia: ${reward.badgeCode}`);
-      if (reward.itemCode) console.log(`     Item: ${reward.itemCode}`);
-    });
-    console.log('');
-
-    console.log('🔒 REQUISITOS:');
-    mission.requirements.forEach((req, index) => {
-      console.log(`  ${index + 1}. ${req.type}: ${req.targetValue || req.stringValue}`);
-      console.log(`     Mensaje: ${req.failMessage}`);
-    });
-    console.log('');
-
-    if (mission.unlocksMissionCodes && mission.unlocksMissionCodes.length > 0) {
-      console.log('🔓 DESBLOQUEA:');
-      mission.unlocksMissionCodes.forEach(code => {
-        console.log(`  - ${code}`);
-      });
-    }
-
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   }
 
   /**
@@ -586,7 +528,6 @@ export class RightSidebarComponent implements OnInit, OnDestroy {
 
     this.baseService.postItem(url, body).subscribe({
       next: (record: CharacterMissionRecord) => {
-        console.log('Misión aceptada:', record);
         this.loadActiveMissions();
         this.getAvailableMissions();
         this.closeMissionModal();

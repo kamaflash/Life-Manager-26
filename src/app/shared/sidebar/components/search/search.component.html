@@ -26,23 +26,25 @@
       ></app-table>
     } @else {
       @if (typeSearch === "searchFormations" || typeSearch === "course") {
-        <app-course-card
+        <!-- <app-course-card
           [course]="row"
           [isLoading]="isLoading"
           [balance]="this.account.balance"
           [buttons]="typeSearch === 'searchFormations' ? true : false"
           (backDetails)="showModal = false"
           (subscribe)="subscribeCourse($event)"
-        ></app-course-card>
+        ></app-course-card> -->
+        <app-formationid [id]="this.row.id"></app-formationid>
       } @else {
-        <app-job-offer-card
+        <!-- <app-job-offer-card
           [jobOffer]="row"
           [isLoading]="isLoading"
           (subscribe)="subscribe($event)"
           (backDetails)="showModal = false"
           (share)="sharedJobs(row)"
         >
-        </app-job-offer-card>
+        </app-job-offer-card> -->
+        <app-jobid [id]="this.row.id"></app-jobid>
       }
       @if (showSaveNotification) {
         <app-snackbar

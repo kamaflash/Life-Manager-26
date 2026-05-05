@@ -8,11 +8,16 @@ import { SearchComponent } from "../../components/search/search.component";
 import { AdminScholarshipsComponent } from "../../../../features/profile/eyelashes/education-page/admin-scholarships/admin-scholarships.component";
 import { SnackbarComponent } from "../../../snackbar/snackbar.component";
 import { ScholarshipsComponent } from "../../components/scholarships/scholarships.component";
+import { RelocationProgressComponent } from "../../../relocation-progress/relocation-progress.component";
+import { environment } from '../../../../../enviroments/environment';
+import { BaseService } from '../../../../models/services/base/base-service.service';
+import { Subject, takeUntil } from 'rxjs';
+const endpoint = environment.baseUrlSpring  + 'systems';
 
 @Component({
   selector: 'app-academy',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, FormsModule, SearchComponent, AdminScholarshipsComponent, SnackbarComponent, ScholarshipsComponent],
+  imports: [CommonModule, TranslatePipe, FormsModule, SearchComponent, AdminScholarshipsComponent, SnackbarComponent, ScholarshipsComponent, RelocationProgressComponent],
   templateUrl: './academy.component.html',
   styleUrl: './academy.component.scss'
 })
@@ -27,6 +32,10 @@ export class AcademyComponent implements OnInit {
   myCourses: any[] = [];
   scholarships: any[] = [];
   myScholarshipApplications: any[] = [];
+  destino:string = "Academia";
+  origen:string = "Academia";
+  loadSendLocation: boolean = true;
+  private destroy$ = new Subject<void>();
 
   tabs = [
     { id: 'courses', label: 'academy.tabs.courses', icon: 'school', disabled: false },
@@ -63,40 +72,67 @@ export class AcademyComponent implements OnInit {
     { value: 'FR', label: 'Français' }
   ];
 
+  private isUpdating = false;
+
   constructor(
     private userService: UserService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private baseService: BaseService
   ) {}
 
   ngOnInit(): void {
     this.character = this.userService.user?.persons;
+    if ( this.userService.system) {
+    this.origen = this.userService.system?.origen || 'Academia';
+    }
 
-    // Capturar el parámetro :tab de la ruta
     this.route.params.subscribe(params => {
       const tabParam = params['tab'];
       if (tabParam && this.isValidTab(tabParam)) {
         this.activeTab = tabParam;
       } else {
-        // Si no hay parámetro o no es válido, redirigir a la pestaña por defecto
         this.activeTab = 'courses';
         this.updateRouteParam();
       }
-
-      // Cargar datos según la pestaña activa
       this.loadDataByTab();
     });
 
-    // También suscribirse a queryParams si es necesario
+    // 🔥 CORREGIDO: Suscripción a systemChange sin causar bucle
+    this.userService.systemChange
+          .pipe(takeUntil(this.destroy$))
+          .subscribe((system) => {
+            if (system && system.origen !== this.destino) {
+              this.updateSystemOriginManual(this.destino);
+            }
+          });
+
     this.route.queryParams.subscribe(params => {
-      // Manejar parámetros adicionales si los hay
       if (params['search']) {
         this.searchFilters.keyword = params['search'];
         this.searchCourses();
       }
     });
   }
-
+saveDestino(destino: string) {
+    if (this.userService.system && !this.isUpdating) {
+      this.isUpdating = true;
+      const updatedSystem = { ...this.userService.system, origen: destino };
+      this.userService.system = updatedSystem;
+      setTimeout(() => {
+        this.loadSendLocation = false;
+        this.isUpdating = false;
+      }, 1000);
+    } else {
+      setTimeout(() => {
+        this.loadSendLocation = false;
+      }, 1000);
+    }
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   // Verificar si el tab es válido
   isValidTab(tab: string): boolean {
     return this.tabs.some(t => t.id === tab);
@@ -111,7 +147,40 @@ export class AcademyComponent implements OnInit {
       replaceUrl: true,
     });
   }
+updateSystemOriginManual(destination: string): void {
+  const currentSystem = this.userService.system;
 
+  if (!currentSystem || !currentSystem.id) {
+    console.error('❌ No se encontró el sistema o el ID');
+    this.loadSendLocation = false;
+    return;
+  }
+
+  // Fecha/hora actual
+  const actualityAt = this.userService.system?.actualityAt ? this.userService.system?.actualityAt : new Date();
+
+  // 🔥 URL CORRECTA: /{id}/{pa}/{destino}
+  const url = `${endpoint}/${currentSystem.id}/${this.userService.system.origen}/${encodeURIComponent(destination)}`;
+
+
+  this.baseService.putItem(url, actualityAt).subscribe({
+    next: (response: any) => {
+        const updatedSystem = { ...currentSystem, origen: this.destino };
+        this.userService.system = updatedSystem;
+        // Actualizar el sistema localmente
+        // const updatedSystem = { ...currentSystem, origen: destination};
+        // this.userService.system = updatedSystem;
+        this.userService.reloadData(); // Asegura que el sidebar y otros componentes se actualicen
+        setTimeout(() => {
+          this.loadSendLocation = false;
+        }, 1000);
+    },
+    error: (error: any) => {
+      console.error('❌ Error al actualizar sistema:', error);
+      this.loadSendLocation = false;
+    }
+  });
+}
   // Cargar datos según la pestaña activa
   loadDataByTab(): void {
     switch (this.activeTab) {
@@ -310,34 +379,29 @@ export class AcademyComponent implements OnInit {
 
   // Inscribirse a un curso
   enrollCourse(course: any): void {
-    console.log('Inscribiéndose a:', course.title);
     // Aquí llamarías al servicio para inscribirse
     // this.courseService.enroll(course.id).subscribe(...)
   }
 
   // Ver detalles del curso
   viewCourseDetails(course: any): void {
-    console.log('Ver detalles de:', course.title);
     // Navegar a detalles o abrir modal
     this.router.navigate(['/academy/course', course.id]);
   }
 
   // Continuar curso
   continueCourse(course: any): void {
-    console.log('Continuando curso:', course.title);
     // Navegar a la lección actual
     this.router.navigate(['/academy/course', course.id, 'continue']);
   }
 
   // Solicitar beca
   applyScholarship(scholarship: any): void {
-    console.log('Solicitando beca:', scholarship.title);
     // Aquí llamarías al servicio para solicitar beca
   }
 
   // Ver detalles de beca
   viewScholarshipDetails(scholarship: any): void {
-    console.log('Ver detalles de beca:', scholarship.title);
     this.router.navigate(['/academy/scholarship', scholarship.id]);
   }
 

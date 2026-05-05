@@ -106,7 +106,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
     this.loadScholarships();
     this.loadAppliedScholarships(); // ✅ Cargar las becas solicitadas
     this.columns = this.generateScholarshipColumns();
-    this.actions = this.generateTableActions();
+    // this.actions = this.generateTableActions();
 
     this.userService.userChange
       .pipe(takeUntil(this.destroy$))
@@ -154,7 +154,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         );
 
         // ✅ Refrescar la tabla para actualizar los botones
-        this.actions = this.generateTableActions();
+        // this.actions = this.generateTableActions();
       },
       (error) => {
         console.error('Error al cargar solicitudes:', error);
@@ -246,20 +246,20 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
   /**
    * Genera las acciones disponibles para cada beca
    */
-  private generateTableActions(): TableAction[] {
-    return [
-      {
-        id: 'apply',
-        label: this.i18nService.translate('scholarships.apply'),
-        icon: 'send',
-        condition: (row: Scholarship) => row.active === true,
-        disabled: (row: Scholarship) =>
-          this.isLoading ||
-          !this.isEligible(row) ||
-          this.hasAppliedForScholarship(row.id), // ✅ Verificar por ID específico
-      },
-    ];
-  }
+  // private generateTableActions(): TableAction[] {
+  //   return [
+  //     {
+  //       id: 'apply',
+  //       label: this.i18nService.translate('scholarships.apply'),
+  //       icon: 'send',
+  //       condition: (row: Scholarship) => row.active === true,
+  //       disabled: (row: Scholarship) =>
+  //         this.isLoading ||
+  //         !this.isEligible(row) ||
+  //         this.hasAppliedForScholarship(row.id), // ✅ Verificar por ID específico
+  //     },
+  //   ];
+  // }
 
   /**
    * Verifica si el personaje es elegible para la beca
@@ -397,7 +397,7 @@ export class ScholarshipsComponent implements OnInit, OnDestroy {
         this.appliedScholarshipIds.add(scholarship.id);
 
         // ✅ Refrescar acciones
-        this.actions = this.generateTableActions();
+        // this.actions = this.generateTableActions();
 
         this.snack.message = this.i18nService.translate(
           'scholarships.applicationSentFor',

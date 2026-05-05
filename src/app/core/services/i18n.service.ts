@@ -87,7 +87,6 @@ export class I18nService {
     if (lang !== this.currentLang) {
       this.loadLanguage(lang).subscribe({
         next: () => {
-          console.log('Idioma cambiado a:', lang);
         },
         error: (error) => {
           console.error('Error cambiando de idioma:', error);

@@ -232,7 +232,6 @@ getCharacterJobs() {
     const url = `${endpoint}/character/${this.character.id}`;
     this.baseService.getItems(url).subscribe(
       (response: any) => {
-        console.log('Trabajos obtenidos:', response);
 
         let jobs: CharacterJob[] = [];
         if (Array.isArray(response)) {
@@ -581,7 +580,6 @@ this.activeJobs = jobs;
   // ==================== SEARCH ====================
   onGlobalSearch(): void {
     // Implementar búsqueda global
-    console.log('Buscando:', this.globalSearch);
   }
 
   // ==================== JOB ACTIONS ====================
@@ -622,7 +620,6 @@ this.activeJobs = jobs;
   }
 
   openApplicationDetail(app: KanbanApplication): void {
-    console.log('Ver solicitud:', app.id);
   }
 
   // ==================== OFFERS ====================
@@ -635,11 +632,9 @@ this.activeJobs = jobs;
   }
 
   saveOffer(offer: RecommendedOffer): void {
-    console.log('Guardar oferta:', offer.id);
   }
 
   applyToOffer(offer: RecommendedOffer): void {
-    console.log('Aplicar a oferta:', offer.id);
   }
 
   // ==================== MOCK ACTIONS ====================
@@ -652,7 +647,6 @@ this.activeJobs = jobs;
   }
 
   openCareerAdvice(): void {
-    console.log('Abrir consejos de carrera');
   }
 
   // ==================== HELPERS ====================

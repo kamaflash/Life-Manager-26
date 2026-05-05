@@ -66,7 +66,6 @@ export class CalendarpageComponent implements OnInit {
 
   // Handler al seleccionar un día en el calendario
   onDaySelected(date: Date): void {
-    console.log('Día seleccionado:', date);
     this.selectedDate = date;
     this.updateEventsForSelectedDay();
     // Opcional: abrir modal con eventos del día
@@ -74,7 +73,6 @@ export class CalendarpageComponent implements OnInit {
 
   // Handler al hacer clic en un evento (desde calendario o desde la lista)
   onEventClick(event: CalendarEvent): void {
-    console.log('Evento clickeado:', event);
     // Mostrar modal con detalles completos del evento
   }
 
@@ -102,17 +100,14 @@ export class CalendarpageComponent implements OnInit {
 
   // Acciones rápidas (implementación según necesidad)
   addNewEvent(): void {
-    console.log('Añadir nuevo evento');
     // Lógica para abrir formulario de creación
   }
 
   syncWithGoogle(): void {
-    console.log('Sincronizar con Google Calendar');
     // Lógica de integración con Google Calendar
   }
 
   exportCalendar(): void {
-    console.log('Exportar calendario');
     // Lógica de exportación a archivo .ics
   }
 
@@ -120,7 +115,6 @@ export class CalendarpageComponent implements OnInit {
   const url = endpoint + '/characters/' + this.userService.user?.persons?.id + '/available';
   this.baseService.getItems(url).subscribe({
     next: (response: any) => {
-      console.log('Eventos obtenidos (raw):', response);
 
       // Convertir eventos
       let mappedEvents = this.mapBackendEventsToCalendarEvents(response);
@@ -133,11 +127,6 @@ export class CalendarpageComponent implements OnInit {
 
       // Combinar con eventos de ejemplo si quieres
       this.calendarEvents = [...this.calendarEvents, ...mappedEvents];
-
-      console.log('Eventos finales para calendario:', this.calendarEvents.map(e => ({
-        title: e.title,
-        fecha: `${e.date.getDate()}/${e.date.getMonth()+1}/${e.date.getFullYear()}`
-      })));
     },
     error: (error: any) => {
       console.error('Error al obtener eventos:', error);

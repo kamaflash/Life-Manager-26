@@ -21,7 +21,6 @@ export class AuthService {
 
   // Stubbed auth service: in a real app implement proper auth flows
   async login(username: string) {
-    console.log('login', username);
     const user: User = { id: 'user-demo', username };
     this._user$.next(user);
     return { ok: true, userId: user.id };
@@ -32,14 +31,12 @@ export class AuthService {
     email?: string;
     password: string;
   }) {
-    console.log('register', payload.username);
     const user: User = { id: 'user-new', username: payload.username };
     this._user$.next(user);
     return { ok: true, userId: user.id };
   }
 
   async logout() {
-    console.log('logout');
     this._user$.next(null);
     return { ok: true };
   }

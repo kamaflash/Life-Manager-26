@@ -82,1256 +82,239 @@ export interface Certification {
   standalone: true,
   imports: [CommonModule, FormsModule, SearchComponent, TranslatePipe],
   template: `
-    <!-- Header -->
-    <div class="courses-header">
-      <div class="header-main">
-        <div class="header-left">
-          <h1>{{ 'courses.title' | translate }}</h1>
-          <p>{{ 'courses.subtitle' | translate }}</p>
+    <!-- courses-certifications.component.html -->
+<div class="min-h-screen theme-bg p-4 md:p-6">
+  <div class="">
+    <!-- ========== HEADER ========== -->
+    <div class="mb-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+        <div>
+          <h3 class="font-bold theme-text mb-2">
+            {{ 'courses.title' | translate }}
+          </h3>
+          <p class="theme-muted">{{ 'courses.subtitle' | translate }}</p>
+        </div>
+
+        <!-- Stats Pills -->
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="summary-counter">
+            <span class="text-lg font-bold theme-text block">{{ totalCourses }}</span>
+            <span class="text-xs theme-muted">{{ 'courses.totalCourses' | translate }}</span>
+          </div>
+          <div class="summary-counter">
+            <span class="text-lg font-bold theme-status-good-text block">{{ completedCourses }}</span>
+            <span class="text-xs theme-muted">{{ 'courses.completed' | translate }}</span>
+          </div>
+          <div class="summary-counter">
+            <span class="text-lg font-bold theme-status-warning-text block">{{ inProgressCourses }}</span>
+            <span class="text-xs theme-muted">{{ 'courses.inProgress' | translate }}</span>
+          </div>
+          <div class="summary-counter">
+            <span class="text-lg font-bold theme-status-info-text block">{{ totalCertifications }}</span>
+            <span class="text-xs theme-muted">{{ 'courses.certifications' | translate }}</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="p-5">
-      <app-search typeSearch="course"></app-search>
+    <!-- ========== NAVEGACIÓN POR PESTAÑAS ========== -->
+    <div class="mb-6">
+      <div class="flex flex-wrap gap-1 border-b theme-border">
+        <button
+          *ngFor="let tab of tabs"
+          class="px-4 py-3 flex items-center gap-2 transition-all relative"
+          [class]="
+            activeTab === tab.id
+              ? 'theme-text border-b-2 border-theme-accent'
+              : 'theme-text-subtle border-b-2 border-theme-daccent'
+          "
+          (click)="setActiveTab(tab.id)"
+        >
+          <span class="material-icons text-sm">{{ tab.icon }}</span>
+          <span class="text-sm">{{ tab.label | translate }}</span>
+          <span *ngIf="tab.badge" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold theme-status-info">
+            {{ tab.badge }}
+          </span>
+        </button>
+      </div>
     </div>
 
-    <!-- Detail Panel -->
-    <!-- <div *ngIf="selectedCourse || selectedCertification" class="detail-panel-overlay" (click)="closeDetailPanel()">
-      <div class="detail-panel" (click)="$event.stopPropagation()">
-        <button class="close-btn" (click)="closeDetailPanel()">×</button>
+    <!-- ========== CONTENIDO DE PESTAÑAS ========== -->
+    <div [ngSwitch]="activeTab">
 
-        <div *ngIf="selectedCourse" class="course-detail">
-          <div class="detail-header">
-            <div class="detail-icon">{{ getPlatformIcon(selectedCourse.platform) }}</div>
-            <div>
-              <h2>{{ selectedCourse.title }}</h2>
-              <p class="detail-subtitle">{{ selectedCourse.provider }}</p>
-            </div>
-            <button class="btn" (click)="toggleFavoriteCourse(selectedCourse.id)">
-              {{ selectedCourse.favorite ? '★' : '☆' }}
+      <!-- ===== PESTAÑA: CURSOS ===== -->
+      <div *ngSwitchCase="'courses'" class="space-y-6 animate-fade-in">
+
+        <!-- Search Component -->
+        <app-search typeSearch="course"></app-search>
+
+      </div>
+
+      <!-- ===== PESTAÑA: CERTIFICACIONES ===== -->
+      <div *ngSwitchCase="'certifications'" class="space-y-6 animate-fade-in">
+
+        <!-- Filtros rápidos -->
+        <div class="flex flex-wrap gap-2 items-center justify-between">
+          <div class="flex flex-wrap gap-2">
+            <button
+              *ngFor="let type of certificationTypes"
+              class="px-3 py-1.5 rounded-full text-xs font-medium transition-all"
+              [class.theme-btn]="activeCertType === type.id"
+              [class.theme-border]="activeCertType !== type.id"
+              [class.theme-text]="activeCertType !== type.id"
+              (click)="filterCertsByType(type.id)"
+            >
+              {{ type.label }}
             </button>
           </div>
+          <button
+            class="px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1 transition-all theme-border theme-text"
+            [class.theme-status-info-text]="showFavoritesOnly"
+            (click)="toggleFavorites()"
+          >
+            <span class="material-icons text-sm">favorite</span>
+            {{ 'courses.favorites' | translate }}
+          </button>
+        </div>
 
-          <div class="detail-content">
-            <div class="detail-stats">
-              <div class="stat">
-                <div class="stat-label">Nivel</div>
-                <div class="stat-value">{{ getLevelLabel(selectedCourse.level) }}</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Duración</div>
-                <div class="stat-value">{{ selectedCourse.duration }} horas</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Estado</div>
-                <div class="stat-value status-badge" [class]="selectedCourse.status">
-                  {{ getStatusLabel(selectedCourse.status) }}
+        <!-- Loading -->
+        <div *ngIf="isLoadingCertifications" class="loading-indicator">
+          <div class="spinner"></div>
+          <span>{{ 'common.loading' | translate }}</span>
+        </div>
+
+        <!-- Grid de Certificaciones -->
+        <div *ngIf="!isLoadingCertifications && filteredCertifications.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div
+            *ngFor="let cert of filteredCertifications"
+            class="theme-card rounded-xl border theme-border overflow-hidden hover:shadow-lg transition-all cursor-pointer"
+            (click)="selectCertification(cert)"
+          >
+            <!-- Cabecera -->
+            <div class="p-4 border-b theme-border">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center">
+                    <span class="material-icons text-white">{{ getIssuerIcon(cert.issuer) }}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="font-semibold theme-text text-sm truncate">{{ cert.title }}</h4>
+                    <p class="text-xs theme-muted">{{ cert.issuer }}</p>
+                  </div>
                 </div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Progreso</div>
-                <div class="stat-value">{{ selectedCourse.progress }}%</div>
-              </div>
-            </div>
-
-            <div class="progress-container-large">
-              <div class="progress-bar-large">
-                <div
-                  class="progress-fill-large"
-                  [style.width.%]="selectedCourse.progress"
-                ></div>
-              </div>
-              <div class="progress-labels">
-                <span>0%</span>
-                <span>50%</span>
-                <span>100%</span>
+                <button
+                  class="text-xs p-1 rounded-full hover:bg-white/10 transition-colors"
+                  (click)="$event.stopPropagation(); toggleFavoriteCertification(cert.id)"
+                >
+                  <span class="material-icons text-sm" [class.theme-status-good-text]="cert.favorite">favorite</span>
+                </button>
               </div>
             </div>
 
-            <div class="detail-section">
-              <h3>Descripción</h3>
-              <p>{{ selectedCourse.description }}</p>
-            </div>
+            <!-- Contenido -->
+            <div class="p-4 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium theme-tag-info">
+                  {{ getCertTypeLabel(cert.type) }}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium theme-tag-success">
+                  {{ getCategoryLabel(cert.category) }}
+                </span>
+                <span
+                  class="px-2 py-0.5 rounded-full text-[10px] font-medium"
+                  [ngClass]="{
+                    'theme-status-good': getCertStatus(cert) === 'Válida',
+                    'theme-status-warning': getCertStatus(cert) === 'Por Expirar',
+                    'theme-status-bad': getCertStatus(cert) === 'Expirada'
+                  }"
+                >
+                  {{ getCertStatus(cert) }}
+                </span>
+              </div>
 
-            <div class="detail-section">
-              <h3>Habilidades</h3>
-              <div class="skills-list">
-                <span *ngFor="let skill of selectedCourse.skills" class="skill-tag">
+              <div class="flex justify-between text-xs">
+                <span class="theme-muted">{{ 'courses.issueDate' | translate }}</span>
+                <span class="theme-text">{{ formatDate(cert.issueDate) }}</span>
+              </div>
+              <div *ngIf="cert.expirationDate" class="flex justify-between text-xs">
+                <span class="theme-muted">{{ 'courses.expirationDate' | translate }}</span>
+                <span class="theme-text">{{ formatDate(cert.expirationDate) }}</span>
+              </div>
+
+              <!-- Skill tags -->
+              <div class="flex flex-wrap gap-1">
+                <span *ngFor="let skill of cert.skills.slice(0, 3)" class="px-1.5 py-0.5 rounded text-[9px] theme-bg theme-muted">
                   {{ skill }}
+                </span>
+                <span *ngIf="cert.skills.length > 3" class="px-1.5 py-0.5 rounded text-[9px] theme-bg theme-muted">
+                  +{{ cert.skills.length - 3 }}
                 </span>
               </div>
             </div>
 
-            <div class="detail-section" *ngIf="selectedCourse.startDate">
-              <h3>Fechas</h3>
-              <div class="date-info">
-                <div class="date-item">
-                  <strong>Inicio:</strong>
-                  <span>{{ formatDate(selectedCourse.startDate) }}</span>
-                </div>
-                <div class="date-item" *ngIf="selectedCourse.endDate">
-                  <strong>Fin:</strong>
-                  <span>{{ formatDate(selectedCourse.endDate) }}</span>
-                </div>
+            <!-- Footer con progreso de validez -->
+            <div class="p-3 border-t theme-border">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="theme-muted">{{ 'courses.validity' | translate }}</span>
+                <span class="theme-text">{{ getValidityPercentage(cert) }}%</span>
               </div>
-            </div>
-
-            <div class="detail-actions">
-              <button
-                class="btn-primary"
-                *ngIf="selectedCourse.certificateUrl"
-                (click)="viewCertificate(selectedCourse)"
-              >
-                Ver Certificado
-              </button>
-              <button class="btn" (click)="editCourse(selectedCourse)">
-                Editar Curso
-              </button>
-              <button class="btn-danger" (click)="deleteCourse(selectedCourse)">
-                Eliminar
-              </button>
+              <div class="theme-progress-bg rounded-full h-1.5 overflow-hidden">
+                <div
+                  class="h-full rounded-full transition-all"
+                  [ngClass]="{
+                    'theme-progress-good': getValidityPercentage(cert) > 66,
+                    'theme-progress-warning': getValidityPercentage(cert) > 33 && getValidityPercentage(cert) <= 66,
+                    'theme-progress-bad': getValidityPercentage(cert) <= 33
+                  }"
+                  [style.width.%]="getValidityPercentage(cert)"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div *ngIf="selectedCertification" class="certification-detail">
-          <div class="detail-header">
-            <div class="detail-icon">{{ getIssuerIcon(selectedCertification.issuer) }}</div>
-            <div>
-              <h2>{{ selectedCertification.title }}</h2>
-              <p class="detail-subtitle">{{ selectedCertification.issuer }}</p>
-            </div>
-            <button class="btn" (click)="toggleFavoriteCertification(selectedCertification.id)">
-              {{ selectedCertification.favorite ? '★' : '☆' }}
-            </button>
-          </div>
-
-          <div class="detail-content">
-            <div class="detail-stats">
-              <div class="stat">
-                <div class="stat-label">Tipo</div>
-                <div class="stat-value">{{ getCertTypeLabel(selectedCertification.type) }}</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Categoría</div>
-                <div class="stat-value">{{ getCategoryLabel(selectedCertification.category) }}</div>
-              </div>
-              <div class="stat">
-                <div class="stat-label">Emisión</div>
-                <div class="stat-value">{{ formatDate(selectedCertification.issueDate) }}</div>
-              </div>
-              <div class="stat" *ngIf="selectedCertification.expirationDate">
-                <div class="stat-label">Expiración</div>
-                <div class="stat-value" [class.expiring]="isExpiringSoon(selectedCertification)">
-                  {{ formatDate(selectedCertification.expirationDate) }}
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-section">
-              <h3>Descripción</h3>
-              <p>{{ selectedCertification.description }}</p>
-            </div>
-
-            <div class="detail-section">
-              <h3>Información de la Credencial</h3>
-              <div class="credential-info">
-                <div class="info-item" *ngIf="selectedCertification.credentialId">
-                  <strong>ID de Credencial:</strong>
-                  <span>{{ selectedCertification.credentialId }}</span>
-                </div>
-                <div class="info-item">
-                  <strong>URL de Verificación:</strong>
-                  <a [href]="selectedCertification.credentialUrl" target="_blank" class="credential-link">
-                    {{ selectedCertification.credentialUrl }}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-section">
-              <h3>Habilidades Validadas</h3>
-              <div class="skills-list">
-                <span *ngFor="let skill of selectedCertification.skills" class="skill-tag">
-                  {{ skill }}
-                </span>
-              </div>
-            </div>
-
-            <div class="validity-indicator" *ngIf="selectedCertification.expirationDate">
-              <h3>Estado de Validez</h3>
-              <div class="validity-bar">
-                <div
-                  class="validity-fill"
-                  [style.width.%]="getValidityPercentage(selectedCertification)"
-                ></div>
-              </div>
-              <div class="validity-labels">
-                <span>Emitida</span>
-                <span>Hoy</span>
-                <span>Expira</span>
-              </div>
-              <p class="validity-status" [class.expiring]="isExpiringSoon(selectedCertification)">
-                {{ getValidityStatus(selectedCertification) }}
-              </p>
-            </div>
-
-            <div class="detail-actions">
-              <button class="btn-primary" (click)="viewCredential(selectedCertification)">
-                Ver Credencial
-              </button>
-              <button class="btn" (click)="shareCertification(selectedCertification)">
-                Compartir
-              </button>
-              <button class="btn-danger" (click)="deleteCertification(selectedCertification)">
-                Eliminar
-              </button>
-            </div>
+        <!-- No data -->
+        <div *ngIf="!isLoadingCertifications && filteredCertifications.length === 0" class="no-data">
+          <div class="no-data-content">
+            <span class="material-icons">verified</span>
+            <span>{{ 'courses.noCertificationsFound' | translate }}</span>
           </div>
         </div>
       </div>
-    </div> -->
-  `,
-  styles: [
-    `
-      /* Variables del theme - Coherente con el diseño anterior */
-      :host {
-        display: block;
-        min-height: 100vh;
-        background: var(--bg);
-        color: var(--text);
-      }
 
-      /* Header */
-      .courses-header {
-        background: var(--dropdown-bg);
-        border-bottom: 1px solid var(--btn-primary-border);
-        padding: 1rem 2rem;
-      }
-
-      .header-main {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-bottom: 1rem;
-      }
-
-      .header-left h1 {
-        margin: 0 0 0.25rem 0;
-        font-size: 1.5rem;
-        color: var(--text);
-      }
-
-      .header-left p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .header-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .search-box {
-        position: relative;
-      }
-
-      .search-box input {
-        padding: 0.5rem 1rem 0.5rem 2rem;
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        color: var(--text);
-        width: 250px;
-      }
-
-      .search-icon {
-        position: absolute;
-        left: 0.5rem;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--muted);
-      }
-
-      /* Stats Bar */
-      .stats-bar {
-        display: flex;
-        gap: 2rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--btn-primary-border);
-      }
-
-      .stat-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .stat-value {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--text);
-      }
-
-      .stat-label {
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      /* Main Container */
-      .courses-container {
-        display: grid;
-        grid-template-columns: 300px 1fr;
-        gap: 1.5rem;
-        padding: 1.5rem;
-        min-height: calc(100vh - 180px);
-      }
-
-      @media (max-width: 1024px) {
-        .courses-container {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      /* Sidebar */
-      .courses-sidebar {
-        background: var(--dropdown-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        padding: 1rem;
-        height: fit-content;
-      }
-
-      .sidebar-section {
-        margin-bottom: 2rem;
-      }
-
-      .tab-switcher {
-        display: flex;
-        background: var(--btn-bg);
-        border-radius: 0.5rem;
-        padding: 0.25rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .tab-switcher button {
-        flex: 1;
-        padding: 0.75rem;
-        background: transparent;
-        border: none;
-        border-radius: 0.375rem;
-        color: var(--text);
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .tab-switcher button.active {
-        background: var(--header-grad);
-        color: white;
-      }
-
-      .sidebar-section h3 {
-        margin: 0 0 1rem 0;
-        font-size: 1rem;
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .filter-group {
-        margin-bottom: 1.5rem;
-      }
-
-      .filter-group label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      .filter-options {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      .filter-options button {
-        padding: 0.5rem 1rem;
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        color: var(--text);
-        text-align: left;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .filter-options button:hover,
-      .filter-options button.active {
-        background: var(--header-grad);
-        color: white;
-        border-color: transparent;
-      }
-
-      .favorite-filter {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        width: 100%;
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        color: var(--text);
-        cursor: pointer;
-      }
-
-      .favorite-filter.active {
-        background: rgba(245, 158, 11, 0.1);
-        color: #f59e0b;
-        border-color: rgba(245, 158, 11, 0.2);
-      }
-
-      .star {
-        color: #f59e0b;
-      }
-
-      .clear-btn {
-        width: 100%;
-        margin-top: 0.5rem;
-        background: var(--btn-bg);
-        color: var(--text);
-        border: 1px solid var(--btn-primary-border);
-      }
-
-      .clear-btn:hover {
-        background: var(--btn-bg-hover);
-      }
-
-      /* Skill Cloud */
-      .skill-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .skill-tag {
-        padding: 0.25rem 0.5rem;
-        background: var(--btn-bg);
-        color: var(--text);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        font-size: 0.75rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .skill-tag.highlight {
-        background: var(--header-grad);
-        color: white;
-        border-color: transparent;
-      }
-
-      /* Main Area */
-      .courses-main {
-        background: var(--dropdown-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        overflow: hidden;
-      }
-
-      .tab-content {
-        height: 100%;
-      }
-
-      .list-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid var(--btn-primary-border);
-      }
-
-      .list-header h2 {
-        margin: 0;
-        font-size: 1.25rem;
-        color: var(--text);
-      }
-
-      .view-controls {
-        display: flex;
-        gap: 0.25rem;
-        background: var(--btn-bg);
-        padding: 0.25rem;
-        border-radius: 0.5rem;
-      }
-
-      .view-controls button {
-        width: 32px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        border: none;
-        color: var(--text);
-        cursor: pointer;
-        border-radius: 0.375rem;
-      }
-
-      .view-controls button.active {
-        background: var(--header-grad);
-        color: white;
-      }
-
-      /* Cards Grid */
-      .courses-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 1rem;
-        padding: 1.5rem;
-      }
-
-      .course-card {
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        overflow: hidden;
-        transition: all 0.3s ease;
-      }
-
-      .course-card.completed {
-        border-left: 4px solid #10b981;
-      }
-
-      .course-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.1);
-      }
-
-      .card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.75rem 1rem;
-        color: white;
-      }
-
-      .platform-badge,
-      .level-badge,
-      .issuer-badge,
-      .type-badge {
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.5rem;
-        background: rgba(255, 255, 255, 0.2);
-      }
-
-      .favorite-btn {
-        background: transparent;
-        border: none;
-        color: white;
-        cursor: pointer;
-        font-size: 1.25rem;
-      }
-
-      .card-body {
-        padding: 1rem;
-        cursor: pointer;
-      }
-
-      .progress-container {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 1rem;
-      }
-
-      .progress-bar {
-        flex: 1;
-        height: 6px;
-        background: var(--btn-primary-border);
-        border-radius: 3px;
-        overflow: hidden;
-      }
-
-      .progress-fill {
-        height: 100%;
-        background: var(--header-grad);
-        transition: width 0.3s ease;
-      }
-
-      .progress-text {
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--text);
-        min-width: 45px;
-      }
-
-      .course-card h3 {
-        margin: 0 0 0.5rem 0;
-        font-size: 1rem;
-        color: var(--text);
-        line-height: 1.4;
-      }
-
-      .provider {
-        margin: 0 0 1rem 0;
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      .course-meta {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        color: var(--muted);
-        margin-bottom: 1rem;
-      }
-
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem;
-      }
-
-      .skill-tag-small {
-        padding: 0.125rem 0.375rem;
-        background: var(--btn-bg);
-        color: var(--text);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        font-size: 0.625rem;
-      }
-
-      .card-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.75rem 1rem;
-        border-top: 1px solid var(--btn-primary-border);
-      }
-
-      .btn-small {
-        padding: 0.375rem 0.75rem;
-        font-size: 0.75rem;
-        border-radius: 0.5rem;
-        border: none;
-        cursor: pointer;
-        font-weight: 500;
-      }
-
-      .completed-btn {
-        background: rgba(16, 185, 129, 0.1);
-        color: #10b981;
-        border: 1px solid rgba(16, 185, 129, 0.2);
-      }
-
-      .in-progress-btn {
-        background: rgba(59, 130, 246, 0.1);
-        color: #3b82f6;
-        border: 1px solid rgba(59, 130, 246, 0.2);
-      }
-
-      .planned-btn {
-        background: rgba(139, 92, 246, 0.1);
-        color: #8b5cf6;
-        border: 1px solid rgba(139, 92, 246, 0.2);
-      }
-
-      .expired-btn {
-        background: rgba(239, 68, 68, 0.1);
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.2);
-      }
-
-      .expiring-btn {
-        background: rgba(245, 158, 11, 0.1);
-        color: #f59e0b;
-        border: 1px solid rgba(245, 158, 11, 0.2);
-      }
-
-      .card-actions {
-        display: flex;
-        gap: 0.25rem;
-      }
-
-      .icon-btn {
-        width: 28px;
-        height: 28px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        border: none;
-        color: var(--text);
-        cursor: pointer;
-        border-radius: 0.375rem;
-        font-size: 1rem;
-      }
-
-      .icon-btn:hover {
-        background: var(--btn-bg-hover);
-      }
-
-      /* Tables */
-      .courses-table,
-      .certifications-table {
-        padding: 1.5rem;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-
-      th {
-        padding: 0.75rem 1rem;
-        text-align: left;
-        font-weight: 600;
-        color: var(--text);
-        border-bottom: 2px solid var(--btn-primary-border);
-        font-size: 0.875rem;
-      }
-
-      td {
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid var(--btn-primary-border);
-      }
-
-      .course-title,
-      .cert-title {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-      }
-
-      .course-icon,
-      .cert-icon {
-        width: 32px;
-        height: 32px;
-        background: var(--header-grad);
-        color: white;
-        border-radius: 0.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-      }
-
-      .badge {
-        display: inline-block;
-        padding: 0.25rem 0.5rem;
-        background: var(--btn-bg);
-        color: var(--text);
-        border-radius: 0.75rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-      }
-
-      .progress-container-small {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .progress-bar-small {
-        width: 60px;
-        height: 4px;
-        background: var(--btn-primary-border);
-        border-radius: 2px;
-        overflow: hidden;
-      }
-
-      .progress-fill-small {
-        height: 100%;
-        background: var(--header-grad);
-      }
-
-      .status-badge {
-        display: inline-block;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.75rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-      }
-
-      .status-badge.in-progress {
-        background: rgba(59, 130, 246, 0.1);
-        color: #3b82f6;
-      }
-
-      .status-badge.completed {
-        background: rgba(16, 185, 129, 0.1);
-        color: #10b981;
-      }
-
-      .status-badge.planned {
-        background: rgba(139, 92, 246, 0.1);
-        color: #8b5cf6;
-      }
-
-      .status-badge.paused {
-        background: rgba(107, 114, 128, 0.1);
-        color: #6b7280;
-      }
-
-      .status-badge.valid {
-        background: rgba(16, 185, 129, 0.1);
-        color: #10b981;
-      }
-
-      .status-badge.expired {
-        background: rgba(239, 68, 68, 0.1);
-        color: #ef4444;
-      }
-
-      .status-badge.expiring {
-        background: rgba(245, 158, 11, 0.1);
-        color: #f59e0b;
-      }
-
-      .action-buttons {
-        display: flex;
-        gap: 0.25rem;
-      }
-
-      .icon-btn-small {
-        width: 24px;
-        height: 24px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        border: none;
-        color: var(--text);
-        cursor: pointer;
-        border-radius: 0.375rem;
-        font-size: 0.875rem;
-      }
-
-      .expired-row {
-        opacity: 0.6;
-      }
-
-      .expiring {
-        color: #f59e0b;
-        font-weight: 600;
-      }
-
-      .expired {
-        color: #ef4444;
-        font-weight: 600;
-      }
-
-      /* Timeline View */
-      .courses-timeline {
-        padding: 1.5rem;
-      }
-
-      .timeline {
-        position: relative;
-      }
-
-      .timeline::before {
-        content: '';
-        position: absolute;
-        left: 100px;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: var(--btn-primary-border);
-      }
-
-      .timeline-item {
-        display: flex;
-        margin-bottom: 2rem;
-      }
-
-      .timeline-date {
-        width: 100px;
-        padding-right: 1.5rem;
-        text-align: right;
-        font-size: 0.875rem;
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .timeline-content {
-        flex: 1;
-        padding-left: 2rem;
-        position: relative;
-      }
-
-      .timeline-content::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.5rem;
-        width: 12px;
-        height: 12px;
-        background: var(--header-grad);
-        border-radius: 50%;
-        transform: translateX(-50%);
-      }
-
-      .timeline-card {
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        padding: 1rem;
-      }
-
-      .timeline-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: 0.5rem;
-      }
-
-      .timeline-header h4 {
-        margin: 0;
-        font-size: 1rem;
-        color: var(--text);
-      }
-
-      .timeline-description {
-        margin: 0 0 1rem 0;
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      .timeline-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      /* Detail Panel */
-      .detail-panel-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-        padding: 1rem;
-      }
-
-      .detail-panel {
-        background: var(--dropdown-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        width: 100%;
-        max-width: 800px;
-        max-height: 90vh;
-        overflow-y: auto;
-        position: relative;
-      }
-
-      .close-btn {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        width: 32px;
-        height: 32px;
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        color: var(--text);
-        cursor: pointer;
-        font-size: 1.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10;
-      }
-
-      .course-detail,
-      .certification-detail {
-        padding: 2rem;
-      }
-
-      .detail-header {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-      }
-
-      .detail-icon {
-        width: 48px;
-        height: 48px;
-        background: var(--header-grad);
-        color: white;
-        border-radius: 0.75rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-      }
-
-      .detail-header h2 {
-        margin: 0;
-        font-size: 1.5rem;
-        color: var(--text);
-        flex: 1;
-      }
-
-      .detail-subtitle {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.875rem;
-      }
-
-      .detail-stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 1rem;
-        margin-bottom: 2rem;
-      }
-
-      .stat {
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        padding: 1rem;
-        text-align: center;
-      }
-
-      .stat-label {
-        font-size: 0.75rem;
-        color: var(--muted);
-        margin-bottom: 0.25rem;
-      }
-
-      .stat-value {
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text);
-      }
-
-      .progress-container-large {
-        margin: 2rem 0;
-      }
-
-      .progress-bar-large {
-        height: 10px;
-        background: var(--btn-primary-border);
-        border-radius: 5px;
-        overflow: hidden;
-      }
-
-      .progress-fill-large {
-        height: 100%;
-        background: var(--header-grad);
-      }
-
-      .progress-labels {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 0.5rem;
-        font-size: 0.75rem;
-        color: var(--muted);
-      }
-
-      .detail-section {
-        margin-bottom: 2rem;
-      }
-
-      .detail-section h3 {
-        margin: 0 0 1rem 0;
-        font-size: 1.125rem;
-        color: var(--text);
-      }
-
-      .skills-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .date-info,
-      .credential-info,
-      .info-item {
-        display: grid;
-        grid-template-columns: 120px 1fr;
-        gap: 1rem;
-        align-items: center;
-        margin-bottom: 0.5rem;
-      }
-
-      .credential-link {
-        color: var(--header-grad);
-        text-decoration: none;
-        word-break: break-all;
-      }
-
-      .validity-indicator {
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.75rem;
-        padding: 1.5rem;
-        margin: 2rem 0;
-      }
-
-      .validity-bar {
-        height: 8px;
-        background: var(--btn-primary-border);
-        border-radius: 4px;
-        overflow: hidden;
-        margin: 1rem 0;
-      }
-
-      .validity-fill {
-        height: 100%;
-        background: var(--header-grad);
-      }
-
-      .validity-labels {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        color: var(--muted);
-      }
-
-      .validity-status {
-        margin: 1rem 0 0 0;
-        font-size: 0.875rem;
-        color: var(--text);
-      }
-
-      .validity-status.expiring {
-        color: #f59e0b;
-        font-weight: 600;
-      }
-
-      .detail-actions {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 2rem;
-        flex-wrap: wrap;
-      }
-
-      /* Buttons */
-      .btn {
-        padding: 0.5rem 1rem;
-        background: var(--btn-bg);
-        border: 1px solid var(--btn-primary-border);
-        border-radius: 0.5rem;
-        color: var(--text);
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .btn:hover {
-        background: var(--btn-bg-hover);
-      }
-
-      .btn-primary {
-        background: var(--header-grad);
-        color: white;
-        border: none;
-        padding: 0.5rem 1.5rem;
-        border-radius: 0.5rem;
-        cursor: pointer;
-        font-weight: 500;
-      }
-
-      .btn-danger {
-        background: rgba(239, 68, 68, 0.1);
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.2);
-      }
-
-      /* Quick Actions */
-      .quick-actions-panel {
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        z-index: 100;
-      }
-
-      .action-btn {
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: var(--header-grad);
-        color: white;
-        border: none;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-        transition: all 0.3s ease;
-      }
-
-      .action-btn:hover {
-        transform: scale(1.1);
-      }
-
-      /* Responsive */
-      @media (max-width: 768px) {
-        .courses-container {
-          padding: 1rem;
-        }
-
-        .header-main {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .header-right {
-          flex-direction: column;
-        }
-
-        .search-box input {
-          width: 100%;
-        }
-
-        .stats-bar {
-          flex-wrap: wrap;
-          gap: 1rem;
-        }
-
-        .courses-grid,
-        .certifications-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .detail-stats {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .date-info,
-        .credential-info,
-        .info-item {
-          grid-template-columns: 1fr;
-          gap: 0.25rem;
-        }
-
-        .quick-actions-panel {
-          bottom: 1rem;
-          right: 1rem;
-        }
-      }
-    `,
-  ],
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="theme-border border-t mt-8 pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">
+            {{ 'courses.totalCourses' | translate }}
+          </div>
+          <div class="theme-text font-medium">{{ totalCourses }}</div>
+        </div>
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">
+            {{ 'courses.totalCertifications' | translate }}
+          </div>
+          <div class="theme-text font-medium">{{ totalCertifications }}</div>
+        </div>
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">
+            {{ 'courses.topSkill' | translate }}
+          </div>
+          <div class="theme-text font-medium">{{ topSkills[0]?.name || '-' }}</div>
+        </div>
+        <div class="text-center">
+          <div class="theme-muted text-xs mb-2">
+            {{ 'courses.completionRate' | translate }}
+          </div>
+          <div class="theme-text font-medium">{{ getCompletionRate() }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`
 })
 export class CoursesCertificationsComponent implements OnInit, OnDestroy {
   // Datos de ejemplo
@@ -1978,4 +961,33 @@ export class CoursesCertificationsComponent implements OnInit, OnDestroy {
       ...TECHNICAL_SKILLS_DATA,
     ];
   }
+
+  // Añade estas propiedades y métodos al componente
+
+tabs = [
+  { id: 'courses', label: 'courses.tabCourses', icon: 'school', badge: this.totalCourses },
+  { id: 'certifications', label: 'courses.tabCertifications', icon: 'verified', badge: this.totalCertifications }
+];
+
+isLoadingCertifications = false;
+
+setActiveTab(tabId: string) {
+  this.activeTab = tabId as 'courses' | 'certifications';
+  if (tabId === 'certifications') {
+    this.loadCertifications();
+  }
+}
+
+loadCertifications() {
+  this.isLoadingCertifications = true;
+  // Aquí cargarías las certificaciones desde el backend
+  setTimeout(() => {
+    this.isLoadingCertifications = false;
+  }, 500);
+}
+
+getCompletionRate(): number {
+  if (this.totalCourses === 0) return 0;
+  return Math.round((this.completedCourses / this.totalCourses) * 100);
+}
 }

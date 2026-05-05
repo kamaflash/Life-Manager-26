@@ -54,6 +54,10 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
   showSaveNotification = false;
   row: any = {};
 
+  destino: string = 'Casa';
+  origen: string = 'Casa';
+  loadSendLocation: boolean = true;
+
   constructor(
     private userService: UserService,
     private baseService: BaseService,
@@ -71,13 +75,55 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
           this.getNotifications();
         }
       });
+      this.userService.systemChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((system) => {
+        if (system && system.origen !== this.destino) {
+          this.updateSystemOriginManual(this.destino);
+        }
+      });
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
+updateSystemOriginManual(destination: string): void {
+    const currentSystem = this.userService.system;
 
+    if (!currentSystem || !currentSystem.id) {
+      console.error('❌ No se encontró el sistema o el ID');
+      //this.loadSendLocation = false;
+      return;
+    }
+
+    // Fecha/hora actual
+    const actualityAt = this.userService.system?.actualityAt
+      ? this.userService.system?.actualityAt
+      : new Date();
+
+    // 🔥 URL CORRECTA: /{id}/{pa}/{destino}
+    const url = `${endpoint}/${currentSystem.id}/${this.userService.system.origen}/${encodeURIComponent(destination)}`;
+
+
+    this.baseService.putItem(url, actualityAt).subscribe({
+      next: (response: any) => {
+        const updatedSystem = { ...currentSystem, origen: this.destino };
+        this.userService.system = updatedSystem;
+        // Actualizar el sistema localmente
+        // const updatedSystem = { ...currentSystem, origen: destination};
+        // this.userService.system = updatedSystem;
+        this.userService.reloadData(); // Asegura que el sidebar y otros componentes se actualicen
+        setTimeout(() => {
+          this.loadSendLocation = false;
+        }, 1000);
+      },
+      error: (error: any) => {
+        console.error('❌ Error al actualizar sistema:', error);
+        this.loadSendLocation = false;
+      },
+    });
+  }
   // ==================== CARGA DE NOTIFICACIONES ====================
   // ==================== CARGA DE NOTIFICACIONES ====================
   getNotifications(): void {
@@ -280,7 +326,6 @@ export class NotificationsAdminComponent implements OnInit, OnDestroy {
   }
 
   markAsRead(notification: any): void {
-    console.log('Marcar como leída', notification);
     // Aquí implementar la llamada al endpoint real
     // Ejemplo: this.baseService.put(`${endpoint}read/${notification.id}`, {});
   }

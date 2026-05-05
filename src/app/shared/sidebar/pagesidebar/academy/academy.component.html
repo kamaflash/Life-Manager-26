@@ -1,4 +1,5 @@
-<div class="min-h-screen theme-bg p-4 md:p-6">
+<app-relocation-progress *ngIf="loadSendLocation" [origin]="origen" [destination]="destino" (destino)="saveDestino($event)"></app-relocation-progress>
+<div class="min-h-screen theme-bg p-4 md:p-6" >
   <div class="">
     <!-- Header -->
     <div class="mb-8">
