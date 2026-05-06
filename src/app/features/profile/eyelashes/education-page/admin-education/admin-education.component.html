@@ -126,12 +126,16 @@
           <div class="grid grid-cols-2 gap-x-4 gap-y-2">
             <div>
               <p class="text-xs theme-muted uppercase">{{ 'education.scheduleTime' | translate }}</p>
-              <p class="theme-text text-sm">{{ formation.startTime }} - {{ formation.endTime }}</p>
+              <p class="theme-text text-sm" *ngIf="formation.startTime && formation.endTime">{{ formation.startTime }} - {{ formation.endTime }}</p>
+              <p class="theme-text text-sm" *ngIf="!formation.startTime || !formation.endTime">Libre</p>
             </div>
             <div>
               <p class="text-xs theme-muted uppercase">{{ 'education.workingDays' | translate }}</p>
-              <div class="flex flex-wrap gap-1">
-                <span *ngFor="let day of formation.workingDays" class="text-xs theme-muted">{{ 'days.' + (day | lowercase) | translate | slice:0:3 }}</span>
+              <div class="flex flex-wrap gap-1" *ngIf="formation.workingDays?.length > 0">
+                <span *ngFor="let day of formation.workingDays" class="text-xs ">{{ 'days.' + (day | lowercase) | translate | slice:0:3 }}</span>
+              </div>
+              <div class="flex flex-wrap gap-1" *ngIf="!formation.workingDays || formation.workingDays.length === 0">
+                <span class="theme-text text-sm">Libre</span>
               </div>
             </div>
           </div>

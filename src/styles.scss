@@ -653,7 +653,6 @@
   .theme-bg   { background: var(--bg); }
   .theme-card {
     background: var(--dropdown-bg);
-    border: 1px solid var(--btn-primary-border);
     backdrop-filter: blur(6px);
     transition: all 0.2s ease;
   }
@@ -3756,4 +3755,5 @@ p {
     transform: rotate(360deg);
   }
 }
+
 }

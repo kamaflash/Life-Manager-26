@@ -142,6 +142,6 @@ export class FormationidComponent implements OnInit, OnDestroy {
   }
   isDisabled() {
     let balance = this.userService.user?.persons?.accounts[0]?.balance || 0;
-    return this.isBalance || this.isEnrolled || this.isLoading || this.formation?.cost < balance;
+    return this.isBalance || this.isEnrolled || this.isLoading || this.formation?.cost > balance;
   }
 }

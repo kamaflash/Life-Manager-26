@@ -1,0 +1,19 @@
+<div class="min-h-screen theme-bg">
+  <div class="container mx-auto">
+
+    <!-- Header del componente -->
+    <!-- Componente de timeline de exámenes -->
+    <app-table-card
+      [items]="exams"
+      [config]="timelineConfig"
+      [filterTypes]="filterTypes"
+      [showFilters]="true"
+      (onSelect)="onExamSelect($event)"
+      (onFavoriteToggle)="onFavoriteToggle($event)"
+      (onView)="onViewExam($event)"
+      (onShare)="onShareExam($event)"
+      (onDelete)="onDeleteExam($event)"
+      (onCustomAction)="onCustomAction($event)">
+    </app-table-card>
+  </div>
+</div>

@@ -88,8 +88,8 @@ export class EducationPageComponent implements OnInit, OnDestroy {
     private router: Router,
   ) {
     this.config = {
-      viewMode: 'table',
-      itemsPerPage: 50,
+      viewMode: 'cards',
+      itemsPerPage: 20,
       showFilters: true,
       showSearch: true,
       showActions: true,

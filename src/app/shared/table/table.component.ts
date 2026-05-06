@@ -545,177 +545,215 @@ export interface TableConfig {
 
     <!-- Vista tarjetas -->
     <!-- Vista tarjetas -->
-    @if (config.viewMode === 'cards') {
-      <div class="cards-view" #cardsContainer>
-        <div class="cards-grid">
-          @for (row of filteredData; track row.id || $index; let i = $index) {
-            <div
-              class="glass-card"
-              [class.glass-card--selected]="selectedRows.has(row.id || i)"
-              (click)="onCardClick(row, $event)"
-            >
-              <!-- 🔥 IMAGEN DE CABECERA (si existe) -->
-              @if (getCardImage(row)) {
-                <div class="glass-card__image">
-                  <img [src]="getCardImage(row)" [alt]="getCardTitle(row)" />
-                </div>
-              }
-
-              <!-- Cabecera de la tarjeta -->
-              <div class="glass-card__header">
-                @if (config.selectable) {
-                  <label
-                    class="glass-checkbox"
-                    (click)="$event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      [checked]="selectedRows.has(row.id || i)"
-                      (change)="toggleRowSelection(row, i, $event)"
-                    />
-                    <span class="glass-checkbox__visual"></span>
-                  </label>
-                }
-                <h3 class="glass-card__title">{{ getCardTitle(row) }}</h3>
-              </div>
-
-              <!-- Contenido de la tarjeta -->
-              <div class="glass-card__content">
-                <div class="glass-card__fields">
-                  @for (column of visibleColumns; track column.key) {
-                    @if (!column.hideInCardView) {
-                      <div class="glass-card__field">
-                        <span class="glass-card__label"
-                          >{{ column.label }}:</span
-                        >
-                        <span class="glass-card__value">
-                          <!-- Skills -->
-                          @if (column.type === 'skills') {
-                            <div class="glass-skills">
-                              @if (isArray(row[column.key])) {
-                                @for (skill of row[column.key]; track skill) {
-                                  <span
-                                    class="glass-skill"
-                                    [style.background-color]="
-                                      getSkillColor(skill, column)
-                                    "
-                                  >
-                                    {{ skill }}
-                                  </span>
-                                }
-                              } @else if (row[column.key]) {
-                                <span
-                                  class="glass-skill"
-                                  [style.background-color]="
-                                    getSkillColor(row[column.key], column)
-                                  "
-                                >
-                                  {{ row[column.key] }}
-                                </span>
-                              }
-                            </div>
-                          }
-
-                          <!-- Badge con render -->
-                          @else if (column.type === 'badge' && column.render) {
-                            <span class="glass-badge-wrapper">
-                              @let badgeData =
-                                column.render(row[column.key], row);
-                              @if (badgeData) {
-                                <span
-                                  class="glass-badge"
-                                  [ngClass]="badgeData.class"
-                                >
-                                  {{ badgeData.text }}
-                                </span>
-                              }
-                            </span>
-                          }
-
-                          <!-- Texto con render - CORREGIDO -->
-                          @else if (column.type === 'text' && column.render) {
-                            <span class="glass-icon-text">
-                              @let renderedContent =
-                                column.render(row[column.key], row);
-                              @if (renderedContent) {
-                                <span [innerHTML]="renderedContent"></span>
-                              }
-                            </span>
-                          }
-
-                          <!-- Resto de casos -->
-                          @else {
-                            @if (column.render) {
-                              {{ column.render(row[column.key], row) }}
-                            } @else {
-                              {{ formatCellValue(row[column.key], column) }}
-                            }
-                          }
-                        </span>
-                      </div>
-                    }
-                  }
-                </div>
-              </div>
-
-              <!-- Pie de tarjeta con acciones -->
-              @if (config.showActions && actions.length > 0) {
-                <div class="glass-card__footer">
-                  <div class="glass-actions">
-                    @for (action of getRowActions(row); track action.id) {
-                      <button
-                        class="glass-action"
-                        [class]="'glass-action--' + (action.color || 'primary')"
-                        [title]="action.label"
-                        [disabled]="action.disabled && action.disabled(row)"
-                        (click)="onActionClick(action, row, $event)"
-                      >
-                        <span class="material-icons">{{ action.icon }}</span>
-                        @if (action.label.length < 15) {
-                          <span>{{ action.label }}</span>
-                        }
-                      </button>
-                    }
-                  </div>
+    <!-- Vista tarjetas - ESTILO CERTIFICACIONES -->
+@if (config.viewMode === 'cards') {
+  <div class="cards-view" #cardsContainer>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (row of filteredData; track row.id || $index; let i = $index) {
+        <div
+          class="theme-card rounded-xl border theme-border overflow-hidden hover:shadow-lg transition-all cursor-pointer"
+          [class.theme-card--selected]="selectedRows.has(row.id || i)"
+          (click)="onCardClick(row, $event)"
+        >
+          <!-- Cabecera con imagen opcional -->
+          @if (getCardImage(row)) {
+            <div class="relative h-32 overflow-hidden bg-gradient-to-r from-gray-900 to-gray-800">
+              <img
+                [src]="getCardImage(row)"
+                [alt]="getCardTitle(row)"
+                class="w-full h-full object-cover"
+              />
+              <!-- Badge de selección si está seleccionado -->
+              @if (config.selectable && selectedRows.has(row.id || i)) {
+                <div class="absolute top-2 right-2">
+                  <span class="material-icons text-white bg-green-500 rounded-full p-1">check_circle</span>
                 </div>
               }
             </div>
           }
 
-          <!-- Sin datos -->
-          @if (filteredData.length === 0) {
-            <div class="glass-empty">
-              <div class="glass-empty__content">
-                <span class="material-icons">search_off</span>
-                <p>No se encontraron resultados</p>
-                @if (searchQuery || hasActiveFilters) {
-                  <button class="glass-empty__btn" (click)="clearAllFilters()">
-                    Limpiar filtros
+          <!-- Cabecera de la tarjeta -->
+          <div class="p-4 border-b theme-border">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <!-- Ícono del emisor/tipo -->
+                <div class="w-10 h-10 rounded-lg theme-gradient flex items-center justify-center flex-shrink-0">
+                  <span class="material-icons text-white">{{ getCardIcon(row) }}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-semibold theme-text text-sm truncate">{{ getCardTitle(row) }}</h4>
+                  <p class="text-xs theme-muted truncate">{{ getCardSubtitle(row) }}</p>
+                </div>
+              </div>
+              @if (config.selectable) {
+                <label class="checkbox-wrapper flex-shrink-0" (click)="$event.stopPropagation()">
+                  <input
+                    type="checkbox"
+                    [checked]="selectedRows.has(row.id || i)"
+                    (change)="toggleRowSelection(row, i, $event)"
+                  />
+                  <span class="checkbox-visual"></span>
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Contenido de la tarjeta -->
+          <div class="p-4 space-y-3">
+            <!-- Badges de estado/tipo -->
+            <div class="flex flex-wrap gap-1.5">
+              @for (badge of getCardBadges(row); track badge.text) {
+                <span
+                  class="px-2 py-0.5 rounded-full text-[10px] font-medium"
+                  [ngClass]="badge.class"
+                >
+                  {{ badge.text }}
+                </span>
+              }
+            </div>
+
+            <!-- Campos dinámicos -->
+            @for (column of visibleColumns; track column.key) {
+              @if (!column.hideInCardView && !isExcludedFromCard(column.key)) {
+                <div class="flex justify-between items-center text-xs">
+                  <span class="theme-muted">{{ column.label }}</span>
+                  <span class="theme-text font-medium">
+                    <!-- Skills -->
+                    @if (column.type === 'skills') {
+                      <div class="flex flex-wrap gap-1 justify-end">
+                        @if (isArray(row[column.key])) {
+                          @for (skill of row[column.key].slice(0, 2); track skill) {
+                            <span
+                              class="px-1.5 py-0.5 rounded text-[9px] theme-bg theme-muted"
+                              [style.background-color]="getSkillColor(skill, column)"
+                            >
+                              {{ skill }}
+                            </span>
+                          }
+                          @if (row[column.key].length > 2) {
+                            <span class="px-1.5 py-0.5 rounded text-[9px] theme-bg theme-muted">
+                              +{{ row[column.key].length - 2 }}
+                            </span>
+                          }
+                        }
+                      </div>
+                    }
+                    <!-- Badge con render -->
+                    @else if (column.type === 'badge' && column.render) {
+                      @let badgeData = column.render(row[column.key], row);
+                      @if (badgeData) {
+                        <span class="px-1.5 py-0.5 rounded text-[10px]" [ngClass]="badgeData.class">
+                          {{ badgeData.text }}
+                        </span>
+                      }
+                    }
+                    <!-- Fechas con ícono -->
+                    @else if (column.type === 'date') {
+                      <span class="flex items-center gap-1">
+                        <span class="material-icons text-xs">event</span>
+                        {{ formatCellValue(row[column.key], column) }}
+                      </span>
+                    }
+                    <!-- Números con formato -->
+                    @else if (column.type === 'number') {
+                      <span class="font-semibold" [class.theme-status-good-text]="isPositiveValue(row[column.key])">
+                        {{ formatCellValue(row[column.key], column) }}
+                      </span>
+                    }
+                    <!-- Booleanos -->
+                    @else if (column.type === 'boolean') {
+                      <span class="flex items-center gap-1">
+                        <span class="material-icons text-sm" [class.theme-status-good-text]="row[column.key]" [class.theme-muted]="!row[column.key]">
+                          {{ row[column.key] ? 'check_circle' : 'cancel' }}
+                        </span>
+                      </span>
+                    }
+                    <!-- Texto normal -->
+                    @else {
+                      @if (column.render) {
+                        <span [innerHTML]="column.render(row[column.key], row)"></span>
+                      } @else {
+                        {{ formatCellValue(row[column.key], column) }}
+                      }
+                    }
+                  </span>
+                </div>
+              }
+            }
+
+            <!-- Progreso (si existe campo de progreso) -->
+            @if (getProgressValue(row) !== null) {
+              <div class="mt-2">
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="theme-muted">Progreso</span>
+                  <span class="theme-text">{{ getProgressValue(row) }}%</span>
+                </div>
+                <div class="theme-progress-bg rounded-full h-1.5 overflow-hidden">
+                  <div
+                    class="h-full rounded-full transition-all"
+                    [ngClass]="getProgressBarClass(getProgressValue(row) || 0)"
+                    [style.width.%]="getProgressValue(row)"
+                  ></div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Footer con acciones -->
+          @if (config.showActions && actions.length > 0) {
+            <div class="p-3 border-t theme-border">
+              <div class="flex gap-2 justify-end">
+                @for (action of getRowActions(row); track action.id) {
+                  <button
+                    class="px-2 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1"
+                    [class]="getActionButtonClass(action.color || 'primary')"
+                    [disabled]="action.disabled && action.disabled(row)"
+                    (click)="onActionClick(action, row, $event)"
+                  >
+                    <span class="material-icons text-sm">{{ action.icon }}</span>
+                    <span class="hidden sm:inline">{{ action.label }}</span>
                   </button>
                 }
               </div>
             </div>
           }
         </div>
+      }
 
-        <!-- Indicador de carga -->
-        @if (loading) {
-          <div class="glass-loading">
-            <div class="glass-loading__spinner"></div>
-            <span>Cargando más datos...</span>
+      <!-- Sin datos -->
+      @if (filteredData.length === 0) {
+        <div class="glass-empty col-span-full">
+          <div class="glass-empty__content">
+            <span class="material-icons">search_off</span>
+            <p>No se encontraron resultados</p>
+            @if (searchQuery || hasActiveFilters) {
+              <button class="glass-empty__btn" (click)="clearAllFilters()">
+                Limpiar filtros
+              </button>
+            }
           </div>
-        }
+        </div>
+      }
+    </div>
 
-        <!-- 🔥 Botón extra cuando hay más datos para cargar (vista tarjetas) -->
-        @if (data.length < totalItems) {
-          <div class="cards-extra-button">
-            <button class="extra-btn" (click)="onExtraButtonClick()">
-              Ver más resultados
-            </button>
-          </div>
-        }
+    <!-- Indicador de carga -->
+    @if (loading) {
+      <div class="glass-loading mt-4">
+        <div class="glass-loading__spinner"></div>
+        <span>Cargando más datos...</span>
       </div>
     }
+
+    <!-- Botón extra -->
+    @if (data.length < totalItems) {
+      <div class="flex justify-center mt-6">
+        <button class="extra-btn" (click)="onExtraButtonClick()">
+          Ver más resultados
+        </button>
+      </div>
+    }
+  </div>
+}
 
     <!-- Resumen y estadísticas -->
     @if (filteredData.length > 0) {
@@ -1512,13 +1550,142 @@ export class TableComponent
   getCardImage(row: any): string | null {
     // Buscar en diferentes propiedades comunes de imagen
     if (row.img) return row.img;
-    if (row.product.img) return row.product.img;
-    if (row.product.photo) return row.product.photo;
-    if (row.product.picture) return row.product.picture;
-    if (row.product.avatar) return row.product.avatar;
+    if (row.product?.img) return row.product.img;
+    if (row.product?.photo) return row.product.photo;
+    if (row.product?.picture) return row.product.picture;
+    if (row.product?.avatar) return row.product.avatar;
     if (row.icon && row.icon.startsWith('http')) return row.icon;
     if (row.thumbnail) return row.thumbnail;
 
     return null;
   }
+
+  // Agregar estos métodos a tu TableComponent
+
+// Obtener ícono para la tarjeta basado en el tipo de datos
+getCardIcon(row: any): string {
+  // Buscar en propiedades comunes de ícono
+  if (row.icon && typeof row.icon === 'string') return row.icon;
+  if (row.type) {
+    const iconMap: Record<string, string> = {
+      course: 'school',
+      certification: 'verified',
+      job: 'work',
+      product: 'shopping_cart',
+      building: 'business',
+      default: 'inventory_2'
+    };
+    return iconMap[row.type] ;
+  }
+  // Buscar primera columna de tipo text para inferir
+  const textColumn = this.columns.find(col => col.type === 'text');
+  if (textColumn && row[textColumn.key]) {
+    return 'description';
+  }
+  return 'inventory_2';
+}
+
+// Obtener subtítulo de la tarjeta
+getCardSubtitle(row: any): string {
+  // Buscar campos comunes para subtítulo
+  if (row.issuer) return row.issuer;
+  if (row.company) return row.company;
+  if (row.author) return row.author;
+  if (row.category) return row.category;
+  if (row.status) return this.getStatusLabel(row.status);
+
+  // Buscar segunda columna de tipo text
+  const textColumns = this.columns.filter(col => col.type === 'text');
+  if (textColumns.length > 1 && row[textColumns[1].key]) {
+    return row[textColumns[1].key];
+  }
+  return '';
+}
+
+// Obtener badges para mostrar en la tarjeta
+getCardBadges(row: any): Array<{ text: string; class: string }> {
+  const badges: Array<{ text: string; class: string }> = [];
+
+  // Badge de estado si existe
+  const statusColumn = this.columns.find(col => col.type === 'status');
+  if (statusColumn && row[statusColumn.key]) {
+    const status = row[statusColumn.key];
+    badges.push({
+      text: this.getStatusLabel(status),
+      class: this.getStatusBadgeClass(status)
+    });
+  }
+
+  // Badge de categoría/tipo
+  const categoryColumns = ['category', 'type', 'level', 'difficulty'];
+  for (const catKey of categoryColumns) {
+    if (row[catKey]) {
+      badges.push({
+        text: row[catKey],
+        class: 'theme-tag-info'
+      });
+      break;
+    }
+  }
+
+  return badges;
+}
+
+// Obtener clase del badge según estado
+getStatusBadgeClass(status: string): string {
+  const classes: Record<string, string> = {
+    active: 'theme-status-good',
+    inactive: 'theme-status-bad',
+    pending: 'theme-status-warning',
+    completed: 'theme-status-good',
+    in_progress: 'theme-status-info',
+    expired: 'theme-status-bad'
+  };
+  return classes[status] || 'theme-status-info';
+}
+
+// Obtener valor de progreso (busca campos comunes)
+getProgressValue(row: any): number | null {
+  if (row.progress !== undefined) return row.progress;
+  if (row.percentage !== undefined) return row.percentage;
+  if (row.completion !== undefined) return row.completion;
+  if (row.validity !== undefined) return row.validity;
+  return null;
+}
+
+// Obtener clase de la barra de progreso
+getProgressBarClass(progress: number): string {
+  if (progress >= 75) return 'theme-progress-excellent';
+  if (progress >= 50) return 'theme-progress-good';
+  if (progress >= 25) return 'theme-progress-warning';
+  return 'theme-progress-bad';
+}
+
+// Verificar si el valor es positivo (para números)
+isPositiveValue(value: any): boolean {
+  if (typeof value === 'number') return value > 0;
+  if (typeof value === 'string') {
+    const num = parseFloat(value);
+    return !isNaN(num) && num > 0;
+  }
+  return false;
+}
+
+// Verificar si una columna debe ser excluida de la tarjeta
+isExcludedFromCard(key: string): boolean {
+  const excludeKeys = ['id', 'createdAt', 'updatedAt', 'deletedAt'];
+  return excludeKeys.includes(key);
+}
+
+// Obtener clase del botón de acción
+getActionButtonClass(color: string): string {
+  const classes: Record<string, string> = {
+    primary: 'theme-btn',
+    danger: 'theme-status-bad-text bg-red-500/10 hover:bg-red-500/20',
+    warning: 'theme-status-warning-text bg-yellow-500/10 hover:bg-yellow-500/20',
+    success: 'theme-status-good-text bg-green-500/10 hover:bg-green-500/20',
+    info: 'theme-status-info-text bg-blue-500/10 hover:bg-blue-500/20'
+  };
+  return classes[color] ;
+}
 }
