@@ -8,7 +8,8 @@ import {
   SimpleChanges,
   ElementRef,
   ViewChild,
-  AfterViewInit
+  AfterViewInit,
+  HostListener,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil, debounceTime, distinctUntilChanged } from 'rxjs';
@@ -23,6 +24,7 @@ export interface TimelineItem {
   status: 'valid' | 'expiring' | 'expired';
   icon: string;
   color: string;
+  showSubmenu?: boolean;
   data: any;
 }
 
@@ -34,13 +36,34 @@ export interface TimelineConfig {
     credentialId?: { label: string; show: boolean };
     score?: { label: string; show: boolean };
     hours?: { label: string; show: boolean };
-    customFields?: Array<{ key: string; label: string; show: boolean; format?: (value: any) => string }>;
+    customFields?: Array<{
+      key: string;
+      label: string;
+      show: boolean;
+      format?: (value: any) => string;
+    }>;
   };
   actions?: {
     view?: { label: string; show: boolean };
     share?: { label: string; show: boolean };
+    use?: {
+      label: string;
+      show: boolean;
+      showSubmenu?: boolean;
+      submenuOptions?: Array<{
+        quantity: number;
+        label: string;
+        icon?: string;
+      }>;
+    };
     delete?: { label: string; show: boolean };
-    custom?: Array<{ id: string; label: string; icon: string; show: boolean; action: (item: any) => void }>;
+    custom?: Array<{
+      id: string;
+      label: string;
+      icon: string;
+      show: boolean;
+      action: (item: any) => void;
+    }>;
   };
   labels?: {
     emptyTitle?: string;
@@ -53,6 +76,7 @@ export interface TimelineConfig {
     noSelectionMessage?: string;
     loadMoreText?: string;
     loadingText?: string;
+    moreActionsLabel?: string;
   };
   visual?: {
     showFavorite?: boolean;
@@ -74,18 +98,25 @@ export interface TimelineConfig {
   template: `
     <div class="min-h-screen p-2 animate-fade-in">
       <div class="max-w-7xl mx-auto">
-
         <!-- Filtros -->
-        <div *ngIf="displayedItems.length > 0 && showFilters" class="theme-card rounded-xl p-3 mb-4 animate-fade-in">
+        <div
+          *ngIf="displayedItems.length > 0 && showFilters"
+          class="theme-card rounded-xl p-3 mb-4 animate-fade-in"
+        >
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="flex-1">
               <div class="relative">
-                <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-xs theme-muted">search</span>
+                <span
+                  class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-xs theme-muted"
+                  >search</span
+                >
                 <input
                   type="text"
                   [(ngModel)]="searchQuery"
                   (ngModelChange)="onSearchChange()"
-                  [placeholder]="config.labels?.searchPlaceholder || 'Buscar...'"
+                  [placeholder]="
+                    config.labels?.searchPlaceholder || 'Buscar...'
+                  "
                   class="search-input"
                 />
               </div>
@@ -99,7 +130,9 @@ export interface TimelineConfig {
                 [class.theme-text]="selectedFilterType !== type.id"
                 (click)="filterByType(type.id)"
               >
-                <span class="material-icons text-xs align-middle mr-1">{{ type.icon }}</span>
+                <span class="material-icons text-xs align-middle mr-1">{{
+                  type.icon
+                }}</span>
                 {{ type.label }}
               </button>
             </div>
@@ -111,54 +144,113 @@ export interface TimelineConfig {
             >
               <span class="material-icons text-xs">favorite</span>
               Favoritos
-              <span class="ml-1 text-xs" *ngIf="favoriteCount > 0">({{ favoriteCount }})</span>
+              <span class="ml-1 text-xs" *ngIf="favoriteCount > 0"
+                >({{ favoriteCount }})</span
+              >
             </button>
           </div>
         </div>
 
         <!-- Contenido principal: 2 columnas -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
           <!-- COLUMNA IZQUIERDA: TIMELINE CON LAZY LOADING -->
           <div [class]="selectedItem ? 'lg:col-span-4' : 'lg:col-span-12'">
-            <div class="theme-card rounded-xl p-4 animate-fade-in-up" style="max-height: 70vh; overflow-y: auto;" #timelineContainer>
+            <div
+              class="theme-card rounded-xl p-4 animate-fade-in-up"
+              style="max-height: 70vh; overflow-y: auto;"
+              #timelineContainer
+            >
               <div class="timeline">
                 <!-- Línea vertical -->
-                <div *ngIf="config.visual?.showTimelineLine !== false"
-                     class="timeline-line"
-                     [class.timeline-line-dimmed]="selectedItem !== null"></div>
+                <div
+                  *ngIf="config.visual?.showTimelineLine !== false"
+                  class="timeline-line"
+                  [class.timeline-line-dimmed]="selectedItem !== null"
+                ></div>
 
                 <!-- Items con lazy loading -->
                 <ng-container *ngFor="let item of displayedItems">
                   <div class="timeline-item" (click)="selectItem(item)">
+                    <!-- Marcador/Miniatura -->
                     <div class="timeline-marker">
-                      <div class="timeline-dot" [class.timeline-dot-active]="selectedItem?.id === item.id">
-                        <span class="material-icons text-xs">{{ item.icon || getDefaultIcon(item) }}</span>
+                      <div
+                        *ngIf="item.data?.data?.product?.img"
+                        class="timeline-image"
+                      >
+                        <img
+                          [src]="item.data.data.product.img"
+                          [alt]="item.title"
+                          class="w-8 h-8 rounded-full object-cover"
+                        />
+                      </div>
+                      <div
+                        *ngIf="!item.data?.data?.product?.img"
+                        class="timeline-dot"
+                        [class.timeline-dot-active]="
+                          selectedItem?.id === item.id
+                        "
+                      >
+                        <span class="material-icons text-xs">{{
+                          item.icon || getDefaultIcon(item)
+                        }}</span>
                       </div>
                     </div>
 
-                    <div class="timeline-content" [class.timeline-content-dimmed]="selectedItem && selectedItem?.id !== item.id">
+                    <div
+                      class="timeline-content"
+                      [class.timeline-content-dimmed]="
+                        selectedItem && selectedItem?.id !== item.id
+                      "
+                    >
                       <div class="flex items-center justify-between gap-2 mb-1">
                         <div class="flex items-center gap-1.5">
-                          <span class="text-[10px] px-1.5 py-0.5 rounded theme-tag-info">
+                          <span
+                            class="text-[10px] px-1.5 py-0.5 rounded theme-tag-info"
+                          >
                             {{ getTypeLabel(item.type) }}
                           </span>
-                          <span class="material-icons text-[10px] text-red-400" *ngIf="config.visual?.showFavorite !== false && item.data?.favorite">favorite</span>
+                          <span
+                            class="material-icons text-[10px] text-red-400"
+                            *ngIf="
+                              config.visual?.showFavorite !== false &&
+                              item.data?.favorite
+                            "
+                            >favorite</span
+                          >
                         </div>
                         <div class="flex items-center gap-1">
-                          <span class="material-icons text-[10px] theme-muted">event</span>
-                          <span class="text-[10px] theme-muted">{{ formatDate(item.date) }}</span>
+                          <span class="material-icons text-[10px] theme-muted"
+                            >event</span
+                          >
+                          <span class="text-[10px] theme-muted">{{
+                            formatDate(item.date)
+                          }}</span>
                         </div>
                       </div>
-                      <h4 class="text-sm font-semibold theme-text truncate">{{ item.title }}</h4>
-                      <p class="text-xs theme-muted truncate">{{ item.subtitle }}</p>
+                      <h4 class="text-sm font-semibold theme-text truncate">
+                        {{ item.title }}
+                      </h4>
+                      <p class="text-xs theme-muted truncate">
+                        {{ item.subtitle }}
+                      </p>
 
-                      <!-- Skills preview dinámico -->
-                      <div *ngIf="config.visual?.showSkills !== false && item.data?.skills?.length > 0" class="flex flex-wrap gap-1 mt-1.5">
-                        <span *ngFor="let skill of item.data.skills.slice(0, 2)" class="text-[9px] px-1.5 py-0.5 rounded theme-bg-card theme-muted">
+                      <div
+                        *ngIf="
+                          config.visual?.showSkills !== false &&
+                          item.data?.skills?.length > 0
+                        "
+                        class="flex flex-wrap gap-1 mt-1.5"
+                      >
+                        <span
+                          *ngFor="let skill of item.data.skills.slice(0, 2)"
+                          class="text-[9px] px-1.5 py-0.5 rounded theme-bg-card theme-muted"
+                        >
                           {{ skill }}
                         </span>
-                        <span *ngIf="item.data.skills.length > 2" class="text-[9px] px-1.5 py-0.5 rounded theme-bg-card theme-muted">
+                        <span
+                          *ngIf="item.data.skills.length > 2"
+                          class="text-[9px] px-1.5 py-0.5 rounded theme-bg-card theme-muted"
+                        >
                           +{{ item.data.skills.length - 2 }}
                         </span>
                       </div>
@@ -167,29 +259,47 @@ export interface TimelineConfig {
                 </ng-container>
 
                 <!-- Loader de infinito -->
-                <div *ngIf="hasMoreItems && !isLoadingMore" class="text-center py-4">
+                <div
+                  *ngIf="hasMoreItems && !isLoadingMore"
+                  class="text-center py-4"
+                >
                   <div class="infinite-scroll-trigger" #scrollTrigger></div>
                   <button
                     class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1 mx-auto"
-                    (click)="loadMoreItems()">
+                    (click)="loadMoreItems()"
+                  >
                     <span class="material-icons text-xs">expand_more</span>
                     {{ config.labels?.loadMoreText || 'Cargar más' }}
                   </button>
                 </div>
 
-                <!-- Loading state -->
                 <div *ngIf="isLoadingMore" class="text-center py-4">
                   <div class="inline-flex items-center gap-2">
-                    <div class="w-4 h-4 border-2 border-theme-accent border-t-transparent rounded-full animate-spin"></div>
-                    <span class="text-xs theme-muted">{{ config.labels?.loadingText || 'Cargando...' }}</span>
+                    <div
+                      class="w-4 h-4 border-2 border-theme-accent border-t-transparent rounded-full animate-spin"
+                    ></div>
+                    <span class="text-xs theme-muted">{{
+                      config.labels?.loadingText || 'Cargando...'
+                    }}</span>
                   </div>
                 </div>
 
-                <!-- Empty state -->
-                <div *ngIf="filteredItems.length === 0" class="text-center py-8">
-                  <span class="material-icons text-3xl theme-muted opacity-50">inbox</span>
-                  <p class="text-xs theme-muted mt-2">{{ config.labels?.emptyMessage || 'No se encontraron items' }}</p>
-                  <button class="theme-btn text-xs py-1 px-3 mt-2" (click)="clearAllFilters()">
+                <div
+                  *ngIf="filteredItems.length === 0"
+                  class="text-center py-8"
+                >
+                  <span class="material-icons text-3xl theme-muted opacity-50"
+                    >inbox</span
+                  >
+                  <p class="text-xs theme-muted mt-2">
+                    {{
+                      config.labels?.emptyMessage || 'No se encontraron items'
+                    }}
+                  </p>
+                  <button
+                    class="theme-btn text-xs py-1 px-3 mt-2"
+                    (click)="clearAllFilters()"
+                  >
                     Limpiar filtros
                   </button>
                 </div>
@@ -202,23 +312,60 @@ export interface TimelineConfig {
             <div class="theme-card rounded-xl p-4 animate-fade-in-up">
               <!-- Cabecera -->
               <div class="flex items-start gap-3 pb-3 border-b theme-border">
-                <div class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center flex-shrink-0">
-                  <span class="material-icons text-white text-base">{{ selectedItem.icon || getDefaultIcon(selectedItem) }}</span>
+                <div
+                  *ngIf="selectedItem.data?.data?.product?.img"
+                  class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border theme-border"
+                >
+                  <img
+                    [src]="selectedItem.data.data.product.img"
+                    [alt]="selectedItem.title"
+                    class="w-full h-full object-cover"
+                  />
                 </div>
+
+                <div
+                  *ngIf="!selectedItem.data?.data?.product?.img"
+                  class="w-12 h-12 rounded-xl theme-gradient flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="material-icons text-white text-base">{{
+                    selectedItem.icon || getDefaultIcon(selectedItem)
+                  }}</span>
+                </div>
+
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="text-base font-semibold theme-text">{{ selectedItem.title }}</h2>
-                    <button *ngIf="config.visual?.showFavorite !== false" class="p-1 rounded-full hover:bg-theme-bg transition-colors" (click)="toggleFavorite()">
-                      <span class="material-icons text-sm" [class.text-red-400]="selectedItem.data?.favorite" [class.theme-muted]="!selectedItem.data?.favorite">favorite</span>
+                    <h2 class="text-base font-semibold theme-text">
+                      {{ selectedItem.title }}
+                    </h2>
+                    <button
+                      *ngIf="config.visual?.showFavorite !== false"
+                      class="p-1 rounded-full hover:bg-theme-bg transition-colors"
+                      (click)="toggleFavorite()"
+                    >
+                      <span
+                        class="material-icons text-sm"
+                        [class.text-red-400]="selectedItem.data?.favorite"
+                        [class.theme-muted]="!selectedItem.data?.favorite"
+                        >favorite</span
+                      >
                     </button>
                   </div>
-                  <p class="text-xs theme-muted mt-0.5">{{ selectedItem.subtitle }}</p>
+                  <p class="text-xs theme-muted mt-0.5">
+                    {{ selectedItem.subtitle }}
+                  </p>
                 </div>
-                <div *ngIf="config.visual?.showStatus !== false" class="text-right">
-                  <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium"
-                        [class.theme-status-good]="selectedItem.status === 'valid'"
-                        [class.theme-status-warning]="selectedItem.status === 'expiring'"
-                        [class.theme-status-bad]="selectedItem.status === 'expired'">
+                <div
+                  *ngIf="config.visual?.showStatus !== false"
+                  class="text-right"
+                >
+                  <span
+                    class="inline-block px-2 py-0.5 rounded text-[10px] font-medium"
+                    [class.theme-status-good]="selectedItem.status === 'valid'"
+                    [class.theme-status-warning]="
+                      selectedItem.status === 'expiring'
+                    "
+                    [class.theme-status-bad]="selectedItem.status === 'expired'"
+                  >
                     {{ getStatusLabel(selectedItem.status) }}
                   </span>
                 </div>
@@ -226,22 +373,43 @@ export interface TimelineConfig {
 
               <!-- Cuerpo del detalle dinámico -->
               <div class="pt-3 space-y-3">
-
                 <!-- Validez -->
-                <div *ngIf="config.visual?.showValidity !== false && selectedItem.data?.expirationDate" class="bg-theme-bg rounded-lg p-3">
+                <div
+                  *ngIf="
+                    config.visual?.showValidity !== false &&
+                    selectedItem.data?.expirationDate
+                  "
+                  class="bg-theme-bg rounded-lg p-3"
+                >
                   <div class="flex items-center justify-between mb-2">
                     <div class="flex items-center gap-1.5">
-                      <span class="material-icons text-xs theme-muted">verified</span>
-                      <span class="text-xs font-medium theme-text">{{ config.labels?.validityLabel || 'Validez' }}</span>
+                      <span class="material-icons text-xs theme-muted"
+                        >verified</span
+                      >
+                      <span class="text-xs font-medium theme-text">{{
+                        config.labels?.validityLabel || 'Validez'
+                      }}</span>
                     </div>
-                    <span class="text-[10px] theme-muted">{{ getValidityPercentage(selectedItem.data) }}%</span>
+                    <span class="text-[10px] theme-muted"
+                      >{{ getValidityPercentage(selectedItem.data) }}%</span
+                    >
                   </div>
-                  <div class="h-1.5 theme-progress-bg rounded-full overflow-hidden">
-                    <div class="h-full rounded-full transition-all"
-                         [style.width.%]="getValidityPercentage(selectedItem.data)"
-                         [class.theme-progress-good]="selectedItem.status === 'valid'"
-                         [class.theme-progress-warning]="selectedItem.status === 'expiring'"
-                         [class.theme-progress-bad]="selectedItem.status === 'expired'"></div>
+                  <div
+                    class="h-1.5 theme-progress-bg rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="h-full rounded-full transition-all"
+                      [style.width.%]="getValidityPercentage(selectedItem.data)"
+                      [class.theme-progress-good]="
+                        selectedItem.status === 'valid'
+                      "
+                      [class.theme-progress-warning]="
+                        selectedItem.status === 'expiring'
+                      "
+                      [class.theme-progress-bad]="
+                        selectedItem.status === 'expired'
+                      "
+                    ></div>
                   </div>
                   <p class="text-[10px] theme-muted mt-1.5">
                     {{ getValidityMessage(selectedItem.data) }}
@@ -252,63 +420,136 @@ export interface TimelineConfig {
                 <div>
                   <div class="flex items-center gap-1.5 mb-2">
                     <span class="material-icons text-xs theme-muted">info</span>
-                    <h4 class="text-xs font-semibold theme-text uppercase tracking-wide">{{ config.labels?.generalInfoLabel || 'Información general' }}</h4>
+                    <h4
+                      class="text-xs font-semibold theme-text uppercase tracking-wide"
+                    >
+                      {{
+                        config.labels?.generalInfoLabel || 'Información general'
+                      }}
+                    </h4>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
                     <!-- Emisor -->
-                    <ng-container *ngIf="config.fields?.issuer?.show !== false && selectedItem.data?.issuer">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.issuer?.show !== false &&
+                        selectedItem.data?.issuer
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.issuer?.label || 'Emisor' }}</span>
-                        <span class="text-xs font-medium theme-text">{{ selectedItem.data.issuer }}</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.issuer?.label || 'Emisor'
+                        }}</span>
+                        <span class="text-xs font-medium theme-text">{{
+                          selectedItem.data.issuer
+                        }}</span>
                       </div>
                     </ng-container>
 
                     <!-- Tipo -->
-                    <ng-container *ngIf="config.fields?.type?.show !== false && selectedItem.type">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.type?.show !== false && selectedItem.type
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.type?.label || 'Tipo' }}</span>
-                        <span class="text-xs font-medium theme-text">{{ getTypeLabel(selectedItem.type) }}</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.type?.label || 'Tipo'
+                        }}</span>
+                        <span class="text-xs font-medium theme-text">{{
+                          getTypeLabel(selectedItem.type)
+                        }}</span>
                       </div>
                     </ng-container>
 
                     <!-- Categoría -->
-                    <ng-container *ngIf="config.fields?.category?.show !== false && selectedItem.data?.category">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.category?.show !== false &&
+                        selectedItem.data?.category
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.category?.label || 'Categoría' }}</span>
-                        <span class="text-xs font-medium theme-text">{{ selectedItem.data.category }}</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.category?.label || 'Categoría'
+                        }}</span>
+                        <span class="text-xs font-medium theme-text">{{
+                          selectedItem.data.category
+                        }}</span>
                       </div>
                     </ng-container>
 
                     <!-- Credencial ID -->
-                    <ng-container *ngIf="config.fields?.credentialId?.show !== false && selectedItem.data?.credentialId">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.credentialId?.show !== false &&
+                        selectedItem.data?.credentialId
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.credentialId?.label || 'Credencial ID' }}</span>
-                        <span class="text-[10px] font-mono theme-text">{{ selectedItem.data.credentialId }}</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.credentialId?.label || 'Credencial ID'
+                        }}</span>
+                        <span class="text-[10px] font-mono theme-text">{{
+                          selectedItem.data.credentialId
+                        }}</span>
                       </div>
                     </ng-container>
 
                     <!-- Puntuación -->
-                    <ng-container *ngIf="config.fields?.score?.show !== false && selectedItem.data?.score">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.score?.show !== false &&
+                        selectedItem.data?.score
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.score?.label || 'Puntuación' }}</span>
-                        <span class="text-xs font-medium theme-text">{{ selectedItem.data.score }}/100</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.score?.label || 'Puntuación'
+                        }}</span>
+                        <span class="text-xs font-medium theme-text"
+                          >{{ selectedItem.data.score }}/100</span
+                        >
                       </div>
                     </ng-container>
 
                     <!-- Horas -->
-                    <ng-container *ngIf="config.fields?.hours?.show !== false && selectedItem.data?.hoursCompleted">
+                    <ng-container
+                      *ngIf="
+                        config.fields?.hours?.show !== false &&
+                        selectedItem.data?.hoursCompleted
+                      "
+                    >
                       <div class="bg-theme-bg rounded-lg p-2">
-                        <span class="text-[9px] theme-muted uppercase block">{{ config.fields?.hours?.label || 'Horas' }}</span>
-                        <span class="text-xs font-medium theme-text">{{ selectedItem.data.hoursCompleted }}/{{ selectedItem.data.totalHours || selectedItem.data.hoursCompleted }}h</span>
+                        <span class="text-[9px] theme-muted uppercase block">{{
+                          config.fields?.hours?.label || 'Horas'
+                        }}</span>
+                        <span class="text-xs font-medium theme-text"
+                          >{{ selectedItem.data.hoursCompleted }}/{{
+                            selectedItem.data.totalHours ||
+                              selectedItem.data.hoursCompleted
+                          }}h</span
+                        >
                       </div>
                     </ng-container>
 
                     <!-- Campos personalizados -->
-                    <ng-container *ngFor="let field of config.fields?.customFields">
-                      <ng-container *ngIf="field.show && selectedItem.data?.[field.key]">
+                    <ng-container
+                      *ngFor="let field of config.fields?.customFields"
+                    >
+                      <ng-container
+                        *ngIf="field.show && selectedItem.data?.[field.key]"
+                      >
                         <div class="bg-theme-bg rounded-lg p-2">
-                          <span class="text-[9px] theme-muted uppercase block">{{ field.label }}</span>
-                          <span class="text-xs font-medium theme-text">{{ field.format ? field.format(selectedItem.data[field.key]) : selectedItem.data[field.key] }}</span>
+                          <span
+                            class="text-[9px] theme-muted uppercase block"
+                            >{{ field.label }}</span
+                          >
+                          <span class="text-xs font-medium theme-text">{{
+                            field.format
+                              ? field.format(selectedItem.data[field.key])
+                              : selectedItem.data[field.key]
+                          }}</span>
                         </div>
                       </ng-container>
                     </ng-container>
@@ -316,45 +557,165 @@ export interface TimelineConfig {
                 </div>
 
                 <!-- Skills -->
-                <div *ngIf="config.visual?.showSkills !== false && selectedItem.data?.skills?.length > 0">
+                <div
+                  *ngIf="
+                    config.visual?.showSkills !== false &&
+                    selectedItem.data?.skills?.length > 0
+                  "
+                >
                   <div class="flex items-center gap-1.5 mb-2">
-                    <span class="material-icons text-xs theme-muted">psychology</span>
-                    <h4 class="text-xs font-semibold theme-text uppercase tracking-wide">{{ config.labels?.skillsLabel || 'Competencias' }}</h4>
+                    <span class="material-icons text-xs theme-muted"
+                      >psychology</span
+                    >
+                    <h4
+                      class="text-xs font-semibold theme-text uppercase tracking-wide"
+                    >
+                      {{ config.labels?.skillsLabel || 'Competencias' }}
+                    </h4>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
-                    <span *ngFor="let skill of selectedItem.data.skills" class="px-2 py-0.5 rounded-full text-[10px] theme-tag-info">
+                    <span
+                      *ngFor="let skill of selectedItem.data.skills"
+                      class="px-2 py-0.5 rounded-full text-[10px] theme-tag-info"
+                    >
                       {{ skill }}
                     </span>
                   </div>
                 </div>
 
-                <!-- Acciones dinámicas -->
-                <div class="flex gap-2 pt-2 border-t theme-border" *ngIf="hasActions()">
-                  <!-- Ver -->
-                  <button *ngIf="config.actions?.view?.show !== false" class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1" (click)="emitAction('view')">
-                    <span class="material-icons text-xs">open_in_new</span>
-                    {{ config.actions?.view?.label || 'Ver' }}
+                <!-- Acciones dinámicas con DROPDOWN Y SUBMENÚ -->
+                <div
+                  class="flex gap-2 pt-2 border-t theme-border"
+                  *ngIf="hasActions()"
+                >
+                  <!-- Botón Ver (siempre visible como principal) -->
+                  <button
+                    *ngIf="config.actions?.view?.show !== false"
+                    class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1"
+                    (click)="emitAction('view')"
+                  >
+                    <span class="material-icons text-xs">visibility</span>
+                    {{ config.actions?.view?.label || 'Ver detalles' }}
                   </button>
 
-                  <!-- Compartir -->
-                  <button *ngIf="config.actions?.share?.show !== false" class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1" (click)="emitAction('share')">
-                    <span class="material-icons text-xs">share</span>
-                    {{ config.actions?.share?.label || 'Compartir' }}
-                  </button>
-
-                  <!-- Eliminar -->
-                  <button *ngIf="config.actions?.delete?.show !== false" class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1" [class.theme-status-bad-text]="true" (click)="emitAction('delete')">
-                    <span class="material-icons text-xs">delete</span>
-                    {{ config.actions?.delete?.label || 'Eliminar' }}
-                  </button>
-
-                  <!-- Acciones personalizadas -->
-                  <ng-container *ngFor="let action of config.actions?.custom">
-                    <button *ngIf="action.show" class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1" (click)="emitCustomAction(action)">
-                      <span class="material-icons text-xs">{{ action.icon }}</span>
-                      {{ action.label }}
+                  <!-- Dropdown para el resto de acciones -->
+                  <div class="dropdown-container">
+                    <button
+                      class="theme-btn text-xs py-1.5 px-3 flex items-center gap-1"
+                      (click)="toggleDropdown($event)"
+                    >
+                      <span class="material-icons text-xs">more_vert</span>
+                      {{ config.labels?.moreActionsLabel || 'Acciones' }}
+                      <span class="material-icons text-xs">{{
+                        dropdownOpen ? 'expand_less' : 'expand_more'
+                      }}</span>
                     </button>
-                  </ng-container>
+
+                    <!-- Menú desplegable -->
+                    <div *ngIf="dropdownOpen" class="dropdown-menu">
+                      <!-- Usar con SUBMENÚ anidado -->
+                      <div
+                        *ngIf="config.actions?.use?.show !== false"
+                        class="submenu-parent"
+                      >
+                        <button
+                          class="dropdown-item flex items-center justify-between gap-2 text-xs w-full"
+                          (click)="emitAction('use'); closeDropdown()"
+                        >
+                          <div class="flex items-center gap-2">
+                            <span class="material-icons text-xs"
+                              >play_arrow</span
+                            >
+                            {{ config.actions?.use?.label || 'Usar' }}
+                          </div>
+                          <span
+                            *ngIf="selectedItem?.showSubmenu"
+                            class="material-icons text-xs"
+                          >
+                            chevron_right
+                          </span>
+                        </button>
+
+                        <!-- Submenú dinámico usando opciones del padre -->
+                        <div *ngIf="selectedItem?.showSubmenu" class="submenu">
+                          <!-- Opciones configurables desde el padre -->
+                          <button
+                            *ngFor="let option of config.actions?.use?.submenuOptions"
+                            class="dropdown-item flex items-center gap-2 text-xs w-full"
+                            (click)="onUseQuantity(selectedItem, option.quantity, option.label); closeDropdown()"
+                          >
+                            <span class="material-icons text-xs">{{ option.icon || 'play_arrow' }}</span>
+                            {{ option.label }}
+                          </button>
+
+                          <!-- Mostrar "Usar todos" solo si tiene sentido -->
+                          <ng-container *ngIf="config.actions?.use?.submenuOptions?.length">
+                            <div class="border-t theme-border my-1"></div>
+                          </ng-container>
+
+
+                        </div>
+                      </div>
+
+                      <!-- Compartir -->
+                      <button
+                        *ngIf="config.actions?.share?.show !== false"
+                        class="dropdown-item flex items-center gap-2 text-xs"
+                        (click)="emitAction('share'); closeDropdown()"
+                      >
+                        <span class="material-icons text-xs">share</span>
+                        {{ config.actions?.share?.label || 'Compartir' }}
+                      </button>
+
+                      <!-- Separador -->
+                      <div
+                        *ngIf="
+                          hasCustomActions() &&
+                          (config.actions?.use?.show !== false ||
+                            config.actions?.share?.show !== false)
+                        "
+                        class="border-t theme-border my-1"
+                      ></div>
+
+                      <!-- Acciones personalizadas -->
+                      <ng-container
+                        *ngFor="let action of config.actions?.custom"
+                      >
+                        <button
+                          *ngIf="action.show && action.id !== 'use'"
+                          class="dropdown-item flex items-center gap-2 text-xs"
+                          (click)="emitCustomAction(action); closeDropdown()"
+                        >
+                          <span class="material-icons text-xs">{{
+                            action.icon
+                          }}</span>
+                          {{ action.label }}
+                        </button>
+                      </ng-container>
+
+                      <!-- Separador antes de Eliminar -->
+                      <div
+                        *ngIf="
+                          config.actions?.delete?.show !== false &&
+                          (config.actions?.use?.show !== false ||
+                            config.actions?.share?.show !== false ||
+                            hasCustomActions())
+                        "
+                        class="border-t theme-border my-1"
+                      ></div>
+
+                      <!-- Eliminar -->
+                      <button
+                        *ngIf="config.actions?.delete?.show !== false"
+                        class="dropdown-item flex items-center gap-2 text-xs"
+                        [class.theme-status-bad-text]="true"
+                        (click)="emitAction('delete'); closeDropdown()"
+                      >
+                        <span class="material-icons text-xs">delete</span>
+                        {{ config.actions?.delete?.label || 'Eliminar' }}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -363,91 +724,190 @@ export interface TimelineConfig {
       </div>
     </div>
   `,
-  styles: [`
-    .timeline {
-      position: relative;
-      padding-left: 0;
-    }
+  styles: [
+    `
+      .timeline {
+        position: relative;
+        padding-left: 0;
+      }
 
-    .timeline-line {
-      position: absolute;
-      left: 20px;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: var(--btn-primary-border);
-      transition: opacity 0.3s ease;
-    }
+      .timeline-line {
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--btn-primary-border);
+        transition: opacity 0.3s ease;
+      }
 
-    .timeline-line-dimmed {
-      opacity: 0.3;
-    }
+      .timeline-line-dimmed {
+        opacity: 0.3;
+      }
 
-    .timeline-item {
-      position: relative;
-      display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
-      cursor: pointer;
-    }
+      .timeline-item {
+        position: relative;
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+        cursor: pointer;
+      }
 
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
 
-    .timeline-marker {
-      flex-shrink: 0;
-      width: 40px;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-    }
+      .timeline-marker {
+        flex-shrink: 0;
+        width: 40px;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
 
-    .timeline-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--dropdown-bg);
-      border: 1px solid var(--btn-primary-border);
-      color: var(--theme-muted, var(--muted));
-      transition: all 0.2s ease;
-    }
+      .timeline-image {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+      }
 
-    .timeline-dot-active {
-      background: var(--header-grad);
-      color: white;
-      border-color: transparent;
-      transform: scale(1.05);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
+      .timeline-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
-    .timeline-item:hover .timeline-dot:not(.timeline-dot-active) {
-      transform: scale(1.05);
-      border-color: var(--theme-accent, var(--border));
-    }
+      .timeline-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--dropdown-bg);
+        border: 1px solid var(--btn-primary-border);
+        color: var(--theme-muted, var(--muted));
+        transition: all 0.2s ease;
+      }
 
-    .timeline-content {
-      flex: 1;
-      min-width: 0;
-      padding-bottom: 4px;
-      transition: opacity 0.2s ease;
-    }
+      .timeline-dot-active {
+        background: var(--header-grad);
+        color: white;
+        border-color: transparent;
+        transform: scale(1.05);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
 
-    .timeline-content-dimmed {
-      opacity: 0.5;
-    }
+      .timeline-item:hover .timeline-dot:not(.timeline-dot-active) {
+        transform: scale(1.05);
+        border-color: var(--theme-accent, var(--border));
+      }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin {
-      animation: spin 0.8s linear infinite;
-    }
-  `]
+      .timeline-content {
+        flex: 1;
+        min-width: 0;
+        padding-bottom: 4px;
+        transition: opacity 0.2s ease;
+      }
+
+      .timeline-content-dimmed {
+        opacity: 0.5;
+      }
+
+      /* ========== DROPDOWN Y SUBMENÚ CON CSS PURO ========== */
+      .dropdown-container {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.25rem);
+        right: 0;
+        min-width: 180px;
+        background: var(--dropdown-bg);
+        color: var(--dropdown-text);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 18px oklch(0.08 0.02 260 / 0.3);
+        border-radius: 0.5rem;
+        z-index: 9999;
+        border: 1px solid var(--btn-primary-border);
+        padding: 0.25rem 0;
+      }
+
+      .dropdown-item {
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .dropdown-item:hover {
+        background: var(--dropdown-hover);
+      }
+
+      /* Submenú anidado - se abre a la derecha automáticamente */
+      .submenu-parent {
+        position: relative;
+      }
+
+      .submenu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 160px;
+        background: var(--dropdown-bg);
+        color: var(--dropdown-text);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 18px oklch(0.08 0.02 260 / 0.3);
+        border-radius: 0.5rem;
+        z-index: 10000;
+        border: 1px solid var(--btn-primary-border);
+        padding: 0.25rem 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.15s ease,
+          visibility 0.15s ease;
+        margin-left: 2px;
+      }
+
+      .submenu-parent:hover .submenu {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Ajuste para que no se salga de la pantalla */
+      @media (max-width: 768px) {
+        .submenu {
+          left: auto;
+          right: 100%;
+          margin-left: 0;
+          margin-right: 2px;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .animate-spin {
+        animation: spin 0.8s linear infinite;
+      }
+    `,
+  ],
 })
 export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
   // Inputs principales
@@ -459,24 +919,25 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
       category: { label: 'Categoría', show: true },
       credentialId: { label: 'Credencial ID', show: true },
       score: { label: 'Puntuación', show: true },
-      hours: { label: 'Horas', show: true }
+      hours: { label: 'Horas', show: true },
     },
     actions: {
       view: { label: 'Ver', show: true },
-      share: { label: 'Compartir', show: true },
-      delete: { label: 'Eliminar', show: true }
+      use: { label: 'Usar', show: false, showSubmenu: true, submenuOptions: [] },
+      share: { label: 'Compartir', show: false },
+      delete: { label: 'Eliminar', show: false },
     },
     visual: {
       showFavorite: true,
       showStatus: true,
       showValidity: true,
       showSkills: true,
-      showTimelineLine: true
+      showTimelineLine: true,
     },
     pagination: {
       enabled: true,
-      pageSize: 10
-    }
+      pageSize: 10,
+    },
   };
 
   @Input() filterTypes: Array<{ id: string; label: string; icon: string }> = [];
@@ -488,6 +949,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
   @Output() onFavoriteToggle = new EventEmitter<any>();
   @Output() onDelete = new EventEmitter<any>();
   @Output() onShare = new EventEmitter<any>();
+  @Output() onUse = new EventEmitter<any>();
   @Output() onView = new EventEmitter<any>();
   @Output() onCustomAction = new EventEmitter<{ action: any; item: any }>();
   @Output() onLoadMore = new EventEmitter<{ page: number; pageSize: number }>();
@@ -501,6 +963,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
   selectedFilterType = 'all';
   showFavoritesOnly = false;
   searchSubject = new Subject<string>();
+  dropdownOpen = false;
 
   // Paginación
   currentPage = 1;
@@ -520,7 +983,6 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
   private intersectionObserver: IntersectionObserver | null = null;
 
   ngOnInit() {
-    // Configurar pageSize desde config si existe
     if (this.config.pagination?.enabled && this.config.pagination.pageSize) {
       this.pageSize = this.config.pagination.pageSize;
     }
@@ -528,7 +990,6 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     this.buildTimelineItems();
     this.filterItems();
 
-    // Debounce para búsqueda
     this.searchSubject
       .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
       .subscribe(() => {
@@ -557,16 +1018,35 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
+  @HostListener('document:click', ['$event'])
+  handleDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    const dropdownContainer = document.querySelector('.dropdown-container');
+
+    if (
+      this.dropdownOpen &&
+      dropdownContainer &&
+      !dropdownContainer.contains(target)
+    ) {
+      this.dropdownOpen = false;
+    }
+  }
+
   setupIntersectionObserver() {
     if (!this.config.pagination?.enabled) return;
 
     this.intersectionObserver = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && this.hasMoreItems && !this.isLoadingMore && this.filteredItems.length > this.displayedItems.length) {
+        if (
+          entries[0].isIntersecting &&
+          this.hasMoreItems &&
+          !this.isLoadingMore &&
+          this.filteredItems.length > this.displayedItems.length
+        ) {
           this.loadMoreItems();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     setTimeout(() => {
@@ -587,7 +1067,6 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.isLoadingMore = true;
 
-    // Simular carga o emitir evento para carga externa
     const start = (this.currentPage - 1) * this.pageSize;
     const end = start + this.pageSize;
     const newItems = this.filteredItems.slice(start, end);
@@ -601,8 +1080,6 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     this.isLoadingMore = false;
-
-    // Emitir evento para carga externa (si se necesita desde el padre)
     this.onLoadMore.emit({ page: this.currentPage, pageSize: this.pageSize });
   }
 
@@ -620,7 +1097,8 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
       status: this.getStatusFromData(item),
       icon: item.icon || this.getDefaultIconFromType(item.type),
       color: '',
-      data: item
+      showSubmenu: item.showSubmenu || false,
+      data: item,
     }));
   }
 
@@ -629,7 +1107,9 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
 
     const expiration = new Date(item.expirationDate);
     const now = new Date();
-    const daysUntilExpiration = Math.ceil((expiration.getTime() - now.getTime()) / (1000 * 3600 * 24));
+    const daysUntilExpiration = Math.ceil(
+      (expiration.getTime() - now.getTime()) / (1000 * 3600 * 24),
+    );
 
     if (daysUntilExpiration < 0) return 'expired';
     if (daysUntilExpiration <= 30) return 'expiring';
@@ -643,7 +1123,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
       technical: 'build',
       language: 'language',
       soft_skills: 'psychology',
-      default: 'verified'
+      default: 'verified',
     };
     return icons[type] || icons['default'];
   }
@@ -656,27 +1136,31 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     let filtered = [...this.timelineItems];
 
     if (this.selectedFilterType !== 'all') {
-      filtered = filtered.filter(item => item.type === this.selectedFilterType);
+      filtered = filtered.filter(
+        (item) => item.type === this.selectedFilterType,
+      );
     }
 
     if (this.showFavoritesOnly) {
-      filtered = filtered.filter(item => item.data?.favorite);
+      filtered = filtered.filter((item) => item.data?.favorite);
     }
 
     if (this.searchQuery.trim()) {
       const query = this.searchQuery.toLowerCase();
-      filtered = filtered.filter(item =>
-        item.title.toLowerCase().includes(query) ||
-        item.subtitle.toLowerCase().includes(query)
+      filtered = filtered.filter(
+        (item) =>
+          item.title.toLowerCase().includes(query) ||
+          item.subtitle.toLowerCase().includes(query),
       );
     }
 
     filtered.sort((a, b) => b.date.getTime() - a.date.getTime());
 
     this.filteredItems = filtered;
-    this.favoriteCount = this.timelineItems.filter(i => i.data?.favorite).length;
+    this.favoriteCount = this.timelineItems.filter(
+      (i) => i.data?.favorite,
+    ).length;
 
-    // Resetear paginación y cargar primeros items
     this.resetPagination();
     this.loadMoreItems();
 
@@ -684,12 +1168,17 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
       this.selectedItem = this.displayedItems[0] || filtered[0];
     } else if (filtered.length === 0) {
       this.selectedItem = null;
-    } else if (this.selectedItem && !filtered.find(i => i.id === this.selectedItem?.id)) {
+    } else if (
+      this.selectedItem &&
+      !filtered.find((i) => i.id === this.selectedItem?.id)
+    ) {
       this.selectedItem = this.displayedItems[0] || filtered[0];
     }
   }
 
   selectItem(item: TimelineItem) {
+    console.log('Item seleccionado - showSubmenu:', item.showSubmenu);
+    console.log('Item seleccionado - quantity:', item.data?.quantity);
     this.selectedItem = item;
     this.onSelect.emit(item.data);
   }
@@ -723,6 +1212,54 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     this.filterItems();
   }
 
+  toggleDropdown(event: Event) {
+    event.stopPropagation();
+    this.dropdownOpen = !this.dropdownOpen;
+    console.log('dropdownOpen:', this.dropdownOpen);
+  }
+
+  closeDropdown() {
+    this.dropdownOpen = false;
+  }
+
+  onUseQuantity(item: TimelineItem, quantity: number, action:string) {
+    this.closeDropdown();
+    this.onCustomAction.emit({
+      action: {
+        id: action,
+        label: `Usar ${action}`,
+        quantity: quantity,
+      },
+      item: item.data,
+    });
+  }
+
+  hasActions(): boolean {
+    const actions = this.config.actions;
+    if (!actions) return false;
+
+    return !!(actions.view?.show || this.hasDropdownActions());
+  }
+
+  hasDropdownActions(): boolean {
+    const actions = this.config.actions;
+    if (!actions) return false;
+
+    return !!(
+      actions.use?.show ||
+      actions.share?.show ||
+      actions.delete?.show ||
+      actions.custom?.some((a) => a.show)
+    );
+  }
+
+  hasCustomActions(): boolean {
+    const actions = this.config.actions;
+    if (!actions || !actions.custom) return false;
+
+    return actions.custom.some((a) => a.show);
+  }
+
   emitAction(action: string) {
     if (!this.selectedItem) return;
 
@@ -733,13 +1270,18 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
           window.open(this.selectedItem.data.url, '_blank');
         }
         break;
+      case 'use':
+        this.onUse.emit(this.selectedItem.data);
+        break;
       case 'share':
         this.onShare.emit(this.selectedItem.data);
         break;
       case 'delete':
         if (confirm(`¿Eliminar "${this.selectedItem.title}"?`)) {
           this.onDelete.emit(this.selectedItem.data);
-          const index = this.timelineItems.findIndex(i => i.id === this.selectedItem?.id);
+          const index = this.timelineItems.findIndex(
+            (i) => i.id === this.selectedItem?.id,
+          );
           if (index !== -1) {
             this.timelineItems.splice(index, 1);
             this.filterItems();
@@ -747,6 +1289,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
         }
         break;
     }
+    this.closeDropdown();
   }
 
   emitCustomAction(action: any) {
@@ -756,13 +1299,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
         action.action(this.selectedItem.data);
       }
     }
-  }
-
-  hasActions(): boolean {
-    const actions = this.config.actions;
-    if (!actions) return false;
-
-    return !!(actions.view?.show || actions.share?.show || actions.delete?.show || (actions.custom?.some(a => a.show)));
+    this.closeDropdown();
   }
 
   getTypeLabel(type: string): string {
@@ -772,7 +1309,10 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
       technical: 'Técnica',
       language: 'Idioma',
       soft_skills: 'Habilidad',
-      default: type
+      consumable: 'Consumible',
+      reusable: 'Reutilizable',
+      equipment: 'Equipo',
+      default: type,
     };
     return labels[type] || type;
   }
@@ -781,7 +1321,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     const labels: Record<string, string> = {
       valid: 'Válida',
       expiring: 'Por expirar',
-      expired: 'Expirada'
+      expired: 'Expirada',
     };
     return labels[status] || status;
   }
@@ -799,7 +1339,10 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     if (elapsed <= 0) return 100;
     if (elapsed >= totalDuration) return 0;
 
-    return Math.max(0, Math.min(100, Math.round((1 - elapsed / totalDuration) * 100)));
+    return Math.max(
+      0,
+      Math.min(100, Math.round((1 - elapsed / totalDuration) * 100)),
+    );
   }
 
   getValidityMessage(item: any): string {
@@ -807,7 +1350,9 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
 
     const expiration = new Date(item.expirationDate);
     const now = new Date();
-    const daysLeft = Math.ceil((expiration.getTime() - now.getTime()) / (1000 * 3600 * 24));
+    const daysLeft = Math.ceil(
+      (expiration.getTime() - now.getTime()) / (1000 * 3600 * 24),
+    );
 
     if (daysLeft < 0) return 'Expirada';
     if (daysLeft <= 30) return `Expira en ${daysLeft} días`;
@@ -820,7 +1365,7 @@ export class TableCardComponent implements OnInit, OnDestroy, AfterViewInit {
     return d.toLocaleDateString('es-ES', {
       year: 'numeric',
       month: 'short',
-      day: 'numeric'
+      day: 'numeric',
     });
   }
 }

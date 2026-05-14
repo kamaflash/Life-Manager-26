@@ -13,6 +13,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../../../enviroments/environment';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { RelocationProgressComponent } from '../../../relocation-progress/relocation-progress.component';
+import { SnackbarComponent } from '../../../snackbar/snackbar.component';
 
 const endpoint = environment.baseUrlSpring + 'systems';
 
@@ -53,6 +54,7 @@ interface Product {
     CartComponent,
     InfoProductComponent,
     RelocationProgressComponent,
+    SnackbarComponent,
   ],
   templateUrl: './shopping-mall.component.html',
   styleUrl: './shopping-mall.component.scss',
@@ -118,6 +120,11 @@ export class ShoppingMallComponent implements OnInit {
   ];
   loadSendLocation: boolean = false;
 
+  showSaveNotification = false;
+  showNotificationMessage = '';
+  showNotificationTitle = '';
+  showNotificationType: 'success' | 'error' | 'warning' | 'info' = 'success';
+
   constructor(
     private userService: UserService,
     private productService: ProductService,
@@ -139,7 +146,7 @@ export class ShoppingMallComponent implements OnInit {
 
   ngOnInit(): void {
     this.character = this.userService.user?.persons;
-if (this.userService.system) {
+    if (this.userService.system) {
       this.origen = this.userService.system?.origen || 'Academia';
     }
     this.route.params.subscribe((params) => {
@@ -195,10 +202,8 @@ if (this.userService.system) {
     // 🔥 CORREGIDO: Usar el PA correcto
     const url = `${endpoint}/${currentSystem.id}/${currentSystem.pa}/${encodeURIComponent(destination)}`;
 
-
     this.baseService.putItem(url, actualityAt).subscribe({
       next: (response: any) => {
-
         // Actualizar localmente
         const updatedSystem = { ...currentSystem, origen: destination };
         this.userService.system = updatedSystem;
@@ -569,11 +574,9 @@ if (this.userService.system) {
     this.selectedProduct = null;
   }
 
-  onSelectionChange(selectedRows: any[]): void {
-  }
+  onSelectionChange(selectedRows: any[]): void {}
 
-  onBulkAction(action: any): void {
-  }
+  onBulkAction(action: any): void {}
 
   loadMyItemsForSale(page: number = 0): void {
     this.isLoading = true;
@@ -682,5 +685,39 @@ if (this.userService.system) {
 
   getBalance(): number {
     return this.character?.accounts?.[0]?.balance || 0;
+  }
+
+  onProductBought(product: any): void {
+    if (!product || !product.id) {
+      console.error('Producto inválido:', product);
+      return;
+    }
+    const quantity = 1; // Puedes ajustar esto según tus necesidades
+    // Obtener el characterId del usuario actual
+    this.productService
+      .buyProduct(this.character.id, product.id, quantity)
+      .subscribe({
+        next: (resp) => {
+          this.showNotification('Producto comprado con éxito');
+          this.userService.reloadData();
+          this.refreshData(0);
+          this.setNotificationShow(resp.message, 'Compra realizada', 'success');
+        },
+        error: (error: any) => {
+          console.error('Error al comprar producto:', error);
+          this.showNotification('Error al comprar el producto');
+        },
+      });
+  }
+
+  setNotificationShow(
+    message: string,
+    title: string,
+    type: 'success' | 'error' | 'warning' | 'info',
+  ): void {
+    this.showSaveNotification = true;
+    this.showNotificationMessage = message;
+    this.showNotificationTitle = title;
+    this.showNotificationType = type;
   }
 }

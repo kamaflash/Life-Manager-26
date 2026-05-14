@@ -19,22 +19,22 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
   template: `
     <div
       *ngIf="open"
-      class="fixed inset-0 z-50 overflow-y-auto"
+      class="modal-overlay fixed inset-0 z-50 overflow-y-auto"
       [class]="backdropClass"
       (click)="onBackgroundClick($event)"
     >
-      <!-- Overlay -->
+      <!-- Overlay con tema -->
       <div
-        class="fixed inset-0 bg-black "
+        class="fixed inset-0 transition-opacity duration-200"
         [class]="overlayClass"
         (click)="close()"
       ></div>
 
       <!-- Modal container -->
       <div class="flex min-h-full items-center justify-center p-4">
-        <!-- Modal dialog -->
+        <!-- Modal dialog con tema -->
         <div
-          class="modal-theme relative transform overflow-hidden rounded-lg transition-all"
+          class="modal-theme relative transform overflow-hidden rounded-xl transition-all duration-200"
           [class]="getModalClasses()"
           [style]="getModalStyles()"
           (click)="$event.stopPropagation()"
@@ -45,11 +45,11 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
           <!-- Close button (top-right) -->
           <button
             *ngIf="showCloseButton"
-            class="absolute top-4 right-4 z-10 p-2 rounded-full hover:bg-opacity-10 hover:bg-black transition-colors"
+            class="modal-close-btn absolute top-3 right-3 z-10 p-1.5 rounded-lg transition-colors"
             (click)="close()"
             aria-label="Cerrar modal"
           >
-            <span class="material-icons ">close</span>
+            <span class="material-icons text-base">close</span>
           </button>
 
           <!-- Scrollable content area -->
@@ -57,21 +57,21 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
             <!-- Header -->
             <div
               *ngIf="showHeader"
-              class="modal-header flex-shrink-0 border-b p-6"
+              class="modal-header flex-shrink-0 border-b theme-border px-5 pt-5 pb-3"
               [class]="getHeaderClasses()"
             >
-              <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center justify-between gap-3">
                 <div class="flex-1 min-w-0">
                   <h3
                     *ngIf="title"
-                    class="modal-title text-xl font-semibold truncate"
+                    class="modal-title text-base font-semibold theme-text truncate"
                     [id]="titleId"
                   >
                     {{ title }}
                   </h3>
                   <p
                     *ngIf="subtitle"
-                    class="modal-subtitle text-sm opacity-75 mt-1"
+                    class="modal-subtitle text-xs theme-muted mt-1"
                   >
                     {{ subtitle }}
                   </p>
@@ -80,18 +80,18 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                 <!-- Close button in header (alternative) -->
                 <button
                   *ngIf="showCloseButton && closeButtonInHeader"
-                  class="flex-shrink-0 p-1 hover:bg-opacity-10 hover:bg-black dark:hover:bg-white rounded transition-colors"
+                  class="flex-shrink-0 p-1 rounded-lg transition-colors hover:bg-theme-bg"
                   (click)="close()"
                   aria-label="Cerrar"
                 >
-                  <span class="material-icons">close</span>
+                  <span class="material-icons text-sm theme-muted">close</span>
                 </button>
               </div>
             </div>
 
             <!-- Content -->
             <div
-              class="modal-content flex-1 overflow-auto"
+              class="modal-content flex-1 overflow-auto px-5 py-3"
               [class]="getContentClasses()"
               [style]="getContentStyles()"
             >
@@ -100,13 +100,15 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
               <!-- Loading state -->
               <div
                 *ngIf="loading"
-                class="absolute inset-0 bg-white bg-opacity-80 dark:bg-black dark:bg-opacity-80 flex items-center justify-center"
+                class="absolute inset-0 bg-theme-bg bg-opacity-80 flex items-center justify-center"
               >
                 <div class="text-center">
                   <div
-                    class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-current"
+                    class="inline-block animate-spin rounded-full h-6 w-6 border-2 border-theme-accent border-t-transparent"
                   ></div>
-                  <p *ngIf="loadingText" class="mt-2">{{ loadingText }}</p>
+                  <p *ngIf="loadingText" class="mt-2 text-xs theme-muted">
+                    {{ loadingText }}
+                  </p>
                 </div>
               </div>
             </div>
@@ -114,10 +116,10 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
             <!-- Footer -->
             <div
               *ngIf="showFooter || confirmText || cancelText"
-              class="modal-footer flex-shrink-0 border-t p-6"
+              class="modal-footer flex-shrink-0 border-t theme-border px-5 pt-3 pb-4"
               [class]="getFooterClasses()"
             >
-              <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <!-- Footer left content -->
                 <div
                   class="footer-left"
@@ -131,14 +133,14 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                     ></ng-container>
                   </ng-container>
                   <ng-template #defaultFooterLeft>
-                    <span *ngIf="footerLeftContent" class="text-sm opacity-75">
+                    <span *ngIf="footerLeftContent" class="text-xs theme-muted">
                       {{ footerLeftContent }}
                     </span>
                   </ng-template>
                 </div>
 
                 <!-- Footer actions -->
-                <div class="footer-right flex flex-wrap gap-3">
+                <div class="footer-right flex flex-wrap gap-2">
                   <ng-container *ngIf="footerActionsTemplate">
                     <ng-container
                       *ngTemplateOutlet="footerActionsTemplate"
@@ -148,12 +150,12 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
                   <ng-container *ngIf="!footerActionsTemplate">
                     <button
                       *ngIf="cancelText"
-                      class="header-btn"
+                      class="header-btn text-xs py-1.5 px-3"
                       [class]="cancelButtonClass"
                       [disabled]="cancelDisabled"
                       (click)="onCancel()"
                     >
-                      <span *ngIf="cancelIcon" class="material-icons mr-2">{{
+                      <span *ngIf="cancelIcon" class="material-icons text-sm mr-1">{{
                         cancelIcon
                       }}</span>
                       {{ cancelText }}
@@ -161,18 +163,18 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
 
                     <button
                       *ngIf="confirmText"
-                      class="header-btn header-btn-primary"
+                      class="theme-btn text-xs py-1.5 px-3"
                       [class]="confirmButtonClass"
                       [disabled]="confirmDisabled || loading"
                       (click)="onConfirm()"
                     >
-                      <span *ngIf="confirmIcon" class="material-icons mr-2">{{
+                      <span *ngIf="confirmIcon" class="material-icons text-sm mr-1">{{
                         confirmIcon
                       }}</span>
                       {{ confirmText }}
                       <span
                         *ngIf="loading && confirmText"
-                        class="ml-2 inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-current"
+                        class="ml-2 inline-block animate-spin rounded-full h-3 w-3 border-2 border-current"
                       ></span>
                     </button>
                   </ng-container>
@@ -184,107 +186,7 @@ export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
       </div>
     </div>
   `,
-  styles: [
-    `
-      /* Animaciones */
-      :host {
-        display: block;
-      }
 
-      /* Transiciones de entrada/salida */
-      .modal-enter {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-
-      .modal-enter-active {
-        opacity: 1;
-        transform: scale(1);
-        transition:
-          opacity 200ms ease-out,
-          transform 200ms ease-out;
-      }
-
-      .modal-leave {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .modal-leave-active {
-        opacity: 0;
-        transform: scale(0.95);
-        transition:
-          opacity 200ms ease-in,
-          transform 200ms ease-in;
-      }
-
-      /* Modal theme styles */
-      .modal-theme {
-        background: var(--dropdown-bg);
-        color: var(--text);
-        border: 1px solid var(--btn-primary-border);
-        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.4);
-        transition: all 0.3s ease;
-      }
-
-      .modal-header {
-        background: var(--dropdown-bg);
-        color: var(--text);
-        border-bottom-color: var(--btn-primary-border);
-      }
-
-      .modal-content {
-        background: var(--dropdown-bg);
-        color: var(--text);
-      }
-
-      .modal-footer {
-        background: var(--dropdown-bg);
-        color: var(--text);
-        border-top-color: var(--btn-primary-border);
-      }
-
-      /* Scrollbar personalizado para el modal */
-      .modal-content::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      .modal-content::-webkit-scrollbar-track {
-        background: var(--btn-bg);
-      }
-
-      .modal-content::-webkit-scrollbar-thumb {
-        background: var(--muted);
-        border-radius: 3px;
-      }
-
-      .modal-content::-webkit-scrollbar-thumb:hover {
-        background: var(--text);
-        opacity: 0.7;
-      }
-
-      /* Responsive */
-      @media (max-width: 640px) {
-        .modal-sm,
-        .modal-md,
-        .modal-lg,
-        .modal-xl {
-          width: calc(100vw - 2rem) !important;
-          max-width: calc(100vw - 2rem) !important;
-          margin: 1rem !important;
-        }
-
-        .modal-full-mobile {
-          width: 100vw !important;
-          height: 100vh !important;
-          max-width: 100vw !important;
-          max-height: 100vh !important;
-          margin: 0 !important;
-          border-radius: 0 !important;
-        }
-      }
-    `,
-  ],
 })
 export class ModalComponent implements OnChanges, OnInit, OnDestroy {
   // Estado
@@ -325,7 +227,7 @@ export class ModalComponent implements OnChanges, OnInit, OnDestroy {
   // Clases CSS personalizadas
   @Input() modalClass = '';
   @Input() backdropClass = '';
-  @Input() overlayClass = 'bg-opacity-40';
+  @Input() overlayClass = 'bg-opacity-65';
   @Input() headerClass = '';
   @Input() contentClass = '';
   @Input() footerClass = '';
@@ -438,8 +340,7 @@ export class ModalComponent implements OnChanges, OnInit, OnDestroy {
       auto: 'modal-auto max-w-4xl',
     };
 
-    const baseClasses =
-      'modal-theme w-full relative transform overflow-hidden rounded-lg transition-all';
+    const baseClasses = 'modal-theme w-full relative';
     const sizeClass = sizeClasses[this.size] || sizeClasses['md'];
 
     return `${baseClasses} ${sizeClass} ${this.modalClass}`.trim();
@@ -459,11 +360,11 @@ export class ModalComponent implements OnChanges, OnInit, OnDestroy {
   }
 
   getHeaderClasses(): string {
-    return `modal-header flex-shrink-0 border-b p-6 ${this.headerClass}`.trim();
+    return `${this.headerClass}`.trim();
   }
 
   getContentClasses(): string {
-    return `modal-content flex-1 overflow-auto p-6 ${this.contentClass}`.trim();
+    return `${this.contentClass}`.trim();
   }
 
   getContentStyles(): string {
@@ -474,6 +375,6 @@ export class ModalComponent implements OnChanges, OnInit, OnDestroy {
   }
 
   getFooterClasses(): string {
-    return `modal-footer flex-shrink-0 border-t p-6 ${this.footerClass}`.trim();
+    return `${this.footerClass}`.trim();
   }
 }

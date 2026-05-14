@@ -13,6 +13,7 @@ import { environment } from '../../../../../enviroments/environment';
 import { Subject, takeUntil } from 'rxjs';
 import { BaseService } from '../../../../models/services/base/base-service.service';
 import { RelocationProgressComponent } from '../../../relocation-progress/relocation-progress.component';
+import { SnackbarComponent } from "../../../snackbar/snackbar.component";
 const endpoint = environment.baseUrlSpring + 'systems';
 
 interface Product {
@@ -52,7 +53,8 @@ interface Product {
     CartComponent,
     InfoProductComponent,
     RelocationProgressComponent,
-  ],
+    SnackbarComponent
+],
   templateUrl: './concesionary.component.html',
   styleUrl: './concesionary.component.scss',
 })
@@ -116,6 +118,10 @@ export class ConcesionaryComponent implements OnInit {
     { value: 'SOCIAL', label: 'Social' },
   ];
   loadSendLocation: boolean = false;
+showSaveNotification = false;
+  showNotificationMessage = '';
+  showNotificationTitle = '';
+  showNotificationType: 'success' | 'error' | 'warning' | 'info' = 'success';
 
   constructor(
     private userService: UserService,
@@ -661,5 +667,37 @@ export class ConcesionaryComponent implements OnInit {
 
   getBalance(): number {
     return this.character?.accounts?.[0]?.balance || 0;
+  }
+onProductBought(product: any): void {
+    if (!product || !product.id) {
+      console.error('Producto inválido:', product);
+      return;
+    }
+    const quantity = 1; // Puedes ajustar esto según tus necesidades
+    // Obtener el characterId del usuario actual
+    this.productService
+      .buyProduct(this.character.id, product.id, quantity)
+      .subscribe({
+        next: (resp) => {
+          this.showNotification('Producto comprado con éxito');
+          this.userService.reloadData();
+          this.refreshData(0);
+          this.setNotificationShow(resp.message, 'Compra realizada', 'success');
+        },
+        error: (error: any) => {
+          console.error('Error al comprar producto:', error);
+          this.showNotification('Error al comprar el producto');
+        },
+      });
+  }
+  setNotificationShow(
+    message: string,
+    title: string,
+    type: 'success' | 'error' | 'warning' | 'info',
+  ): void {
+    this.showSaveNotification = true;
+    this.showNotificationMessage = message;
+    this.showNotificationTitle = title;
+    this.showNotificationType = type;
   }
 }

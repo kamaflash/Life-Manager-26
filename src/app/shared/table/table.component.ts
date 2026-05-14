@@ -131,9 +131,7 @@ export interface TableConfig {
                                 <span class="filter-value-text">{{
                                   formatValue(value, column)
                                 }}</span>
-                                <span class="filter-value-count">{{
-                                  getValueCount(column.key, value)
-                                }}</span>
+
                               </div>
                             }
                           </div>

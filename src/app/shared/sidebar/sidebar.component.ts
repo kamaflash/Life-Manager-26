@@ -76,7 +76,7 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     // Suscripción a cambios de pa
     this.userService.paChange.pipe(takeUntil(this.destroy$)).subscribe((pa) => {
-      this.pa = pa ?? 5;
+      this.pa = pa ?? 8;
     });
 
     this.userService.userChange.pipe(takeUntil(this.destroy$)).subscribe(() => {
@@ -423,8 +423,8 @@ export class SidebarComponent implements OnInit, OnChanges, OnDestroy {
     const stress = this.character?.stats?.stress ?? 0;
 
     if (action.cost === 0) return true;
-
-    return this.pa >= 1 && energy > 10 && stress < 90;
+    if ( action.name === this.origin ) return true;
+    return this.pa >= 1 && energy > 10 && stress < 90 ;
   }
 
   // Método para cargar traducciones

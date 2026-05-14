@@ -251,9 +251,9 @@ export class RelocationProgressComponent implements OnInit, OnDestroy, AfterView
   }
 
   getRelocationStatusText(): string {
-    if (this.isCompleted) return `Viaje completado con éxito en ${this.getVechicleActive()}`;
+    if (this.isCompleted) return `Viaje completado con éxito ( ${this.getVechicleActive() || 'caminando'} )`;
     if (this.isCancelled) return 'Viaje cancelado';
-    if (this.isProcessing) return `Desplazándote en ${this.getVechicleActive()}`;
+    if (this.isProcessing) return `Desplazándote ( ${this.getVechicleActive() || 'caminando'} )`;
     return `Preparando viaje en bicicleta de ${this.origin} a ${this.destination}`;
   }
 

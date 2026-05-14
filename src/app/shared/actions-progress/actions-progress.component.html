@@ -1,0 +1,76 @@
+
+<div class="modal-overlay">
+  <div class="modal-container modal-theme">
+    <!-- Header con título e icono -->
+    <div class="modal-header">
+      <div class="date-header">
+        <div class="date-icon" [style.background]="iconColor">
+          <span class="material-icons">{{ icon }}</span>
+        </div>
+        <div class="date-info">
+          <h2 class="date-title">{{ title }}</h2>
+          <p class="date-subtitle" *ngIf="subtitle">
+            <span class="material-icons">info</span>
+            {{ subtitle }}
+          </p>
+          <p class="date-subtitle status-text" [style.color]="getStatusColor()">
+            <span class="material-icons">{{ isCompleted ? 'check_circle' : (isCancelled ? 'cancel' : 'hourglass_empty') }}</span>
+            {{ getStatusText() }}
+          </p>
+        </div>
+      </div>
+      <button class="close-button" (click)="close()" *ngIf="!isProcessing || isCompleted || isCancelled">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <!-- Barra de progreso (opcional) -->
+    <div class="progress-bar-container" *ngIf="showProgress && (isProcessing || isCompleted)">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" [style.width.%]="animatedPercentage"></div>
+      </div>
+      <span class="progress-text">{{ animatedPercentage.toFixed(0) }}%</span>
+    </div>
+
+    <!-- Contenedor de logs -->
+    <div class="log-container theme-scrollbar" #logContainer>
+      <!-- Logs dinámicos -->
+      <div *ngFor="let log of logs" class="log-entry" [class]="log.type">
+        <span class="log-time" *ngIf="showTimestamp">{{ log.timestamp }}</span>
+        <span class="log-icon" [style.color]="getLogIconColor(log)">
+          <span class="material-icons">{{ getLogIcon(log) }}</span>
+        </span>
+        <span class="log-message">
+          <span class="material-icons" *ngIf="log.type === 'info' && !log.icon">info</span>
+          {{ log.message }}
+        </span>
+      </div>
+
+      <!-- Estado vacío -->
+      <div class="log-entry empty" *ngIf="logs.length === 0 && !isProcessing">
+        <span class="log-time">{{ currentTimestamp }}</span>
+        <span class="log-icon" style="color: var(--muted)">
+          <span class="material-icons">info</span>
+        </span>
+        <span class="log-message">Esperando acciones...</span>
+      </div>
+
+      <!-- Procesando sin logs -->
+      <div class="log-entry processing" *ngIf="logs.length === 0 && isProcessing && !isCompleted && !isCancelled">
+        <span class="log-time">{{ currentTimestamp }}</span>
+        <span class="log-icon" style="color: var(--status-info)">
+          <span class="material-icons">hourglass_empty</span>
+        </span>
+        <span class="log-message">Procesando acción...</span>
+      </div>
+    </div>
+
+    <!-- Botón de cancelar (si está en proceso) -->
+    <div class="modal-footer" *ngIf="isProcessing && !isCompleted && !isCancelled">
+      <button class="cancel-btn" (click)="cancel()">
+        <span class="material-icons">cancel</span>
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../enviroments/environment';
 
 const API_URL = `${environment.baseUrlSpring}products`;
+const API_URL_INVENTORY = `${environment.baseUrlSpring}inventory`;
 
 @Injectable({
   providedIn: 'root'
@@ -32,8 +33,8 @@ export class ProductService {
   /**
    * Compra un producto
    */
-  buyProduct(characterId: number, productId: number): Observable<any> {
-    return this.http.post(`${API_URL}/buy`, { characterId, productId });
+  buyProduct(characterId: number, productId: number, quantity: number): Observable<any> {
+    return this.http.post(`${API_URL_INVENTORY}/buy`, { characterId, productId, quantity });
   }
 
    // 🔥 NUEVO MÉTODO: Comprar múltiples productos

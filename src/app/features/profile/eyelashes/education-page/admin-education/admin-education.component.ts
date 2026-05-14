@@ -166,77 +166,7 @@ export class AdminEducationComponent implements OnInit, OnDestroy {
     );
   }
 
-  asistir(training: any): void {
-    this.isLoading = true;
-    this.baseService
-      .putItem(`${endpoint}trainer/assist/${training.id}`, { ...training })
-      .subscribe(
-        (response) => {
-          this.training = response;
-          this.snack.message = this.translateService.translate(
-            'education.notification.attended',
-            { name: this.formation.name },
-          );
-          this.snack.title = this.translateService.translate(
-            'education.notification.attendedTitle',
-          );
-          this.userService.reloadData();
-          this.showSaveNotification = true;
-          setTimeout(() => {
-            this.showSaveNotification = false;
-          }, 3000);
-          this.isLoading = false;
-        },
-        (error) => {
-          console.error('Error al registrar asistencia', error);
-          this.isLoading = false;
-          this.snack.message = this.translateService.translate(
-            'errors.attendanceFailed',
-          );
-          this.snack.title = this.translateService.translate('common.error');
-          this.showSaveNotification = true;
-          setTimeout(() => {
-            this.showSaveNotification = false;
-          }, 3000);
-        },
-      );
-  }
 
-  onStudy(): void {
-    if (this.trainingId) {
-      this.isLoadingStudy = true;
-      const url = `${endpoint}trainer/${this.trainingId}/study`;
-      this.baseService.putItem(url, {}).subscribe(
-        (response: any) => {
-          this.training = response;
-          this.snack.message = this.translateService.translate(
-            'education.notification.studied',
-            { name: this.formation.name },
-          );
-          this.snack.title = this.translateService.translate(
-            'education.notification.studiedTitle',
-          );
-          this.userService.reloadData();
-          this.isLoadingStudy = false;
-          this.showSaveNotification = true;
-          setTimeout(() => {
-            this.showSaveNotification = false;
-          }, 3000);
-        },
-        (error) => {
-          console.error('Error al estudiar', error);
-          this.isLoadingStudy = false;
-          this.snack.message =
-            this.translateService.translate('errors.studyFailed');
-          this.snack.title = this.translateService.translate('common.error');
-          this.showSaveNotification = true;
-          setTimeout(() => {
-            this.showSaveNotification = false;
-          }, 3000);
-        },
-      );
-    }
-  }
 
   onStartTraining(): void {
   }

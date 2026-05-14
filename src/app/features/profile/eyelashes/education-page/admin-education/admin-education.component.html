@@ -226,25 +226,6 @@
           </div>
         </div>
 
-        <!-- Exámenes finalizados -->
-        <div class="theme-card rounded-xl p-4 animate-fade-in-up">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-icons">assignment</span>
-            <h4 class="font-semibold theme-text">{{ 'education.completedExams' | translate }}</h4>
-          </div>
-          <div *ngFor="let exam of getFinnishExams(); let i = index" class="mb-3 last:mb-0">
-            <div class="theme-panel rounded-lg p-3">
-              <p class="font-medium theme-text text-sm">{{ exam.name }}</p>
-              <p class="text-xs theme-muted mt-1">{{ 'education.requiredHours' | translate }}: {{ exam.requiredHours }}</p>
-              <p class="text-xs theme-muted">{{ 'education.difficulty' | translate }}: {{ 'education.' + (exam.difficulty | lowercase) | translate }}</p>
-              <p *ngIf="training.status === 'COMPLETED'" class="text-xs text-green-500 mt-1">{{ 'education.grade' | translate }}: {{ training.grade }} /100</p>
-            </div>
-          </div>
-          <p *ngIf="getFinnishExams().length === 0" class="text-sm theme-muted text-center py-4">
-            {{ 'education.noCompletedExams' | translate }}
-          </p>
-        </div>
-
         <!-- Exámenes disponibles -->
         <div class="theme-card rounded-xl p-4 animate-fade-in-up">
           <div class="flex items-center gap-2 mb-3">
@@ -274,51 +255,12 @@
 
         <!-- Botones de acción -->
         <div class="theme-card rounded-xl p-4 animate-fade-in-up">
-          <div class="flex flex-col gap-2">
-            <button *ngIf="training.status === 'IN_PROGRESS' && !formation.locked && formation.id !== 104 && formation.id !== 105"
-                    class="theme-btn w-full flex items-center justify-center gap-2"
-                    [disabled]="isLoading || pa! < 2 || this.isProcessable === false"
-                    (click)="asistir(training)">
-              <span *ngIf="isLoading" class="theme-loading-spinner w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              <span class="material-icons text-sm" *ngIf="!isLoading">menu_book</span>
-              {{ 'education.attendClass' | translate }}
-            </button>
 
-            <button *ngIf="training.status === 'IN_PROGRESS' && !formation.locked"
-                    class="theme-btn w-full flex items-center justify-center gap-2"
-                    [disabled]="isLoadingStudy || pa! < 2 || this.isProcessable === false"
-                    (click)="onStudy()">
-              <span *ngIf="isLoadingStudy" class="theme-loading-spinner w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              <span class="material-icons text-sm" *ngIf="!isLoadingStudy">menu_book</span>
-              {{ 'education.study' | translate }}
-            </button>
-
-            <button *ngIf="training.status === 'IN_PROGRESS' && !formation.locked"
-                    class="theme-btn w-full flex items-center justify-center gap-2"
-                    (click)="onExams()">
-              <span class="material-icons text-sm">assignment</span>
-              {{ 'education.exams' | translate }}
-            </button>
-
-            <button *ngIf="training.status === 'NOT_STARTED' && !formation.locked"
-                    class="theme-btn w-full flex items-center justify-center gap-2"
-                    (click)="onStartTraining()">
-              <span class="material-icons text-sm">play_arrow</span>
-              {{ 'education.startTraining' | translate }}
-            </button>
-
-            <button *ngIf="formation.locked"
-                    class="w-full py-2 px-4 rounded-lg bg-gray-500/20 text-gray-400 font-medium cursor-not-allowed flex items-center justify-center gap-2"
-                    disabled>
-              <span class="material-icons text-sm">lock</span>
-              {{ 'education.trainingLocked' | translate }}
-            </button>
 
             <button class="theme-btn w-full flex items-center justify-center gap-2" (click)="onGoBack()">
               <span class="material-icons text-sm">arrow_back</span>
               {{ 'common.back' | translate }}
             </button>
-          </div>
         </div>
 
         <!-- Recomendación -->

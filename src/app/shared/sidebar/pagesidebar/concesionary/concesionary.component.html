@@ -78,5 +78,17 @@
   [product]="selectedProduct"
   [isOwned]="false"
   (closed)="setNotification()"
+  (buyProduct)="onProductBought($event)"
+
 ></app-info-product>
 </div>
+
+<app-snackbar
+  *ngIf="showSaveNotification"
+  [message]="showNotificationMessage"
+  [title]="showNotificationTitle"
+  [type]="showNotificationType"
+  [duration]="3000"
+  [position]="'top-right'"
+  [actionText]="'Deshacer'"
+></app-snackbar>

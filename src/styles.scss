@@ -266,35 +266,42 @@
     background: var(--dropdown-bg);
     color: var(--dropdown-text);
   }
-  .dropdown-menu {
-    position: absolute;
-    top: calc(100% + 0.25rem);
-    right: 0;
-    min-width: 220px;
-    background: var(--dropdown-bg);
-    color: var(--dropdown-text);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 6px 18px oklch(0.08 0.02 260 / 0.3);
-    border-radius: 0.5rem;
-    z-index: 9999;
-    transform-origin: top right;
-    transition:
-      transform 0.14s ease,
-      opacity 0.14s ease;
-    opacity: 1;
-  }
-  .dropdown-item {
-    padding: 0.5rem 1rem;
-    display: block;
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-  }
-  .dropdown-item:hover {
-    background: var(--dropdown-hover);
-  }
+  /* Estilos del dropdown usando las clases del tema global */
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.25rem);
+        right: 0;
+        min-width: 180px;
+        background: var(--dropdown-bg);
+        color: var(--dropdown-text);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 18px oklch(0.08 0.02 260 / 0.3);
+        border-radius: 0.5rem;
+        z-index: 9999;
+        transform-origin: top right;
+        transition: transform 0.14s ease, opacity 0.14s ease;
+        opacity: 1;
+        padding: 0.25rem 0;
+      }
+
+      .dropdown-item {
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .dropdown-item:hover {
+        background: var(--dropdown-hover);
+      }
   /* ── Mega menu ── */
   .mega-menu {
     background: var(--dropdown-bg);
@@ -3232,7 +3239,7 @@ p {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--btn-primary-border);
   backdrop-filter: blur(4px);
-
+  cursor: pointer;
   &:hover {
     transform: translateY(-2px);
     border-color: var(--border);
@@ -3240,8 +3247,8 @@ p {
   }
 
   &--selected {
-    border-color: var(--status-info);
-    background: color-mix(in oklch, var(--status-info) 5%, transparent);
+    border-color: var(--border);
+    background: color-mix(in oklch, var(--border) 5%, transparent);
   }
 }
 
